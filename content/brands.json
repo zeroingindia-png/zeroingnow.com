@@ -182,24 +182,55 @@
     "name": "Syzygy Living",
     "slug": "syzygy-living",
     "colour": "kattha",
-    "line": "Design homeware.",
-    "makes": "Design homeware",
-    "about": "",
+    "line": "Timeless objects for everyday living.",
+    "makes": "Homeware",
+    "about": "Syzygy has made homeware since 2015: pourers, plates, candlesticks and desk pieces in brass, copper, ceramic and stainless steel.\n\nIn its own words, it makes ordinary objects extraordinary, with a focus on authentic, high-quality materials and the way things are made.",
     "nature": "",
     "culture": "",
     "role": "Community brand",
     "city": "",
     "founder": "",
     "sustainability": "",
-    "website": "",
+    "website": "https://syzygyliving.com",
     "instagram": "syzygyliving",
-    "hero_image": "",
+    "hero_image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1516314125103-VOITJPPX5RT81E7UJ3LE/SYZYGY_II_-2.jpg?format=1500w",
     "hero_is_logo": false,
     "card_image": "",
     "tape_image": "",
-    "craft_title": "",
-    "craft_text": "",
-    "craft": [],
+    "craft_title": "The objects",
+    "craft_text": "A few pieces, as Syzygy shows them. Photographs from Syzygy.",
+    "craft": [
+      {
+        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1516314125103-VOITJPPX5RT81E7UJ3LE/SYZYGY_II_-2.jpg?format=1000w",
+        "title": "Pourers",
+        "note": "Moulded and glazed by hand in India."
+      },
+      {
+        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1611838688741-I6T7ZBN3BVVG0KIZL6FJ/SYZYGY_II_27-4.jpg?format=1000w",
+        "title": "Brass on black",
+        "note": "Cups and containers in brass."
+      },
+      {
+        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1611842109808-FSKYENRHFK0A560WHJY6/Plate-Brass.jpg?format=1000w",
+        "title": "Brass plate",
+        "note": "For the table."
+      },
+      {
+        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1611842309108-WZU5HRJ0TAW0O8JRXQSB/Utility+Ware+Family-Copper.jpg?format=1000w",
+        "title": "Utility ware",
+        "note": "In copper."
+      },
+      {
+        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1611842589014-257XF8R7N7HEFX6N90P0/SYZYGY_II_-9.jpg?format=1000w",
+        "title": "On the desk",
+        "note": "Holders that work every day."
+      },
+      {
+        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1611845695712-CMAMLP385CGTAN4F165B/Candlesticks-Brushed+Brass.jpg?format=1000w",
+        "title": "Candlesticks",
+        "note": "In brushed brass."
+      }
+    ],
     "products": [],
     "practices": [],
     "logo": "/media/logo-syzygy-living.png",
