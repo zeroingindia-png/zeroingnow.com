@@ -33,7 +33,7 @@ def rows(items):
 
 def shell(title, desc, here, main):
     nav = [("index.html", "Studies", "home"), ("data-centres.html", "Data centres", "data-centres"),
-           ("gold.html", "Gold", "gold"), ("roads.html", "Roads", "roads"), ("medicine.html", "Medicine", "medicine"), ("ethanol.html", "Ethanol", "ethanol"), ("method.html", "Method", "method")]
+           ("gold.html", "Gold", "gold"), ("roads.html", "Roads", "roads"), ("medicine.html", "Medicine", "medicine"), ("ethanol.html", "Ethanol", "ethanol"), ("index.html#archive", "Archive", "archive"), ("method.html", "Method", "method")]
     links = "".join(f'<a href="{h}" class="whitespace-nowrap rounded-lg px-2 py-1.5 text-[12px] sm:px-3 sm:text-[13px] font-semibold no-underline '
                     f'{"bg-white/[.07] text-paper ring-1 ring-inset ring-edge" if k == here else "text-muted hover:text-paper"}"'
                     f'{" aria-current=page" if k == here else ""}>{t}</a>' for h, t, k in nav)
@@ -89,13 +89,13 @@ def footer(crumb):
  <div class="wrap">
   <div class="grid gap-2.5 border-b border-edge pb-5">
    <p class="max-w-[110ch]">Every figure is traced to the report that first published it and marked with a verdict. <b class="text-paper">Current</b>: primary source, recent. <b class="text-paper">Outdated</b>: older than about two years and still widely quoted. <b class="text-paper">Check</b>: reported second-hand or does not reconcile. <b class="text-paper">Excluded</b>: no named or reliable source.</p>
-   <p>Data belongs to its original sources and owners. The Other Details only presents it, to help more people understand it. Footage: free Pexels stock video.</p>
+   <p>Data belongs to its original sources and owners. The Other Details only presents it, to help more people understand it. Each study lists its sources on its own page.</p>
   </div>
   <div class="flex items-center gap-2.5 border-b border-edge py-4 text-paper"><img src="tod-logo.png" alt="the other details." class="h-3.5 w-auto"><span class="text-dim">›</span><span>{crumb}</span></div>
   <div class="grid grid-cols-1 gap-6 py-6 sm:grid-cols-2 lg:grid-cols-5">
-   {col("Studies", [("The cloud has an address", "data-centres.html"), ("The gold at home", "gold.html"), ("Roads", "roads.html"), ("Medicine", "medicine.html"), ("Ethanol", "ethanol.html"), ("All studies", "index.html")])}
-   {col("The lab", [("How we check data", "method.html"), ("Why the lab exists", "index.html#about"), ("Send us a detail", "index.html#lead")])}
-   {col("Primary sources", [("World Gold Council", "https://www.gold.org/goldhub"), ("CEEW", "https://www.ceew.in"), ("MeitY", "https://www.meity.gov.in"), ("WRI India", "https://wri-india.org"), ("Reserve Bank of India", "https://www.rbi.org.in")])}
+   {col("Studies", [("The cloud has an address", "data-centres.html"), ("The gold at home", "gold.html"), ("Roads", "roads.html"), ("Medicine", "medicine.html"), ("Ethanol", "ethanol.html"), ("Research archive", "index.html#archive")])}
+   {col("The lab", [("How we check data", "method.html"), ("Why the lab exists", "index.html#about"), ("Send us a detail", "index.html#lead"), ("Videos on YouTube", "https://www.youtube.com/@zeroingnow")])}
+   {col("Primary sources", [("World Gold Council", "https://www.gold.org/goldhub"), ("Ministry of Road Transport", "https://morth.nic.in"), ("Jan Aushadhi (PMBI)", "https://janaushadhi.gov.in"), ("PPAC, petroleum data", "https://ppac.gov.in"), ("Central Ground Water Board", "https://cgwb.gov.in"), ("BPCL petrol price build-up", "https://www.bharatpetroleum.in/pdf/MS_Delhi_Price_Web_Upload.pdf"), ("CRISIL Roti Rice Rate", "https://coalitiongreenwichuat.crisil.com/content/dam/crisil-intelligence/what-we-think/reports/2026/06/roti-rice-rate-june2026.pdf"), ("Reserve Bank of India", "https://www.rbi.org.in")])}
    {col("Zeroing", [("Home", "../index.html"), ("Community", "../community.html"), ("Shop the lane", "../shop.html"), ("Independent Society", "../independent-society.html"), ("Join", "../join.html"), ("Contact", "../contact.html")])}
    {col("Follow", [("@theotherdetails", "https://www.instagram.com/theotherdetails/"), ("@zeroingnow", "https://www.instagram.com/zeroingnow/"), ("YouTube", "https://www.youtube.com/@zeroingnow")])}
   </div>
