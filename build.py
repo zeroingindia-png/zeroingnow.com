@@ -57,7 +57,9 @@ for n, x in enumerate(load("brands.json")):
          "logo": mf(x["logo"]) if x.get("logo") else "",
          "home": x.get("show_on_home", True),
          "products": [p for p in x.get("products", []) if p.get("name") and p.get("link")],
-         "practices": [p for p in x.get("practices", []) if p.get("text")]}
+         "practices": [p for p in x.get("practices", []) if p.get("text")],
+         "lane": [(c.get("title", ""), c.get("text", "")) for c in x.get("community", []) if c.get("text")],
+         "lane_title": x.get("community_title", "")}
     if x.get("hero_image"):
         d["wordmark" if x.get("hero_is_logo") else "hero"] = (mf(x["hero_image"]), x["name"] + (" logo" if x.get("hero_is_logo") else ""))
     if x.get("card_image"):
@@ -102,7 +104,8 @@ HEAD = """<title>{title}</title>
 
 def img(src, alt, P, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return f'<img src="{P}media/{src}" alt="{E(alt)}" {load} decoding="async">'
+    url = src if src.startswith("http") else f"{P}media/{src}"
+    return f'<img src="{url}" alt="{E(alt)}" {load} decoding="async">'
 
 
 def fill(text, P, H, current=""):
@@ -361,7 +364,21 @@ def brand_main(b, P="../"):
     focus = focus_block(b)
     has_story = bool(b["idea"] or focus)
     about_title = "About" if has_story else "At a glance"
-    chapters = [("about", about_title)] + ([("craft", b["craft_title"])] if b.get("craft") else []) + [("more", "More from the community")]
+    lane = ""
+    if b["lane"]:
+        cells = "\n".join(f'      <li><span class="lane-n">{i:02d}</span><b>{E(t)}</b><p>{E(x)}</p></li>' for i, (t, x) in enumerate(b["lane"], 1))
+        lane = f"""  <section class="field f-neel auto" id="lane">
+    <div class="case-head">
+      <h2 class="display">{E(b["lane_title"] or "In the lane")}</h2>
+      <p>One stall is easy to miss. A whole lane is not. This is what {E(b["name"])} does for the brands beside it.</p>
+    </div>
+    <ol class="lane-list">
+{cells}
+    </ol>
+    <div class="actions" style="margin-top:28px"><a class="pill solid" href="../join.html">Making something in India? Take a stall</a><a class="pill line" href="../community.html">Meet the community</a></div>
+  </section>
+"""
+    chapters = ([("lane", "For the lane")] if lane else []) + [("about", about_title)] + ([("craft", b["craft_title"])] if b.get("craft") else []) + [("more", "More from the community")]
     LN = localnav(b["name"], chapters).replace('</span></nav>', (f'<a class="ln-buy" href="{shop_url}" target="_blank" rel="noopener">{nav_label}</a>' if shop_url else '') + '</span></nav>')
     facts = "".join(x for x in [
         f"<div><dt>Makes</dt><dd>{E(b['makes'])}</dd></div>" if b['makes'] else '',
@@ -394,6 +411,7 @@ def brand_main(b, P="../"):
     {photo}
   </section>
 {LN}
+{lane}
   <section class="field f-chuna auto" id="about">
     <div class="about">
 {about}
@@ -776,7 +794,6 @@ def share_tags():
         if rel.startswith("lab/"):
             tags += '\n<meta name="robots" content="noindex">'
         html = html.replace("</title>", "</title>" + tags, 1)
-        html = add_utm(html, rel)
         open(full, "w", encoding="utf-8").write(html)
     urls = []
     for full in sorted(glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)):

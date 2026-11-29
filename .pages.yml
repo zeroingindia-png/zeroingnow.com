@@ -104,6 +104,14 @@ content:
           - { name: note, label: "Caption line", type: string }
       - { name: show_on_home, label: "Show on the home page", type: boolean }
       - { name: logo, label: "Logo (dark, on a transparent background)", type: image }
+      - { name: community_title, label: "For the lane: heading (e.g. What INDSO does for the lane)", type: string }
+      - name: community
+        label: "For the lane: what this brand does for the other brands"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Short title", type: string }
+          - { name: text, label: "One or two sentences", type: text }
       - name: products
         label: "Shop: products (each opens on the brand's own shop)"
         type: object

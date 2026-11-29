@@ -5,10 +5,10 @@
     "colour": "peepal",
     "line": "Botanical skincare, made in India.",
     "makes": "Botanical skincare",
-    "about": "It starts from what already sits in an Indian kitchen. Every ingredient is written on the label.\n\nAnshul Kumar, who hosts Independent Society, is also involved with INDSO.",
+    "about": "Anshul Kumar, who runs Zeroing and hosts Independent Society, is also involved with INDSO. So INDSO's first job in the lane is to open doors for the brands beside it.\n\nIts gels start from what already sits in an Indian kitchen, and every ingredient is written on the label.",
     "nature": "Turmeric, saffron, honey, ashwagandha, coffee, orange, white tea and black lotus.",
     "culture": "It starts from haldi doodh, the glass of turmeric milk made at home.",
-    "role": "Presented the first Independent Society conversation",
+    "role": "Presents Independent Society",
     "city": "",
     "founder": "",
     "sustainability": "",
@@ -61,34 +61,90 @@
       }
     ],
     "logo": "/media/logo-indso.png",
-    "show_on_home": true
+    "show_on_home": true,
+    "community_title": "What INDSO does for the lane",
+    "community": [
+      {
+        "title": "Presents the conversations",
+        "text": "INDSO and Ampor Eyewear present Independent Society, so long conversations about working life in India reach people who may never have shopped for skincare."
+      },
+      {
+        "title": "Shares the credits",
+        "text": "The end of every episode credits the Zeroing community with its brands’ logos, not INDSO alone."
+      },
+      {
+        "title": "Sends people on",
+        "text": "Its page and its place in Shop the lane point visitors to Ampor Eyewear, Vedi Kade and Syzygy Living, each with its own shop."
+      },
+      {
+        "title": "Shows how it makes things",
+        "text": "INDSO’s ingredients are on show below, so other brands can see what sharing how you make things looks like."
+      }
+    ]
   },
   {
     "name": "Ampor Eyewear",
     "slug": "ampor-eyewear",
     "colour": "haldi",
-    "line": "Eyewear, made in India.",
-    "makes": "Eyewear",
-    "about": "With INDSO, it presented the first Independent Society conversation.",
+    "line": "Sunglasses designed and made in India.",
+    "makes": "Sunglasses",
+    "about": "Ampor makes sunglasses in India, for India, as the brand puts it. Its aim is premium materials at fair prices, without the usual retail markup.\n\nWith INDSO, it presents Independent Society.",
     "nature": "",
     "culture": "",
-    "role": "Presented the first Independent Society conversation",
+    "role": "Presents Independent Society",
     "city": "",
     "founder": "",
     "sustainability": "",
     "website": "https://ampor.in",
     "instagram": "amporeyewear",
-    "hero_image": "",
+    "hero_image": "https://ampor.in/cdn/shop/files/Ampor_Story_Page_Landing_Image_1500x.webp",
     "hero_is_logo": false,
     "card_image": "",
     "tape_image": "",
-    "craft_title": "",
-    "craft_text": "",
-    "craft": [],
+    "craft_title": "What a pair is made of",
+    "craft_text": "The materials, as Ampor describes them. Photographs from Ampor.",
+    "craft": [
+      {
+        "image": "https://ampor.in/cdn/shop/files/What_s_new_Oleo.webp?width=900",
+        "title": "Bio-acetate frames",
+        "note": "Made from cotton and tree pulp."
+      },
+      {
+        "image": "https://ampor.in/cdn/shop/files/What_s_new_Enso.webp?width=900",
+        "title": "CR-39 lenses",
+        "note": "Full UVA and UVB protection."
+      },
+      {
+        "image": "https://ampor.in/cdn/shop/files/What_s_new_Levo.webp?width=900",
+        "title": "Stainless steel hardware",
+        "note": "Optical grade, with wire cores for fit."
+      },
+      {
+        "image": "https://ampor.in/cdn/shop/files/What_s_new_Noma.webp?width=900",
+        "title": "Made in India",
+        "note": "Designed and crafted here."
+      },
+      {
+        "image": "https://ampor.in/cdn/shop/files/Ampor_Story_Page_Premium_Sunnies_for_all_Image_1500x.webp",
+        "title": "Premium for all",
+        "note": "Fair prices, no inflated markup."
+      }
+    ],
     "products": [],
     "practices": [],
     "logo": "/media/logo-ampor-eyewear.png",
-    "show_on_home": true
+    "show_on_home": true,
+    "community_title": "What Ampor does for the lane",
+    "community": [
+      {
+        "title": "Presents the conversations",
+        "text": "Ampor Eyewear and INDSO present Independent Society, the podcast of Zeroing."
+      },
+      {
+        "title": "Shares the credits",
+        "text": "Every episode ends by crediting the whole Zeroing community, not a single sponsor."
+      }
+    ]
   },
   {
     "name": "Vedi Kade",

@@ -974,3 +974,10 @@ main { counter-reset: zsec; }
 .hf-pod .lane-title{max-width:none}
 .hf-pod::before{background:linear-gradient(0deg,rgba(30,27,24,.94) 0%,rgba(30,27,24,.6) 38%,rgba(30,27,24,.05) 72%)}
 .hf-pod .hf-bg{object-position:45% 55%}
+/* brand page: what the brand does for the lane */
+.lane-list{list-style:none;max-width:var(--wrap);margin:36px auto 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.lane-list li{padding-top:16px;border-top:1px solid var(--ink);display:grid;gap:6px;align-content:start}
+.lane-list .lane-n{font-family:var(--font-display);font-weight:700;font-size:2.2rem;line-height:1;color:var(--sindoor);letter-spacing:-.03em}
+.lane-list b{font-size:1.15rem;color:var(--ink)}
+.lane-list p{margin:0;color:var(--ink-2);line-height:1.55}
+#lane .actions{max-width:var(--wrap);margin-left:auto;margin-right:auto}
