@@ -184,7 +184,7 @@
     "colour": "kattha",
     "line": "Timeless objects for everyday living.",
     "makes": "Homeware",
-    "about": "Syzygy has made homeware since 2015: pourers, plates, candlesticks and desk pieces in brass, copper, ceramic and stainless steel.\n\nIn its own words, it makes ordinary objects extraordinary, with a focus on authentic, high-quality materials and the way things are made.",
+    "about": "Syzygy has made homeware since 2015: pourers moulded and glazed by hand in India, plates, candlesticks and desk pieces in brass, copper, ceramic and stainless steel.\n\nIn its own words, it makes ordinary objects extraordinary, with a focus on authentic, high-quality materials and the way things are made.",
     "nature": "",
     "culture": "",
     "role": "Community brand",
@@ -201,12 +201,7 @@
     "craft_text": "A few pieces, as Syzygy shows them. Photographs from Syzygy.",
     "craft": [
       {
-        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1516314125103-VOITJPPX5RT81E7UJ3LE/SYZYGY_II_-2.jpg?format=1000w",
-        "title": "Pourers",
-        "note": "Moulded and glazed by hand in India."
-      },
-      {
-        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1611838688741-I6T7ZBN3BVVG0KIZL6FJ/SYZYGY_II_27-4.jpg?format=1000w",
+        "image": "https://images.squarespace-cdn.com/content/v1/57df0598e6f2e1bd883e18c5/1611842032268-9XBOKN7LDJBDCRUW73OU/Syzygy.jpg?format=1000w",
         "title": "Brass on black",
         "note": "Cups and containers in brass."
       },
