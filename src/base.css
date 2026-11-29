@@ -964,3 +964,11 @@ main { counter-reset: zsec; }
 .sc-word .sc-img,.sc-more .sc-img{aspect-ratio:1/1}
 @media (max-width:760px){.lane-strip{height:auto}.ls-a{aspect-ratio:16/10}.ls-b,.ls-c{aspect-ratio:3/4}.hf-bg{object-position:78% 30%}}
 .pnote{margin-top:6px;padding:12px 16px;border-left:3px solid var(--sindoor);background:#fffdf9;border-radius:6px;font-size:1rem!important;color:var(--ink)!important}
+
+/* full-bleed heroes on inner pages */
+.hero-full .pill.solid{background:#f5f0e7;color:#24211d;border-color:#f5f0e7}
+.hero-full .pill.line{color:#f5f0e7;border-color:rgba(245,240,231,.55);background:transparent}
+.hero-full .pill.line:hover{border-color:#f5f0e7}
+.hero-full .pill.spotify:hover{color:#f5f0e7;border-color:#f5f0e7}
+.hf-pod .hf-bg{object-position:50% 60%}
+.hf-pod .lane-title{max-width:none}
