@@ -19,37 +19,42 @@
     "card_image": "/media/indso-spread-card.jpg",
     "tape_image": "",
     "craft_title": "What goes in",
-    "craft_text": "The ingredients as they are, before they go into a jar.",
+    "craft_text": "Each gel beside what goes into it. Photographs from INDSO.",
     "craft": [
       {
-        "image": "/media/indso-saffron-turmeric.jpg",
-        "title": "Honey, saffron, turmeric",
-        "note": "In the Turmeric Milk Gel."
+        "image": "https://indso.in/cdn/shop/files/turmeric_indso.png?width=900",
+        "title": "Turmeric, saffron, honey",
+        "note": "Turmeric Milk Gel."
       },
       {
-        "image": "/media/indso-turmeric-milk.jpg",
-        "title": "Haldi doodh",
-        "note": "Where the Turmeric Milk Gel begins."
-      },
-      {
-        "image": "/media/indso-orange-peel.jpg",
+        "image": "https://indso.in/cdn/shop/files/orange_indso_gel.png?width=900",
         "title": "Orange",
-        "note": "In the Orange Gel with Vitamin C."
+        "note": "Orange Vitamin C Gel."
       },
       {
-        "image": "/media/indso-coffee-beans.jpg",
-        "title": "Coffee",
-        "note": "In the Coffee and Cocoa Gel."
+        "image": "https://indso.in/cdn/shop/files/black_lotus_indso.png?width=900",
+        "title": "Black lotus",
+        "note": "Black Lotus Night Gel."
       },
       {
-        "image": "/media/indso-gel-finger.jpg",
-        "title": "The gel",
-        "note": "As it comes out of the jar."
+        "image": "https://indso.in/cdn/shop/files/white_tea_indso.png?width=900",
+        "title": "White tea, goji berry",
+        "note": "White Tea Gel."
       },
       {
-        "image": "/media/indso-arm.jpg",
-        "title": "On skin",
-        "note": "Spread by hand."
+        "image": "https://indso.in/cdn/shop/files/pomelli-image_3.png?width=900",
+        "title": "Coffee and cocoa",
+        "note": "Coffee and Cocoa Gel."
+      },
+      {
+        "image": "https://indso.in/cdn/shop/files/indso_tropical.png?width=900",
+        "title": "Mango and tropical fruit",
+        "note": "Tropical Mix Fruit Gel."
+      },
+      {
+        "image": "/media/indso-saffron-turmeric.jpg",
+        "title": "Before the jar",
+        "note": "Turmeric and saffron, as they are."
       }
     ],
     "products": [],
