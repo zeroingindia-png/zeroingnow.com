@@ -981,3 +981,4 @@ main { counter-reset: zsec; }
 .lane-list b{font-size:1.15rem;color:var(--ink)}
 .lane-list p{margin:0;color:var(--ink-2);line-height:1.55}
 #lane .actions{max-width:var(--wrap);margin-left:auto;margin-right:auto}
+#top.f-haldi .hero-photo img{object-position:68% 45%}
