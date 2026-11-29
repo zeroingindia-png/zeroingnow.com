@@ -972,3 +972,5 @@ main { counter-reset: zsec; }
 .hero-full .pill.spotify:hover{color:#f5f0e7;border-color:#f5f0e7}
 .hf-pod .hf-bg{object-position:50% 60%}
 .hf-pod .lane-title{max-width:none}
+.hf-pod::before{background:linear-gradient(0deg,rgba(30,27,24,.94) 0%,rgba(30,27,24,.6) 38%,rgba(30,27,24,.05) 72%)}
+.hf-pod .hf-bg{object-position:45% 55%}
