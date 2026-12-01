@@ -210,5 +210,32 @@
   "link": "https://ideas.repec.org/a/eee/jfinec/v131y2019i3p528-548.html",
   "linkl": "RePEc record",
   "used": "Short: the minimum due trap"
+ },
+ {
+  "id": "arrest",
+  "topic": "Digital arrest",
+  "q": "Why do people obey a fake officer on a call?",
+  "stat": "1 in 6",
+  "statl": "older adults went along with a fake government agency without doubting it",
+  "kind": "Peer-reviewed journal article",
+  "verdict": "current",
+  "period": "Fieldwork October to December 2021, Chicago",
+  "studied": "A behavioural experiment, not a survey. A fictitious government agency contacted 644 older adults (average age 86) from an ongoing ageing study by mail, email and phone, about a supposed problem with their Social Security and Medicare details. A live agent took the calls.",
+  "found": "68.5% did not engage, 15.1% engaged but were sceptical, and 16.4% went along without doubting it. People who were sceptical had the highest cognition and financial literacy; those who went along had the lowest scam awareness. Many who went along had no memory or thinking problems.",
+  "limits": "It is a US study of very old adults, and the request was for personal details, not money. It does not measure how Indians respond to a video call from a fake officer.",
+  "alongside": [
+   [
+    "Lyu, Gao & Zhang, 2025, Frontiers in Psychology: in an experiment with 170 people, time pressure made fraud messages that threaten a loss more convincing.",
+    "https://doi.org/10.3389/fpsyg.2025.1508363"
+   ],
+   [
+    "Norris et al., 2019, Journal of Police and Criminal Psychology: a review of 34 studies; scam messages work best when they push quick, shallow decisions, for example with time limits.",
+    "https://consensus.app/papers/details/w:047290d1-5eab-482a-a7bb-52f8064b3581/"
+   ]
+  ],
+  "cite": "Yu, L., et al. (2023). Vulnerability of older adults to government impersonation scams. <i>JAMA Network Open, 6</i>(9), e2335319.",
+  "link": "https://doi.org/10.1001/jamanetworkopen.2023.35319",
+  "linkl": "doi.org/10.1001/jamanetworkopen.2023.35319",
+  "used": "Short: there is no such thing as a digital arrest"
  }
 ]
