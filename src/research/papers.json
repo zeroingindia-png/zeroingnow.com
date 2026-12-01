@@ -237,5 +237,32 @@
   "link": "https://doi.org/10.1001/jamanetworkopen.2023.35319",
   "linkl": "doi.org/10.1001/jamanetworkopen.2023.35319",
   "used": "Short: there is no such thing as a digital arrest"
+ },
+ {
+  "id": "health",
+  "topic": "Health insurance",
+  "q": "With private health insurance, how much of the hospital bill do you still pay?",
+  "stat": "≈ 21%",
+  "statl": "of the bill, paid out of pocket by privately insured COVID patients at one hospital; 0% under Ayushman Bharat PM-JAY",
+  "kind": "Peer-reviewed journal article",
+  "verdict": "current",
+  "period": "Admissions June 2020 to June 2022, one hospital in Karnataka",
+  "studied": "Billing, medical record and finance data for 2,715 COVID-19 patients at a quaternary care hospital, split by how they paid: Ayushman Bharat PM-JAY (43%), private health insurance (22%) or no insurance (35%).",
+  "found": "Median bills were similar across the three groups, about ₹85,000 to ₹90,000. Patients under PM-JAY paid nothing themselves. Privately insured patients paid a median of about 21% of their bill, with wide differences between insurers. Uninsured patients paid the full bill.",
+  "limits": "One hospital, one disease, during a pandemic. It does not say why private insurers paid less, for example deductions, limits or co-pay.",
+  "alongside": [
+   [
+    "Aashima & Sharma, 2024, International Journal of Health Planning and Management: in national survey data (NSS 2017-18), private insurance cut out-of-pocket spending by ₹13,511 per hospital stay, but was held mostly by richer, urban households.",
+    "https://doi.org/10.1002/hpm.3716"
+   ],
+   [
+    "Prinja et al., 2019, PLoS ONE: in three states, insured and uninsured people faced similar rates of catastrophic hospital spending under the older RSBY scheme.",
+    "https://consensus.app/papers/details/w:f0d1d5ed-6d0f-43fd-afcf-df17871f098e/"
+   ]
+  ],
+  "cite": "Kamath, R., Sebastian, C., Jayapriya, V. R., Acharya, S. S., Kamat, A., Brand, H., D'Souza, R. M. C., Salins, P., Sugunan, A., Kamath, S., Kamath, S. G., & Kini, S. B. (2025). Out-of-pocket expenditure (OOPE) among COVID-19 patients by insurance status in a quaternary hospital in Karnataka, India. <i>International Journal of Environmental Research and Public Health, 22</i>(8), 1289.",
+  "link": "https://doi.org/10.3390/ijerph22081289",
+  "linkl": "doi.org/10.3390/ijerph22081289",
+  "used": "Video: claim approved, still paying (2 minutes)"
  }
 ]
