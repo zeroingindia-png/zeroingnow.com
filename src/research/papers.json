@@ -318,5 +318,32 @@
   "link": "https://doi.org/10.1016/j.retrec.2023.101335",
   "linkl": "doi.org/10.1016/j.retrec.2023.101335",
   "used": "Video: ten-minute delivery, and the rider"
+ },
+ {
+  "id": "antibiotics",
+  "topic": "Antibiotics",
+  "q": "How much of India's antibiotic use was never approved by the regulator?",
+  "stat": "47%",
+  "statl": "of antibiotic doses sold in India's private market in 2019 were formulations without central regulatory approval",
+  "kind": "Peer-reviewed journal article",
+  "verdict": "outdated",
+  "period": "Private-sector sales, 2019",
+  "studied": "Nationally representative private-sector drug sales from PharmaTrac, a panel of about 9,000 stockists, sorted by the WHO AWaRe groups (Access, Watch, Reserve), by approval status, by single drug or fixed-dose combination, and by the national essential medicines list.",
+  "found": "5,071 million defined daily doses were sold in 2019. Watch antibiotics, which WHO says should be used sparingly, made up 54.9% and Access only 27%. Unapproved formulations made up 47.1%, and nearly three quarters of those were Watch drugs. India's per-person private use was relatively low by world standards; the problem is the mix.",
+  "limits": "Private sector only, and 2019, before COVID and recent fixed-dose combination bans. Sales are not the same as use by patients.",
+  "alongside": [
+   [
+    "Farooqui, Mehta & Selvaraj, 2019, PLoS ONE: in private-sector audit data from 2013-14, acute upper respiratory infections were the most common reason for an antibiotic prescription (20.4%).",
+    "https://doi.org/10.1371/journal.pone.0224848"
+   ],
+   [
+    "ICMR AMRSRN Annual Report 2025 (Nov 2026): ciprofloxacin worked against 2% of typhoid and 9% of E. coli samples in tested hospitals.",
+    "https://thesouthfirst.com/health/several-antibiotics-fail-against-common-infections-as-drug-resistance-spreads-icmr-report-finds/"
+   ]
+  ],
+  "cite": "Koya, S. F., Ganesh, S., Selvaraj, S., Wirtz, V. J., Galea, S., & Rockers, P. C. (2022). Consumption of systemic antibiotics in India in 2019. <i>The Lancet Regional Health – Southeast Asia, 4</i>, 100025.",
+  "link": "https://doi.org/10.1016/j.lansea.2022.100025",
+  "linkl": "doi.org/10.1016/j.lansea.2022.100025",
+  "used": "Video: this antibiotic now works on 2 in 100 typhoid samples"
  }
 ]
