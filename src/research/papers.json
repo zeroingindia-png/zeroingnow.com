@@ -291,5 +291,32 @@
   "link": "https://doi.org/10.1287/mksc.2022.1404",
   "linkl": "doi.org/10.1287/mksc.2022.1404",
   "used": "Video: half of PF accounts closed with under ₹20,000"
+ },
+ {
+  "id": "gig",
+  "topic": "Gig work",
+  "q": "After every cost, what does a food delivery worker take home?",
+  "stat": "₹265 a day",
+  "statl": "average net earnings of a Kolkata food delivery worker, after fixed and running costs",
+  "kind": "Peer-reviewed journal article",
+  "verdict": "check",
+  "period": "Primary data from Kolkata delivery workers, modelled",
+  "studied": "An agent-based and discrete-event simulation of hyper-local food delivery, built from primary data on Kolkata delivery workers, to map net earnings under different pay rates after both fixed costs (vehicle, phone) and running costs (fuel, upkeep).",
+  "found": "At the pay rates studied, a delivery worker netted about ₹265 a day, well below an average self-employed worker or casual labourer in urban India. The authors propose a fixed hourly rate of ₹37.84 on top of costs to remove the swings in pay without making food delivery much dearer.",
+  "limits": "One city, and a model built on survey inputs rather than payroll data. Pay structures have changed since. Marked 'check' because the study year predates recent pay changes.",
+  "alongside": [
+   [
+    "Centre for Internet and Society, 2024: a survey of 1,048 taxi and delivery workers in four cities found delivery workers kept a median ₹3,800 a week for 70 hours (2021-22, research report).",
+    "https://cis-india.org/raw/workers-experiences-in-app-based-taxi-and-delivery-sectors-key-initial-findings-from-multi-city-quantitative-surveys"
+   ],
+   [
+    "Chaudhary et al., 2025, ADBI Working Paper 1496: in Delhi, platform work paid about ₹75 a day more than similar non-platform jobs, with longer hours and more volatile pay (not peer-reviewed).",
+    "https://www.adb.org/publications/from-platforms-to-paychecks-comparative-insights-into-wages-of-low-skilled-platform-and-nonplatform-workers-in-india"
+   ]
+  ],
+  "cite": "Sinha, D., & Pandit, D. (2023). Assessing the economic sustainability of gig work: A case of hyper-local food delivery workers in Kolkata, India. <i>Research in Transportation Economics</i>, 101335.",
+  "link": "https://doi.org/10.1016/j.retrec.2023.101335",
+  "linkl": "doi.org/10.1016/j.retrec.2023.101335",
+  "used": "Video: ten-minute delivery, and the rider"
  }
 ]
