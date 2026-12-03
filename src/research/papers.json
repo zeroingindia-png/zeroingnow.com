@@ -345,5 +345,32 @@
   "link": "https://doi.org/10.1016/j.lansea.2022.100025",
   "linkl": "doi.org/10.1016/j.lansea.2022.100025",
   "used": "Video: this antibiotic now works on 2 in 100 typhoid samples"
+ },
+ {
+  "id": "diabetes",
+  "topic": "Diabetes",
+  "q": "Can text messages help stop prediabetes becoming diabetes?",
+  "stat": "18% vs 27%",
+  "statl": "of working men with prediabetes developed diabetes in two years, with and without regular text messages",
+  "kind": "Peer-reviewed randomised trial",
+  "verdict": "outdated",
+  "period": "Trial 2009 to 2012, ten sites in south-east India",
+  "studied": "537 working Indian men aged 35 to 55 with impaired glucose tolerance were randomly given either frequent mobile phone text messages about diet and activity, or standard lifestyle advice at the start only, and followed for about two years.",
+  "found": "50 of 271 men (18%) in the message group developed type 2 diabetes, against 73 of 266 (27%) in the control group, a hazard ratio of 0.64. About 11 men needed the messages to prevent one case.",
+  "limits": "Men only, in formal jobs, and a small trial. A larger follow-up trial with 2,062 people in India and the UK found no significant effect from messages alone, so the result did not hold at scale.",
+  "alongside": [
+   [
+    "Nanditha et al., 2020, Diabetologia: with 2,062 people with prediabetes in India and the UK, text messages 2 to 3 times a week for two years did not significantly reduce progression to diabetes.",
+    "https://doi.org/10.1007/s00125-019-05061-y"
+   ],
+   [
+    "ICMR-INDIAB-17, 2023, The Lancet Diabetes & Endocrinology: 11.4% of Indian adults have diabetes and 15.3% prediabetes.",
+    "https://doi.org/10.1016/S2213-8587(23)00119-5"
+   ]
+  ],
+  "cite": "Ramachandran, A., Snehalatha, C., Ram, J., Selvam, S., Simon, M., Nanditha, A., Shetty, A. S., Godsland, I. F., Chaturvedi, N., Majeed, A., Oliver, N., Toumazou, C., Alberti, K. G., & Johnston, D. G. (2013). Effectiveness of mobile phone messaging in prevention of type 2 diabetes by lifestyle modification in men in India: A prospective, parallel-group, randomised controlled trial. <i>The Lancet Diabetes & Endocrinology, 1</i>(3), 191–198.",
+  "link": "https://doi.org/10.1016/S2213-8587(13)70067-6",
+  "linkl": "doi.org/10.1016/S2213-8587(13)70067-6",
+  "used": "Video: 1 in 9 Indian adults has diabetes"
  }
 ]
