@@ -155,24 +155,60 @@
     "name": "Vedi Kade",
     "slug": "vedi-kade",
     "colour": "genda",
-    "line": "Modern clothing that carries Tamil history.",
-    "makes": "Modern clothing with Tamil history in it",
-    "about": "",
+    "line": "Madras checks and Tamil handloom, worn loud.",
+    "makes": "Clothing and handloom sarees",
+    "about": "VEDI.kade makes playful clothing from classic Madras checks, with names drawn from Tamil: the Pink Puli Crossing skirt, where puli means tiger, or the Traffic Jam skirt in the Paalum Pazhamum check.\n\nIts Tribute Looms line carries handwoven cotton sarees from two Tamil Nadu weaving clusters: Manamedu, near the Kaveri in Tiruchirappalli district, and Veeravanallur in Tirunelveli district.",
     "nature": "",
     "culture": "",
     "role": "Community brand",
     "city": "",
     "founder": "",
     "sustainability": "",
-    "website": "",
+    "website": "https://vedikade.com",
     "instagram": "",
-    "hero_image": "",
+    "hero_image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/5_c058ab2e-375b-47f3-8a55-4a52c76a522b.webp?width=1200",
     "hero_is_logo": false,
     "card_image": "",
     "tape_image": "",
-    "craft_title": "",
-    "craft_text": "",
-    "craft": [],
+    "craft_title": "The checks and the looms",
+    "craft_text": "Each piece and the weave behind it, as VEDI.kade describes them. Photographs from VEDI.kade.",
+    "craft": [
+      {
+        "image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/1_ee2581e3-b005-4a4b-b30a-da3b1bc89cd2.webp?width=900",
+        "title": "Pink Puli Crossing skirt",
+        "note": "Koorai Kattam check. Puli is Tamil for tiger."
+      },
+      {
+        "image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/2.0.png_a417c9f9_2K.png_fc77dcae_2K.webp?width=900",
+        "title": "Traffic Jam skirt",
+        "note": "Paalum Pazhamum and Muppiri checks in red, yellow and green."
+      },
+      {
+        "image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/1_a7739f3c-a2c7-44fb-b704-39194596f95c.webp?width=900",
+        "title": "Checkmate coord",
+        "note": "Podi Kattam check with a contrast zari border."
+      },
+      {
+        "image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/Model_posing_for_photoshoot_891fa252_2K.webp?width=900",
+        "title": "Pocket Attack wrap top",
+        "note": "Flared sleeves and cuffs inspired by tradition."
+      },
+      {
+        "image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/hhdr.png_790af3f2_2K.webp?width=900",
+        "title": "Manamedu check saree",
+        "note": "Handwoven cotton from near the Kaveri, Tiruchirappalli."
+      },
+      {
+        "image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/hdsdb.png_ff5604dc_2K.webp?width=900",
+        "title": "Manamedu stripe saree",
+        "note": "Vari, or stripes, from the same cluster."
+      },
+      {
+        "image": "https://cdn.shopify.com/s/files/1/0703/1976/7665/files/pomelli_photoshoot_image_4_5_1108__7_.png_b36f7d7c_2K.webp?width=900",
+        "title": "Chedi butta saree",
+        "note": "Plant motif, woven in Veeravanallur, Tirunelveli."
+      }
+    ],
     "products": [],
     "practices": [],
     "logo": "/media/logo-vedi-kade.png",
