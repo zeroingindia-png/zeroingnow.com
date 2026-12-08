@@ -686,7 +686,7 @@ def extra_ld(rel, html, url, title, desc):
             crumbs += [("Community", SITE + "community"), (b["name"], url)]
             brand = {"@type": "Brand", "name": b["name"], "description": b["line"], "url": url}
             if b.get("logo"):
-                brand["logo"] = SITE + b["logo"].lstrip("/")
+                brand["logo"] = SITE + "media/" + b["logo"].lstrip("/")   # b["logo"] is a bare file name after mf()
             out.append(brand)
     elif rel.startswith("the-other-details/") and rel != "the-other-details/index.html":
         crumbs += [("The Other Details", SITE + "the-other-details/"), (title.split(" · ")[0], url)]

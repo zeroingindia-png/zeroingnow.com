@@ -8,12 +8,12 @@
 <link rel="canonical" href="https://zeroingnow.com/brands/vedi-kade">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zeroing"><meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://zeroingnow.com/brands/vedi-kade"><meta property="og:title" content="Vedi Kade: Modern clothing with Tamil history in it · Zeroing">
-<meta property="og:description" content="Vedi Kade is a homegrown Indian brand in the Zeroing community. Modern clothing that carries Tamil history. See how it makes things and buy from its own shop."><meta property="og:image" content="https://zeroingnow.com/media/logo-vedi-kade.png">
+<meta property="og:description" content="Vedi Kade is a homegrown Indian brand in the Zeroing community. Madras checks and Tamil handloom, worn loud. See how it makes things and buy from its own shop."><meta property="og:image" content="https://zeroingnow.com/media/logo-vedi-kade.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@type": "Brand", "name": "Vedi Kade", "description": "Modern clothing that carries Tamil history.", "url": "https://zeroingnow.com/brands/vedi-kade", "logo": "https://zeroingnow.com/logo-vedi-kade.png", "@context": "https://schema.org"}</script>
+<script type="application/ld+json">{"@type": "Brand", "name": "Vedi Kade", "description": "Madras checks and Tamil handloom, worn loud.", "url": "https://zeroingnow.com/brands/vedi-kade", "logo": "https://zeroingnow.com/media/logo-vedi-kade.png", "@context": "https://schema.org"}</script>
 <script type="application/ld+json">{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zeroing", "item": "https://zeroingnow.com/"}, {"@type": "ListItem", "position": 2, "name": "Community", "item": "https://zeroingnow.com/community"}, {"@type": "ListItem", "position": 3, "name": "Vedi Kade", "item": "https://zeroingnow.com/brands/vedi-kade"}], "@context": "https://schema.org"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vedi Kade is a homegrown Indian brand in the Zeroing community. Modern clothing that carries Tamil history. See how it makes things and buy from its own shop.">
+<meta name="description" content="Vedi Kade is a homegrown Indian brand in the Zeroing community. Madras checks and Tamil handloom, worn loud. See how it makes things and buy from its own shop.">
 <meta name="theme-color" content="#C1272D">
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -987,6 +987,21 @@ main { counter-reset: zsec; }
 .sc-word .sc-img,.sc-more .sc-img{aspect-ratio:1/1}
 @media (max-width:760px){.lane-strip{height:auto}.ls-a{aspect-ratio:16/10}.ls-b,.ls-c{aspect-ratio:3/4}.hf-bg{object-position:78% 30%}}
 .pnote{margin-top:6px;padding:12px 16px;border-left:3px solid var(--sindoor);background:#fffdf9;border-radius:6px;font-size:1rem!important;color:var(--ink)!important}
+
+/* ---------- logos: optical sizing ----------
+   Brand marks run from 4:1 to 8:1. Equal width or equal height makes the long ones whisper and the
+   short ones shout, so every logo is sized to the same area. --s scales width-led boxes (1 = the
+   longest mark), --k scales height-led ones (1 = a 4.5:1 mark). Regenerate when a logo changes. */
+img[src*="logo-indso"]{--s:0.761;--k:0.992}
+img[src*="logo-ampor-eyewear"]{--s:0.858;--k:0.879}
+img[src*="logo-vedi-kade"]{--s:0.726;--k:1.039}
+img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
+.brand-logo img{height:calc(34px * var(--k,1))}
+.shop-brand .brand-logo img{height:calc(30px * var(--k,1));max-width:100%}
+.brand-hero h1.brand-mark img{height:calc(clamp(48px, 6vw, 84px) * var(--k,1))}
+.board img{max-height:calc(40px * var(--k,1))}
+.brand-hero .hero-photo.logo img,.brand-card .card-img.logo img{width:calc(100% * var(--s,1));max-height:none}
+.sc-word .sc-img img{width:calc(76% * var(--s,1));max-height:none}
 </style>
 </head>
 <body>
@@ -1025,25 +1040,43 @@ main { counter-reset: zsec; }
 </div>
 
 <main>
-  <section class="field f-genda hero brand-hero logo-led" id="top">
+  <section class="field f-genda hero brand-hero" id="top">
     <div class="hero-text">
       <div class="hero-body">
         <p class="corners narrow" style="margin:0;padding:0">Community brand</p>
-        <h1 class="display">Vedi Kade</h1>
-        <p class="lede">Modern clothing that carries Tamil history.</p>
-        
+        <h1 class="display brand-mark"><img src="../media/logo-vedi-kade.png" alt="Vedi Kade" fetchpriority="high" decoding="async"></h1>
+        <p class="lede">Madras checks and Tamil handloom, worn loud.</p>
+        <div class="actions"><a class="pill solid" href="https://vedikade.com" target="_blank" rel="noopener">Visit vedikade.com <span class="arr" aria-hidden="true">&#8599;</span></a></div>
       </div>
     </div>
-    <div class="hero-photo logo"><img src="../media/logo-vedi-kade.png" alt="Vedi Kade logo" fetchpriority="high" decoding="async"></div>
+    <div class="hero-photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/5_c058ab2e-375b-47f3-8a55-4a52c76a522b.webp?width=1200" alt="Vedi Kade" fetchpriority="high" decoding="async"></div>
   </section>
-  <nav class="localnav" aria-label="On this page"><span class="ln-title">Vedi Kade</span><span class="ln-links"><a href="#about">At a glance</a><a href="#more">More from the community</a></span></nav>
+  <nav class="localnav" aria-label="On this page"><span class="ln-title">Vedi Kade</span><span class="ln-links"><a href="#about">About</a><a href="#craft">The checks and the looms</a><a href="#more">More from the community</a><a class="ln-buy" href="https://vedikade.com" target="_blank" rel="noopener">Visit</a></span></nav>
 
   <section class="field f-chuna auto" id="about">
     <div class="about">
       <div class="idea">
-        <h2 class="display">At a glance</h2>
+        <h2 class="display">About</h2>
+        <p>VEDI.kade makes playful clothing from classic Madras checks, with names drawn from Tamil: the Pink Puli Crossing skirt, where puli means tiger, or the Traffic Jam skirt in the Paalum Pazhamum check.</p>
+        <p>Its Tribute Looms line carries handwoven cotton sarees from two Tamil Nadu weaving clusters: Manamedu, near the Kaveri in Tiruchirappalli district, and Veeravanallur in Tirunelveli district.</p>
+        
       </div>
-      <dl class="facts-list"><div><dt>Makes</dt><dd>Modern clothing with Tamil history in it</dd></div><div><dt>Made in</dt><dd>India</dd></div></dl>
+      <dl class="facts-list"><div><dt>Makes</dt><dd>Clothing and handloom sarees</dd></div><div><dt>Made in</dt><dd>India</dd></div><div><dt>Website</dt><dd><a href="https://vedikade.com" target="_blank" rel="noopener">vedikade.com</a></dd></div></dl>
+    </div>
+  </section>
+  <section class="craft" id="craft">
+    <div class="craft-head">
+      <h2 class="display">The checks and the looms</h2>
+      <p>Each piece and the weave behind it, as VEDI.kade describes them. Photographs from VEDI.kade.</p>
+    </div>
+    <div class="craft-track">
+        <figure class="craft-item"><div class="photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/1_ee2581e3-b005-4a4b-b30a-da3b1bc89cd2.webp?width=900" alt="Pink Puli Crossing skirt. Koorai Kattam check. Puli is Tamil for tiger." loading="lazy" decoding="async"></div><figcaption><b>Pink Puli Crossing skirt</b><span>Koorai Kattam check. Puli is Tamil for tiger.</span></figcaption></figure>
+        <figure class="craft-item"><div class="photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/2.0.png_a417c9f9_2K.png_fc77dcae_2K.webp?width=900" alt="Traffic Jam skirt. Paalum Pazhamum and Muppiri checks in red, yellow and green." loading="lazy" decoding="async"></div><figcaption><b>Traffic Jam skirt</b><span>Paalum Pazhamum and Muppiri checks in red, yellow and green.</span></figcaption></figure>
+        <figure class="craft-item"><div class="photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/1_a7739f3c-a2c7-44fb-b704-39194596f95c.webp?width=900" alt="Checkmate coord. Podi Kattam check with a contrast zari border." loading="lazy" decoding="async"></div><figcaption><b>Checkmate coord</b><span>Podi Kattam check with a contrast zari border.</span></figcaption></figure>
+        <figure class="craft-item"><div class="photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/Model_posing_for_photoshoot_891fa252_2K.webp?width=900" alt="Pocket Attack wrap top. Flared sleeves and cuffs inspired by tradition." loading="lazy" decoding="async"></div><figcaption><b>Pocket Attack wrap top</b><span>Flared sleeves and cuffs inspired by tradition.</span></figcaption></figure>
+        <figure class="craft-item"><div class="photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/hhdr.png_790af3f2_2K.webp?width=900" alt="Manamedu check saree. Handwoven cotton from near the Kaveri, Tiruchirappalli." loading="lazy" decoding="async"></div><figcaption><b>Manamedu check saree</b><span>Handwoven cotton from near the Kaveri, Tiruchirappalli.</span></figcaption></figure>
+        <figure class="craft-item"><div class="photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/hdsdb.png_ff5604dc_2K.webp?width=900" alt="Manamedu stripe saree. Vari, or stripes, from the same cluster." loading="lazy" decoding="async"></div><figcaption><b>Manamedu stripe saree</b><span>Vari, or stripes, from the same cluster.</span></figcaption></figure>
+        <figure class="craft-item"><div class="photo"><img src="https://cdn.shopify.com/s/files/1/0703/1976/7665/files/pomelli_photoshoot_image_4_5_1108__7_.png_b36f7d7c_2K.webp?width=900" alt="Chedi butta saree. Plant motif, woven in Veeravanallur, Tirunelveli." loading="lazy" decoding="async"></div><figcaption><b>Chedi butta saree</b><span>Plant motif, woven in Veeravanallur, Tirunelveli.</span></figcaption></figure>
     </div>
   </section>
 
@@ -1054,8 +1087,8 @@ main { counter-reset: zsec; }
     </div>
     <ul class="next-brands">
       <li><a href="indso"><span class="name">INDSO</span><span>Botanical skincare</span></a></li>
-      <li><a href="ampor-eyewear"><span class="name">Ampor Eyewear</span><span>Eyewear</span></a></li>
-      <li><a href="syzygy-living"><span class="name">Syzygy Living</span><span>Design homeware</span></a></li>
+      <li><a href="ampor-eyewear"><span class="name">Ampor Eyewear</span><span>Sunglasses</span></a></li>
+      <li><a href="syzygy-living"><span class="name">Syzygy Living</span><span>Homeware</span></a></li>
       <li><a href="../community"><span class="name">The whole community</span><span>Every brand, and what we have learned together</span></a></li>
     </ul>
   </section>
