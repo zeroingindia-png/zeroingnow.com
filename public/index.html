@@ -1002,6 +1002,11 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 .board img{max-height:calc(40px * var(--k,1))}
 .brand-hero .hero-photo.logo img,.brand-card .card-img.logo img{width:calc(100% * var(--s,1));max-height:none}
 .sc-word .sc-img img{width:calc(76% * var(--s,1));max-height:none}
+
+/* hero loop: a 12 s silent film of the lane, portrait on phones */
+.hero-full .hf-video{object-position:50% 50%;filter:saturate(.85) sepia(.12) contrast(.97) brightness(.9)}
+@media (max-width:760px){.hero-full .hf-video{object-position:50% 50%}}
+@media (max-width:760px){.hero-full:has(.hf-video)::before{background:linear-gradient(0deg,rgba(30,27,24,.94) 8%,rgba(30,27,24,.74) 52%,rgba(30,27,24,.5) 100%)}}
 </style>
 </head>
 <body>
@@ -1041,7 +1046,11 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 
 <main>
   <section class="hero-full" id="top">
-    <img class="hf-bg" src="media/stock-hero.jpg" srcset="media/stock-hero-sm.jpg 900w, media/stock-hero.jpg 1700w" sizes="100vw" alt="A weaver at a handloom" fetchpriority="high" decoding="async">
+    <video class="hf-bg hf-video" autoplay muted loop playsinline preload="auto" poster="media/hero-loop-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="media/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="media/hero-loop-desktop.mp4" type="video/mp4">
+    </video>
+    <script>(function(){var v=document.currentScript.previousElementSibling;if(innerWidth<=760)v.poster=v.poster.replace('poster.jpg','poster-m.jpg');if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})()</script>
     <div class="hf-inner">
       <p class="kicker">A community of homegrown Indian brands</p>
       <h1 class="display lane-title"><span class="b1">One stall is easy to miss.</span> <span class="b2">A whole lane is not.</span></h1>
