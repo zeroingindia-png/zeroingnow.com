@@ -1,5 +1,9 @@
   <section class="hero-full" id="top">
-    <img class="hf-bg" src="{P}media/stock-hero.jpg" srcset="{P}media/stock-hero-sm.jpg 900w, {P}media/stock-hero.jpg 1700w" sizes="100vw" alt="A weaver at a handloom" fetchpriority="high" decoding="async">
+    <video class="hf-bg hf-video" autoplay muted loop playsinline preload="auto" poster="{P}media/hero-loop-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="{P}media/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="{P}media/hero-loop-desktop.mp4" type="video/mp4">
+    </video>
+    <script>(function(){var v=document.currentScript.previousElementSibling;if(innerWidth<=760)v.poster=v.poster.replace('poster.jpg','poster-m.jpg');if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})()</script>
     <div class="hf-inner">
       <p class="kicker">{HERO_TITLE}</p>
       <h1 class="display lane-title"><span class="b1">One stall is easy to miss.</span> <span class="b2">A whole lane is not.</span></h1>
