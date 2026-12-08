@@ -372,5 +372,44 @@
   "link": "https://doi.org/10.1016/S2213-8587(13)70067-6",
   "linkl": "doi.org/10.1016/S2213-8587(13)70067-6",
   "used": "Video: 1 in 9 Indian adults has diabetes"
+ },
+ {
+  "id": "straw",
+  "topic": "Groundwater depth",
+  "q": "Why does a Punjab farm need a longer straw every generation?",
+  "stat": "8 m to 15 m",
+  "statl": "average depth to groundwater in Punjab, 1999 to 2014: past the 8 to 10 m a surface pump can lift",
+  "kind": "Peer-reviewed article, cost of cultivation survey",
+  "verdict": "outdated",
+  "period": "Survey data to 2012-13; water levels 1990 to 2014",
+  "studied": "Punjab's cost of cultivation survey for paddy and wheat, combined with Central Ground Water Board well data, to measure how much groundwater each crop uses and what falling water levels cost farmers.",
+  "found": "The average water level fell from 8 m below ground in 1999 to 15 m in 2014, about 43 cm a year, and the share of monitoring wells deeper than 20 m rose from about 2% in 1990 to 28% in 2013. Below 8 to 10 m, surface (centrifugal) pumps stop working and farmers must buy costlier submersible pumps. One hectare of paddy used about 1.2 hectare-metre of groundwater, roughly 1.2 crore litres.",
+  "limits": "The data ends more than a decade ago, so we use it for the long trend and label the years on screen. Free farm power means the survey cannot see pumping costs in electricity bills. South-west Punjab has the opposite problem, water-logging. The per-kilo figure in our video (about 1,800 litres) is our own division of the paper's numbers, not the authors'.",
+  "alongside": [
+   [
+    "Central Ground Water Board, 2025: India draws 60.63% of its annual extractable groundwater; 730 of 6,762 assessment units are over-exploited. Punjab's 2025-26 assessment puts the state at 152%, with 110 of 153 blocks over-exploited (as reported).",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206073"
+   ],
+   [
+    "Rodell, Velicogna & Famiglietti, 2009, Nature: satellites showed north-west India losing about 4 cm of groundwater a year, 2002 to 2008.",
+    "https://doi.org/10.1038/nature08238"
+   ],
+   [
+    "Bhattarai et al., 2023, Science Advances: with warming, groundwater loss in 2041 to 2080 could be three times today's rate.",
+    "https://doi.org/10.1126/sciadv.adi1401"
+   ],
+   [
+    "Jain et al., 2021, Science Advances: cropping intensity could fall 20% nationwide and 68% in groundwater-depleted regions if depletion continues.",
+    "https://doi.org/10.1126/sciadv.abd2849"
+   ],
+   [
+    "Bhanja et al., 2017, Scientific Reports: groundwater rose again in parts of western and southern India after water-policy changes, 2002 to 2014.",
+    "https://doi.org/10.1038/s41598-017-07058-2"
+   ]
+  ],
+  "cite": "Srivastava, S. K., Chand, R., Raju, S. S., Jain, R., Kingsly, I., Sachdeva, J., Singh, J., & Kaur, A. P. (2015). Unsustainable groundwater use in Punjab agriculture: Insights from cost of cultivation survey. <i>Indian Journal of Agricultural Economics, 70</i>(3), 367–378.",
+  "link": "https://doi.org/10.22004/ag.econ.230215",
+  "linkl": "doi.org/10.22004/ag.econ.230215",
+  "used": "Video: The 10-Metre Straw"
  }
 ]
