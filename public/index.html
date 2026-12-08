@@ -987,6 +987,21 @@ main { counter-reset: zsec; }
 .sc-word .sc-img,.sc-more .sc-img{aspect-ratio:1/1}
 @media (max-width:760px){.lane-strip{height:auto}.ls-a{aspect-ratio:16/10}.ls-b,.ls-c{aspect-ratio:3/4}.hf-bg{object-position:78% 30%}}
 .pnote{margin-top:6px;padding:12px 16px;border-left:3px solid var(--sindoor);background:#fffdf9;border-radius:6px;font-size:1rem!important;color:var(--ink)!important}
+
+/* ---------- logos: optical sizing ----------
+   Brand marks run from 4:1 to 8:1. Equal width or equal height makes the long ones whisper and the
+   short ones shout, so every logo is sized to the same area. --s scales width-led boxes (1 = the
+   longest mark), --k scales height-led ones (1 = a 4.5:1 mark). Regenerate when a logo changes. */
+img[src*="logo-indso"]{--s:0.761;--k:0.992}
+img[src*="logo-ampor-eyewear"]{--s:0.858;--k:0.879}
+img[src*="logo-vedi-kade"]{--s:0.726;--k:1.039}
+img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
+.brand-logo img{height:calc(34px * var(--k,1))}
+.shop-brand .brand-logo img{height:calc(30px * var(--k,1));max-width:100%}
+.brand-hero h1.brand-mark img{height:calc(clamp(48px, 6vw, 84px) * var(--k,1))}
+.board img{max-height:calc(40px * var(--k,1))}
+.brand-hero .hero-photo.logo img,.brand-card .card-img.logo img{width:calc(100% * var(--s,1));max-height:none}
+.sc-word .sc-img img{width:calc(76% * var(--s,1));max-height:none}
 </style>
 </head>
 <body>
@@ -1067,8 +1082,8 @@ main { counter-reset: zsec; }
     </div>
     <ul class="showcase">
       <li class="sc sc-word"><a class="sc-img" href="brands/indso" aria-label="INDSO"><img src="media/logo-indso.png" alt="INDSO: Botanical skincare" loading="lazy" decoding="async"></a><div class="sc-meta"><a class="sc-name" href="brands/indso">INDSO</a><span>Botanical skincare</span><a class="sc-out" href="https://indso.in" target="_blank" rel="noopener">indso.in &#8599;</a></div></li>
-      <li class="sc sc-word"><a class="sc-img" href="brands/ampor-eyewear" aria-label="Ampor Eyewear"><img src="media/logo-ampor-eyewear.png" alt="Ampor Eyewear: Eyewear" loading="lazy" decoding="async"></a><div class="sc-meta"><a class="sc-name" href="brands/ampor-eyewear">Ampor Eyewear</a><span>Eyewear</span><a class="sc-out" href="https://ampor.in" target="_blank" rel="noopener">ampor.in &#8599;</a></div></li>
-      <li class="sc sc-word"><a class="sc-img" href="brands/vedi-kade" aria-label="Vedi Kade"><img src="media/logo-vedi-kade.png" alt="Vedi Kade: Modern clothing with Tamil history in it" loading="lazy" decoding="async"></a><div class="sc-meta"><a class="sc-name" href="brands/vedi-kade">Vedi Kade</a><span>Modern clothing with Tamil history in it</span></div></li>
+      <li class="sc sc-word"><a class="sc-img" href="brands/ampor-eyewear" aria-label="Ampor Eyewear"><img src="media/logo-ampor-eyewear.png" alt="Ampor Eyewear: Sunglasses" loading="lazy" decoding="async"></a><div class="sc-meta"><a class="sc-name" href="brands/ampor-eyewear">Ampor Eyewear</a><span>Sunglasses</span><a class="sc-out" href="https://ampor.in" target="_blank" rel="noopener">ampor.in &#8599;</a></div></li>
+      <li class="sc sc-word"><a class="sc-img" href="brands/vedi-kade" aria-label="Vedi Kade"><img src="media/logo-vedi-kade.png" alt="Vedi Kade: Clothing and handloom sarees" loading="lazy" decoding="async"></a><div class="sc-meta"><a class="sc-name" href="brands/vedi-kade">Vedi Kade</a><span>Clothing and handloom sarees</span><a class="sc-out" href="https://vedikade.com" target="_blank" rel="noopener">vedikade.com &#8599;</a></div></li>
       <li class="sc sc-more"><a class="sc-img" href="community" aria-label="Meet the whole community"><img src="zeroing-logo.svg" alt=""></a><div class="sc-meta"><a class="sc-name" href="community">The whole community</a><span>Seven brands in all, more pages coming</span><a class="sc-out" href="community">See all &#8594;</a></div></li>
     </ul>
   </section>
