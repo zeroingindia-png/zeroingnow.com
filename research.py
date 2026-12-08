@@ -46,7 +46,7 @@ def shell(title, desc, here, main):
 <header class="sticky top-0 z-40 border-b border-edge bg-ink/80 backdrop-blur-md">
   <div class="wrap flex items-center justify-between gap-2 py-3.5">
     <a href="../index.html" class="chip no-underline tod-back"><span class="tod-long">Zeroing · The Other Details</span><img class="tod-short" src="../favicon.svg" alt="Zeroing home" width="22" height="22"></a>
-    <nav aria-label="Research" class="flex gap-0.5" style="min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none">{links}</nav>
+    <nav aria-label="Research" class="flex gap-0.5" style="min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px">{links}</nav>
     <a href="index.html" class="tod-logo" aria-label="The Other Details research, home"><img src="tod-logo.png" alt="the other details." class="h-4 w-auto shrink-0 sm:h-5"></a>
   </div>
 </header>
