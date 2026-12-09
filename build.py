@@ -40,6 +40,7 @@ def slugify(t):
 # ---- everything below comes from content/*.json; edit those files (or use Pages CMS), not this script ----
 HOME = load("home.json")
 PODCAST = load("podcast.json")
+COMMUNITY = load("community.json")
 SPOTIFY_SHOW = PODCAST.get("spotify_show", "")
 YOUTUBE_CHANNEL = PODCAST.get("youtube_channel", "")
 
@@ -506,6 +507,14 @@ def icon(key):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{d}</svg>') if d else ""
 
 
+def take_part_html():
+    opts = "\n".join(f'          <label class="choice" for="v-{n}"><input type="radio" id="v-{n}" name="topic" value="{E(t)}" required> <span>{E(t)}</span></label>'
+                     for n, t in enumerate(COMMUNITY.get("vote_topics", [])))
+    reddit = (COMMUNITY.get("reddit") or "").strip()
+    item = (f'      <li><h3><a href="{E(reddit)}" target="_blank" rel="noopener">Talk it through on Reddit</a></h3><p>Questions after an episode, the sources behind a study, and ideas for what to do next.</p></li>' if reddit else "")
+    return read("pages", "take-part.html").replace("{VOTE_OPTIONS}", opts).replace("{REDDIT_ITEM}", item)
+
+
 def build():
     ep = EPISODES[0]
     p1, p2 = ep["parts"][0], ep["parts"][-1]
@@ -575,6 +584,9 @@ def build():
         ("shop.html", "Shop the lane", "Buy straight from the homegrown Indian brands in Zeroing, and see how each one makes it.",
          (read("pages", "shop.html") if sum(1 for b in BRANDS if b["practices"]) >= 3 else __import__("re").sub(r'\s*<div class="pfilter".*?</div>', '', read("pages", "shop.html"), count=1, flags=__import__("re").S)).replace("{PRACTICE_NOTE}", "" if sum(1 for b in BRANDS if b["practices"]) >= 3 else '<p class="pnote">The list goes up once three brands have shared how they make things. Until then, here is how each line will be labelled.</p>').replace("{SHOP_CARDS}", shop_cards("")).replace("{PRACTICES}", practices_html(""))
          .replace("{AREA_CHIPS}", "" if sum(1 for b in BRANDS if b["practices"]) < 3 else "\n".join(f'      <button type="button" class="chip" aria-pressed="false" data-area="{a}">{a}</button>' for a in AREAS)), "shop"),
+        ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), "community"),
+        ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from INDSO's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
+        ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
         ("contact.html", "Contact Zeroing", "Write to Zeroing.", read("pages", "contact.html"), ""),
         ("legal.html", "Zeroing Legal", "Disclaimer, privacy notice, terms of use and grievances for Zeroing.", read("pages", "legal.html"), ""),
     ]
@@ -658,6 +670,12 @@ SEO = {
                                          "Retired CBI investigator Vijay Kumar Shukla, coming soon on Independent Society by Zeroing: his cases on the public record, with sources."),
     "join.html": ("Join Zeroing · Apply as a homegrown Indian brand",
                   "Apply to bring your made-in-India brand into Zeroing. Tell us what you make and one door you could open for another brand. We reply within 14 days."),
+    "take-part.html": ("Take part · Vote, nominate a guest, translate · Zeroing",
+                       "Vote on what The Other Details researches next, nominate a guest for the Independent Society podcast, or help subtitle our films in Indian languages."),
+    "playbooks.html": ("Open notebook · Lessons for small Indian brands · Zeroing",
+                       "What running INDSO taught us about ads, offers, honest claims, tracking and returns. Eight lessons for small Indian brands, each with one thing to try."),
+    "funding-guide.html": ("Startup money in India: real paths and traps · Zeroing",
+                           "Seed Fund, Fund of Funds, credit guarantees and angel networks explained, how fake IPO and funding-fee scams work, and official sites to check or complain."),
     "contact.html": ("Contact Zeroing · Brands, guests, press and creators",
                      "Write to Zeroing to join as a brand, suggest a podcast guest, ask as press or collaborate as a creator. Based in New Delhi."),
     "legal.html": ("Disclaimer, privacy and terms · Zeroing",
@@ -855,6 +873,9 @@ def share_tags():
               f"- Coming next on Independent Society: Inderjeet Singh, shot putter; then [Vijay Kumar Shukla]({SITE}episodes/vijay-kumar-shukla), retired CBI investigator",
               f"- Studies: [Roads]({SITE}the-other-details/roads), [Medicine]({SITE}the-other-details/medicine), [Ethanol]({SITE}the-other-details/ethanol), [Data centres]({SITE}the-other-details/data-centres), [Gold]({SITE}the-other-details/gold), [Groundwater: the 10-metre straw]({SITE}the-other-details/straw), [How we check data]({SITE}the-other-details/method)",
               f"- [The Other Details]({SITE}the-other-details/): research lab studies on data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow",
+              f"- [Take part]({SITE}take-part): vote on the next research topic, nominate a podcast guest, volunteer to translate",
+              f"- [Open notebook]({SITE}playbooks): lessons for small brands from INDSO's own store and ads",
+              f"- [Startup money guide]({SITE}funding-guide): government and angel funding routes in India, common scams, and official places to check or complain",
               f"- [Join]({SITE}join): how a brand applies",
               f"- [Contact]({SITE}contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow",
               "", "## Notes", "- Zeroing does not sell products itself and takes no payment.", "- Claims about how brands make things are labelled by how far they have been checked."]
