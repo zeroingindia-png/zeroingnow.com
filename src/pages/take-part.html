@@ -1,0 +1,69 @@
+  <section class="field f-genda hero" id="top">
+    <div class="hero-body">
+      <p class="kicker">Take part</p>
+      <h1 class="display">A lane is built by the people who walk it.</h1>
+      <p class="lede">Pick what we research next, tell us whose working life belongs on record, and help our conversations reach people in their own language.</p>
+      <div class="actions"><a class="pill solid" href="#vote">Vote on the next study</a><a class="pill line" href="#nominate">Nominate a guest</a><a class="pill line" href="#translate">Translate with us</a></div>
+    </div>
+    <div class="corners narrow"><span>The Zeroing community</span><span>Each takes about two minutes</span></div>
+  </section>
+
+  <section class="field f-chuna form-field" id="vote">
+    <div class="form-wrap">
+      <div class="case-head">
+        <h2 class="display">What should The Other Details look into next?</h2>
+        <p>The Other Details is our research lab. Every number it publishes is traced to its source. Pick the question you most want answered, or ask your own. We count every vote and post the result on Instagram at @theotherdetails.</p>
+      </div>
+      <form class="zform" data-form="vote" novalidate>
+        <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="choices wide">
+          <legend>Pick one</legend>
+{VOTE_OPTIONS}
+          <label class="choice" for="v-own"><input type="radio" id="v-own" name="topic" value="My own question"> <span>My own question</span></label>
+        </fieldset>
+        <div class="f wide"><label for="v-ask">Your question <span class="opt">optional</span></label><input id="v-ask" name="own_question" maxlength="200" placeholder="For example, why does a cylinder cost more in some states?"></div>
+        <div class="f wide"><label for="v-email">Email <span class="opt">optional, if you want the result</span></label><input id="v-email" name="email" type="email" autocomplete="email"></div>
+        <label class="consent wide" for="v-consent"><input type="checkbox" id="v-consent" name="consent" required> <span>I agree that Zeroing can keep my vote and, if I gave one, my email to tell me the result, as set out in the <a href="{P}legal.html#privacy">privacy notice</a>.</span></label>
+        <div class="wide submit-row"><button class="pill solid" type="submit">Send my vote</button><p class="status" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="field f-neel" id="nominate">
+    <div class="case-head">
+      <h2 class="display">Nominate a guest for Independent Society</h2>
+      <p>Independent Society records one working life at a time, in a long and honest conversation. A wildlife filmmaker and a retired CBI investigator so far. Who should be next? A teacher, a farmer, a nurse, a craftsperson: the people who quietly built the country count most.</p>
+    </div>
+    <div class="actions" style="margin-top:28px"><a class="pill solid" href="{P}independent-society.html#suggest">Nominate someone</a><a class="pill line" href="{P}independent-society.html#episodes">Hear the conversations</a></div>
+  </section>
+
+  <section class="field f-chuna form-field" id="translate">
+    <div class="form-wrap">
+      <div class="case-head">
+        <h2 class="display">Translate with us</h2>
+        <p>We are subtitling our conversations and research films into Indian languages, starting with Kannada. A machine gets the words close. A person who grew up speaking the language gets them right. Read our subtitles before they go out, and we credit you by name on the film.</p>
+      </div>
+      <form class="zform" data-form="translate" novalidate>
+        <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="f"><label for="t-name">Your name</label><input id="t-name" name="name" required maxlength="120" autocomplete="name"></div>
+        <div class="f"><label for="t-lang">Language you grew up speaking</label><input id="t-lang" name="language" required maxlength="60" placeholder="Kannada"></div>
+        <div class="f wide"><label for="t-time">How much time you can give</label><select id="t-time" name="time" required><option value="">Choose one</option><option>One film, to try it</option><option>About one film a month</option><option>More than that</option></select></div>
+        <div class="f"><label for="t-email">Email</label><input id="t-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="f"><label for="t-credit">Name for the credit <span class="opt">optional</span></label><input id="t-credit" name="credit_name" maxlength="120"></div>
+        <label class="consent wide" for="t-consent"><input type="checkbox" id="t-consent" name="consent" required> <span>I agree that Zeroing can keep these details to send me subtitles to review and credit me, as set out in the <a href="{P}legal.html#privacy">privacy notice</a>.</span></label>
+        <div class="wide submit-row"><button class="pill solid" type="submit">Count me in</button><p class="status" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="field f-sindoor" id="more">
+    <div class="case-head">
+      <h2 class="display">For the people who make things</h2>
+      <p>Running a small brand? We are writing down what we have learned, mistakes included, so you do not pay for them twice.</p>
+    </div>
+    <ul class="principles">
+      <li><h3><a href="{P}playbooks.html">Open notebook</a></h3><p>What running INDSO, our skincare brand, taught us about ads, offers, honest claims and the numbers that matter.</p></li>
+      <li><h3><a href="{P}funding-guide.html">Startup money: real paths and traps</a></h3><p>Where government and angel money actually comes from, how the common scams are set up, and where to check or complain.</p></li>
+{REDDIT_ITEM}
+    </ul>
+  </section>
