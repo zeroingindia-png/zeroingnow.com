@@ -1038,6 +1038,11 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 </div>
 
 <main>
+  <script>(function(){var p=location.pathname,m;
+    if(/^\/research\/?$/.test(p)||p==='/the-other-details.html'||p==='/the-other-details'){location.replace('/the-other-details/'+location.hash);return}
+    if(m=p.match(/^\/research\/(.+?)(?:\.html)?\/?$/)){location.replace('/the-other-details/'+m[1]+location.search+location.hash);return}
+    if(m=p.match(/^\/(.+)\.html$/)){location.replace('/'+m[1]+location.search+location.hash)}
+  })()</script>
   <section class="hero3" id="top">
     <p class="kicker">Page not found</p>
     <h1 class="display lane-title"><span class="b1">This stall has moved.</span> <span class="b2">The lane is still here.</span></h1>
