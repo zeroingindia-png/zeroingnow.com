@@ -431,5 +431,211 @@
     "outdated"
    ]
   ]
+ },
+ {
+  "slug": "straw",
+  "no": "03",
+  "accent": "teal",
+  "chip": "Study 03 · Water, farming",
+  "title": "The 10-metre",
+  "ital": "straw.",
+  "question": "If India's groundwater looks safe on paper, <i>why does Punjab keep digging?</i>",
+  "lede": "India pumps about 61% of the groundwater it can safely draw in a year. Punjab pumps 152%. Below about ten metres an ordinary pump stops lifting water, and the cost moves from the power bill to the pump.",
+  "read": "5 min",
+  "hero": "st-fields",
+  "sticker": "152% in Punjab",
+  "stats_title": "The study in four numbers",
+  "stats_note": "CGWB · Srivastava et al.",
+  "stats": [
+   [
+    "India, share of safe draw pumped",
+    "60.6%",
+    "teal"
+   ],
+   [
+    "Punjab, share of safe draw pumped",
+    "152%",
+    "red"
+   ],
+   [
+    "Punjab blocks over-exploited",
+    "110 of 153",
+    "red"
+   ],
+   [
+    "Punjab water level, 1999 → 2014",
+    "8 → 15 m",
+    "gold"
+   ]
+  ],
+  "card": [
+   [
+    "India, safe draw pumped, 2025",
+    "60.6%",
+    "teal"
+   ],
+   [
+    "Punjab, 2025-26",
+    "152%",
+    "red"
+   ],
+   [
+    "One hectare of paddy",
+    "~1.2 crore L",
+    "gold"
+   ]
+  ],
+  "words": [
+   [
+    "Stage of extraction",
+    "Groundwater pumped in a year as a share of what rain and rivers put back that year. Above 100% the store under the ground is shrinking."
+   ],
+   [
+    "Over-exploited block",
+    "A block, a group of villages, that draws more than 100% of its yearly recharge."
+   ],
+   [
+    "Submersible pump",
+    "A pump lowered down the borewell. It lifts water from far deeper than a pump on the surface, but costs more and draws more power."
+   ]
+  ],
+  "chapters": [
+   {
+    "video": "st-wheat",
+    "chip": "01 · The paradox",
+    "title": "Safe on paper, <i>short in Punjab.</i>",
+    "text": "India's 2025 assessment puts the country at 60.63% of its safe yearly draw: 247.22 of 407.75 billion cubic metres. Punjab's latest assessment puts the state at 152%, with 110 of its 153 blocks over-exploited.",
+    "fig": "share",
+    "why": "<b>Why the average misleads.</b> 730 of India's 6,762 assessment units are over-exploited, about one in nine, and many sit in the north-west. A national figure in the safe band says little about a farm in central Punjab.",
+    "src": "Central Ground Water Board, Dynamic Ground Water Resources Assessment 2025 (PIB) · Punjab assessment 2025-26, as reported by The Hindu"
+   },
+   {
+    "video": "st-bore",
+    "chip": "02 · The other detail",
+    "title": "Air can push water up <i>about ten metres.</i>",
+    "text": "A pump on the surface sucks water up like a straw, and in practice stops lifting at about 8 to 10 metres. Punjab's average water level fell from 8 metres below ground in 1999 to 15 metres in 2014, about 43 cm a year. Wells deeper than 20 metres went from 2% of monitoring wells in 1990 to 28% in 2013.",
+    "fig": "depth",
+    "why": "<b>Why nobody sees the cost.</b> Farm power in Punjab is free, so a deeper water table never shows up in a bill. It shows up in a submersible pump, a deeper borewell and often a loan.",
+    "src": "Srivastava et al., Indian Journal of Agricultural Economics 70(3), 2015, citing Central Ground Water Board well data"
+   },
+   {
+    "video": "st-paddy",
+    "chip": "03 · The crop",
+    "title": "One hectare of paddy, <i>1.2 crore litres.</i>",
+    "text": "Paddy in Punjab grew from about 4 lakh hectares in the early 1970s to 28 lakh hectares by 2013. One hectare used about 1.2 hectare-metres of groundwater, roughly 1.2 crore litres and 285 hours of pumping. That works out to about 1,800 litres for each kilo of paddy.",
+    "fig": "litres",
+    "why": "<b>Why farmers grow it.</b> Assured prices, government buying, cheap credit and free power made paddy the safest crop to plant. The 1,800-litre figure is our division of the paper's numbers, not the authors'.",
+    "src": "Srivastava et al. 2015, Tables 3 and 6 · litres per kilo: The Other Details calculation"
+   },
+   {
+    "video": "st-pump",
+    "chip": "04 · What could change",
+    "title": "Water has come back <i>before.</i>",
+    "text": "In parts of Gujarat and Andhra Pradesh groundwater rose again between 2002 and 2014 after water-policy changes. Punjab itself edged down from 156% to 152% between its two latest assessments. Options on the table include metered farm power with a cash refund, help to move some paddy land to maize, pulses or cotton, direct-seeded rice, and village recharge ponds.",
+    "fig": "",
+    "why": "<b>The other side.</b> Rules can backfire: Punjab's 2009 law delaying paddy transplanting saved water but shifted and increased stubble burning. South-west Punjab faces the opposite problem, water-logging. Satellites showed north-west India losing about 4 cm of water a year from 2002 to 2008, and warming could triple the rate of loss in 2041 to 2080.",
+    "src": "Bhanja et al., Scientific Reports, 2017 · Agarwala et al., Economics Letters, 2022 · Rodell et al., Nature, 2009 · Bhattarai et al., Science Advances, 2023"
+   }
+  ],
+  "takeaways": [
+   "India as a whole pumps about 61% of its safe yearly groundwater; Punjab pumps 152%, and 110 of its 153 blocks draw more than the rain puts back.",
+   "Below about 8 to 10 metres a surface pump stops lifting water. Punjab's average water level passed that line, from 8 m in 1999 to 15 m in 2014.",
+   "Free farm power hides the cost: it is paid in deeper borewells, submersible pumps and loans, not in bills.",
+   "Groundwater can recover when rules change, as parts of Gujarat and Andhra Pradesh showed, but rules can also backfire, as the paddy-delay law did with stubble burning."
+  ],
+  "reel": "reel-straw",
+  "reel_len": "1:27",
+  "ledger": [
+   [
+    "India's groundwater pumped, share of safe yearly draw",
+    "60.63% (247.22 of 407.75 BCM)",
+    "CGWB assessment · 2025",
+    "current"
+   ],
+   [
+    "Over-exploited assessment units, India",
+    "730 of 6,762",
+    "CGWB assessment · 2025",
+    "current"
+   ],
+   [
+    "Punjab, stage of extraction",
+    "152% (156% before)",
+    "Punjab assessment, via The Hindu · 2025-26",
+    "check"
+   ],
+   [
+    "Punjab blocks over-exploited",
+    "110 of 153",
+    "Punjab assessment, via news reports · 2025-26",
+    "check"
+   ],
+   [
+    "Punjab average water level",
+    "8 m → 15 m below ground",
+    "Srivastava et al., citing CGWB · 1999 → 2014",
+    "outdated"
+   ],
+   [
+    "Monitoring wells deeper than 20 m",
+    "1.9% → 27.9%",
+    "Srivastava et al., Table 2 · 1990 → 2013",
+    "outdated"
+   ],
+   [
+    "Depth a surface pump stops lifting",
+    "about 8 to 10 m",
+    "Srivastava et al. · 2015",
+    "outdated"
+   ],
+   [
+    "Paddy area in Punjab",
+    "4 → 28 lakh ha",
+    "Srivastava et al. · early 1970s → 2013",
+    "outdated"
+   ],
+   [
+    "Groundwater for one hectare of paddy",
+    "1.2 hectare-metres (~1.2 crore L), 285 pump hours",
+    "Srivastava et al., Tables 3 and 6 · to 2012-13",
+    "outdated"
+   ],
+   [
+    "Groundwater per kilo of paddy",
+    "about 1,800 litres",
+    "Our calculation from Srivastava et al.",
+    "check"
+   ],
+   [
+    "North-west India groundwater loss seen from space",
+    "about 4 cm of water a year",
+    "Rodell et al., Nature · 2002 → 2008",
+    "outdated"
+   ],
+   [
+    "Loss rate with warming",
+    "about 3× today's, 2041 → 2080",
+    "Bhattarai et al., Science Advances · 2023",
+    "current"
+   ],
+   [
+    "Cropping intensity if depletion continues",
+    "−20% nationwide, −68% in depleted regions",
+    "Jain et al., Science Advances · 2021",
+    "current"
+   ],
+   [
+    "Groundwater recovery after policy change",
+    "rose in parts of Gujarat and Andhra Pradesh",
+    "Bhanja et al., Scientific Reports · 2002 → 2014",
+    "outdated"
+   ],
+   [
+    "Side effect of delaying paddy",
+    "stubble burning shifted and rose",
+    "Agarwala et al., Economics Letters · 2022",
+    "current"
+   ]
+  ]
  }
 ]

@@ -33,3 +33,23 @@ const $=id=>document.getElementById(id);
  b+=L(40,Y0,500,Y0,'rgba(243,239,230,.5)',1.5);
  bars.forEach(([x,l,v,c])=>{b+=`<rect x="${x}" y="${Y0-v*K}" width="150" height="${v*K}" rx="6" fill="${c}"/>`+T(x+75,Y0-v*K-14,v+' t','val','middle')+T(x+75,Y0+26,l,'lab','middle')});
  F('f-missed').innerHTML=svg(540,340,b)+'<div class="key">India, Q3 2026 · tonnes of gold</div>'}
+// Study 03 · The 10-metre straw
+{let b='';const K=2.5,X0=0;b+=L(X0,26,X0,190,TEAL,1);
+ const bar=(y,lab,v,col,txt)=>{b+=T(X0,y-10,lab,'lab')+`<rect x="${X0}" y="${y}" width="400" height="26" fill="${OFF}" rx="4"/>`+`<rect x="${X0}" y="${y}" width="${K*v}" height="26" fill="${col}" rx="4"/>`+T(K*v+10,y+19,txt,'val')};
+ bar(50,'India · 2025',60.6,TEAL,'60.6%');bar(140,'Punjab · 2025-26',152,RED,'152%');
+ b+=L(K*100,30,K*100,186,P,1.5)+T(K*100,206,'100% = what rain and rivers put back','','middle');
+ F('f-share').innerHTML=svg(540,216,b)+'<div class="key">Groundwater pumped in a year as a share of what is put back · bars start at zero · CGWB 2025 · Punjab assessment 2025-26</div>'}
+{let b='';const g=46,s=15,Y=m=>g+m*s,W=540;
+ b+=`<rect x="70" y="${Y(8)}" width="${W-80}" height="${2*s}" fill="${RED}" opacity=".16"/>`+T(78,Y(9)+5,'Surface pump stops lifting · 8 to 10 m','lab');
+ for(const m of [0,5,10,15,20]){b+=L(62,Y(m),70,Y(m),TEAL,1)+T(56,Y(m)+4,m+' m','lab','end')}
+ b+=L(70,g,W-10,g,P,2)+T(78,g-12,'Ground','lab');
+ b+=L(70,Y(8),300,Y(8),GOLD,2.5)+T(78,Y(8)-8,'1999 · water at 8 m','val');
+ b+=L(70,Y(15),W-10,Y(15),RED,2.5)+T(78,Y(15)-8,'2014 · water at 15 m','val');
+ b+=`<rect x="325" y="${g-18}" width="44" height="18" rx="3" fill="none" stroke="${TEAL}" stroke-width="2"/>`+L(347,g,347,Y(7.6),TEAL,3)+T(347,g-24,'Surface pump','lab','middle');
+ b+=`<rect x="447" y="${g}" width="16" height="${Y(17)-g}" fill="none" stroke="${P}" stroke-width="1"/>`+`<rect x="450" y="${Y(15.6)}" width="10" height="${1.2*s}" rx="2" fill="${RED}"/>`+T(455,g-12,'Submersible','lab','middle')+T(455,g-1,'down the bore','lab','middle');
+ F('f-depth').innerHTML=svg(W,Y(20)+14,b)+'<div class="key">Punjab average depth to water, metres below ground · Srivastava et al. 2015, citing CGWB</div>'}
+{let b='';b+=`<rect x="0" y="52" width="46" height="46" rx="6" fill="${GOLD}"/>`+T(23,80,'1 kg','','middle')+T(23,122,'of paddy','lab','middle');
+ b+=T(70,82,'=','val','middle');
+ for(let j=0;j<18;j++)b+=C(110+(j%9)*42,50+Math.floor(j/9)*44,15,TEAL);
+ b+=T(110,140,'≈ 1,800 litres of groundwater','val');
+ F('f-litres').innerHTML=svg(540,152,b)+'<div class="key">One dot = 100 litres · our calculation: 1.2 crore litres per hectare ÷ 6,499 kg per hectare (Srivastava et al. 2015)</div>'}

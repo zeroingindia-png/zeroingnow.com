@@ -606,7 +606,21 @@ def build():
                       "Wildlife filmmaker Akanksha Sood Singh in conversation with Anshul Kumar on Independent Society. Episodes 1 and 2, on YouTube and Spotify.",
                       main, P="../", H="../index.html", current="podcast")
     write("episodes/akanksha-sood-singh.html", full_doc(head, body))
-    main404 = """  <section class="hero3" id="top">
+
+    # coming next: a guest page from the public record, until the episode is out
+    main = read("pages", "episode-shukla.html")
+    main = main.replace("  </section>\n", "  </section>\n" + localnav('Vijay Kumar Shukla', [('about', 'The conversation'), ('record', 'Cases on the record'), ('more', 'Hear it first')]), 1)
+    head, body = page("Vijay Kumar Shukla on Independent Society",
+                      "Retired CBI investigator Vijay Kumar Shukla, coming soon on Independent Society by Zeroing.",
+                      main, P="../", H="../index.html", current="podcast")
+    write("episodes/vijay-kumar-shukla.html", full_doc(head, body))
+    # GitHub Pages ignores _redirects, so old addresses are forwarded from the 404 page instead
+    main404 = """  <script>(function(){var p=location.pathname,m;
+    if(/^\\/research\\/?$/.test(p)||p==='/the-other-details.html'||p==='/the-other-details'){location.replace('/the-other-details/'+location.hash);return}
+    if(m=p.match(/^\\/research\\/(.+?)(?:\\.html)?\\/?$/)){location.replace('/the-other-details/'+m[1]+location.search+location.hash);return}
+    if(m=p.match(/^\\/(.+)\\.html$/)){location.replace('/'+m[1]+location.search+location.hash)}
+  })()</script>
+  <section class="hero3" id="top">
     <p class="kicker">Page not found</p>
     <h1 class="display lane-title"><span class="b1">This stall has moved.</span> <span class="b2">The lane is still here.</span></h1>
     <p class="lede">The link may be old or mistyped. Start from one of these.</p>
@@ -640,6 +654,8 @@ SEO = {
                                  "Independent Society by Zeroing: one person at a time, a long honest conversation about working life in India, seen from the inside. Listen on Spotify."),
     "episodes/akanksha-sood-singh.html": ("Akanksha Sood Singh, wildlife filmmaker · Independent Society",
                                           "Wildlife filmmaker Akanksha Sood Singh in conversation with Anshul Kumar on Independent Society by Zeroing. Two parts, on Spotify."),
+    "episodes/vijay-kumar-shukla.html": ("Vijay Kumar Shukla, retired CBI investigator · Independent Society",
+                                         "Retired CBI investigator Vijay Kumar Shukla, coming soon on Independent Society by Zeroing: his cases on the public record, with sources."),
     "join.html": ("Join Zeroing · Apply as a homegrown Indian brand",
                   "Apply to bring your made-in-India brand into Zeroing. Tell us what you make and one door you could open for another brand. We reply within 14 days."),
     "contact.html": ("Contact Zeroing · Brands, guests, press and creators",
@@ -662,6 +678,7 @@ STUDY_TITLES = {
     "the-other-details/medicine.html": "Why branded medicine costs more in India: Jan Aushadhi vs brand · The Other Details",
     "the-other-details/ethanol.html": "Ethanol in Indian petrol: E20 mileage, water and the cost · The Other Details",
     "the-other-details/method.html": "How The Other Details checks data · Zeroing research lab",
+    "the-other-details/straw.html": "Punjab groundwater: why farms need a longer straw · The Other Details",
 }
 
 
@@ -671,7 +688,9 @@ def extra_ld(rel, html, url, title, desc):
     out = []
     org = {"@type": "Organization", "name": "Zeroing", "url": SITE}
     crumbs = [("Zeroing", SITE)]
-    if rel.startswith("episodes/"):
+    if rel == "episodes/vijay-kumar-shukla.html":
+        crumbs += [("Independent Society", SITE + "independent-society"), ("Vijay Kumar Shukla", url)]
+    elif rel.startswith("episodes/"):
         crumbs += [("Independent Society", SITE + "independent-society"), ("Akanksha Sood Singh", url)]
         series = {"@type": "PodcastSeries", "name": "Independent Society", "url": SITE + "independent-society"}
         guest = {"@type": "Person", "name": "Akanksha Sood Singh", "jobTitle": "Wildlife filmmaker",
@@ -738,6 +757,10 @@ def share_tags():
         if rel.startswith("media/"):
             continue
         html = open(full, encoding="utf-8").read()
+        if "posthog.init" not in html and "<head>" in html and not rel.startswith("lab/"):
+            # pages built outside full_doc (The Other Details, made by research.py) get the same visitor count
+            html = html.replace("<head>", "<head>\n" + ANALYTICS, 1)
+            open(full, "w", encoding="utf-8").write(html)
         if 'property="og:title"' in html:
             continue
 
@@ -770,7 +793,7 @@ def share_tags():
         if rel == "independent-society.html":
             image = SITE + "media/ep-conversation.jpg"
         if rel.startswith("episodes/"):
-            image = SITE + "media/as-portrait.jpg"
+            image = SITE + ("media/share.jpg" if "shukla" in rel else "media/as-portrait.jpg")
         if rel in STUDY_TITLES:
             title = STUDY_TITLES[rel]
             html = _re.sub(r"<title>.*?</title>", "<title>" + E(title) + "</title>", html, count=1, flags=_re.S)
@@ -829,8 +852,8 @@ def share_tags():
               f"- [Independent Society]({SITE}independent-society): the podcast, hosted by Anshul Kumar (Instagram @anzhuls), on Spotify and YouTube",
               f"- [Akanksha Sood Singh episode]({SITE}episodes/akanksha-sood-singh): wildlife filmmaker, two parts",
               f"- Episode 01 (19 June 2026) and Episode 02 (23 October 2026): Akanksha Sood Singh with Anshul Kumar, on Spotify and YouTube (youtube.com/watch?v=YZ1K7wolPtA, youtube.com/watch?v=Uqa-n-kpuPQ)",
-              f"- Coming next on Independent Society: Inderjeet Singh, shot putter; then Vijay Kumar Shukla, retired CBI investigator",
-              f"- Studies: [Roads]({SITE}the-other-details/roads), [Medicine]({SITE}the-other-details/medicine), [Ethanol]({SITE}the-other-details/ethanol), [Data centres]({SITE}the-other-details/data-centres), [Gold]({SITE}the-other-details/gold), [How we check data]({SITE}the-other-details/method)",
+              f"- Coming next on Independent Society: Inderjeet Singh, shot putter; then [Vijay Kumar Shukla]({SITE}episodes/vijay-kumar-shukla), retired CBI investigator",
+              f"- Studies: [Roads]({SITE}the-other-details/roads), [Medicine]({SITE}the-other-details/medicine), [Ethanol]({SITE}the-other-details/ethanol), [Data centres]({SITE}the-other-details/data-centres), [Gold]({SITE}the-other-details/gold), [Groundwater: the 10-metre straw]({SITE}the-other-details/straw), [How we check data]({SITE}the-other-details/method)",
               f"- [The Other Details]({SITE}the-other-details/): research lab studies on data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow",
               f"- [Join]({SITE}join): how a brand applies",
               f"- [Contact]({SITE}contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow",
