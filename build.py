@@ -62,6 +62,10 @@ for n, x in enumerate(load("brands.json")):
          "lane_title": x.get("community_title", "")}
     if x.get("hero_image"):
         d["wordmark" if x.get("hero_is_logo") else "hero"] = (mf(x["hero_image"]), x["name"] + (" logo" if x.get("hero_is_logo") else ""))
+    if x.get("hero_video"):
+        # silent looping film for the brand hero: portrait file for the 4:5 box, wide file for phones (4:3 box)
+        d["hero_video"] = (mf(x["hero_video"]), mf(x.get("hero_video_wide", x["hero_video"])),
+                           mf(x.get("hero_video_poster", x.get("hero_image", ""))) if (x.get("hero_video_poster") or x.get("hero_image")) else "")
     if x.get("card_image"):
         d["thumb"] = mf(x["card_image"])
     if x.get("tape_image"):
@@ -346,6 +350,13 @@ def brand_main(b, P="../"):
     if b.get("hero"):
         # photo-led: the logo is the heading, the photograph sits beside it
         photo = f'<div class="hero-photo">{img(b["hero"][0], b["hero"][1], P, eager=True)}</div>'
+        if b.get("hero_video"):
+            tall, wide, poster = b["hero_video"]
+            photo = (f'<div class="hero-photo hero-video"><video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"'
+                     + (f' poster="{P}media/{poster}"' if poster else '') + '>'
+                     f'<source src="{P}media/{wide}" type="video/mp4" media="(max-width: 900px)">'
+                     f'<source src="{P}media/{tall}" type="video/mp4"></video>'
+                     '<script>(function(v){if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}})(document.currentScript.previousElementSibling)</script></div>')
         title = (f'<h1 class="display brand-mark">{img(b["logo"], b["name"], P, eager=True)}</h1>' if b.get("logo")
                  else f'<h1 class="display">{E(b["name"])}</h1>')
         cls = ""
@@ -749,7 +760,7 @@ def share_tags():
         html = html.replace('<html lang="en">', '<html lang="en-IN">', 1)
         title = (_re.search(r"<title>(.*?)</title>", html, _re.S) or [None, "Zeroing"])[1].strip()
         desc = (_re.search(r'<meta name="description" content="([^"]*)"', html) or [None, ""])[1]
-        hero = _re.search(r'class="hero-photo[^"]*"><img src="([^"]+)"', html)
+        hero = _re.search(r'class="hero-photo[^"]*">(?:<img src|<video[^>]*? poster)="([^"]+)"', html)
         image = SITE + "media/share.jpg"
         if hero and rel.startswith(("brands/", "episodes/")):
             image = SITE + _re.sub(r"^(\.\./)+", "", hero.group(1))

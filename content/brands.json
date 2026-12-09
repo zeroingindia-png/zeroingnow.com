@@ -85,7 +85,10 @@
         "title": "Shows how it makes things",
         "text": "INDSO’s ingredients are on show below, so other brands can see what sharing how you make things looks like."
       }
-    ]
+    ],
+    "hero_video": "/media/indso-loop-tall.mp4",
+    "hero_video_wide": "/media/indso-loop-wide.mp4",
+    "hero_video_poster": "/media/indso-loop-poster.jpg"
   },
   {
     "name": "Ampor Eyewear",
