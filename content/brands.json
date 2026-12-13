@@ -88,7 +88,23 @@
     ],
     "hero_video": "/media/indso-loop-tall.mp4",
     "hero_video_wide": "/media/indso-loop-wide.mp4",
-    "hero_video_poster": "/media/indso-loop-poster.jpg"
+    "hero_video_poster": "/media/indso-loop-poster.jpg",
+    "films_title": "INDSO in motion",
+    "films_text": "Short films INDSO made for its own channels, from ingredient to jar. Tap to play with sound.",
+    "films": [
+      {
+        "video": "/media/indso-film-hands.mp4",
+        "poster": "/media/indso-film-hands.jpg",
+        "title": "Skin health, in your hands",
+        "note": "Orange, tea leaf, papaya and coffee, each matched to the gel it goes into."
+      },
+      {
+        "video": "/media/indso-film-8gels.mp4",
+        "poster": "/media/indso-film-8gels.jpg",
+        "title": "8 gels. Find yours.",
+        "note": "The whole range, one gel at a time, with what each is for and what goes into it."
+      }
+    ]
   },
   {
     "name": "Ampor Eyewear",

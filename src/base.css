@@ -154,6 +154,14 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .tile-text p { color: var(--ink-2); }
 .tile-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 4px; }
 
+/* films: vertical brand films, tap to play */
+.films { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
+.films-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 32px var(--pad-r) 8px var(--pad-l); scrollbar-width: thin; max-width: var(--wrap); margin: 0 auto; box-sizing: content-box; }
+.film-item { flex: none; width: clamp(240px, 26vw, 340px); scroll-snap-align: start; display: grid; gap: 12px; margin: 0; }
+.film-frame { aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #1a1714; }
+.film-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-item figcaption { display: grid; gap: 4px; }
+.film-item figcaption span { color: var(--ink-2); font-size: .95em; }
 /* craft strip: a plain horizontal row of photographs */
 .craft { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
 .craft-head { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad-r) 0 var(--pad-l); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 16px 48px; align-items: end; box-sizing: content-box; }
