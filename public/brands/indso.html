@@ -177,6 +177,14 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .tile-text p { color: var(--ink-2); }
 .tile-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 4px; }
 
+/* films: vertical brand films, tap to play */
+.films { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
+.films-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 32px var(--pad-r) 8px var(--pad-l); scrollbar-width: thin; max-width: var(--wrap); margin: 0 auto; box-sizing: content-box; }
+.film-item { flex: none; width: clamp(240px, 26vw, 340px); scroll-snap-align: start; display: grid; gap: 12px; margin: 0; }
+.film-frame { aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #1a1714; }
+.film-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-item figcaption { display: grid; gap: 4px; }
+.film-item figcaption span { color: var(--ink-2); font-size: .95em; }
 /* craft strip: a plain horizontal row of photographs */
 .craft { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
 .craft-head { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad-r) 0 var(--pad-l); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 16px 48px; align-items: end; box-sizing: content-box; }
@@ -1054,7 +1062,7 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
     </div>
     <div class="hero-photo hero-video"><video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="../media/indso-loop-poster.jpg"><source src="../media/indso-loop-wide.mp4" type="video/mp4" media="(max-width: 900px)"><source src="../media/indso-loop-tall.mp4" type="video/mp4"></video><script>(function(v){if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}})(document.currentScript.previousElementSibling)</script></div>
   </section>
-  <nav class="localnav" aria-label="On this page"><span class="ln-title">INDSO</span><span class="ln-links"><a href="#about">About</a><a href="#craft">What goes in</a><a href="#more">More from the community</a><a class="ln-buy" href="https://indso.in" target="_blank" rel="noopener">Visit</a></span></nav>
+  <nav class="localnav" aria-label="On this page"><span class="ln-title">INDSO</span><span class="ln-links"><a href="#about">About</a><a href="#craft">What goes in</a><a href="#films">Films</a><a href="#more">More from the community</a><a class="ln-buy" href="https://indso.in" target="_blank" rel="noopener">Visit</a></span></nav>
 
   <section class="field f-chuna auto" id="about">
     <div class="about">
@@ -1080,6 +1088,17 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
         <figure class="craft-item"><div class="photo"><img src="../media/indso-coffee-beans.jpg" alt="Coffee. In the Coffee and Cocoa Gel." loading="lazy" decoding="async"></div><figcaption><b>Coffee</b><span>In the Coffee and Cocoa Gel.</span></figcaption></figure>
         <figure class="craft-item"><div class="photo"><img src="../media/indso-gel-finger.jpg" alt="The gel. As it comes out of the jar." loading="lazy" decoding="async"></div><figcaption><b>The gel</b><span>As it comes out of the jar.</span></figcaption></figure>
         <figure class="craft-item"><div class="photo"><img src="../media/indso-arm.jpg" alt="On skin. Spread by hand." loading="lazy" decoding="async"></div><figcaption><b>On skin</b><span>Spread by hand.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="films" id="films">
+    <div class="craft-head">
+      <h2 class="display">INDSO in motion</h2>
+      <p>Short films INDSO made for its own channels, from ingredient to jar. Tap to play with sound.</p>
+    </div>
+    <div class="films-track">
+        <figure class="film-item"><div class="film-frame"><video controls playsinline preload="none" poster="../media/indso-film-hands.jpg" aria-label="Skin health, in your hands"><source src="../media/indso-film-hands.mp4" type="video/mp4"></video></div><figcaption><b>Skin health, in your hands</b><span>Orange, tea leaf, papaya and coffee, each matched to the gel it goes into.</span></figcaption></figure>
+        <figure class="film-item"><div class="film-frame"><video controls playsinline preload="none" poster="../media/indso-film-8gels.jpg" aria-label="8 gels. Find yours."><source src="../media/indso-film-8gels.mp4" type="video/mp4"></video></div><figcaption><b>8 gels. Find yours.</b><span>The whole range, one gel at a time, with what each is for and what goes into it.</span></figcaption></figure>
     </div>
   </section>
 

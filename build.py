@@ -74,6 +74,10 @@ for n, x in enumerate(load("brands.json")):
         d["craft"] = [(mf(c["image"]), c.get("title", ""), c.get("note", ""), False) for c in x["craft"] if c.get("image")]
         d["craft_title"] = x.get("craft_title") or "How it is made"
         d["craft_line"] = x.get("craft_text", "")
+    if x.get("films"):
+        d["films"] = [(mf(f["video"]), mf(f.get("poster", "")), f.get("title", ""), f.get("note", "")) for f in x["films"] if f.get("video")]
+        d["films_title"] = x.get("films_title") or "Films"
+        d["films_line"] = x.get("films_text", "")
     BRANDS.append(d)
 
 EPISODES = [{"slug": "akanksha-sood-singh", "parts": PODCAST["parts"]}]
@@ -310,6 +314,25 @@ def craft_reel(items, title, line, P):
 """
 
 
+def films_block(items, title, line, P):
+    figs = []
+    for vid, poster, t, note in items:
+        figs.append(f'        <figure class="film-item"><div class="film-frame"><video controls playsinline preload="none"'
+                    + (f' poster="{P}media/{poster}"' if poster else '')
+                    + f' aria-label="{E(t)}"><source src="{P}media/{vid}" type="video/mp4"></video></div>'
+                    f'<figcaption><b>{E(t)}</b><span>{E(note)}</span></figcaption></figure>')
+    return f"""  <section class="films" id="films">
+    <div class="craft-head">
+      <h2 class="display">{E(title)}</h2>
+      <p>{E(line)}</p>
+    </div>
+    <div class="films-track">
+{chr(10).join(figs)}
+    </div>
+  </section>
+"""
+
+
 FOCUS = [("nature", "Nature"), ("culture", "Culture"), ("sustainability", "Sustainability")]
 
 
@@ -368,6 +391,7 @@ def brand_main(b, P="../"):
         photo, cls = "", " no-photo"
         title = f'<h1 class="display">{E(b["name"])}</h1>'
     craft = craft_reel(b["craft"], b["craft_title"], E(b["craft_line"]), P) if b.get("craft") else ""
+    films = films_block(b["films"], b["films_title"], b["films_line"], P) if b.get("films") else ""
     others = [o for o in BRANDS if o["slug"] != b["slug"]]
     nxt = "\n".join(
         f'      <li><a href="{o["slug"]}.html"><span class="name">{E(o["name"])}</span><span>{E(o["makes"])}</span></a></li>'
@@ -389,7 +413,7 @@ def brand_main(b, P="../"):
     <div class="actions" style="margin-top:28px"><a class="pill solid" href="../join.html">Making something in India? Take a stall</a><a class="pill line" href="../community.html">Meet the community</a></div>
   </section>
 """
-    chapters = ([("lane", "For the lane")] if lane else []) + [("about", about_title)] + ([("craft", b["craft_title"])] if b.get("craft") else []) + [("more", "More from the community")]
+    chapters = ([("lane", "For the lane")] if lane else []) + [("about", about_title)] + ([("craft", b["craft_title"])] if b.get("craft") else []) + ([("films", "Films")] if b.get("films") else []) + [("more", "More from the community")]
     LN = localnav(b["name"], chapters).replace('</span></nav>', (f'<a class="ln-buy" href="{shop_url}" target="_blank" rel="noopener">{nav_label}</a>' if shop_url else '') + '</span></nav>')
     facts = "".join(x for x in [
         f"<div><dt>Makes</dt><dd>{E(b['makes'])}</dd></div>" if b['makes'] else '',
@@ -429,6 +453,7 @@ def brand_main(b, P="../"):
     </div>
   </section>
 {craft}
+{films}
   <section class="field f-neel auto" id="more">
     <div class="case-head">
       <h2 class="display">More from the community</h2>
