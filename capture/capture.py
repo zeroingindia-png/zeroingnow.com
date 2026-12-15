@@ -1,4 +1,4 @@
-import asyncio, os, subprocess, math, sys
+import asyncio, os, re, subprocess, math, sys
 from playwright.async_api import async_playwright
 PAGES = [
  ("01-zeroing-home", "http://zeroingnow.com/"),
@@ -12,6 +12,8 @@ PAGES = [
 ]
 FPS=30; HOLD=1.5; SCROLL=8.0; END=1.2
 HIDE = """
+for (const el of document.querySelectorAll('*')) { if (el.shadowRoot && /Join\\s*&\\s*Save|10% off your first/i.test(el.shadowRoot.textContent||'')) el.style.setProperty('display','none','important'); if (el.tagName && /FORMS?-|SHOPIFY-FORMS|KLAVIYO/i.test(el.tagName) && /fixed/.test(getComputedStyle(el).position)) el.style.setProperty('display','none','important'); }
+document.querySelectorAll('iframe').forEach(f=>{ const r=f.getBoundingClientRect(); if (/forms|klaviyo|privy/i.test(f.src||'') && r.height>150) f.style.setProperty('display','none','important'); });
 for (const el of document.querySelectorAll('body *')) { const cs=getComputedStyle(el); const r=el.getBoundingClientRect(); if (cs.position==='fixed' && r.height>innerHeight*0.3 && r.width>innerWidth*0.6) el.style.setProperty('display','none','important'); }
 { const c=[...document.querySelectorAll('body *')].filter(e=>/^\\s*NEW YEAR EDIT/i.test(e.innerText||'') && e.getBoundingClientRect().height<110 && e.getBoundingClientRect().height>0); c.sort((a,b)=>b.getBoundingClientRect().height-a.getBoundingClientRect().height); if (c[0]) c[0].style.setProperty('display','none','important'); }
 document.documentElement.style.overflow='auto'; document.body.style.overflow='auto';
@@ -29,6 +31,10 @@ async def film(ctx, name, url):
         print("FAIL", name, e); return
     await page.wait_for_timeout(2500)
     await page.keyboard.press("Escape")
+    await page.wait_for_timeout(1500)
+    try:
+        await page.get_by_role("button", name=re.compile("close", re.I)).first.click(timeout=1500)
+    except Exception: pass
     try:
         await page.get_by_text("Not now", exact=True).first.click(timeout=2500)
     except Exception: pass
