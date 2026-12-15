@@ -45,3 +45,9 @@
   .st-current { @apply border-teal/40 text-teal; } .st-outdated, .st-check { @apply border-gold/45 text-gold; } .st-excluded { @apply border-red/45 text-red; }
 }
 @media (prefers-reduced-motion: reduce) { video[autoplay] { display: none; } }
+
+/* Readability and tap-target fixes */
+.btn-ghost, .fd-go { min-height: 44px; display: inline-flex; align-items: center; }
+a[href*="legal"] { display: inline-block; padding-block: 12px; margin-block: -12px; }
+.vrow.text-\[11px\] { font-size: 12px; }
+.pp-cite .pp-k { font-size: .8rem; }

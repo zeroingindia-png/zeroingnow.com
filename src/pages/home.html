@@ -19,10 +19,13 @@
   </section>
 
   <section class="community-film" id="film" aria-label="The Zeroing community, in 24 seconds">
-    <video class="cf-video" muted loop playsinline preload="none" poster="{P}media/community-film-poster.jpg" aria-label="Film: one stall is easy to miss. INDSO, Ampor, Vedi Kade, Independent Society and The Other Details light up one by one. A whole lane is not." tabindex="-1">
-      <source src="{P}media/community-film.mp4" type="video/mp4">
-    </video>
-    <script>(function(){var v=document.currentScript.previousElementSibling;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(!('IntersectionObserver' in window)){v.play();return}new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35}).observe(v)})()</script>
+    <video class="cf-video" muted loop playsinline preload="none" poster="{P}media/community-film-poster.jpg" data-wide="{P}media/community-film.mp4" data-tall="{P}media/community-film-m.mp4" data-poster-tall="{P}media/community-film-poster-m.jpg" aria-label="Film: one stall is easy to miss. INDSO, Ampor, Vedi Kade, Independent Society and The Other Details light up one by one. A whole lane is not." tabindex="-1"></video>
+    <script>(function(){var v=document.currentScript.previousElementSibling,mq=matchMedia('(max-width: 760px)'),cur='';
+function pick(){var tall=mq.matches,src=tall?v.dataset.tall:v.dataset.wide;if(src===cur)return;var t=v.currentTime||0,was=!v.paused;cur=src;v.classList.toggle('is-tall',tall);if(tall)v.poster=v.dataset.posterTall;v.src=src;if(was){v.play().catch(function(){})}}
+pick();(mq.addEventListener?mq.addEventListener('change',pick):mq.addListener(pick));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!('IntersectionObserver' in window)){v.play().catch(function(){});return}
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35}).observe(v)})()</script>
     <p class="cf-credit">Real footage from our brands and Independent Society, with clips via <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>.</p>
   </section>
 
