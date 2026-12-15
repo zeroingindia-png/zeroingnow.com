@@ -461,6 +461,9 @@ img.pending { opacity: 0; } img { transition: opacity 500ms; }
   .highlights a { grid-template-columns: 4rem minmax(0, 1fr); }
   .hl-play { display: none; }
   .brand-hero .hero-photo { order: -1; aspect-ratio: 4 / 3; }
+  /* portrait brand photos: a squarer frame, cropped from near the top so faces stay whole */
+  .brand-hero .hero-photo:not(.logo):not(.word) { aspect-ratio: 1 / 1; }
+  .brand-hero .hero-photo:not(.logo):not(.word) img { object-position: 50% 12%; }
 }
 @media (max-width: 520px) {
   .head .pill { display: none; }
