@@ -230,7 +230,9 @@
     contact: 'Thank you. Your message is in and we will reply by email.',
     details: 'Thank you. Your answer is saved, and it may become a lead for our research.',
     newsletter: 'You are on the list. One letter when a new conversation goes on record.',
-    practices: 'Thank you. We will read it, check with you, and add it to the list.'
+    practices: 'Thank you. We will read it, check with you, and add it to the list.',
+    vote: 'Thank you. Your vote is counted. We post the result on The Other Details Instagram.',
+    translate: 'Thank you. We will email you the first subtitles to read.'
   };
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var status = form.querySelector('.status');
@@ -239,7 +241,7 @@
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
       if (bad) {
-        status.textContent = bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
+        status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
           'Fill in ' + ((form.querySelector('label[for="' + bad.id + '"]') || {}).textContent || 'every required field').trim().toLowerCase() + '.';
         bad.focus();
