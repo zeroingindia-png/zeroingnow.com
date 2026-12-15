@@ -11,6 +11,8 @@ PAGES = [
  ("08-playbooks", "http://zeroingnow.com/playbooks.html"),
  ("09-vedi-kade", "https://zeroingnow.com/brands/vedi-kade"),
  ("10-ampor", "https://zeroingnow.com/brands/ampor-eyewear"),
+ ("11-vedikade-site", "https://vedikade.com/"),
+ ("12-ampor-site", "https://ampor.in/"),
 ]
 FPS=30; HOLD=1.5; SCROLL=8.0; END=1.2
 HIDE = """
