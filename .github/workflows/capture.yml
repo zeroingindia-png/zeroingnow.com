@@ -1,0 +1,20 @@
+name: carousel-capture
+on:
+  push:
+    branches: [carousel-capture]
+    paths: [capture/capture.py, .github/workflows/capture.yml]
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && playwright install --with-deps chromium && sudo apt-get install -y ffmpeg
+      - run: cd capture && python capture.py
+      - run: |
+          git config user.name "zeroing-bot"; git config user.email "actions@users.noreply.github.com"
+          git add capture/out/*.mp4
+          git commit -m "Carousel captures" && git push

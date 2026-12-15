@@ -1,0 +1,61 @@
+import asyncio, os, subprocess, math, sys
+from playwright.async_api import async_playwright
+PAGES = [
+ ("01-zeroing-home", "http://zeroingnow.com/"),
+ ("02-independent-society", "http://zeroingnow.com/independent-society.html"),
+ ("03-the-other-details", "http://zeroingnow.com/the-other-details/"),
+ ("04-indso-home", "https://indso.in/"),
+ ("05-indso-ingredients", "https://indso.in/pages/ingredients"),
+ ("06-take-part", "http://zeroingnow.com/take-part.html"),
+ ("07-funding-guide", "http://zeroingnow.com/funding-guide.html"),
+ ("08-playbooks", "http://zeroingnow.com/playbooks.html"),
+]
+FPS=30; HOLD=1.2; SCROLL=7.0; END=1.0
+HIDE = """
+document.documentElement.style.scrollBehavior='auto';
+for (const s of ['[id*=cookie]','[class*=cookie]','[class*=popup]','[class*=Popup]','[id*=popup]','[class*=newsletter-modal]','[class*=klaviyo]','.shopify-pc__banner__dialog','#shopify-pc__banner','[aria-modal=true]','.needsclick'])
+  document.querySelectorAll(s).forEach(e=>{ if(e.getBoundingClientRect().height<window.innerHeight*1.2) e.style.display='none'; });
+"""
+async def film(ctx, name, url):
+    page = await ctx.new_page()
+    try:
+        await page.goto(url, wait_until="load", timeout=60000)
+    except Exception as e:
+        print("FAIL", name, e); return
+    await page.wait_for_timeout(2500)
+    await page.keyboard.press("Escape")
+    # warm lazy images
+    h = await page.evaluate("document.documentElement.scrollHeight")
+    for y in range(0, h, 600):
+        await page.evaluate(f"window.scrollTo(0,{y})"); await page.wait_for_timeout(120)
+    await page.evaluate("window.scrollTo(0,0)"); await page.wait_for_timeout(1500)
+    await page.evaluate(HIDE)
+    vh = await page.evaluate("window.innerHeight")
+    h = await page.evaluate("document.documentElement.scrollHeight")
+    dist = min(h - vh, vh * 5.5)
+    out = f"frames/{name}"; os.makedirs(out, exist_ok=True)
+    n_hold, n_scr, n_end = int(HOLD*FPS), int(SCROLL*FPS), int(END*FPS)
+    i = 0
+    for k in range(n_hold + n_scr + n_end):
+        if k < n_hold: t = 0
+        elif k < n_hold + n_scr:
+            u = (k - n_hold) / (n_scr - 1); t = 0.5 - 0.5*math.cos(math.pi*u)
+        else: t = 1
+        await page.evaluate(f"window.scrollTo(0,{round(t*dist)})")
+        await page.screenshot(path=f"{out}/{i:04d}.jpg", type="jpeg", quality=90)
+        i += 1
+    await page.close()
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",f"{out}/%04d.jpg",
+        "-c:v","libx264","-crf","17","-preset","medium","-pix_fmt","yuv420p",f"out/{name}.mp4"], check=True)
+    print("OK", name, h, dist)
+async def main():
+    os.makedirs("out", exist_ok=True)
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx = await b.new_context(viewport={"width":390,"height":844}, device_scale_factor=2,
+              is_mobile=True, has_touch=True,
+              user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1")
+        for name, url in PAGES:
+            await film(ctx, name, url)
+        await b.close()
+asyncio.run(main())
