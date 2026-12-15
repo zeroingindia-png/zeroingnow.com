@@ -1020,3 +1020,9 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 .vks-lede { margin: 0; }
 .vks-cases .rs-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 900px) { .vks-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Community film on the home page */
+.community-film { background: #0b0c10; padding: 0; margin: 0; }
+.community-film .cf-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0c10; }
+.community-film .cf-credit { margin: 0; padding: 10px 24px 14px; color: #a8a297; font-size: .8rem; text-align: right; }
+.community-film .cf-credit a { color: inherit; }
