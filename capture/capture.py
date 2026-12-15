@@ -9,6 +9,8 @@ PAGES = [
  ("06-take-part", "http://zeroingnow.com/take-part.html"),
  ("07-funding-guide", "http://zeroingnow.com/funding-guide.html"),
  ("08-playbooks", "http://zeroingnow.com/playbooks.html"),
+ ("09-vedi-kade", "https://zeroingnow.com/brands/vedi-kade"),
+ ("10-ampor", "https://zeroingnow.com/brands/ampor-eyewear"),
 ]
 FPS=30; HOLD=1.5; SCROLL=8.0; END=1.2
 HIDE = """
@@ -43,6 +45,9 @@ async def film(ctx, name, url):
     for y in range(0, h, 600):
         await page.evaluate(f"window.scrollTo(0,{y})"); await page.wait_for_timeout(120)
     await page.evaluate("window.scrollTo(0,0)"); await page.wait_for_timeout(1500)
+    if "/brands/" in url:
+        await page.add_style_tag(content=".brand-hero .hero-photo:not(.logo):not(.word){aspect-ratio:1/1!important}.brand-hero .hero-photo:not(.logo):not(.word) img{object-position:50% 12%!important}")
+        await page.wait_for_timeout(800)
     await page.evaluate(HIDE)
     vh = await page.evaluate("window.innerHeight")
     h = await page.evaluate("document.documentElement.scrollHeight")
