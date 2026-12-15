@@ -609,6 +609,7 @@ def build():
         ("shop.html", "Shop the lane", "Buy straight from the homegrown Indian brands in Zeroing, and see how each one makes it.",
          (read("pages", "shop.html") if sum(1 for b in BRANDS if b["practices"]) >= 3 else __import__("re").sub(r'\s*<div class="pfilter".*?</div>', '', read("pages", "shop.html"), count=1, flags=__import__("re").S)).replace("{PRACTICE_NOTE}", "" if sum(1 for b in BRANDS if b["practices"]) >= 3 else '<p class="pnote">The list goes up once three brands have shared how they make things. Until then, here is how each line will be labelled.</p>').replace("{SHOP_CARDS}", shop_cards("")).replace("{PRACTICES}", practices_html(""))
          .replace("{AREA_CHIPS}", "" if sum(1 for b in BRANDS if b["practices"]) < 3 else "\n".join(f'      <button type="button" class="chip" aria-pressed="false" data-area="{a}">{a}</button>' for a in AREAS)), "shop"),
+        ("standards.html", "The Zeroing standard", "How brands are chosen for Zeroing: eight guidelines on origin, honesty, craft, design, culture, sustainability, price and community.", read("pages", "standards.html"), "community"),
         ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), "community"),
         ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from INDSO's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
         ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
@@ -682,7 +683,7 @@ SITE = "https://zeroingnow.com/"
 
 SEO = {
     "index.html": ("Zeroing · A community of homegrown Indian brands",
-                   "Zeroing brings homegrown, made-in-India brands together like stalls in one lane, with Independent Society, a podcast on working life in India, and a research lab."),
+                   "Homegrown, made-in-India brands together like stalls in one lane, with Independent Society, a podcast on working life in India, and a research lab."),
     "community.html": ("The Zeroing community · Homegrown brands from India",
                        "Meet the homegrown Indian brands in Zeroing, what we learned from Dastkar, Fashion Revolution and others, and how brands here open doors for each other."),
     "shop.html": ("Shop the lane · Buy from homegrown Indian brands · Zeroing",
@@ -695,6 +696,8 @@ SEO = {
                                          "Retired CBI investigator Vijay Kumar Shukla, coming soon on Independent Society by Zeroing: his cases on the public record, with sources."),
     "join.html": ("Join Zeroing · Apply as a homegrown Indian brand",
                   "Apply to bring your made-in-India brand into Zeroing. Tell us what you make and one door you could open for another brand. We reply within 14 days."),
+    "standards.html": ("The Zeroing standard · How homegrown brands are chosen",
+                       "Eight guidelines every Zeroing brand meets: made in India, honest claims, visible craft, original design, living culture, real sustainability and fair prices."),
     "take-part.html": ("Take part · Vote, nominate a guest, translate · Zeroing",
                        "Vote on what The Other Details researches next, nominate a guest for the Independent Society podcast, or help subtitle our films in Indian languages."),
     "playbooks.html": ("Open notebook · Lessons for small Indian brands · Zeroing",
@@ -704,7 +707,7 @@ SEO = {
     "contact.html": ("Contact Zeroing · Brands, guests, press and creators",
                      "Write to Zeroing to join as a brand, suggest a podcast guest, ask as press or collaborate as a creator. Based in New Delhi."),
     "legal.html": ("Disclaimer, privacy and terms · Zeroing",
-                   "How Zeroing handles your data, what we publish and why, and how to raise a grievance."),
+                   "How Zeroing handles your data, what we publish and why, our terms of use, and how to raise a grievance with us."),
 }
 
 
@@ -722,6 +725,14 @@ STUDY_TITLES = {
     "the-other-details/ethanol.html": "Ethanol in Indian petrol: E20 mileage, water and the cost · The Other Details",
     "the-other-details/method.html": "How The Other Details checks data · Zeroing research lab",
     "the-other-details/straw.html": "Punjab groundwater: why farms need a longer straw · The Other Details",
+}
+
+# Search snippets show about 155 characters; these keep each study's summary whole.
+STUDY_DESCS = {
+    "the-other-details/ethanol.html": "20 in 100 litres of petrol in India is now ethanol. What E20 costs in mileage, the water behind each litre, and what the sources say.",
+    "the-other-details/medicine.html": "₹229 against ₹18.70 for the same strip. Why branded medicine costs more in India, what Jan Aushadhi offers, and what families pay themselves.",
+    "the-other-details/straw.html": "Punjab pumps 152% of its safe yearly groundwater draw, against about 61% for India. Why farms need a longer straw every generation.",
+    "the-other-details/method.html": "How The Other Details checks data: every figure traced to the report that first published it, dated, and drawn with the chart that fits.",
 }
 
 
@@ -766,8 +777,12 @@ def extra_ld(rel, html, url, title, desc):
         out.append({"@type": "Article", "headline": title.split(" · ")[0][:110], "description": desc, "url": url,
                     "inLanguage": "en-IN", "author": {"@type": "Organization", "name": "The Other Details", "url": SITE + "the-other-details/"},
                     "publisher": org, "isAccessibleForFree": True})
-    elif rel in ("community.html", "shop.html", "join.html", "independent-society.html", "the-other-details/index.html", "contact.html"):
+    elif rel in ("community.html", "shop.html", "join.html", "independent-society.html", "the-other-details/index.html", "contact.html", "take-part.html", "standards.html"):
         crumbs += [(title.split(" · ")[0], url)]
+    elif rel in ("playbooks.html", "funding-guide.html"):
+        crumbs += [(title.split(" · ")[0], url)]
+        out.append({"@type": "Article", "headline": title.split(" · ")[0][:110], "description": desc, "url": url,
+                    "inLanguage": "en-IN", "author": org, "publisher": org, "isAccessibleForFree": True})
     if len(crumbs) > 1:
         out.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]})
@@ -837,6 +852,9 @@ def share_tags():
             image = SITE + "media/ep-conversation.jpg"
         if rel.startswith("episodes/"):
             image = SITE + ("media/share.jpg" if "shukla" in rel else "media/as-portrait.jpg")
+        if rel in STUDY_DESCS:
+            desc = E(STUDY_DESCS[rel])
+            html = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + desc + '">', html, count=1)
         if rel in STUDY_TITLES:
             title = STUDY_TITLES[rel]
             html = _re.sub(r"<title>.*?</title>", "<title>" + E(title) + "</title>", html, count=1, flags=_re.S)
