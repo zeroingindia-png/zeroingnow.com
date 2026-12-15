@@ -12,6 +12,9 @@ PAGES = [
 ]
 FPS=30; HOLD=1.5; SCROLL=8.0; END=1.2
 HIDE = """
+for (const el of document.querySelectorAll('body *')) { const cs=getComputedStyle(el); const r=el.getBoundingClientRect(); if (cs.position==='fixed' && r.height>innerHeight*0.3 && r.width>innerWidth*0.6) el.style.setProperty('display','none','important'); }
+{ const c=[...document.querySelectorAll('body *')].filter(e=>/^\\s*NEW YEAR EDIT/i.test(e.innerText||'') && e.getBoundingClientRect().height<110 && e.getBoundingClientRect().height>0); c.sort((a,b)=>b.getBoundingClientRect().height-a.getBoundingClientRect().height); if (c[0]) c[0].style.setProperty('display','none','important'); }
+document.documentElement.style.overflow='auto'; document.body.style.overflow='auto';
 for (const el of document.querySelectorAll('body *')) { const cs=getComputedStyle(el); if ((cs.position==='fixed'||cs.position==='sticky') && /What brings you/i.test(el.innerText||'') && !/Menu/.test((el.innerText||'').slice(0,40))) el.style.setProperty('display','none','important'); }
 document.querySelectorAll('dialog,[role=dialog],.announcement-bar,.announcement-bar-section,[class*=announcement],[id*=announcement]').forEach(e=>e.style.setProperty('display','none','important'));
 document.documentElement.style.scrollBehavior='auto';
@@ -61,7 +64,9 @@ async def main():
         ctx = await b.new_context(viewport={"width":390,"height":844}, device_scale_factor=2,
               is_mobile=True, has_touch=True,
               user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1")
+        only = os.environ.get("ONLY","").split(",") if os.environ.get("ONLY") else None
         for name, url in PAGES:
+            if only and name[:2] not in only: continue
             await film(ctx, name, url)
         await b.close()
 asyncio.run(main())
