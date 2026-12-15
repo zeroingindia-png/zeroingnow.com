@@ -609,6 +609,7 @@ def build():
         ("shop.html", "Shop the lane", "Buy straight from the homegrown Indian brands in Zeroing, and see how each one makes it.",
          (read("pages", "shop.html") if sum(1 for b in BRANDS if b["practices"]) >= 3 else __import__("re").sub(r'\s*<div class="pfilter".*?</div>', '', read("pages", "shop.html"), count=1, flags=__import__("re").S)).replace("{PRACTICE_NOTE}", "" if sum(1 for b in BRANDS if b["practices"]) >= 3 else '<p class="pnote">The list goes up once three brands have shared how they make things. Until then, here is how each line will be labelled.</p>').replace("{SHOP_CARDS}", shop_cards("")).replace("{PRACTICES}", practices_html(""))
          .replace("{AREA_CHIPS}", "" if sum(1 for b in BRANDS if b["practices"]) < 3 else "\n".join(f'      <button type="button" class="chip" aria-pressed="false" data-area="{a}">{a}</button>' for a in AREAS)), "shop"),
+        ("standards.html", "The Zeroing standard", "How brands are chosen for Zeroing: eight guidelines on origin, honesty, craft, design, culture, sustainability, price and community.", read("pages", "standards.html"), "community"),
         ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), "community"),
         ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from INDSO's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
         ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
@@ -695,6 +696,8 @@ SEO = {
                                          "Retired CBI investigator Vijay Kumar Shukla, coming soon on Independent Society by Zeroing: his cases on the public record, with sources."),
     "join.html": ("Join Zeroing · Apply as a homegrown Indian brand",
                   "Apply to bring your made-in-India brand into Zeroing. Tell us what you make and one door you could open for another brand. We reply within 14 days."),
+    "standards.html": ("The Zeroing standard · How homegrown brands are chosen",
+                       "Eight guidelines every Zeroing brand meets: made in India, honest claims, visible craft, original design, living culture, real sustainability and fair prices."),
     "take-part.html": ("Take part · Vote, nominate a guest, translate · Zeroing",
                        "Vote on what The Other Details researches next, nominate a guest for the Independent Society podcast, or help subtitle our films in Indian languages."),
     "playbooks.html": ("Open notebook · Lessons for small Indian brands · Zeroing",
