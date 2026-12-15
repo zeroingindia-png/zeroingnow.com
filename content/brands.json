@@ -5,7 +5,7 @@
     "colour": "peepal",
     "line": "Botanical skincare, made in India.",
     "makes": "Botanical skincare",
-    "about": "Anshul Kumar, who runs Zeroing and hosts Independent Society, is also involved with INDSO. So INDSO's first job in the lane is to open doors for the brands beside it.\n\nIts gels start from what already sits in an Indian kitchen, and every ingredient is written on the label.",
+    "about": "Anshul Kumar, who runs Zeroing and hosts Independent Society, is also involved with INDSO. So INDSO's first job in Zeroing is to open doors for the brands beside it.\n\nIts gels start from what already sits in an Indian kitchen, and every ingredient is written on the label.",
     "nature": "Turmeric, saffron, honey, ashwagandha, coffee, orange, white tea and black lotus.",
     "culture": "It starts from haldi doodh, the glass of turmeric milk made at home.",
     "role": "Presents Independent Society",
@@ -67,7 +67,7 @@
     ],
     "logo": "/media/logo-indso.png",
     "show_on_home": true,
-    "community_title": "What INDSO does for the lane",
+    "community_title": "What INDSO does for the others",
     "community": [
       {
         "title": "Presents the conversations",
@@ -79,7 +79,7 @@
       },
       {
         "title": "Sends people on",
-        "text": "Its page and its place in Shop the lane point visitors to Ampor Eyewear, Vedi Kade and Syzygy Living, each with its own shop."
+        "text": "Its page and its place on the Shop page point visitors to Ampor Eyewear, Vedi Kade and Syzygy Living, each with its own shop."
       },
       {
         "title": "Shows how it makes things",
@@ -158,7 +158,7 @@
     "practices": [],
     "logo": "/media/logo-ampor-eyewear.png",
     "show_on_home": true,
-    "community_title": "What Ampor does for the lane",
+    "community_title": "What Ampor does for the others",
     "community": [
       {
         "title": "Presents the conversations",
