@@ -10,8 +10,10 @@ PAGES = [
  ("07-funding-guide", "http://zeroingnow.com/funding-guide.html"),
  ("08-playbooks", "http://zeroingnow.com/playbooks.html"),
 ]
-FPS=30; HOLD=1.2; SCROLL=7.0; END=1.0
+FPS=30; HOLD=1.5; SCROLL=8.0; END=1.2
 HIDE = """
+for (const el of document.querySelectorAll('body *')) { const cs=getComputedStyle(el); if ((cs.position==='fixed'||cs.position==='sticky') && /What brings you|NEW YEAR|BUY 1 GET 1|% OFF/i.test(el.innerText||'') && !/Menu/.test((el.innerText||'').slice(0,40))) el.style.setProperty('display','none','important'); }
+document.querySelectorAll('dialog,[role=dialog],.announcement-bar,.announcement-bar-section,[class*=announcement],[id*=announcement]').forEach(e=>e.style.setProperty('display','none','important'));
 document.documentElement.style.scrollBehavior='auto';
 for (const s of ['[id*=cookie]','[class*=cookie]','[class*=popup]','[class*=Popup]','[id*=popup]','[class*=newsletter-modal]','[class*=klaviyo]','.shopify-pc__banner__dialog','#shopify-pc__banner','[aria-modal=true]','.needsclick'])
   document.querySelectorAll(s).forEach(e=>{ if(e.getBoundingClientRect().height<window.innerHeight*1.2) e.style.display='none'; });
@@ -24,6 +26,9 @@ async def film(ctx, name, url):
         print("FAIL", name, e); return
     await page.wait_for_timeout(2500)
     await page.keyboard.press("Escape")
+    try:
+        await page.get_by_text("Not now", exact=True).first.click(timeout=2500)
+    except Exception: pass
     # warm lazy images
     h = await page.evaluate("document.documentElement.scrollHeight")
     for y in range(0, h, 600):
@@ -32,7 +37,7 @@ async def film(ctx, name, url):
     await page.evaluate(HIDE)
     vh = await page.evaluate("window.innerHeight")
     h = await page.evaluate("document.documentElement.scrollHeight")
-    dist = min(h - vh, vh * 5.5)
+    dist = min(h - vh, vh * 4.2)
     out = f"frames/{name}"; os.makedirs(out, exist_ok=True)
     n_hold, n_scr, n_end = int(HOLD*FPS), int(SCROLL*FPS), int(END*FPS)
     i = 0
@@ -42,6 +47,7 @@ async def film(ctx, name, url):
             u = (k - n_hold) / (n_scr - 1); t = 0.5 - 0.5*math.cos(math.pi*u)
         else: t = 1
         await page.evaluate(f"window.scrollTo(0,{round(t*dist)})")
+        if k % 15 == 0: await page.evaluate(HIDE)
         await page.screenshot(path=f"{out}/{i:04d}.jpg", type="jpeg", quality=90)
         i += 1
     await page.close()
