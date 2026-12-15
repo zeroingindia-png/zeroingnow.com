@@ -405,16 +405,16 @@ def brand_main(b, P="../"):
         cells = "\n".join(f'      <li><span class="lane-n">{i:02d}</span><b>{E(t)}</b><p>{E(x)}</p></li>' for i, (t, x) in enumerate(b["lane"], 1))
         lane = f"""  <section class="field f-neel auto" id="lane">
     <div class="case-head">
-      <h2 class="display">{E(b["lane_title"] or "In the lane")}</h2>
-      <p>One stall is easy to miss. A whole lane is not. This is what {E(b["name"])} does for the brands beside it.</p>
+      <h2 class="display">{E(b["lane_title"] or "For the other brands")}</h2>
+      <p>What {E(b["name"])} does for the brands beside it.</p>
     </div>
     <ol class="lane-list">
 {cells}
     </ol>
-    <div class="actions" style="margin-top:28px"><a class="pill solid" href="../join.html">Making something in India? Take a stall</a><a class="pill line" href="../community.html">Meet the community</a></div>
+    <div class="actions" style="margin-top:28px"><a class="pill solid" href="../join.html">Making something in India? Apply to join</a><a class="pill line" href="../community.html">Meet the community</a></div>
   </section>
 """
-    chapters = ([("lane", "For the lane")] if lane else []) + [("about", about_title)] + ([("craft", b["craft_title"])] if b.get("craft") else []) + ([("films", "Films")] if b.get("films") else []) + [("more", "More from the community")]
+    chapters = ([("lane", "For the others")] if lane else []) + [("about", about_title)] + ([("craft", b["craft_title"])] if b.get("craft") else []) + ([("films", "Films")] if b.get("films") else []) + [("more", "More from the community")]
     LN = localnav(b["name"], chapters).replace('</span></nav>', (f'<a class="ln-buy" href="{shop_url}" target="_blank" rel="noopener">{nav_label}</a>' if shop_url else '') + '</span></nav>')
     facts = "".join(x for x in [
         f"<div><dt>Makes</dt><dd>{E(b['makes'])}</dd></div>" if b['makes'] else '',
@@ -606,7 +606,7 @@ def build():
     simple = [
         ("independent-society.html", "Independent Society", "One person at a time, a long honest conversation about working life in India, seen from the inside.", is_main, "podcast"),
         ("join.html", "Join Zeroing", "Apply to join Zeroing, a community of homegrown Indian brands.", read("pages", "join.html"), "join"),
-        ("shop.html", "Shop the lane", "Buy straight from the homegrown Indian brands in Zeroing, and see how each one makes it.",
+        ("shop.html", "Shop the brands","Buy straight from the homegrown Indian brands in Zeroing, and see how each one makes it.",
          (read("pages", "shop.html") if sum(1 for b in BRANDS if b["practices"]) >= 3 else __import__("re").sub(r'\s*<div class="pfilter".*?</div>', '', read("pages", "shop.html"), count=1, flags=__import__("re").S)).replace("{PRACTICE_NOTE}", "" if sum(1 for b in BRANDS if b["practices"]) >= 3 else '<p class="pnote">The list goes up once three brands have shared how they make things. Until then, here is how each line will be labelled.</p>').replace("{SHOP_CARDS}", shop_cards("")).replace("{PRACTICES}", practices_html(""))
          .replace("{AREA_CHIPS}", "" if sum(1 for b in BRANDS if b["practices"]) < 3 else "\n".join(f'      <button type="button" class="chip" aria-pressed="false" data-area="{a}">{a}</button>' for a in AREAS)), "shop"),
         ("standards.html", "The Zeroing standard", "How brands are chosen for Zeroing: eight guidelines on origin, honesty, craft, design, culture, sustainability, price and community.", read("pages", "standards.html"), "community"),
@@ -664,7 +664,7 @@ def build():
     <p class="lede">The link may be old or mistyped. Start from one of these.</p>
     <div class="actions">
       <a class="pill solid" href="/">Home</a>
-      <a class="pill line" href="/shop">Shop the lane</a>
+      <a class="pill line" href="/shop">Shop the brands</a>
       <a class="pill line" href="/independent-society">The podcast</a>
       <a class="pill line" href="/the-other-details/">The Other Details</a>
     </div>
@@ -686,7 +686,7 @@ SEO = {
                    "Homegrown, made-in-India brands together like stalls in one lane, with Independent Society, a podcast on working life in India, and a research lab."),
     "community.html": ("The Zeroing community · Homegrown brands from India",
                        "Meet the homegrown Indian brands in Zeroing, what we learned from Dastkar, Fashion Revolution and others, and how brands here open doors for each other."),
-    "shop.html": ("Shop the lane · Buy from homegrown Indian brands · Zeroing",
+    "shop.html": ("Shop homegrown Indian brands · Zeroing",
                   "Buy straight from INDSO, Ampor Eyewear and other homegrown Indian brands in Zeroing, on their own shops, and see how each one makes its products."),
     "independent-society.html": ("Independent Society · A podcast on working life in India",
                                  "Independent Society by Zeroing: one person at a time, a long honest conversation about working life in India, seen from the inside. Listen on Spotify."),
@@ -909,7 +909,7 @@ def share_tags():
     lines += ["", "## Pages",
               f"- [Home]({SITE}): what Zeroing is and why it exists",
               f"- [Community]({SITE}community): the brands and what we learned from similar efforts",
-              f"- [Shop the lane]({SITE}shop): buy from each brand on its own shop; practices labelled Founder says, Proof shared or Checked by Zeroing",
+              f"- [Shop the brands]({SITE}shop): buy from each brand on its own shop; practices labelled Founder says, Proof shared or Checked by Zeroing",
               f"- [Independent Society]({SITE}independent-society): the podcast, hosted by Anshul Kumar (Instagram @anzhuls), on Spotify and YouTube",
               f"- [Akanksha Sood Singh episode]({SITE}episodes/akanksha-sood-singh): wildlife filmmaker, two parts",
               f"- Episode 01 (19 June 2026) and Episode 02 (23 October 2026): Akanksha Sood Singh with Anshul Kumar, on Spotify and YouTube (youtube.com/watch?v=YZ1K7wolPtA, youtube.com/watch?v=Uqa-n-kpuPQ)",
