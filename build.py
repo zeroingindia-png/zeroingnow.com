@@ -777,7 +777,7 @@ def extra_ld(rel, html, url, title, desc):
         out.append({"@type": "Article", "headline": title.split(" · ")[0][:110], "description": desc, "url": url,
                     "inLanguage": "en-IN", "author": {"@type": "Organization", "name": "The Other Details", "url": SITE + "the-other-details/"},
                     "publisher": org, "isAccessibleForFree": True})
-    elif rel in ("community.html", "shop.html", "join.html", "independent-society.html", "the-other-details/index.html", "contact.html", "take-part.html"):
+    elif rel in ("community.html", "shop.html", "join.html", "independent-society.html", "the-other-details/index.html", "contact.html", "take-part.html", "standards.html"):
         crumbs += [(title.split(" · ")[0], url)]
     elif rel in ("playbooks.html", "funding-guide.html"):
         crumbs += [(title.split(" · ")[0], url)]
