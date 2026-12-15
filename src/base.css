@@ -1024,5 +1024,13 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 /* Community film on the home page */
 .community-film { background: #0b0c10; padding: 0; margin: 0; }
 .community-film .cf-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0c10; }
+@media (max-width: 760px) {
+  .community-film .cf-video { aspect-ratio: 9 / 16; max-height: 92svh; width: auto; margin: 0 auto; }
+  .community-film .cf-credit { text-align: center; padding: 10px 20px 16px; }
+}
 .community-film .cf-credit { margin: 0; padding: 10px 24px 14px; color: #a8a297; font-size: .8rem; text-align: right; }
 .community-film .cf-credit a { color: inherit; }
+
+/* Comfortable tap targets on phones (about 44 px), without moving the layout */
+.sc-out { display: inline-block; padding-block: 11px; margin-block: -5px -11px; }
+.bname { display: inline-block; padding-block: 10px; margin-block: -10px; }
