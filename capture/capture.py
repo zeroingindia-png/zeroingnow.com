@@ -12,7 +12,7 @@ PAGES = [
 ]
 FPS=30; HOLD=1.5; SCROLL=8.0; END=1.2
 HIDE = """
-for (const el of document.querySelectorAll('body *')) { const cs=getComputedStyle(el); if ((cs.position==='fixed'||cs.position==='sticky') && /What brings you|NEW YEAR|BUY 1 GET 1|% OFF/i.test(el.innerText||'') && !/Menu/.test((el.innerText||'').slice(0,40))) el.style.setProperty('display','none','important'); }
+for (const el of document.querySelectorAll('body *')) { const cs=getComputedStyle(el); if ((cs.position==='fixed'||cs.position==='sticky') && /What brings you/i.test(el.innerText||'') && !/Menu/.test((el.innerText||'').slice(0,40))) el.style.setProperty('display','none','important'); }
 document.querySelectorAll('dialog,[role=dialog],.announcement-bar,.announcement-bar-section,[class*=announcement],[id*=announcement]').forEach(e=>e.style.setProperty('display','none','important'));
 document.documentElement.style.scrollBehavior='auto';
 for (const s of ['[id*=cookie]','[class*=cookie]','[class*=popup]','[class*=Popup]','[id*=popup]','[class*=newsletter-modal]','[class*=klaviyo]','.shopify-pc__banner__dialog','#shopify-pc__banner','[aria-modal=true]','.needsclick'])
