@@ -18,6 +18,11 @@ with sync_playwright() as p:
         assert pg.locator(".meter button").count() == 7
         pg.click('.meter button[data-gl="origin"]')
         assert pg.locator("#gl-origin").get_attribute("open") is not None
+        assert pg.locator("#pfacts div").count() == 3
+        pg.click('[data-pv="label"]'); assert pg.locator("#pv-label").is_visible() and pg.locator("#plabel .chk").count() == 7
+        pg.click('[data-pv="price"]'); assert "₹2,000" in pg.inner_text("#pprice")
+        pg.click('[data-pv="ai"]'); assert "Net quantity" in pg.inner_text("#pai") and "dropped" in pg.inner_text("#pai")
+        pg.click('[data-pv="std"]')
         assert pg.locator("#pask li").count() >= 4
         pg.screenshot(path=f"/tmp/product-{width}.png", full_page=True)
         # arriving from the Android share sheet

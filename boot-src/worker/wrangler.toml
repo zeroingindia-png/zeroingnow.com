@@ -9,4 +9,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "boot-learning"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "1ded9eed-4acd-41d8-bbfc-94abb984b728"
+
+[ai]
+binding = "AI"

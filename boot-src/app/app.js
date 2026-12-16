@@ -187,7 +187,7 @@ async function checkProduct(raw) {
   $("purl").value = url;
   if (!ENGINE) { $("perr").textContent = "The checking engine is not connected on this copy of Boot."; show("perr", true); return; }
   show("presult", false); show("pload", true); $("pgo").disabled = true;
-  const stages = ["Reading the page…", "Looking for where it's made and by whom…", "Checking claims, materials and price…"];
+  const stages = ["Reading the page…", "Looking for where it's made and by whom…", "Checking claims, the label and the price…", "An AI model is reading it too…"];
   let i = 0; $("ploadt").textContent = stages[0];
   const tick = setInterval(() => { i = Math.min(i + 1, stages.length - 1); $("ploadt").textContent = stages[i]; }, 1400);
   try {
@@ -221,6 +221,26 @@ function renderProduct(r) {
     <p class="legend">${["meets", "partly", "fails"].filter((k) => counts[k]).map((k) => `<span class="${k}">${counts[k]} ${ST[k].toLowerCase()}</span>`).join("")}${(counts.missing || 0) + (counts.cant_tell || 0) ? `<span>${(counts.missing || 0) + (counts.cant_tell || 0)} not on the page</span>` : ""}</p>`;
   $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
     <div class="body"><p class="rule">${esc(g.rule)}</p><p class="why">${esc(g.why)}</p>${distinct(g.evidence).map((e) => `<blockquote>${esc(e.quote || e.phrase)}</blockquote>`).join("")}${g.ask ? `<p class="ask"><b>Ask:</b> ${esc(g.ask)}</p>` : ""}</div></details>`).join("");
+  // facts strip, label, price, AI reading
+  const pr = r.pricing || {}, lab = r.label || { items: [], licences: [] };
+  const fact = (k, v) => `<div><span>${k}</span><b>${esc(v)}</b></div>`;
+  $("pfacts").innerHTML = [
+    fact("Price", pr.price ? "₹" + pr.price.toLocaleString("en-IN") : "Not shown"),
+    fact("MRP", pr.mrp ? "₹" + pr.mrp.toLocaleString("en-IN") + (pr.discount_pct ? ` (−${pr.discount_pct}%)` : "") : "Not shown"),
+    fact("Label", `${lab.shown ?? 0} of ${lab.of ?? 7} shown`),
+  ].join("");
+  const ok = '<svg viewBox="0 0 24 24" class="y" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', no = '<svg viewBox="0 0 24 24" class="n" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  $("plabelnote").textContent = lab.note || "";
+  $("plabel").innerHTML = lab.items.map((i) => `<div class="chk">${i.found ? ok : no}<b>${esc(i.name)}<span class="sr"> ${i.found ? "shown" : "not shown on the page"}</span></b>${i.found ? `<p>${esc(i.quote)}</p>` : "<p>Not shown on the page.</p>"}</div>`).join("");
+  $("plic").innerHTML = "<h3>Licence and registration numbers</h3>" + (lab.licences.length ? lab.licences.map((l) => `<div class="chk">${ok}<b>${esc(l.name)}: ${esc(l.value)}</b><p><a href="${esc(l.check_at)}" target="_blank" rel="noopener">Check it on the official site</a></p></div>`).join("") : '<p class="fix">No licence or registration number found on the page. Food needs an FSSAI number; cosmetics a manufacturing licence; Ayurvedic products an AYUSH licence.</p>');
+  const yn = (b) => (b ? "Yes" : "Not shown");
+  $("pprice").innerHTML = [["Price", pr.price ? "₹" + pr.price.toLocaleString("en-IN") : "Not shown"], ["MRP", pr.mrp ? "₹" + pr.mrp.toLocaleString("en-IN") : "Not shown"], ["Discount", pr.discount_pct ? pr.discount_pct + "%" : "None shown"],
+    ["Inclusive of all taxes", yn(pr.taxes_included)], ["30-day lowest price", yn(pr.prior_price_shown)], ["Cash on delivery", yn(pr.cod)], ["Returns", pr.returns || "Not shown"], ["Delivery", pr.shipping_note || "Not shown"]]
+    .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  const ai = r.ai;
+  $("pai").innerHTML = !ai ? '<p class="fix">The AI reading is off on this copy of Boot.</p>' : ai.error ? `<p class="fix">${esc(ai.error)}</p>` :
+    (ai.summary ? `<p class="ai-sum">${esc(ai.summary)}</p>` : "") + ai.facts.map((x) => `<div class="chk">${ok}<b>${esc(x.label)}: ${esc(x.value)}</b><p>“${esc(x.quote)}”</p></div>`).join("") + (ai.dropped ? `<p class="note">${ai.dropped} line${ai.dropped > 1 ? "s" : ""} dropped: not found word for word on the page.</p>` : "");
+  pview("std");
   $("pask").innerHTML = r.questions.map((q) => `<li>${esc(q.ask)}</li>`).join("") || "<li>Nothing left to ask from this page.</li>";
   $("pcopy").closest(".btns").classList.toggle("hidden", !r.questions.length);
   $("plimits").innerHTML = r.limits.map((l) => `<li>${esc(l)}</li>`).join("");
@@ -228,6 +248,11 @@ function renderProduct(r) {
   $("pverdict").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   $("pverdict").focus({ preventScroll: true });
 }
+function pview(v) {
+  document.querySelectorAll("[data-pv]").forEach((b) => b.setAttribute("aria-selected", b.dataset.pv === v));
+  document.querySelectorAll(".ppanel").forEach((d) => d.classList.toggle("on", d.id === "pv-" + v));
+}
+document.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => pview(b.dataset.pv)));
 $("presult").addEventListener("click", (e) => {
   const b = e.target.closest("[data-gl]"); if (!b) return;
   const d = $("gl-" + b.dataset.gl); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" });
