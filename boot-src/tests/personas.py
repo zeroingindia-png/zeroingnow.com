@@ -29,5 +29,7 @@ FCATS=["Skincare and personal care","Clothing and textiles","Food and drinks","H
 for k in range(30):
     out.append({"id":71+k,"type":"founder","from":REGIONS[(k*7)%len(REGIONS)],"category":random.choice(FCATS),"tier":random.choice(["Metro","Tier 2","Tier 3 and smaller","All over India","Outside India"]),
       "goal":random.choice(["First 100 customers","More repeat orders","A launch","Press and credibility","Get on a marketplace","Lower ad costs"]),"has_site":random.random()>0.3,"wants":random.sample(EXTRA_FOUNDER,k=2)})
-json.dump(out,open('/home/claude/zeroing-boot/tests/personas.json','w'),indent=1,ensure_ascii=False)
+import os
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'personas.json'),'w') as fh:
+    json.dump(out,fh,indent=1,ensure_ascii=False)
 print(len(out), sum(p['type']=='shopper' for p in out), sum(p['type']=='overseas' for p in out), sum(p['type']=='founder' for p in out))

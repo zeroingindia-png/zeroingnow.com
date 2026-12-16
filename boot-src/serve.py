@@ -6,5 +6,6 @@ port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
 handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=os.path.join(os.path.dirname(os.path.abspath(__file__)), "app"))
 print(f"Boot is running at http://127.0.0.1:{port}  (Ctrl+C to stop)")
 try: webbrowser.open(f"http://127.0.0.1:{port}")
-except Exception: pass
+except Exception:
+    print("Open the address above in your browser.")  # no default browser on this machine
 http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
