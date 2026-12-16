@@ -151,7 +151,7 @@ function showPicks() {
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
   if (best.length) h += `<div class="grp"><h3 class="gt">${relaxed ? "Closest picks" : "Best picks"}</h3>${best.map((i) => card(i, true)).join("")}</div>`;
   if (rest.length) h += `<div class="grp"><h3 class="gt">More from Zeroing brands (${rest.length})</h3>${rest.map((i) => card(i)).join("")}</div>`;
-  if (o.length) h += `<div class="grp"><h3 class="gt">Also worth knowing (${o.length})</h3>${o.map((i) => card(i)).join("")}</div>`;
+  if (o.length) h += `<div class="grp"><h3 class="gt">Also worth knowing (${o.length})</h3>${o.map((i) => card(i)).join("")}<p class="note"><a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">Why we admire these brands, with sources ↗</a></p></div>`;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches all of that yet. Remove a filter, or raise the budget.</p>`;
   $("count").innerHTML = list.length ? `<b>${CAT.length}</b> options → <b>${best.length}</b> best pick${best.length === 1 ? "" : "s"}` : "";
   const nf = F.tags.size + (budget ? 1 : 0) + (sort !== "best" ? 1 : 0);
