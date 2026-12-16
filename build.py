@@ -881,7 +881,7 @@ def share_tags():
                    "description": "Zeroing is a New Delhi home for homegrown Indian brands, the Independent Society podcast and The Other Details research lab.",
                    "email": "zeroingindia@gmail.com", "foundingLocation": {"@type": "Place", "name": "New Delhi, India"}, "areaServed": "IN",
                    "founder": {"@type": "Person", "name": "Anshul Kumar", "sameAs": ["https://www.instagram.com/anzhuls/"]},
-                   "brand": [{"@type": "Brand", "name": b["name"], "url": b["website"]} for b in BRANDS if b.get("website") and b.get("show_on_home")],
+                   "brand": [{"@type": "Brand", "name": b["name"], "url": b.get("site") or b.get("website")} for b in BRANDS if (b.get("site") or b.get("website")) and b.get("show_on_home", True)],
                    "sameAs": [u for u in ["https://www.instagram.com/zeroingnow/", "https://www.instagram.com/theotherdetails/",
                                           "https://www.youtube.com/@zeroingnow", PODCAST.get("spotify_show", ""),
                                           "https://github.com/zeroingindia-png"] if u]}
