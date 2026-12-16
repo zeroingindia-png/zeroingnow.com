@@ -610,6 +610,7 @@ def build():
          (read("pages", "shop.html") if sum(1 for b in BRANDS if b["practices"]) >= 3 else __import__("re").sub(r'\s*<div class="pfilter".*?</div>', '', read("pages", "shop.html"), count=1, flags=__import__("re").S)).replace("{PRACTICE_NOTE}", "" if sum(1 for b in BRANDS if b["practices"]) >= 3 else '<p class="pnote">The list goes up once three brands have shared how they make things. Until then, here is how each line will be labelled.</p>').replace("{SHOP_CARDS}", shop_cards("")).replace("{PRACTICES}", practices_html(""))
          .replace("{AREA_CHIPS}", "" if sum(1 for b in BRANDS if b["practices"]) < 3 else "\n".join(f'      <button type="button" class="chip" aria-pressed="false" data-area="{a}">{a}</button>' for a in AREAS)), "shop"),
         ("standards.html", "The Zeroing standard", "How brands are chosen for Zeroing: eight guidelines on origin, honesty, craft, design, culture, sustainability, price and community.", read("pages", "standards.html"), "community"),
+        ("brands-we-admire.html", "Homegrown brands worth knowing", "Seven homegrown Indian brands we admire but don't partner with, what makes each one different, and why it matters.", read("pages", "brands-we-admire.html"), "community"),
         ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), "community"),
         ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from INDSO's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
         ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
@@ -697,7 +698,9 @@ SEO = {
     "join.html": ("Join Zeroing · Apply as a homegrown Indian brand",
                   "Apply to bring your made-in-India brand into Zeroing. Tell us what you make and one door you could open for another brand. We reply within 14 days."),
     "standards.html": ("The Zeroing standard · How homegrown brands are chosen",
-                       "Eight guidelines every Zeroing brand meets: made in India, honest claims, visible craft, original design, living culture, real sustainability and fair prices."),
+                       "Eight guidelines every Zeroing brand meets, how we find new homegrown brands, and the rules we follow when we market them."),
+    "brands-we-admire.html": ("Homegrown Indian brands worth knowing · Zeroing",
+                              "Phool, Malai, 11.11, Raw Mango, The Whole Truth, Blue Tokai and Paper Boat: what makes each homegrown Indian brand different. Not partners, no paid links."),
     "take-part.html": ("Take part · Vote, nominate a guest, translate · Zeroing",
                        "Vote on what The Other Details researches next, nominate a guest for the Independent Society podcast, or help subtitle our films in Indian languages."),
     "playbooks.html": ("Open notebook · Lessons for small Indian brands · Zeroing",
@@ -779,6 +782,14 @@ def extra_ld(rel, html, url, title, desc):
                     "publisher": org, "isAccessibleForFree": True})
     elif rel in ("community.html", "shop.html", "join.html", "independent-society.html", "the-other-details/index.html", "contact.html", "take-part.html", "standards.html"):
         crumbs += [(title.split(" · ")[0], url)]
+    elif rel == "brands-we-admire.html":
+        crumbs += [("The Zeroing standard", SITE + "standards"), ("Homegrown brands worth knowing", url)]
+        out.append({"@type": "Article", "headline": "Homegrown Indian brands worth knowing", "description": desc, "url": url,
+                    "inLanguage": "en-IN", "author": org, "publisher": org, "isAccessibleForFree": True, "dateModified": "2026-12-16"})
+        items = _re.findall(r'<h3>([^<]+)</h3>\s*<p class="what-happened">.*?<p class="src"><a href="([^"]+)"', html, _re.S)
+        out.append({"@type": "ItemList", "name": "Homegrown Indian brands worth knowing", "itemListElement": [
+            {"@type": "ListItem", "position": i, "item": {"@type": "Brand", "name": _re.sub(r"&amp;", "&", n), "url": u}}
+            for i, (n, u) in enumerate(items, 1)]})
     elif rel in ("playbooks.html", "funding-guide.html"):
         crumbs += [(title.split(" · ")[0], url)]
         out.append({"@type": "Article", "headline": title.split(" · ")[0][:110], "description": desc, "url": url,
@@ -919,6 +930,8 @@ def share_tags():
               f"- [Take part]({SITE}take-part): vote on the next research topic, nominate a podcast guest, volunteer to translate",
               f"- [Open notebook]({SITE}playbooks): lessons for small brands from INDSO's own store and ads",
               f"- [Startup money guide]({SITE}funding-guide): government and angel funding routes in India, common scams, and official places to check or complain",
+              f"- [The Zeroing standard]({SITE}standards): eight guidelines for brands, how Zeroing finds brands, and how it markets them",
+              f"- [Homegrown brands worth knowing]({SITE}brands-we-admire): seven Indian brands Zeroing admires but does not partner with (Phool, Malai, 11.11, Raw Mango, The Whole Truth, Blue Tokai, Paper Boat), each with sources",
               f"- [Join]({SITE}join): how a brand applies",
               f"- [Contact]({SITE}contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow",
               "", "## Notes", "- Zeroing does not sell products itself and takes no payment.", "- Claims about how brands make things are labelled by how far they have been checked."]
