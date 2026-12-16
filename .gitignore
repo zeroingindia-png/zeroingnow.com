@@ -6,5 +6,6 @@ preview.html
 !public/the-other-details/tod-logo.png
 !public/media/*.png
 !public/*.png
+!public/boot/*.png
 __pycache__/
 .claude/worktrees/
