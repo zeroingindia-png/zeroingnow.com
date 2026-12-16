@@ -34,4 +34,6 @@ assert.notEqual(coded.guidelines[0].status, "fails");
 assert.throws(() => productCheck("https://www.amazon.in/dp/Y", parse(page("<p>Enter the characters you see below</p>"))), /robot check/);
 const kit = productCheck("https://b.in/p", parse(page("<h2>Key Ingredients</h2><p>Turmeric, saffron, honey.</p>")));
 assert.equal(kit.guidelines.find((g) => g.key === "craft").status, "partly");
+const named = productCheck("https://b.in/p", parse('<html><head><meta property="og:title" content="Turmeric Gel | INDSO"><meta property="og:site_name" content="INDSO"></head><body><p>x</p></body></html>'));
+assert.equal(named.product.name, "Turmeric Gel");
 console.log("product check: ok");

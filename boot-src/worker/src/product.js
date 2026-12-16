@@ -40,9 +40,14 @@ export function productFacts(url, p) {
   const ld = p.products[0] || {};
   const offer = offerOf(ld);
   const metaPrice = Number(p.meta["product:price:amount"] || p.meta["og:price:amount"]);
+  const brand = nameOf(ld.brand) || p.meta["og:site_name"] || "";
+  let name = nameOf(ld.name) || p.meta["og:title"] || p.title;
+  // Shops append their own name to titles ("Gel | INDSO"); drop it when it repeats the brand.
+  const tail = /\s*[|\u2013\u2014-]\s*([^|\u2013\u2014-]+)$/.exec(name);
+  if (tail && brand && tail[1].trim().toLowerCase() === brand.toLowerCase()) name = name.slice(0, tail.index);
   return {
-    name: nameOf(ld.name) || p.meta["og:title"] || p.title,
-    brand: nameOf(ld.brand) || p.meta["og:site_name"] || "",
+    name,
+    brand,
     price: offer.price ?? (Number.isFinite(metaPrice) && metaPrice > 0 ? metaPrice : null),
     currency: offer.currency || p.meta["product:price:currency"] || p.meta["og:price:currency"] || "",
     country_of_origin: nameOf(ld.countryOfOrigin),
