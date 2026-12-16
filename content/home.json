@@ -1,9 +1,9 @@
 {
-  "hero_title": "A community of homegrown Indian brands",
-  "hero_text": "Zeroing is a community of homegrown Indian brands and the people behind them. We open doors for each other. Our podcast and our research lab write down how the work really gets done.",
+  "hero_title": "Homegrown Indian brands, side by side",
+  "hero_text": "Zeroing brings homegrown Indian brands and the people behind them together. We open doors for each other. Our podcast and our research lab write down how the work really gets done.",
   "bands": [
     {
-      "title": "The community",
+      "title": "The brands",
       "text": "Brands that stand together. One brand's customer finds the next. One founder's supplier helps another.",
       "image": "/media/field-market.jpg"
     },
@@ -61,11 +61,11 @@
   "ledger": [
     {
       "number": 4,
-      "text": "community brands were credited on the first conversation."
+      "text": "Zeroing brands were credited on the first conversation."
     },
     {
       "number": 3,
-      "text": "more joined the community."
+      "text": "more brands joined."
     },
     {
       "number": 2,
