@@ -134,7 +134,6 @@ function showPicks() {
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
   let relaxed = "";
   if (!list.length) {   // never a dead end: drop the strictest filter first and say so
-    const tries = [["budget", () => true], ["values", null], ["who it's for", null]];
     const base = (useTags, useFor, useBudget) => CAT.filter((it) => (!F.cat || it.category === F.cat) && (!useFor || !F.for || it.tags.includes(F.for)) &&
       (!useTags || [...F.tags].every((t) => it.tags.includes(t))) && (!useBudget || !budget || (it.price != null && it.price < budget)));
     const steps = [[true, true, false, "budget"], [false, true, false, "budget and values"], [false, false, false, "budget, values and who it's for"]];
