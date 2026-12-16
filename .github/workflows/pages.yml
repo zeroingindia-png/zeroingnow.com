@@ -43,3 +43,13 @@ jobs:
           urls=$(curl -fsSL https://zeroingnow.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | head -9000 | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
           body=$(python3 -c "import json,sys;print(json.dumps({'host':'zeroingnow.com','key':'260309877177dfd9312db44570f87965','keyLocation':'https://zeroingnow.com/260309877177dfd9312db44570f87965.txt','urlList':json.loads(sys.argv[1])}))" "$urls")
           curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' -d "$body"
+  site-check:
+    # A bot opens every page as a phone and a laptop after each publish and reports anything broken
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: sleep 30 && python3 tools/site_check.py
