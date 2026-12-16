@@ -1,7 +1,9 @@
 """Drive the real app in a browser as each of the 100 personas and record what they got."""
 import json
 from playwright.sync_api import sync_playwright
-P=json.load(open('tests/personas.json')); res=[]
+with open('tests/personas.json') as fh:
+    P=json.load(fh)
+res=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":375,"height":780})
     errs=[]; pg.on("pageerror",lambda e: errs.append(str(e)))
@@ -26,5 +28,6 @@ with sync_playwright() as p:
             res.append({**u,"ran":ok,"error":err,"brief_has_goal":u['goal'].replace(' ','%20') in link or u['goal'].replace(' ','+') in link})
             pg.evaluate("document.getElementById('results').classList.add('hidden')")
     b.close()
-json.dump(res,open('tests/persona_results.json','w'),indent=1,ensure_ascii=False)
+with open('tests/persona_results.json','w') as fh:
+    json.dump(res,fh,indent=1,ensure_ascii=False)
 print('page errors:',errs[:3])

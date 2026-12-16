@@ -35,7 +35,7 @@ CACHE = HOME / "cache"
 FACTS = HOME / "fact-desk.csv"
 MAX_BYTES = 2_000_000          # never download more than 2 MB for one page
 CACHE_SECONDS = 24 * 3600       # reuse a page for a day instead of fetching it again
-UA = "BootByZeroing/" + VERSION + " (+https://github.com/zeroingindia-png/zeroingnow.com/tree/main/boot-src)"
+UA = "BootByZeroing/" + VERSION + " (+https://github.com/zeroingindia-png/zeroing-boot)"
 FACT_FIELDS = ["claim", "value", "source_url", "source_name", "as_of", "sample", "verdict", "used_in", "logged_on"]
 
 mcp = _Server(
@@ -118,6 +118,7 @@ class _Page(HTMLParser):
         self.canonical = ""
         self.lang = ""
         self.ld_types: list[str] = []
+        self.ld_broken = 0
         self.text: list[str] = []
         self._skip = 0
         self._in = None
@@ -168,8 +169,8 @@ class _Page(HTMLParser):
                     t = x.get("@type") if isinstance(x, dict) else None
                     if t:
                         self.ld_types += t if isinstance(t, list) else [t]
-            except Exception:
-                pass
+            except ValueError:
+                self.ld_broken += 1  # broken JSON-LD on the page: counted, not fatal
         if self._in:
             self._buf += data
         if not self._skip:
@@ -326,13 +327,13 @@ def _suggest(q: str) -> list[str]:
         try:
             r = c.get("https://duckduckgo.com/ac/", params={"q": q, "kl": "in-en"})
             out += [x.get("phrase", "") for x in r.json()]
-        except Exception:
-            pass
+        except Exception as e:  # free endpoint may be down; Google suggestions still tried
+            print(f"boot: duckduckgo suggestions unavailable: {e}", file=sys.stderr)
         try:
             r = c.get("https://suggestqueries.google.com/complete/search", params={"client": "firefox", "hl": "en", "gl": "in", "q": q})
             out += r.json()[1]
-        except Exception:
-            pass
+        except Exception as e:  # free endpoint may be down
+            print(f"boot: google suggestions unavailable: {e}", file=sys.stderr)
     return [x for x in out if x]
 
 

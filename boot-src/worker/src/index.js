@@ -2,7 +2,7 @@
 // Runs on Cloudflare Workers (free tier). Reads public pages as text only, checks them, and stores
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
-const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroingnow.com/tree/main/boot-src)";
+const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroing-boot)";
 const MAX_BYTES = 2_000_000;
 
 const CORS = {
@@ -67,37 +67,107 @@ function concat(parts) {
 }
 
 // ---------- parse ----------
-const decode = (s) => s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#8377;|&#x20b9;/gi, "₹")
-  .replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-const attr = (tag, name) => (tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i")) || [])[1] || "";
+// A single forward pass over the page: no backtracking regular expressions, so a hostile page cannot stall the engine.
+const ENT = { nbsp: " ", amp: "&", quot: '"', lt: "<", gt: ">", rsquo: "'", "#39": "'", "#8377": "\u20b9", "#x20b9": "\u20b9" };
+const decode = (s) => s.replace(/&(nbsp|amp|quot|lt|gt|rsquo|#39|#8377|#x20b9);/gi, (m, k) => ENT[k.toLowerCase()] ?? m);
+const attr = (tag, name) => {
+  const t = tag.slice(0, 4000), lower = t.toLowerCase(), key = name.toLowerCase();
+  let i = 0;
+  while ((i = lower.indexOf(key, i)) !== -1) {
+    const before = i === 0 ? " " : lower[i - 1];
+    let j = i + key.length;
+    i = j;
+    if (!/[\s"'<]/.test(before)) continue;
+    while (j < t.length && /\s/.test(t[j])) j++;
+    if (t[j] !== "=") continue;
+    j++;
+    while (j < t.length && /\s/.test(t[j])) j++;
+    const q = t[j];
+    if (q !== '"' && q !== "'") continue;
+    const close = t.indexOf(q, j + 1);
+    return close === -1 ? "" : t.slice(j + 1, close);
+  }
+  return "";
+};
+
+function tagsOf(html) {
+  const out = [];
+  let i = 0;
+  while ((i = html.indexOf("<", i)) !== -1) {
+    if (html.startsWith("<!--", i)) {
+      const c = html.indexOf("-->", i + 4);
+      out.push({ name: "#comment", close: false, raw: "", start: i, end: c === -1 ? html.length : c + 3 });
+      if (c === -1) break;
+      i = c + 3;
+      continue;
+    }
+    const e = html.indexOf(">", i + 1);
+    if (e === -1) break;
+    const raw = html.slice(i, e + 1);
+    const m = /^<\/?([a-zA-Z!][a-zA-Z0-9]*)/.exec(raw);
+    if (m) out.push({ name: m[1].toLowerCase(), close: raw[1] === "/", raw, start: i, end: e + 1 });
+    i = e + 1;
+  }
+  return out;
+}
+
+const SKIP = new Set(["script", "style", "noscript", "svg", "template", "iframe"]);
+const clean = (s) => decode(s).replace(/\s+/g, " ").trim();
 
 export function parse(html) {
-  const meta = {};
-  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
-    const k = (attr(m[0], "name") || attr(m[0], "property")).toLowerCase();
-    if (k) meta[k] = decode(attr(m[0], "content"));
-  }
-  const heads = [...html.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
-    .map((m) => [m[1].toLowerCase(), decode(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()]).filter((x) => x[1]);
-  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  const ld = [];
-  for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
-    try {
-      const d = JSON.parse(m[1]);
-      for (const x of Array.isArray(d) ? d : d["@graph"] || [d]) {
-        const t = x && x["@type"];
-        if (t) ld.push(...[].concat(t));
+  const tags = tagsOf(html);
+  const meta = {}, heads = [], ld = [];
+  let title = "", canonical = "", lang = "", imgs = 0, imgsNoAlt = 0;
+  const text = [];
+  let pos = 0, skipUntil = null, head = null, inTitle = false, inLd = false, ldStart = 0;
+  for (const t of tags) {
+    if (!skipUntil && t.start > pos) {
+      const chunk = html.slice(pos, t.start);
+      text.push(chunk);
+      if (head) head.text.push(chunk);
+      if (inTitle) title += chunk;
+    }
+    pos = t.end;
+    if (skipUntil) {
+      if (t.close && t.name === skipUntil) {
+        if (inLd) {
+          inLd = false;
+          try {
+            const d = JSON.parse(html.slice(ldStart, t.start));
+            for (const x of Array.isArray(d) ? d : d["@graph"] || [d]) { const ty = x && x["@type"]; if (ty) ld.push(...[].concat(ty)); }
+          } catch { /* broken JSON-LD on the page is ignored, not fatal */ }
+        }
+        skipUntil = null;
       }
-    } catch { /* ignore broken JSON-LD */ }
+      continue;
+    }
+    if (SKIP.has(t.name) && !t.close) {
+      skipUntil = t.name;
+      if (t.name === "script" && t.raw.toLowerCase().includes("application/ld+json")) { inLd = true; ldStart = t.end; }
+      continue;
+    }
+    if (t.name === "meta") {
+      const k = (attr(t.raw, "name") || attr(t.raw, "property")).toLowerCase();
+      if (k) meta[k] = decode(attr(t.raw, "content"));
+    } else if (t.name === "img") {
+      imgs++;
+      if (!attr(t.raw, "alt").trim()) imgsNoAlt++;
+    } else if (t.name === "link" && attr(t.raw, "rel").toLowerCase() === "canonical") {
+      canonical = attr(t.raw, "href");
+    } else if (t.name === "html" && !t.close) {
+      lang = attr(t.raw, "lang");
+    } else if (t.name === "title") {
+      inTitle = !t.close;
+    } else if (/^h[1-3]$/.test(t.name)) {
+      if (!t.close) head = { name: t.name, text: [] };
+      else if (head && head.name === t.name) { const h = clean(head.text.join(" ")); if (h) heads.push([head.name, h]); head = null; }
+    }
+    text.push(" ");
   }
-  const text = decode(html.replace(/<(script|style|noscript|svg|template|iframe)\b[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
-  const canon = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i) || [""])[0];
+  if (!skipUntil && pos < html.length) text.push(html.slice(pos));
   return {
-    title: decode((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [, ""])[1]).replace(/\s+/g, " ").trim(),
-    meta, heads, text, ld: [...new Set(ld)],
-    imgs: imgs.length, imgsNoAlt: imgs.filter((t) => !attr(t, "alt").trim()).length,
-    canonical: attr(canon, "href"), lang: attr((html.match(/<html\b[^>]*>/i) || [""])[0], "lang"),
+    title: clean(title), meta, heads, text: clean(text.join("")), ld: [...new Set(ld)],
+    imgs, imgsNoAlt, canonical, lang,
   };
 }
 
