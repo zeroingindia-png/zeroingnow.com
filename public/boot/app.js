@@ -172,9 +172,90 @@ $("budget").addEventListener("change", showPicks); $("sort").addEventListener("c
 fetch("catalog.json").then((r) => r.json()).then((d) => { CAT = d.items; showPicks(); }).catch(() => { $("picks").innerHTML = `<p class="empty">Could not load the list. Check your connection.</p>`; });
 
 
+// ---------- check a product against the Zeroing standard ----------
+const ST = { meets: "Meets", partly: "Partly", fails: "Falls short", missing: "Not shown", cant_tell: "Can't tell" };
+let lastProduct = null;
+const show = (id, on) => $(id).classList.toggle("hidden", !on);
+function linkFrom(raw) {
+  const m = String(raw || "").match(/https?:\/\/\S+/i);
+  return m ? m[0].replace(/[),.]+$/, "") : String(raw || "").trim();
+}
+async function checkProduct(raw) {
+  show("perr", false);
+  const url = linkFrom(raw);
+  if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) { $("perr").textContent = "That doesn't look like a link. Copy the product page's address and paste it here."; show("perr", true); $("purl").focus(); return; }
+  $("purl").value = url;
+  if (!ENGINE) { $("perr").textContent = "The checking engine is not connected on this copy of Boot."; show("perr", true); return; }
+  show("presult", false); show("pload", true); $("pgo").disabled = true;
+  const stages = ["Reading the page…", "Looking for where it's made and by whom…", "Checking claims, materials and price…"];
+  let i = 0; $("ploadt").textContent = stages[0];
+  const tick = setInterval(() => { i = Math.min(i + 1, stages.length - 1); $("ploadt").textContent = stages[i]; }, 1400);
+  try {
+    const r = await api("/api/product", { url });
+    lastProduct = r;
+    renderProduct(r);
+  } catch (e) {
+    $("perr").textContent = e.message; show("perr", true);
+  } finally { clearInterval(tick); show("pload", false); $("pgo").disabled = false; }
+}
+// Two flags often quote the same sentence: show it once.
+function distinct(ev) {
+  const out = [];
+  for (const e of ev) {
+    if (!e.quote) continue;
+    const core = e.quote.replace(/^…|…$/g, "");
+    const mid = core.slice(Math.floor(core.length / 2) - 12, Math.floor(core.length / 2) + 12);
+    if (out.some((o) => o.quote.includes(mid))) continue;
+    out.push(e);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+function renderProduct(r) {
+  const p = r.product;
+  const what = [p.name || r.url, p.brand, p.price ? "₹" + p.price.toLocaleString("en-IN") : ""].filter(Boolean).map(esc).join(" · ");
+  const counts = r.guidelines.reduce((o, g) => ((o[g.status] = (o[g.status] || 0) + 1), o), {});
+  $("pverdict").className = "verdict " + r.verdict.key;
+  $("pverdict").innerHTML = `<p class="what">${what}</p><b>${esc(r.verdict.label)}</b><p class="fix">${esc(r.verdict.line)}</p>
+    <div class="meter" role="list" aria-label="The seven checks">${r.guidelines.map((g) => `<button type="button" role="listitem" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}" title="${esc(g.name)}: ${ST[g.status]}"></button>`).join("")}</div>
+    <p class="legend">${["meets", "partly", "fails"].filter((k) => counts[k]).map((k) => `<span class="${k}">${counts[k]} ${ST[k].toLowerCase()}</span>`).join("")}${(counts.missing || 0) + (counts.cant_tell || 0) ? `<span>${(counts.missing || 0) + (counts.cant_tell || 0)} not on the page</span>` : ""}</p>`;
+  $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
+    <div class="body"><p class="rule">${esc(g.rule)}</p><p class="why">${esc(g.why)}</p>${distinct(g.evidence).map((e) => `<blockquote>${esc(e.quote || e.phrase)}</blockquote>`).join("")}${g.ask ? `<p class="ask"><b>Ask:</b> ${esc(g.ask)}</p>` : ""}</div></details>`).join("");
+  $("pask").innerHTML = r.questions.map((q) => `<li>${esc(q.ask)}</li>`).join("") || "<li>Nothing left to ask from this page.</li>";
+  $("pcopy").closest(".btns").classList.toggle("hidden", !r.questions.length);
+  $("plimits").innerHTML = r.limits.map((l) => `<li>${esc(l)}</li>`).join("");
+  show("presult", true);
+  $("pverdict").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  $("pverdict").focus({ preventScroll: true });
+}
+$("presult").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-gl]"); if (!b) return;
+  const d = $("gl-" + b.dataset.gl); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("pform").addEventListener("submit", (e) => { e.preventDefault(); checkProduct($("purl").value); });
+$("purl").addEventListener("paste", () => setTimeout(() => { if (/^https?:\/\//i.test(linkFrom($("purl").value))) checkProduct($("purl").value); }, 0));
+if (navigator.clipboard?.readText) {
+  show("ppaste", true);
+  $("ppaste").addEventListener("click", async () => { try { const t = await navigator.clipboard.readText(); if (t) { $("purl").value = linkFrom(t); checkProduct(t); } } catch { $("purl").focus(); } });
+}
+$("pagain").addEventListener("click", () => { show("presult", false); $("purl").value = ""; scrollTo({ top: 0, behavior: "smooth" }); $("purl").focus(); });
+$("pcopy").addEventListener("click", async () => {
+  if (!lastProduct) return;
+  const t = `Hi, before I buy ${lastProduct.product.name || "this"}, could you tell me:\n` + lastProduct.questions.map((q, i) => `${i + 1}. ${q.ask}`).join("\n");
+  try { await navigator.clipboard.writeText(t); $("pcopy").textContent = "Copied. Paste it in a message to the brand"; } catch { $("pcopy").textContent = "Couldn't copy; select the questions above"; }
+  setTimeout(() => { $("pcopy").textContent = "Copy these questions"; }, 2500);
+});
+$("pshare").addEventListener("click", async () => {
+  if (!lastProduct) return;
+  const r = lastProduct;
+  const text = `${r.product.name || "This product"}: ${r.verdict.label}.\n` + r.guidelines.map((g) => `${g.name}: ${ST[g.status]}`).join(" · ") + "\nChecked with Boot by Zeroing: https://zeroingnow.com/boot/#product";
+  if (navigator.share) { try { await navigator.share({ title: "Boot product check", text, url: r.url }); } catch { /* closed */ } return; }
+  location.href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + r.url);
+});
+
 if (!ENGINE) $("consent").closest("label").classList.add("hidden");   // nothing can be shared until the engine is live
 // ---------- app shell: tabs, sheets, first-open choice (Apple patterns) ----------
-const TABS = ["find", "check", "more"];
+const TABS = ["find", "check", "product", "more"];
 function go(tab, push = true) {
   if (!TABS.includes(tab)) tab = "find";
   for (const t of TABS) $("v-" + t).classList.toggle("on", t === tab);
@@ -203,7 +284,17 @@ document.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("clic
 addEventListener("scroll", () => $("topbar").classList.toggle("scrolled", scrollY > 4), { passive: true });
 document.querySelector(".mark").addEventListener("click", (e) => { e.preventDefault(); go("find"); });
 const start = (location.hash || "").slice(1);
-go(TABS.includes(start) ? start : (store.get("boot:tab") || "find"), false);
-if (!store.get("boot:hello") && !TABS.includes(start)) setTimeout(() => sheet("sheet-hello", true), 350);
+// Shared from another app (Android share sheet) or opened with ?url=: go straight to the product check.
+const shared = new URLSearchParams(location.search);
+const sharedLink = [shared.get("url"), shared.get("text"), shared.get("title")].filter(Boolean).join(" ");
+if (sharedLink) {
+  store.set("boot:hello", 1);
+  history.replaceState(null, "", location.pathname + "#product");
+  go("product", false);
+  checkProduct(sharedLink);
+} else {
+  go(TABS.includes(start) ? start : (store.get("boot:tab") || "find"), false);
+  if (!store.get("boot:hello") && !TABS.includes(start)) setTimeout(() => sheet("sheet-hello", true), 350);
+}
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

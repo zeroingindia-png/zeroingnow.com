@@ -2,6 +2,8 @@
 // Runs on Cloudflare Workers (free tier). Reads public pages as text only, checks them, and stores
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
+import { productCheck } from "./product.js";
+
 const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroing-boot)";
 const MAX_BYTES = 2_000_000;
 
@@ -126,7 +128,7 @@ const clean = (s) => decode(s).replace(/\s+/g, " ").trim();
 
 export function parse(html) {
   const tags = tagsOf(html);
-  const meta = {}, heads = [], ld = [];
+  const meta = {}, heads = [], ld = [], products = [];
   let title = "", canonical = "", lang = "", imgs = 0, imgsNoAlt = 0;
   const text = [];
   let pos = 0, skipUntil = null, head = null, inTitle = false, inLd = false, ldStart = 0;
@@ -144,7 +146,12 @@ export function parse(html) {
           inLd = false;
           try {
             const d = JSON.parse(html.slice(ldStart, t.start));
-            for (const x of Array.isArray(d) ? d : d["@graph"] || [d]) { const ty = x && x["@type"]; if (ty) ld.push(...[].concat(ty)); }
+            for (const x of Array.isArray(d) ? d : d["@graph"] || [d]) {
+              const ty = x && x["@type"];
+              if (!ty) continue;
+              ld.push(...[].concat(ty));
+              if ([].concat(ty).some((y) => /^Product(Group)?$/.test(y)) && products.length < 5) products.push(x);
+            }
           } catch { /* broken JSON-LD on the page is ignored, not fatal */ }
         }
         skipUntil = null;
@@ -177,7 +184,7 @@ export function parse(html) {
   if (!skipUntil && pos < html.length) text.push(html.slice(pos));
   return {
     title: clean(title), meta, heads, text: clean(text.join("")), ld: [...new Set(ld)],
-    imgs, imgsNoAlt, canonical, lang,
+    imgs, imgsNoAlt, canonical, lang, products,
   };
 }
 
@@ -287,7 +294,16 @@ async function insights(env) {
   if (!env.DB) return { runs: 0 };
   const total = await env.DB.prepare("SELECT COUNT(*) n FROM runs").first();
   const cats = await env.DB.prepare("SELECT category, COUNT(*) n, ROUND(AVG(high_findings),1) avg_high FROM runs GROUP BY category HAVING n>=5 ORDER BY n DESC LIMIT 20").all();
-  return { runs: total.n, by_category: cats.results, note: "Groups with fewer than 5 brands are hidden." };
+  const used = await env.DB.prepare("SELECT tool, result, SUM(n) n FROM usage WHERE day >= date('now','-30 day') GROUP BY tool, result ORDER BY n DESC").all().catch(() => ({ results: [] }));
+  return { runs: total.n, by_category: cats.results, usage_last_30_days: used.results, note: "Groups with fewer than 5 brands are hidden. Usage counts only which tool ran and its overall result, never what was typed or checked." };
+}
+
+// Counts which tool ran and its overall result per day. No URL, text, IP or identifier is stored.
+const TOOLS = new Set(["check", "read", "keywords", "compare", "product"]);
+async function count(env, tool, result) {
+  if (!env.DB || !TOOLS.has(tool)) return;
+  await env.DB.prepare("INSERT INTO usage (day, tool, result, n) VALUES (date('now'), ?, ?, 1) ON CONFLICT(day, tool, result) DO UPDATE SET n = n + 1")
+    .bind(tool, String(result).slice(0, 20)).run().catch(() => {});
 }
 
 // ---------- router ----------
@@ -297,23 +313,34 @@ export default {
     const { pathname, searchParams } = new URL(req.url);
     const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     const q = (k) => body[k] ?? searchParams.get(k);
+    const tool = pathname.replace(/^\/api\//, "");
+    const tally = (result) => { if (ctx?.waitUntil) ctx.waitUntil(count(env, tool, result)); };
     try {
       switch (pathname) {
         case "/":
         case "/api":
-          return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+          return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+        case "/api/product": {
+          const { url, html } = await fetchText(q("url"), ctx);
+          const r = productCheck(url, parse(html));
+          tally(r.verdict.key);
+          return json({ ...r, checked: new Date().toISOString() });
+        }
         case "/api/check": {
           const { url, html } = await fetchText(q("url"), ctx);
           const p = parse(html);
+          tally("ok");
           return json({ url, audit: auditPage(url, p), claims: claimScan(p.text), checked: new Date().toISOString() });
         }
         case "/api/read": {
           const { url, html } = await fetchText(q("url"), ctx);
           const p = parse(html);
           const max = Math.min(Number(q("max_chars")) || 6000, 20000);
+          tally("ok");
           return json({ url, title: p.title, description: p.meta.description || "", headings: p.heads.slice(0, 40).map((h) => `${h[0].toUpperCase()}: ${h[1]}`), text: p.text.slice(0, max), truncated: p.text.length > max });
         }
         case "/api/keywords":
+          tally("ok");
           return json(await keywordIdeas(String(q("seed") || "").slice(0, 80), q("expand") === true || q("expand") === "true"));
         case "/api/compare": {
           const urls = [].concat(q("urls") || []).slice(0, 5);
@@ -325,6 +352,7 @@ export default {
               return { url, title: p.title, promise: p.meta.description || (p.heads[0] || [, ""])[1], headings: p.heads.slice(0, 12).map((h) => h[1]), prices_seen_inr: prices.slice(0, 20) };
             } catch (e) { return { url: u, error: e.message }; }
           }));
+          tally("ok");
           return json({ compared: rows });
         }
         case "/api/share": return json(await share(env, body));
@@ -333,7 +361,9 @@ export default {
         default: return json({ error: "Not found" }, 404);
       }
     } catch (e) {
-      return json({ error: e.message }, 400);
+      tally("error");
+      const blocked = /\b(403|429|503)\b/.test(e.message);
+      return json({ error: blocked ? "That shop blocks automatic reading. Try the brand's own product page, or another link." : e.message }, 400);
     }
   },
 };

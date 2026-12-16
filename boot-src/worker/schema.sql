@@ -14,3 +14,12 @@ CREATE TABLE IF NOT EXISTS runs (
   delete_token TEXT NOT NULL  -- lets the founder delete this row any time
 );
 CREATE INDEX IF NOT EXISTS runs_category ON runs(category);
+
+-- Anonymous usage counts: which tool ran and its overall result, per day. Nothing else.
+CREATE TABLE IF NOT EXISTS usage (
+  day TEXT NOT NULL,      -- YYYY-MM-DD
+  tool TEXT NOT NULL,     -- product, check, read, keywords, compare
+  result TEXT NOT NULL,   -- e.g. strong, unclear, not_yet, no_fit, ok, error
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, tool, result)
+);
