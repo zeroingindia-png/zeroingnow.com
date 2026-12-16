@@ -92,7 +92,8 @@ const attr = (tag, name) => {
 
 function tagsOf(html) {
   const out = [];
-  let i = 0;
+  const lower = html.toLowerCase();
+  let i = 0, gt = 0; // gt: position of the next ">", reused so stray "<" cannot make the scan quadratic
   while ((i = html.indexOf("<", i)) !== -1) {
     if (html.startsWith("<!--", i)) {
       const c = html.indexOf("-->", i + 4);
@@ -101,12 +102,21 @@ function tagsOf(html) {
       i = c + 3;
       continue;
     }
-    const e = html.indexOf(">", i + 1);
-    if (e === -1) break;
+    if (gt <= i) gt = html.indexOf(">", i + 1);
+    if (gt === -1) break;
+    const e = gt;
+    const m = /^<\/?([a-zA-Z!][a-zA-Z0-9]*)/.exec(html.slice(i, i + 64));
+    // A "<" that does not start a tag (e.g. "a<b" in text) is plain text: step past it, do not swallow up to the next ">".
+    if (!m) { i++; continue; }
     const raw = html.slice(i, e + 1);
-    const m = /^<\/?([a-zA-Z!][a-zA-Z0-9]*)/.exec(raw);
-    if (m) out.push({ name: m[1].toLowerCase(), close: raw[1] === "/", raw, start: i, end: e + 1 });
+    const name = m[1].toLowerCase(), close = raw[1] === "/";
+    out.push({ name, close, raw, start: i, end: e + 1 });
     i = e + 1;
+    // Inside script, style and the like, the content is raw text that may hold "<" and ">": jump straight to the closing tag.
+    if (!close && SKIP.has(name) && !raw.endsWith("/>")) {
+      const c = lower.indexOf("</" + name, i);
+      i = c === -1 ? html.length : c;
+    }
   }
   return out;
 }
@@ -141,7 +151,7 @@ export function parse(html) {
       }
       continue;
     }
-    if (SKIP.has(t.name) && !t.close) {
+    if (SKIP.has(t.name) && !t.close && !t.raw.endsWith("/>")) {
       skipUntil = t.name;
       if (t.name === "script" && t.raw.toLowerCase().includes("application/ld+json")) { inLd = true; ldStart = t.end; }
       continue;
