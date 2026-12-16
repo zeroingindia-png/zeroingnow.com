@@ -1046,7 +1046,7 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 /* Independent Society on phones: show the whole conversation as a picture above the text, instead of a crop of the wall */
 @media (max-width:760px){
   .hf-pod{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0}
-  .hf-pod .hf-bg{position:relative;inset:auto;height:auto;aspect-ratio:4/3;object-position:78% 50%;z-index:0}
+  .hf-pod .hf-bg{position:relative;inset:auto;height:auto;aspect-ratio:3/2;object-position:45% 50%;z-index:0}
   .hf-pod::before{display:none}
   .hf-pod .hf-inner{padding-top:28px;padding-bottom:44px}
 }
