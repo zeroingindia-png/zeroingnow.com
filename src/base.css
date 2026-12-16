@@ -1043,3 +1043,9 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 /* Comfortable tap targets on phones (about 44 px), without moving the layout */
 .sc-out { display: inline-block; padding-block: 11px; margin-block: -5px -11px; }
 .bname { display: inline-block; padding-block: 10px; margin-block: -10px; }
+/* Independent Society: the gift video as a wide band above the title, so nothing covers the hand-over */
+.hf-pod{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0}
+.hf-pod .hf-bg{position:relative;inset:auto;height:auto;aspect-ratio:2/1;max-height:60vh;object-position:50% 38%;z-index:0;filter:none}
+.hf-pod::before{display:none}
+.hf-pod .hf-inner{padding-top:36px;padding-bottom:56px}
+@media (max-width:760px){.hf-pod .hf-bg{aspect-ratio:3/2;object-position:50% 40%}.hf-pod .hf-inner{padding-top:28px;padding-bottom:44px}}
