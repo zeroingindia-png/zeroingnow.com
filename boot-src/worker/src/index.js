@@ -301,30 +301,29 @@ async function insights(env) {
 // ---------- AI reading of a product page (Cloudflare Workers AI) ----------
 // The model reads the page text and proposes facts, each with a word-for-word quote; keepQuoted drops any it cannot quote.
 const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-const AI_SCHEMA = {
-  type: "object",
-  properties: {
-    summary: { type: "string", description: "Two plain sentences: what the product is and what the page shows or leaves out. No praise, no verdict." },
-    facts: { type: "array", items: { type: "object", properties: { label: { type: "string" }, value: { type: "string" }, quote: { type: "string" } }, required: ["label", "value", "quote"] } },
-  },
-  required: ["summary", "facts"],
-};
 async function aiRead(env, p, r) {
   if (!env.AI) return null;
-  const text = p.text.slice(0, 9000);
-  const messages = [
-    { role: "system", content: "You read Indian product pages for shoppers. Report only what the page text says. For every fact, copy the exact words from the page into quote. Never guess, never judge the brand, never give health or legal advice. Facts to look for: product type, ingredients or materials, where it is made, who makes or markets it, net quantity, price and MRP, care or usage, returns, certifications or licence numbers." },
-    { role: "user", content: `Page title: ${p.title}\nPage text:\n${text}` },
-  ];
+  // Start where the product is named, so menus and banners don't fill the window.
+  const name = (r.product.name || "").split(/[|\-\u2013]/)[0].trim().slice(0, 40);
+  const at = name ? Math.max(0, p.text.indexOf(name) - 300) : 0;
+  const text = p.text.slice(at, at + 7000);
+  const prompt = `Read this Indian product page and reply with JSON only, no other words, in exactly this shape:
+{"summary":"two plain sentences: what the product is and what the page shows or leaves out","facts":[{"label":"Ingredients","value":"short value","quote":"exact words copied from the page"}]}
+Rules: report only what the page says; every quote must be copied word for word from the page text; up to 8 facts; useful labels: Product type, Ingredients or materials, Made in, Made or marketed by, Net quantity, Price, MRP, How to use, Returns, Certifications or licence numbers. No praise, no verdict, no health or legal advice.
+
+Page title: ${p.title}
+Page text:
+${text}`;
   try {
     const out = await Promise.race([
-      env.AI.run(AI_MODEL, { messages, max_tokens: 900, temperature: 0, response_format: { type: "json_schema", json_schema: AI_SCHEMA } }),
-      new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 15000)),
+      env.AI.run(AI_MODEL, { messages: [{ role: "user", content: prompt }], max_tokens: 900, temperature: 0 }),
+      new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 20000)),
     ]);
-    const raw = out?.response ?? out;
-    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    const raw = typeof out?.response === "string" ? out.response : JSON.stringify(out?.response ?? out);
+    const m = raw.match(/\{[\s\S]*\}/);
+    const parsed = m ? JSON.parse(m[0]) : {};
     return { model: AI_MODEL, ...keepQuoted(parsed, p.text) };
-  } catch (e) {
+  } catch {
     return { model: AI_MODEL, error: "The AI reading was not available this time.", facts: [], summary: "" };
   }
 }
