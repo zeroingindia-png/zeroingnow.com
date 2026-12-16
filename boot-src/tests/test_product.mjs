@@ -31,4 +31,7 @@ assert.ok(foreign.product.marketplace);
 const coded = productCheck("https://b.in/p", parse(page("<p>Nice.</p>", JSON.stringify({ "@type": "Product", name: "x", countryOfOrigin: "IN" }))));
 assert.notEqual(coded.guidelines[0].status, "fails");
 
+assert.throws(() => productCheck("https://www.amazon.in/dp/Y", parse(page("<p>Enter the characters you see below</p>"))), /robot check/);
+const kit = productCheck("https://b.in/p", parse(page("<h2>Key Ingredients</h2><p>Turmeric, saffron, honey.</p>")));
+assert.equal(kit.guidelines.find((g) => g.key === "craft").status, "partly");
 console.log("product check: ok");

@@ -88,7 +88,7 @@ function honesty(text) {
 }
 
 function craft(text, f) {
-  const material = find(text, /(ingredients?|materials?|fabric|composition|made (of|from|with))\s*[:\-]|\b\d{1,3}\s?%\s*(cotton|linen|silk|wool|hemp|jute|leather|polyester|viscose|modal|bamboo|aloe|glycerin)|\b(pure|handloom) (cotton|silk|linen)\b/i);
+  const material = find(text, /\b(key|full|all) ingredients\b|ingredients? (list|used)\b|\binci\b|(ingredients?|materials?|fabric|composition|made (of|from|with))\s*[:\-]|\b\d{1,3}\s?%\s*(cotton|linen|silk|wool|hemp|jute|leather|polyester|viscose|modal|bamboo|aloe|glycerin)|\b(pure|handloom) (cotton|silk|linen)\b/i);
   if (f.material) material.unshift({ phrase: f.material, quote: `Product data lists the material: ${f.material}` });
   const making = find(text, /hand[- ]?(woven|block(ed)?[- ]printed|stitched|embroidered|loomed|made|painted|carved|poured|thrown)|\bhandmade\b|cold[- ]process|small[- ]batch|\bloom\b|how (it'?s|we) made|our process/i);
   if (material.length && making.length) return { status: "meets", evidence: [...material.slice(0, 2), making[0]], why: "Names the material and says how it is made.", ask: "" };
@@ -162,7 +162,10 @@ const GUIDES = [
   ["price", "Price", "One honest price."],
 ];
 
+const ROBOT_WALL = /enter the characters you see below|are you a robot|verify you are (a )?human|captcha|access denied|unusual traffic/i;
+
 export function productCheck(url, p) {
+  if (p.text.length < 3000 && ROBOT_WALL.test(p.text)) throw new Error("That shop showed a robot check instead of the product. Try the brand's own product page, or another link.");
   const f = productFacts(url, p);
   const text = p.text;
   const results = { origin: origin(text, f), honesty: honesty(text), craft: craft(text, f), design: design(text, f), culture: culture(text), sustainability: sustainability(text), price: price(text, f) };
