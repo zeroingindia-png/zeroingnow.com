@@ -186,6 +186,7 @@ export function productCheck(url, p) {
   const thin = text.length < 600;
   return {
     url, product: f, verdict, score: { points: score, out_of: GUIDES.length * 2 },
+    label: labelDetails(text), pricing: priceDetails(text, f),
     guidelines,
     questions: guidelines.filter((g) => g.ask).map((g) => ({ guideline: g.name, ask: g.ask })),
     limits: [
@@ -198,4 +199,65 @@ export function productCheck(url, p) {
     ],
     standard: "https://zeroingnow.com/standards.html",
   };
+}
+
+// ---------- label and price details: what Indian rules ask a listing to show ----------
+const LABEL = [
+  ["maker", "Maker or marketer, with address", /(manufactured|marketed|packed|imported) by\s*[:\-]?\s*[A-Z][^.\n]{6,120}/i],
+  ["origin", "Country of origin", /country of origin\s*[:\-]?\s*[a-z ]{3,30}|made in india/i],
+  ["quantity", "Net quantity", /\bnet\s*(qty|quantity|wt|weight|content|vol(ume)?)\.?\s*[:\-]?\s*\d+(\.\d+)?\s*(g|gm|kg|ml|l|pcs|pieces|units?)\b/i],
+  ["mrp", "MRP (inclusive of all taxes)", /\bm\.?r\.?p\.?\b[^.\n]{0,40}(₹|rs\.?|inr)?\s?[\d,]+|inclusive of all taxes/i],
+  ["best_before", "Best before or expiry", /best before|use before|expiry|expires|shelf life|\bexp\.?\s*date|\bmfg\.?\s*date|date of manufacture/i],
+  ["care", "Customer care contact", /customer care|consumer care|grievance officer|support@|care@|helpline|\+91[\s-]?\d{5}[\s-]?\d{5}/i],
+  ["ingredients", "Full ingredient or material list", /\b(full |all |key )?ingredients\b\s*[:\-]|\binci\b|\bcomposition\s*[:\-]|\bmaterials?\s*[:\-]|\bfabric\s*[:\-]|\d{1,3}\s?%\s*(cotton|linen|silk|wool|polyester)/i],
+];
+const LICENCES = [
+  ["FSSAI", /fssai[^0-9]{0,30}(\d{14})/i, (n) => "https://foscos.fssai.gov.in/"],
+  ["Cosmetic licence (CDSCO)", /(cosmetic|mfg\.?|manufacturing)\s*(lic(ence|ense)?\.?|lic\.?)\s*(no\.?|number)?\s*[:\-]?\s*([A-Z0-9/\-]{5,30})/i, () => "https://cdscoonline.gov.in/"],
+  ["BIS", /\b(IS\s?\d{3,5}|CM\/L-\d{7,10}|R-\d{8})\b/, () => "https://www.manakonline.in/"],
+  ["AYUSH licence", /ayush[^.\n]{0,40}(lic(ence|ense)?|no\.?)\s*[:\-]?\s*([A-Z0-9/\-]{4,30})/i, () => "https://ayush.gov.in/"],
+  ["GSTIN", /\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/, () => "https://services.gst.gov.in/services/searchtp"],
+  ["Handloom Mark", /handloom mark[^.\n]{0,40}/i, () => "https://handloommark.gov.in/"],
+];
+
+export function labelDetails(text) {
+  const items = LABEL.map(([key, name, re]) => {
+    const m = re.exec(text);
+    return { key, name, found: Boolean(m), quote: m ? m[0].replace(/\s+/g, " ").trim().slice(0, 110) : "" };
+  });
+  const licences = [];
+  for (const [name, re, link] of LICENCES) {
+    const m = re.exec(text);
+    if (m) licences.push({ name, value: m[0].slice(0, 80), quote: snippet(text, m.index, m[0].length), check_at: link(m) });
+  }
+  return { items, shown: items.filter((i) => i.found).length, of: items.length, licences,
+    note: "Marketplace listings must show the seller, maker or importer, country of origin, MRP and a grievance contact (Consumer Protection (E-Commerce) Rules, 2020, and the Legal Metrology packaging rules)." };
+}
+
+export function priceDetails(text, f) {
+  const mrp = /(?:mrp|m\.r\.p\.?|was|original price|regular price)\s*:?\s*(?:₹|rs\.?|inr)?\s?([\d,]+(?:\.\d{1,2})?)/i.exec(text);
+  const m = mrp ? Number(mrp[1].replace(/,/g, "")) : null;
+  const pct = /(\d{1,2})\s?%\s?off/i.exec(text);
+  return {
+    price: f.price, currency: f.currency || (f.price ? "INR" : ""),
+    mrp: m && m >= (f.price || 0) ? m : null,
+    discount_pct: m && f.price && m > f.price ? Math.round((1 - f.price / m) * 100) : (pct ? Number(pct[1]) : null),
+    taxes_included: /inclusive of all taxes|incl\.? of all taxes|tax included/i.test(text),
+    prior_price_shown: /lowest price (in|over) the (last|past) 30 days|30[- ]day (lowest|prior) price/i.test(text),
+    shipping_note: (/free (shipping|delivery)/i.exec(text) || [""])[0],
+    cod: /cash on delivery|\bcod\b/i.test(text),
+    returns: (/(\d{1,2})[- ]day (easy )?(returns?|exchange|replacement)/i.exec(text) || [""])[0],
+  };
+}
+
+// ---------- optional AI reading (Cloudflare Workers AI) ----------
+// The model only proposes; every fact it returns must be quoted word for word from the page, or it is dropped.
+const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
+export function keepQuoted(ai, text) {
+  const page = norm(text);
+  const ok = (q) => q && norm(q).length >= 8 && page.includes(norm(q));
+  const facts = (Array.isArray(ai?.facts) ? ai.facts : []).filter((x) => x && x.label && ok(x.quote)).slice(0, 10)
+    .map((x) => ({ label: String(x.label).slice(0, 40), value: String(x.value || "").slice(0, 160), quote: String(x.quote).slice(0, 240) }));
+  const summary = typeof ai?.summary === "string" ? ai.summary.slice(0, 500) : "";
+  return { facts, summary, dropped: (ai?.facts?.length || 0) - facts.length };
 }

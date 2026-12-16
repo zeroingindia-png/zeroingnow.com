@@ -2,7 +2,7 @@
 // Runs on Cloudflare Workers (free tier). Reads public pages as text only, checks them, and stores
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
-import { productCheck } from "./product.js";
+import { productCheck, keepQuoted } from "./product.js";
 
 const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroing-boot)";
 const MAX_BYTES = 2_000_000;
@@ -298,6 +298,37 @@ async function insights(env) {
   return { runs: total.n, by_category: cats.results, usage_last_30_days: used.results, note: "Groups with fewer than 5 brands are hidden. Usage counts only which tool ran and its overall result, never what was typed or checked." };
 }
 
+// ---------- AI reading of a product page (Cloudflare Workers AI) ----------
+// The model reads the page text and proposes facts, each with a word-for-word quote; keepQuoted drops any it cannot quote.
+const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const AI_SCHEMA = {
+  type: "object",
+  properties: {
+    summary: { type: "string", description: "Two plain sentences: what the product is and what the page shows or leaves out. No praise, no verdict." },
+    facts: { type: "array", items: { type: "object", properties: { label: { type: "string" }, value: { type: "string" }, quote: { type: "string" } }, required: ["label", "value", "quote"] } },
+  },
+  required: ["summary", "facts"],
+};
+async function aiRead(env, p, r) {
+  if (!env.AI) return null;
+  const text = p.text.slice(0, 9000);
+  const messages = [
+    { role: "system", content: "You read Indian product pages for shoppers. Report only what the page text says. For every fact, copy the exact words from the page into quote. Never guess, never judge the brand, never give health or legal advice. Facts to look for: product type, ingredients or materials, where it is made, who makes or markets it, net quantity, price and MRP, care or usage, returns, certifications or licence numbers." },
+    { role: "user", content: `Page title: ${p.title}\nPage text:\n${text}` },
+  ];
+  try {
+    const out = await Promise.race([
+      env.AI.run(AI_MODEL, { messages, max_tokens: 900, temperature: 0, response_format: { type: "json_schema", json_schema: AI_SCHEMA } }),
+      new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 15000)),
+    ]);
+    const raw = out?.response ?? out;
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return { model: AI_MODEL, ...keepQuoted(parsed, p.text) };
+  } catch (e) {
+    return { model: AI_MODEL, error: "The AI reading was not available this time.", facts: [], summary: "" };
+  }
+}
+
 // Counts which tool ran and its overall result per day. No URL, text, IP or identifier is stored.
 const TOOLS = new Set(["check", "read", "keywords", "compare", "product"]);
 async function count(env, tool, result) {
@@ -322,9 +353,11 @@ export default {
           return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
         case "/api/product": {
           const { url, html } = await fetchText(q("url"), ctx);
-          const r = productCheck(url, parse(html));
+          const p = parse(html);
+          const r = productCheck(url, p);
           tally(r.verdict.key);
-          return json({ ...r, checked: new Date().toISOString() });
+          const ai = q("ai") === false || q("ai") === "false" ? null : await aiRead(env, p, r);
+          return json({ ...r, ai, checked: new Date().toISOString() });
         }
         case "/api/check": {
           const { url, html } = await fetchText(q("url"), ctx);
