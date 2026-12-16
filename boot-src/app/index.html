@@ -99,9 +99,50 @@ h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{font-size:.8125rem;border-radius:999px;padding:4px 10px;background:var(--fill)}
 .list{list-style:none;padding:0}.list li a{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}.list li:first-child a{border-top:0}
 .list li a::after{content:"↗";color:var(--sub)}
+/* product check */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px;padding:0;list-style:none;counter-reset:st}
+.steps3 li{font-size:.8125rem;color:var(--sub);line-height:1.35;counter-increment:st}
+.steps3 li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fill);color:var(--ink);font-weight:600;font-size:.75rem;margin-bottom:6px}
+.urlrow{display:flex;align-items:flex-end;gap:8px}.urlrow .field{flex:1}
+.paste{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.8125rem;font-weight:600;color:var(--ink);margin-bottom:8px}
+.loading{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:.9375rem;margin-top:14px}
+.loading i{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.loading i{animation:none}.verdict,.gl{transition:none!important;animation:none!important}}
+.verdict{border-radius:var(--r);padding:18px 16px;margin-top:14px;border:1px solid var(--line);background:var(--card);animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verdict .what{font-size:.8125rem;color:var(--sub);margin:0 0 8px;overflow-wrap:anywhere}
+.verdict b{display:block;font-size:1.375rem;line-height:1.2;letter-spacing:-.01em}
+.verdict.strong b{color:#2f6b3a}.verdict.not_yet b,.verdict.no_fit b{color:var(--red)}
+.verdict .fix{margin-top:6px}
+.verdict{scroll-margin-top:88px}details.gl{scroll-margin-top:88px}
+.meter{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0 8px}
+.meter button{height:28px;border:0;background:none;padding:9px 0;cursor:pointer}
+.meter button::before{content:"";display:block;height:10px;border-radius:5px;background:var(--fill);transition:transform .15s}
+.meter button:hover::before,.meter button:focus-visible::before{transform:scaleY(1.5)}
+.meter button.meets::before{background:#7fb38a}.meter button.partly::before{background:#e3b45b}.meter button.fails::before{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--sub)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--fill)}
+.legend .meets::before{background:#7fb38a}.legend .partly::before{background:#e3b45b}.legend .fails::before{background:var(--red)}
+details.gl{border-top:1px solid var(--line)}details.gl:first-child{border-top:0}
+details.gl summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer;min-height:48px}
+details.gl summary::-webkit-details-marker{display:none}
+details.gl summary h4{flex:1;font-size:1rem;margin:0}
+details.gl summary::after{content:"";width:8px;height:8px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.gl[open] summary::after{transform:rotate(-135deg)}
+details.gl .body{padding:0 0 14px}
+details.gl .rule{font-size:.8125rem;color:var(--sub);margin:0 0 6px}
+details.gl .why{font-size:.9375rem;margin:0}
+details.gl blockquote{margin:8px 0 0;font-size:.8125rem;color:var(--sub);border-left:2px solid var(--line);padding-left:10px;overflow-wrap:anywhere}
+details.gl .ask{margin:10px 0 0;font-size:.875rem;background:var(--fill);border-radius:10px;padding:8px 10px}
+.st{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:3px 7px;background:var(--fill);color:var(--sub);white-space:nowrap}
+.st.meets{background:#dcebdc;color:#2f6b3a}.st.partly{background:#f6e7c8;color:#8a5a00}.st.fails{background:var(--tint);color:var(--red)}
+#pask{margin:8px 0 0;padding-left:20px}#pask li{margin:8px 0 0;font-size:.9375rem}
+details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:600;font-size:.9375rem;padding:10px 0}
+details.more li{margin:6px 0 0 18px;font-size:.875rem;color:var(--sub)}
 /* tab bar (iOS) */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);height:var(--tab)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:var(--tab)}
 .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.6875rem;font-weight:500;color:var(--sub);min-height:44px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true] svg{stroke:var(--red)}
@@ -186,6 +227,27 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   </div>
 </section>
 
+<!-- ============ PRODUCT (anyone) ============ -->
+<section class="view" id="v-product" aria-labelledby="t-product">
+  <h1 id="t-product">Check a product</h1>
+  <p class="lede">Paste a link from any shop. See what holds up against the Zeroing standard, and what to ask before you buy.</p>
+  <ol class="steps3" aria-label="How it works"><li>Paste a product link</li><li>Boot reads the page, like a careful shopper</li><li>See seven checks, with the words it found</li></ol>
+  <form id="pform" novalidate>
+    <div class="group urlrow"><div class="field"><label for="purl">Product link</label><input id="purl" name="purl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></div><button class="paste hidden" type="button" id="ppaste">Paste</button></div>
+    <button class="btn" id="pgo" type="submit">Check it</button>
+    <p class="loading hidden" id="pload" role="status"><i aria-hidden="true"></i><span id="ploadt">Reading the page…</span></p>
+    <p class="err hidden" id="perr" role="alert"></p>
+  </form>
+  <div id="presult" class="hidden">
+    <div class="verdict" id="pverdict" tabindex="-1"></div>
+    <div class="card"><h3>Seven checks</h3><p class="note" style="margin-top:2px">Tap one to see why, the words Boot found, and what to ask.</p><div id="plist"></div></div>
+    <div class="card"><h3>Ask the brand</h3><ol id="pask"></ol><div class="btns"><button class="btn line" type="button" id="pcopy">Copy these questions</button></div></div>
+    <div class="btns two"><button class="btn" type="button" id="pshare">Share this check</button><button class="btn line" type="button" id="pagain">Check another</button></div>
+    <details class="more"><summary>What this can't see</summary><ul id="plimits"></ul></details>
+    <p class="note">A reading of what the page says, not a verdict on the brand. Not legal advice. <a href="https://zeroingnow.com/standards" target="_blank" rel="noopener">Read the standard</a>.</p>
+  </div>
+</section>
+
 <!-- ============ MORE ============ -->
 <section class="view" id="v-more" aria-labelledby="t-more">
   <h1 id="t-more">More</h1>
@@ -203,7 +265,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <div class="group"><div class="field"><label for="topic">Topic</label><input id="topic" placeholder="e.g. handloom sarees"></div></div>
   <ul class="list card" id="links"></ul>
   <h2 id="privacy">What we keep, and why</h2>
-  <div class="card"><p class="fix">Boot reads only the public pages you point it to, as text. Nothing is saved unless you tick the box. If you do, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged, and your search word. We use it only to learn what small brands need, and publish only totals for groups of five or more brands. You get a delete code on this device. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
+  <div class="card"><p class="fix">Boot reads only the public pages you point it to, as text. It counts which tool was used each day and the overall result (for example &ldquo;product check: can't tell yet&rdquo;), never the link, what you typed, or who you are. Nothing else is saved unless you tick the box. If you do, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged, and your search word. We use it only to learn what small brands need, and publish only totals for groups of five or more brands. You get a delete code on this device. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
     <div class="btns"><button class="btn line hidden" type="button" id="forget">Delete my shared entry</button></div><p class="note" id="forgot"></p></div>
   <footer>Boot by <a href="https://zeroingnow.com">Zeroing</a> · Free and open source (MIT) · <a href="https://github.com/zeroingindia-png/zeroingnow.com/tree/main/boot-src">Code</a></footer>
 </section>
@@ -212,6 +274,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
   <button role="tab" data-tab="find" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find</button>
   <button role="tab" data-tab="check" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>My brand</button>
+  <button role="tab" data-tab="product" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Product</button>
   <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
 </div></nav>
 
@@ -235,6 +298,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <h1 id="t-hello" style="font-size:1.625rem">What brings you here?</h1>
   <button class="choice" type="button" data-pick="find"><b>I'm shopping</b><span>Find something good from a small Indian brand, for me or as a gift.</span></button>
   <button class="choice" type="button" data-pick="check"><b>I run a brand</b><span>Check my website, claims and keywords, and get a plan.</span></button>
+  <button class="choice" type="button" data-pick="product"><b>I want to check a product</b><span>Paste a link from any shop and see how it holds up against the Zeroing standard.</span></button>
   <p class="note">You can switch any time from the top of the screen.</p>
 </div></div>
 

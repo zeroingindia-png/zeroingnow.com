@@ -234,9 +234,20 @@
     vote: 'Thank you. Your vote is counted. We post the result on The Other Details Instagram.',
     translate: 'Thank you. We will email you the first subtitles to read.'
   };
+  // Form analytics in PostHog: which form, on which page, and how it ended. Never the answers, names or emails.
+  var track = function (event, form, extra) {
+    try {
+      if (!window.posthog || !posthog.capture) return;
+      var props = { form: form.dataset.form, page: location.pathname };
+      for (var k in extra || {}) props[k] = extra[k];
+      posthog.capture(event, props);
+    } catch (err) { /* analytics must never break a form */ }
+  };
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var status = form.querySelector('.status');
     var button = form.querySelector('button[type="submit"]');
+    var started = false;
+    form.addEventListener('focusin', function () { if (!started) { started = true; track('form_started', form); } });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
@@ -245,6 +256,7 @@
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
           'Fill in ' + ((form.querySelector('label[for="' + bad.id + '"]') || {}).textContent || 'every required field').trim().toLowerCase() + '.';
         bad.focus();
+        track('form_blocked', form, { field: bad.name || bad.type });
         return;
       }
       var data = { form: form.dataset.form };
@@ -266,10 +278,10 @@
       // GitHub Pages has no form server, so entries go straight to the inbox by email
       viaMail()
         .then(function (res) {
-          if (res.ok) { form.reset(); status.textContent = DONE[form.dataset.form] || 'Thank you. It is in.'; }
-          else { status.textContent = res.error || 'That did not go through. Try again, or email zeroingindia@gmail.com.'; }
+          if (res.ok) { form.reset(); status.textContent = DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
+          else { status.textContent = res.error || 'That did not go through. Try again, or email zeroingindia@gmail.com.'; track('form_failed', form, { reason: 'rejected' }); }
         })
-        .catch(function () { status.textContent = 'That did not go through. Check your connection and try again, or email zeroingindia@gmail.com.'; })
+        .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email zeroingindia@gmail.com.'; })
         .then(function () { button.disabled = false; });
     });
   });

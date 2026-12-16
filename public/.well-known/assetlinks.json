@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.zeroingnow.boot",
+        "sha256_cert_fingerprints": ["8A:08:9D:18:F9:FD:8E:F1:D0:EB:CA:A6:20:6F:51:8B:75:13:82:E9:C9:41:28:D6:DC:E6:16:D2:CD:7F:D3:03"]
+      }
+    }]
