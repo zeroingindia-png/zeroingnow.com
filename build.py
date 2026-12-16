@@ -683,7 +683,7 @@ SITE = "https://zeroingnow.com/"
 
 
 SEO = {
-    "index.html": ("Zeroing · A community of homegrown Indian brands",
+    "index.html": ("Zeroing India · Homegrown brands, podcast and research",
                    "Homegrown, made-in-India brands together like stalls in one lane, with Independent Society, a podcast on working life in India, and a research lab."),
     "community.html": ("The Zeroing community · Homegrown brands from India",
                        "Meet the homegrown Indian brands in Zeroing, what we learned from Dastkar, Fashion Revolution and others, and how brands here open doors for each other."),
@@ -876,9 +876,15 @@ def share_tags():
                 f'\n<meta name="twitter:card" content="summary_large_image">')
         if rel in ("index.html", "independent-society.html"):
             import json as _json
-            org = {"@type": "Organization", "name": "Zeroing", "url": SITE, "logo": SITE + "icon-512.png",
-                   "description": "A community of homegrown Indian brands.", "email": "zeroingindia@gmail.com",
-                   "sameAs": ["https://www.instagram.com/zeroingnow/", "https://www.instagram.com/theotherdetails/", "https://www.youtube.com/@zeroingnow"]}
+            org = {"@type": "Organization", "@id": SITE + "#org", "name": "Zeroing",
+                   "alternateName": ["Zeroing India", "zeroingnow", "Zeroing Now"], "url": SITE, "logo": SITE + "icon-512.png",
+                   "description": "Zeroing is a New Delhi home for homegrown Indian brands, the Independent Society podcast and The Other Details research lab.",
+                   "email": "zeroingindia@gmail.com", "foundingLocation": {"@type": "Place", "name": "New Delhi, India"}, "areaServed": "IN",
+                   "founder": {"@type": "Person", "name": "Anshul Kumar", "sameAs": ["https://www.instagram.com/anzhuls/"]},
+                   "brand": [{"@type": "Brand", "name": b["name"], "url": b["website"]} for b in BRANDS if b.get("website") and b.get("show_on_home")],
+                   "sameAs": [u for u in ["https://www.instagram.com/zeroingnow/", "https://www.instagram.com/theotherdetails/",
+                                          "https://www.youtube.com/@zeroingnow", PODCAST.get("spotify_show", ""),
+                                          "https://github.com/zeroingindia-png"] if u]}
             faq = {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
                     ("What is Zeroing?", "Zeroing is a community of homegrown, made-in-India brands based in New Delhi. The brands open doors for each other and each sells from its own shop."),
