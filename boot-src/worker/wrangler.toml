@@ -13,3 +13,6 @@ database_id = "1ded9eed-4acd-41d8-bbfc-94abb984b728"
 
 [ai]
 binding = "AI"
+
+[build]
+command = "node build-skills.mjs"

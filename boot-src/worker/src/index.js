@@ -3,6 +3,8 @@
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
 import { productCheck, keepQuoted } from "./product.js";
+import { listSkills, runSkill } from "./router.js";
+import { handleMcp, openapi } from "./mcp.js";
 
 const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroing-boot)";
 const MAX_BYTES = 2_000_000;
@@ -329,7 +331,7 @@ ${text}`;
 }
 
 // Counts which tool ran and its overall result per day. No URL, text, IP or identifier is stored.
-const TOOLS = new Set(["check", "read", "keywords", "compare", "product"]);
+const TOOLS = new Set(["check", "read", "keywords", "compare", "product", "ask"]);
 async function count(env, tool, result) {
   if (!env.DB || !TOOLS.has(tool)) return;
   await env.DB.prepare("INSERT INTO usage (day, tool, result, n) VALUES (date('now'), ?, ?, 1) ON CONFLICT(day, tool, result) DO UPDATE SET n = n + 1")
@@ -337,10 +339,17 @@ async function count(env, tool, result) {
 }
 
 // ---------- router ----------
-export default {
+const worker = {
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
-    const { pathname, searchParams } = new URL(req.url);
+    const { pathname, searchParams, origin } = new URL(req.url);
+    if (pathname === "/openapi.json") return json(openapi(origin));
+    if (pathname === "/mcp") {
+      if (req.method !== "POST") return json({ name: "boot-by-zeroing", transport: "streamable-http", post: "JSON-RPC 2.0 here" });
+      const callApi = async (path, args) => (await worker.fetch(new Request(origin + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(args) }), env, ctx)).json();
+      const out = await handleMcp(req, callApi);
+      return out === null || (Array.isArray(out) && !out.length) ? new Response(null, { status: 202, headers: CORS }) : json(out);
+    }
     const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     const q = (k) => body[k] ?? searchParams.get(k);
     const tool = pathname.replace(/^\/api\//, "");
@@ -349,7 +358,18 @@ export default {
       switch (pathname) {
         case "/":
         case "/api":
-          return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+          return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/ask", "/api/skills", "/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+        case "/api/skills":
+          return json({ skills: listSkills(), add: "Add a folder with a SKILL.md under skills/ in github.com/zeroingindia-png/zeroing-boot; the next push deploys it." });
+        case "/api/ask": {
+          const task = String(q("task") || "").trim().slice(0, 2000);
+          if (task.length < 4) return json({ error: "Ask a question first." }, 400);
+          let pageText = "", pageTitle = "";
+          if (q("url")) { const { html } = await fetchText(q("url"), ctx); const p = parse(html); pageText = p.text; pageTitle = p.title; }
+          const r = await runSkill(env, AI_MODEL, { task, pageText, pageTitle, skill: q("skill") });
+          tally(r.skill);
+          return json({ ...r, checked: new Date().toISOString() });
+        }
         case "/api/product": {
           const { url, html } = await fetchText(q("url"), ctx);
           const p = parse(html);
@@ -399,3 +419,4 @@ export default {
     }
   },
 };
+export default worker;

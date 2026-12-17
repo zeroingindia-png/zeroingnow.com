@@ -29,6 +29,11 @@ with sync_playwright() as p:
         pg.goto("http://127.0.0.1:8798/index.html?text=" + "Check%20this%20https%3A%2F%2Fglowco.example.in%2Fp")
         pg.wait_for_selector("#presult:not(.hidden)")
         assert pg.url.endswith("#product"), pg.url
+        # My files keeps the check; Ask Boot answers and files it too
+        pg.click('[data-tab="more"]'); pg.wait_for_timeout(300)
+        assert pg.locator("#files .frow").count() >= 1, "product check filed"
+        pg.click('[data-tab="check"]'); pg.wait_for_timeout(200); pg.fill("#atask", "Write three honest captions for my gel"); pg.click("#ago")
+        pg.wait_for_selector("#aout:not(.hidden)"); assert "honest marketing" in pg.inner_text("#askill").lower()
         assert not errors, errors
     b.close()
 print("product screen: ok")
