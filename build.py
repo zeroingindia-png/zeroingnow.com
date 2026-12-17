@@ -190,7 +190,7 @@ def shop_cards(P):
     out = []
     for b in BRANDS:
         url, label = shop_url_of(b)
-        head = (f'    <div class="shop-brand">{f'<span class="brand-logo">{img(b["logo"], "", P)}</span>' if b.get("logo") else ""}<h2 class="display"><a href="{P}brands/{b["slug"]}.html">{E(b["name"])}</a></h2>'
+        head = (f'    <div class="shop-brand">{f'<span class="brand-logo">{img(b["logo"], b["name"] + " logo", P)}</span>' if b.get("logo") else ""}<h2 class="display"><a href="{P}brands/{b["slug"]}.html">{E(b["name"])}</a></h2>'
                 f'<p>{E(b["line"])}</p></div>')
         cards = []
         for p in b["products"]:
