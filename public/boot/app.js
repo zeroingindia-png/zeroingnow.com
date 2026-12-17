@@ -122,7 +122,7 @@ function score(it) {
 function card(it, best) {
   const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
-    <div class="row1"><span class="b">${esc(it.brand)}</span><span class="lab${it.zeroing ? " z" : ""}">${it.zeroing ? "Zeroing brand" : "Worth knowing · not a partner"}</span></div>
+    <div class="row1"><span class="b">${esc(it.brand)}</span><span class="lab">${esc(it.category)}</span></div>
     <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.seen ? `<div class="note" style="margin-top:6px">Price as shown on ${esc(it.seen)}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
@@ -157,18 +157,11 @@ function showPicks() {
     if (!list.length && F.cat && !q) { list = pool.slice(); relaxed = "everything, since we have nothing in " + F.cat.toLowerCase() + " yet"; }
   }
   list.sort(by);
-  const z = list.filter((i) => i.zeroing);
-  let o = list.filter((i) => !i.zeroing);
-  if (sort === "best") o = interleave(o);
-  // one best pick per brand, so a shopper sees range, not five versions of one thing
-  const seen = new Set(), best = [];
-  for (const it of z) if (!seen.has(it.brand) && best.length < 3) { seen.add(it.brand); best.push(it); }
-  const rest = z.filter((i) => !best.includes(i));
+  // one mixed list: brands interleaved so no shop dominates; price sorts keep strict price order
+  if (sort === "best") list = interleave(list);
   let h = "";
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
-  if (best.length) h += `<div class="grp"><h3 class="gt">${relaxed ? "Closest picks" : "Best picks"}</h3>${best.map((i) => card(i, true)).join("")}</div>`;
-  if (rest.length) h += `<div class="grp"><h3 class="gt">More from Zeroing brands (${rest.length})</h3>${rest.map((i) => card(i)).join("")}</div>`;
-  if (o.length) h += `<div class="grp"><h3 class="gt">Also worth knowing (${o.length})</h3>${o.slice(0, SHOWN).map((i) => card(i)).join("")}${o.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, o.length - SHOWN)} more of ${o.length - SHOWN}</button>` : ""}<p class="note"><a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">Why we admire these brands, with sources ↗</a></p></div>`;
+  if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i) => card(i)).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
   const brands = new Set(CAT.map((i) => i.brand)).size;
   $("count").innerHTML = list.length ? `<b>${CAT.length}</b> products from <b>${brands}</b> brands → <b>${list.length}</b> match${list.length === 1 ? "" : "es"}` : "";
@@ -188,7 +181,9 @@ document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e)
   showPicks();
 }));
 const fresh = () => { SHOWN = 24; showPicks(); };
-$("budget").addEventListener("change", fresh); $("sort").addEventListener("change", fresh); $("brand").addEventListener("change", fresh);
+$("budget").addEventListener("change", fresh); $("sort").addEventListener("change", () => { syncQs(); fresh(); });
+function syncQs() { document.querySelectorAll("#qsort button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === $("sort").value)); }
+$("qsort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("sort").value = b.dataset.s; syncQs(); fresh(); }); $("brand").addEventListener("change", fresh);
 let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(fresh, 180); });
 $("picks").addEventListener("click", (e) => {
   if (e.target.id === "more") { SHOWN += 24; showPicks(); return; }
@@ -380,7 +375,7 @@ $("scrim").addEventListener("click", () => { sheet("sheet-filters", false); if (
 addEventListener("keydown", (e) => { if (e.key === "Escape") { sheet("sheet-filters", false); } });
 $("clearFilters").addEventListener("click", () => {
   F.tags.clear(); document.querySelectorAll('[data-k="tags"] button').forEach((b) => b.setAttribute("aria-pressed", "false"));
-  $("budget").value = ""; $("sort").value = "best"; $("brand").value = ""; SHOWN = 24; showPicks();
+  $("budget").value = ""; $("sort").value = "best"; $("brand").value = ""; SHOWN = 24; syncQs(); showPicks();
 });
 document.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { store.set("boot:hello", 1); sheet("sheet-hello", false); go(b.dataset.pick); }));
 addEventListener("scroll", () => $("topbar").classList.toggle("scrolled", scrollY > 4), { passive: true });

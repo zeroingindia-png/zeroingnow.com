@@ -108,6 +108,9 @@ h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
 .frow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.frow:first-child{border-top:0}
 .frow b{font-size:.9375rem}.frow span{font-size:.8125rem;color:var(--sub)}.frow button{border:0;background:none;color:var(--red);font-weight:600;cursor:pointer}
 .item .pr s{font-weight:400;color:var(--sub);margin-left:4px;font-size:.875rem}
+.qsort{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}.qsort::-webkit-scrollbar{display:none}
+.qsort button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.8125rem;font-weight:600;color:var(--sub);cursor:pointer;min-height:36px}
+.qsort button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* product check */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px;padding:0;list-style:none;counter-reset:st}
@@ -199,14 +202,15 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 <!-- ============ FIND (shoppers) ============ -->
 <section class="view" id="v-find" aria-labelledby="t-find">
   <h1 id="t-find">Find</h1>
-  <p class="lede">Something good from a small Indian brand. A long list in, a few best picks out.</p>
+  <p class="lede">Good things from homegrown Indian brands, side by side. Search, mix, or sort by price.</p>
   <div class="segc seg" data-k="for" role="group" aria-label="Who it is for">
     <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button>
   </div>
   <div class="chips seg" data-k="cat" role="group" aria-label="What">
-    <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Sunglasses</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button>
+    <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Bags and accessories</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button>
   </div>
   <div class="group search"><div class="field"><label for="q" class="sr">Search products and brands</label><input id="q" type="search" placeholder="Search: saree, coffee, sunscreen, gift…" autocomplete="off" enterkeyhint="search"></div></div>
+  <div class="qsort" id="qsort" role="group" aria-label="Sort"><button type="button" data-s="best" aria-pressed="true">Mixed</button><button type="button" data-s="low" aria-pressed="false">Price: low to high</button><button type="button" data-s="high" aria-pressed="false">Price: high to low</button></div>
   <div class="bar2"><span class="count" id="count" aria-live="polite"></span><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></div>
   <div id="picks"></div>
   <p class="note">Zeroing brands are marked. "Worth knowing" brands are ones we admire: not partners, and we earn nothing from them. Prices as shown on each brand's site on the date listed.</p>
@@ -343,7 +347,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <div class="group">
     <div class="field"><label for="budget">Budget</label><select id="budget"><option value="">Any</option><option value="600">Under ₹600</option><option value="2000">Under ₹2,000</option><option value="4000">Under ₹4,000</option><option value="10000">Under ₹10,000</option></select></div>
     <div class="field"><label for="brand">Brand</label><select id="brand"><option value="">All brands</option></select></div>
-    <div class="field"><label for="sort">Sort by</label><select id="sort"><option value="best">Best match</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="brand">Brand, A to Z</option></select></div>
+    <div class="field"><label for="sort">Sort by</label><select id="sort"><option value="best">Mixed</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="brand">Brand, A to Z</option></select></div>
   </div>
   <div class="btns"><button class="btn" type="button" data-close id="showN">Show picks</button></div>
 </div></div>
