@@ -7,6 +7,42 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch {} },
 };
 
+// ---------- coarse, anonymous counts (PostHog, EU, no cookies) ----------
+// Only the event names and small fixed values below are ever sent: never a pasted link, a product name or typed text.
+window.__bootEvents = [];
+const NOCOUNT = () => store.get("boot:nocount") === 1;
+function track(event, props = {}) {
+  const clean = {};
+  for (const [k, v] of Object.entries(props)) if (typeof v === "boolean" || typeof v === "number" || (typeof v === "string" && v.length <= 40 && !/[\/:@]/.test(v))) clean[k] = v;
+  window.__bootEvents.push({ event, props: clean });
+  if (NOCOUNT()) return;
+  try { window.posthog && window.posthog.capture && window.posthog.capture(event, clean); } catch {}
+}
+function loadAnalytics() {
+  if (NOCOUNT() || window.BOOT_NO_ANALYTICS || !/^https:/.test(location.protocol)) return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias reset opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  const bare = location.origin + location.pathname;   // no ?url= from a share, no #hash
+  window.posthog.init("phc_oZqJvbNp6U9eteNHGcXc5b6xcu9NYzqtTNdRsxyW6eSz", {
+    api_host: "https://eu.i.posthog.com", persistence: "memory", cookieless_mode: "always",
+    autocapture: false, capture_pageview: false, capture_pageleave: false, disable_session_recording: true,
+    disable_surveys: true, enable_heatmaps: false, capture_dead_clicks: false, rageclick: false,
+    mask_all_text: true, mask_all_element_attributes: true, respect_dnt: true,
+    before_send: (e) => {
+      if (!e || !e.properties) return e;
+      const p = e.properties;
+      p.$current_url = bare; p.$pathname = location.pathname;
+      if (p.$referrer) { try { p.$referrer = new URL(p.$referrer).origin; } catch { delete p.$referrer; } }
+      delete p.$initial_current_url; delete p.$initial_referrer; delete p.$set_once; delete p.$set;
+      return e;
+    },
+  });
+}
+
+// ---------- what this device has learned about how it's used (stays here) ----------
+const prefs = () => store.get("boot:prefs") || { tabs: {}, cats: {}, budgets: {}, tips: {}, checks: 0 };
+function bump(kind, key) { const p = prefs(); p[kind] = p[kind] || {}; p[kind][key] = (p[kind][key] || 0) + 1; store.set("boot:prefs", p); }
+const topOf = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1])[0] || [null, 0];
+
 async function api(path, body) {
   const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const d = await r.json().catch(() => ({ error: "The engine did not answer. Try again in a minute." }));
@@ -80,8 +116,10 @@ $("form").addEventListener("submit", async (e) => {
         claim_types: [...new Set(r.claims.map((x) => typeOf(x.phrase)))], seed: f.seed }).catch(() => null);
       if (s?.saved) { store.set("boot:shared", { id: s.id, delete_token: s.delete_token }); $("shared").textContent = "Thank you. Your anonymous summary was shared; you can delete it under Privacy."; $("forget").classList.remove("hidden"); }
     }
+    track("site_check", { result: "ok", own_site: !noSite });
   } catch (err) {
     $("err").textContent = err.message; $("err").classList.remove("hidden");
+    track("site_check", { result: "error" });
   } finally { $("go").disabled = false; $("go").textContent = "Run the check"; }
 });
 
@@ -111,6 +149,7 @@ if (last) { for (const k of ["site", "category", "city_tier", "goal", "seed"]) i
 const F = { for: "", cat: "", tags: new Set() };
 let CAT = [];
 const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const day = (d) => { const t = new Date(d); return isNaN(t) ? d : t.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
 function score(it) {
   let s = 0;
   if (F.cat && it.category === F.cat) s += 3;
@@ -123,7 +162,7 @@ function card(it, best) {
   const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
     <div class="row1"><span class="b">${esc(it.brand)}</span><span class="lab">${esc(it.category)}</span></div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.seen ? `<div class="note" style="margin-top:6px">Price as shown on ${esc(it.seen)}</div>` : ""}</div>`;
+    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
 let SHOWN = 24;
@@ -164,31 +203,48 @@ function showPicks() {
   if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i) => card(i)).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
   const brands = new Set(CAT.map((i) => i.brand)).size;
-  $("count").innerHTML = list.length ? `<b>${CAT.length}</b> products from <b>${brands}</b> brands → <b>${list.length}</b> match${list.length === 1 ? "" : "es"}` : "";
+  $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${CAT.length}</b> picks from <b>${brands}</b> brands` : `<b>${list.length}</b> of ${CAT.length} picks`;
+  drawUsual();
   const nf = F.tags.size + (budget ? 1 : 0) + (sort !== "best" ? 1 : 0) + (brand ? 1 : 0);
   $("fn").textContent = nf; $("fn").classList.toggle("hidden", !nf);
   $("showN").textContent = list.length ? `Show ${list.length} pick${list.length === 1 ? "" : "s"}` : "Nothing matches yet";
 }
+// Find choices are counted coarsely, once things settle: category, sort, and only whether a search was typed.
+let ft; function findSearch() { clearTimeout(ft); ft = setTimeout(() => track("find_search", { category: F.cat || "all", sort: $("sort").value, has_query: !!$("q").value.trim(), budget: $("budget").value || "any" }), 1500); }
+function drawUsual() {
+  const p = prefs(), [cat, n] = topOf(p.cats), [bud, bn] = topOf(p.budgets);
+  const show = cat && n >= 2 && !F.cat;
+  $("usual").classList.toggle("hidden", !show);
+  if (show) { $("usual").dataset.cat = cat; $("usual").dataset.budget = bn >= 2 ? bud : ""; $("usual").textContent = "Your usual: " + catName(cat) + (bn >= 2 ? " · under " + rupees(bud) : ""); }
+}
+const catName = (c) => (document.querySelector(`[data-k="cat"] [data-v="${window.CSS.escape(c)}"]`)?.textContent || c);
+$("usual").addEventListener("click", () => {
+  const c = $("usual").dataset.cat, bu = $("usual").dataset.budget;
+  document.querySelectorAll('[data-k="cat"] button').forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === c)); F.cat = c;
+  if (bu) $("budget").value = bu;
+  SHOWN = 24; showPicks(); findSearch();
+});
 document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const k = g.dataset.k;
+  if (k === "cat" && b.dataset.v) bump("cats", b.dataset.v);
   if (g.classList.contains("multi")) {
     const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
     on ? F.tags.add(b.dataset.v) : F.tags.delete(b.dataset.v);
   } else {
     g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); F[k] = b.dataset.v;
   }
-  showPicks();
+  showPicks(); findSearch();
 }));
-const fresh = () => { SHOWN = 24; showPicks(); };
-$("budget").addEventListener("change", fresh); $("sort").addEventListener("change", () => { syncQs(); fresh(); });
+const fresh = () => { SHOWN = 24; showPicks(); findSearch(); };
+$("budget").addEventListener("change", () => { if ($("budget").value) bump("budgets", $("budget").value); fresh(); }); $("sort").addEventListener("change", () => { syncQs(); fresh(); });
 function syncQs() { document.querySelectorAll("#qsort button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === $("sort").value)); }
 $("qsort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("sort").value = b.dataset.s; syncQs(); fresh(); }); $("brand").addEventListener("change", fresh);
 let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(fresh, 180); });
 $("picks").addEventListener("click", (e) => {
   if (e.target.id === "more") { SHOWN += 24; showPicks(); return; }
   const c = e.target.closest("[data-check]");
-  if (c) { e.preventDefault(); go("product"); checkProduct(c.dataset.check); }
+  if (c) { e.preventDefault(); go("product"); checkSource = "find"; checkProduct(c.dataset.check); }
 });
 fetch("catalog.json").then((r) => r.json()).then((d) => {
   CAT = d.items;
@@ -209,10 +265,11 @@ function linkFrom(raw) {
 async function checkProduct(raw) {
   show("perr", false);
   const url = linkFrom(raw);
-  if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) { $("perr").textContent = "That doesn't look like a link. Copy the product page's address and paste it here."; show("perr", true); $("purl").focus(); return; }
+  if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) { $("perr").textContent = "That doesn't look like a link. Copy the product page's address and paste it here."; show("perr", true); $("purl").focus(); track("check_result", { verdict: "none", error: "not_a_link" }); return; }
   $("purl").value = url;
   if (!ENGINE) { $("perr").textContent = "The checking engine is not connected on this copy of Boot."; show("perr", true); return; }
-  show("presult", false); show("pload", true); $("pgo").disabled = true;
+  show("presult", false); show("recent", false); show("pload", true); $("pgo").disabled = true;
+  track("check_started", { source: checkSource });
   const stages = ["Reading the page…", "Looking for where it's made and by whom…", "Checking claims, the label and the price…", "An AI model is reading it too…"];
   let i = 0; $("ploadt").textContent = stages[0];
   const tick = setInterval(() => { i = Math.min(i + 1, stages.length - 1); $("ploadt").textContent = stages[i]; }, 1400);
@@ -221,10 +278,47 @@ async function checkProduct(raw) {
     lastProduct = r;
     renderProduct(r);
     fileIt("product", (r.product.name || r.url) + " · " + r.verdict.label, r);
+    const p = prefs(); p.checks = (p.checks || 0) + 1; store.set("boot:prefs", p); show("hint", false);
+    track("check_result", { verdict: r.verdict.key, marketplace: !!r.product.marketplace, error: "none" });
   } catch (e) {
     $("perr").textContent = e.message; show("perr", true);
-  } finally { clearInterval(tick); show("pload", false); $("pgo").disabled = false; }
+    track("check_result", { verdict: "none", error: errKind(e.message) });
+  } finally { clearInterval(tick); show("pload", false); $("pgo").disabled = false; checkSource = "paste"; }
 }
+let checkSource = "paste";
+const errKind = (m) => /block|robot|captcha/i.test(m) ? "blocked" : /did not answer|fetch|network|load/i.test(m) ? "network" : /link|address|url/i.test(m) ? "bad_link" : /too many|wait|limit/i.test(m) ? "busy" : "other";
+// ---------- "what these words mean": shown until opened twice ----------
+const TIPS = {
+  mrp: "MRP is the Maximum Retail Price printed by law. No shop may charge more. A discount is only real if the product actually sold at the MRP.",
+  lowest30: "From 1 January 2027, Indian e-commerce rules ask shops to show the lowest price of the last 30 days next to any discount, so a 'sale' can't be invented.",
+  best_before: "Food, cosmetics and other things that go off must show a best-before or expiry date. Clothes, bags and homeware don't need one.",
+  licence: "Food needs an FSSAI number, cosmetics a manufacturing licence, Ayurvedic products an AYUSH licence. You can look each one up on the official site.",
+};
+function tip(key) {
+  if ((prefs().tips || {})[key] >= 2) return "";
+  return `<button type="button" class="tipb" data-tip="${key}" aria-expanded="false" aria-label="What this means">?</button>`;
+}
+function tipBody(key, cls = "tipp") { return `<p class="${cls} hidden" data-tipfor="${key}">${esc(TIPS[key])}</p>`; }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tip]"); if (!b) return;
+  const k = b.dataset.tip, box = b.closest(".card, .chk, .kv")?.querySelector(`[data-tipfor="${k}"]`); if (!box) return;
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", open); box.classList.toggle("hidden", !open);
+  if (open) bump("tips", k);
+});
+// ---------- your last checks, on the home screen ----------
+function drawRecent() {
+  const r = files().filter((f) => f.kind === "product").slice(0, 3);
+  const on = r.length && $("presult").classList.contains("hidden");
+  show("recent", on);
+  if (!on) return;
+  $("recent").innerHTML = "<h3>Your last checks</h3>" + r.map((f) => { const d = f.data || {}; const name = (d.product?.name || f.title || "").replace(/ · .*$/, "");
+    return `<button type="button" data-open="${f.id}"><b>${esc(name)}</b><span><i class="dot ${esc(d.verdict?.key || "")}"></i>${esc(d.verdict?.label || "Checked")}</span></button>`; }).join("");
+}
+$("recent").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  const f = files().find((x) => String(x.id) === b.dataset.open); if (f) { lastProduct = f.data; renderProduct(f.data); show("recent", false); }
+});
 // Two flags often quote the same sentence: show it once.
 function distinct(ev) {
   const out = [];
@@ -258,12 +352,15 @@ function renderProduct(r) {
   ].join("");
   const ok = '<svg viewBox="0 0 24 24" class="y" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', no = '<svg viewBox="0 0 24 24" class="n" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
   $("plabelnote").textContent = lab.note || "";
-  $("plabel").innerHTML = lab.items.map((i) => `<div class="chk">${i.found ? ok : no}<b>${esc(i.name)}<span class="sr"> ${i.found ? "shown" : "not shown on the page"}</span></b>${i.found ? `<p>${esc(i.quote)}</p>` : "<p>Not shown on the page.</p>"}</div>`).join("");
-  $("plic").innerHTML = "<h3>Licence and registration numbers</h3>" + (lab.licences.length ? lab.licences.map((l) => `<div class="chk">${ok}<b>${esc(l.name)}: ${esc(l.value)}</b><p><a href="${esc(l.check_at)}" target="_blank" rel="noopener">Check it on the official site</a></p></div>`).join("") : '<p class="fix">No licence or registration number found on the page. Food needs an FSSAI number; cosmetics a manufacturing licence; Ayurvedic products an AYUSH licence.</p>');
+  const tipFor = (k) => k === "best_before" ? tip("best_before") : k === "mrp" ? tip("mrp") : "";
+  const tipIn = (k) => k === "best_before" || k === "mrp" ? tipBody(k) : "";
+  $("plabel").innerHTML = lab.items.map((i) => i.na ? `<div class="chk na"><span class="na-dot" aria-hidden="true">–</span><b>${esc(i.name)}${tipFor(i.key)}<span class="sr"> not needed</span></b><p>${esc(i.quote)}</p>${tipIn(i.key)}</div>` : `<div class="chk">${i.found ? ok : no}<b>${esc(i.name)}${tipFor(i.key)}<span class="sr"> ${i.found ? "shown" : "not shown on the page"}</span></b>${i.found ? `<p>${esc(i.quote)}</p>` : "<p>Not shown on the page.</p>"}${tipIn(i.key)}</div>`).join("");
+  $("plic").innerHTML = `<h3>Licence and registration numbers${tip("licence")}</h3>${tipBody("licence")}` + (lab.licences.length ? lab.licences.map((l) => `<div class="chk">${ok}<b>${esc(l.name)}: ${esc(l.value)}</b><p><a href="${esc(l.check_at)}" target="_blank" rel="noopener">Check it on the official site</a></p></div>`).join("") : '<p class="fix">No licence or registration number found on the page. Food needs an FSSAI number; cosmetics a manufacturing licence; Ayurvedic products an AYUSH licence.</p>');
   const yn = (b) => (b ? "Yes" : "Not shown");
   $("pprice").innerHTML = [["Price", pr.price ? "₹" + pr.price.toLocaleString("en-IN") : "Not shown"], ["MRP", pr.mrp ? "₹" + pr.mrp.toLocaleString("en-IN") : "Not shown"], ["Discount", pr.discount_pct ? pr.discount_pct + "%" : "None shown"],
     ["Inclusive of all taxes", yn(pr.taxes_included)], ["30-day lowest price", yn(pr.prior_price_shown)], ["Cash on delivery", yn(pr.cod)], ["Returns", pr.returns || "Not shown"], ["Delivery", pr.shipping_note || "Not shown"]]
-    .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+    .map(([k, v]) => { const t = k === "MRP" ? "mrp" : k === "30-day lowest price" ? "lowest30" : ""; const tb = t ? tip(t) : "";
+      return `<dt>${k}${tb}</dt><dd>${esc(v)}</dd>${tb ? tipBody(t) : ""}`; }).join("");
   const ai = r.ai;
   $("pai").innerHTML = !ai ? '<p class="fix">The AI reading is off on this copy of Boot.</p>' : ai.error ? `<p class="fix">${esc(ai.error)}</p>` :
     (ai.summary ? `<p class="ai-sum">${esc(ai.summary)}</p>` : "") + ai.facts.map((x) => `<div class="chk">${ok}<b>${esc(x.label)}: ${esc(x.value)}</b><p>“${esc(x.quote)}”</p></div>`).join("") + (ai.dropped ? `<p class="note">${ai.dropped} line${ai.dropped > 1 ? "s" : ""} dropped: not found word for word on the page.</p>` : "");
@@ -271,7 +368,7 @@ function renderProduct(r) {
   $("pask").innerHTML = r.questions.map((q) => `<li>${esc(q.ask)}</li>`).join("") || "<li>Nothing left to ask from this page.</li>";
   $("pcopy").closest(".btns").classList.toggle("hidden", !r.questions.length);
   $("plimits").innerHTML = r.limits.map((l) => `<li>${esc(l)}</li>`).join("");
-  show("presult", true);
+  show("presult", true); show("jump", false);
   $("pverdict").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   $("pverdict").focus({ preventScroll: true });
 }
@@ -290,18 +387,19 @@ if (navigator.clipboard?.readText) {
   show("ppaste", true);
   $("ppaste").addEventListener("click", async () => { try { const t = await navigator.clipboard.readText(); if (t) { $("purl").value = linkFrom(t); checkProduct(t); } } catch { $("purl").focus(); } });
 }
-$("pagain").addEventListener("click", () => { show("presult", false); $("purl").value = ""; scrollTo({ top: 0, behavior: "smooth" }); $("purl").focus(); });
+$("pagain").addEventListener("click", () => { show("presult", false); show("jump", true); $("purl").value = ""; drawRecent(); scrollTo({ top: 0, behavior: "smooth" }); $("purl").focus(); });
 $("pcopy").addEventListener("click", async () => {
   if (!lastProduct) return;
   const t = `Hi, before I buy ${lastProduct.product.name || "this"}, could you tell me:\n` + lastProduct.questions.map((q, i) => `${i + 1}. ${q.ask}`).join("\n");
-  try { await navigator.clipboard.writeText(t); $("pcopy").textContent = "Copied. Paste it in a message to the brand"; } catch { $("pcopy").textContent = "Couldn't copy; select the questions above"; }
+  try { await navigator.clipboard.writeText(t); $("pcopy").textContent = "Copied. Paste it in a message to the brand"; track("share_used", { method: "copy_questions" }); } catch { $("pcopy").textContent = "Couldn't copy; select the questions above"; }
   setTimeout(() => { $("pcopy").textContent = "Copy these questions"; }, 2500);
 });
 $("pshare").addEventListener("click", async () => {
   if (!lastProduct) return;
   const r = lastProduct;
   const text = `${r.product.name || "This product"}: ${r.verdict.label}.\n` + r.guidelines.map((g) => `${g.name}: ${ST[g.status]}`).join(" · ") + "\nChecked with Boot by Zeroing: https://zeroingnow.com/boot/#product";
-  if (navigator.share) { try { await navigator.share({ title: "Boot product check", text, url: r.url }); } catch { /* closed */ } return; }
+  if (navigator.share) { try { await navigator.share({ title: "Boot product check", text, url: r.url }); track("share_used", { method: "native" }); } catch { /* closed */ } return; }
+  track("share_used", { method: "whatsapp" });
   location.href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + r.url);
 });
 
@@ -310,7 +408,7 @@ const FILES_KEY = "boot:files";
 const files = () => store.get(FILES_KEY) || [];
 function fileIt(kind, title, data) {
   const all = files(); all.unshift({ id: Date.now(), kind, title: String(title).slice(0, 120), at: new Date().toISOString(), data });
-  store.set(FILES_KEY, all.slice(0, 60)); drawFiles();
+  store.set(FILES_KEY, all.slice(0, 60)); drawFiles(); drawRecent();
 }
 function drawFiles() {
   const all = files();
@@ -320,14 +418,14 @@ function drawFiles() {
 $("files").addEventListener("click", (e) => {
   const b = e.target.closest("[data-open]"); if (!b) return;
   const f = files().find((x) => String(x.id) === b.dataset.open); if (!f) return;
-  if (f.kind === "product") { go("product"); lastProduct = f.data; renderProduct(f.data); }
-  if (f.kind === "ask") { go("check"); $("atask").value = f.data.task || ""; showAnswer(f.data); }
+  if (f.kind === "product") { go("product"); lastProduct = f.data; renderProduct(f.data); show("recent", false); }
+  if (f.kind === "ask") { go("check"); bmode("ask"); $("atask").value = f.data.task || ""; showAnswer(f.data); }
 });
 $("fexport").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), from: "Boot by Zeroing", files: files() }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "boot-my-files.json"; a.click();
 });
-$("fclear").addEventListener("click", () => { if (files().length) { store.set(FILES_KEY, []); drawFiles(); } });
+$("fclear").addEventListener("click", () => { if (files().length) { store.set(FILES_KEY, []); drawFiles(); drawRecent(); } });
 drawFiles();
 
 // ---------- Ask Boot: the engine picks a skill and answers ----------
@@ -346,52 +444,78 @@ $("aform").addEventListener("submit", async (e) => {
   try {
     const r = await api("/api/ask", url ? { task, url } : { task });
     showAnswer(r); fileIt("ask", task, { task, url, skill: r.skill, answer: r.answer });
+    track("ask_used", { skill: String(r.skill || "none").slice(0, 40), with_page: !!url });
   } catch (err) { $("aerr").textContent = err.message; $("aerr").classList.remove("hidden"); }
   finally { $("ago").disabled = false; $("aload").classList.add("hidden"); }
 });
 
 if (!ENGINE) $("consent").closest("label").classList.add("hidden");   // nothing can be shared until the engine is live
-// ---------- app shell: tabs, sheets, first-open choice (Apple patterns) ----------
+// ---------- brand side: one task at a time ----------
+function bmode(m) {
+  document.querySelectorAll("#bmode [data-bm]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.bm === m));
+  $("bm-ask").classList.toggle("hidden", m !== "ask"); $("form").classList.toggle("hidden", m !== "full");
+  if (m !== "full") $("results").classList.add("hidden");
+}
+document.querySelectorAll("#bmode [data-bm]").forEach((b) => b.addEventListener("click", () => bmode(b.dataset.bm)));
+document.querySelectorAll(".cp[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 2000);
+}));
+document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(a.dataset.go); }));
+$("nocount").textContent = NOCOUNT() ? "Count my visits again" : "Don't count my visits";
+$("nocount").addEventListener("click", () => {
+  if (NOCOUNT()) { store.del("boot:nocount"); $("nocount").textContent = "Don't count my visits"; }
+  else { store.set("boot:nocount", 1); try { window.posthog?.opt_out_capturing?.(); } catch {} $("nocount").textContent = "Count my visits again"; }
+});
+// ---------- app shell: tabs and sheets ----------
 const TABS = ["find", "check", "product", "more"];
 function go(tab, push = true) {
-  if (!TABS.includes(tab)) tab = "find";
+  if (!TABS.includes(tab)) tab = "product";
   for (const t of TABS) $("v-" + t).classList.toggle("on", t === tab);
   document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  $("who").textContent = tab === "check" ? "I'm shopping" : "I run a brand";
-  store.set("boot:tab", tab);
+  store.set("boot:tab", tab); bump("tabs", tab);
   if (push) history.replaceState(null, "", "#" + tab);
+  if (tab === "product") drawRecent();
+  if (tab === "find") drawUsual();
+  track("tab_view", { tab });
   scrollTo({ top: 0 });
 }
 document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.addEventListener("click", () => go(b.dataset.tab)));
-$("who").addEventListener("click", () => go(document.querySelector("#v-check.on") ? "find" : "check"));
 function sheet(id, on) {
   $(id).classList.toggle("on", on); $("scrim").classList.toggle("on", on);
   document.body.style.overflow = on ? "hidden" : "";
-  if (on && id !== "sheet-hello") $(id).querySelector("button")?.focus({ preventScroll: true });
+  if (on) $(id).querySelector("button")?.focus({ preventScroll: true });
 }
 $("openFilters").addEventListener("click", () => sheet("sheet-filters", true));
 document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => sheet("sheet-filters", false)));
-$("scrim").addEventListener("click", () => { sheet("sheet-filters", false); if ($("sheet-hello").classList.contains("on")) { sheet("sheet-hello", false); store.set("boot:hello", 1); } });
+$("scrim").addEventListener("click", () => sheet("sheet-filters", false));
 addEventListener("keydown", (e) => { if (e.key === "Escape") { sheet("sheet-filters", false); } });
 $("clearFilters").addEventListener("click", () => {
   F.tags.clear(); document.querySelectorAll('[data-k="tags"] button').forEach((b) => b.setAttribute("aria-pressed", "false"));
-  $("budget").value = ""; $("sort").value = "best"; $("brand").value = ""; SHOWN = 24; syncQs(); showPicks();
+  $("budget").value = ""; $("sort").value = "best"; $("brand").value = ""; SHOWN = 24; syncQs(); showPicks(); findSearch();
 });
-document.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { store.set("boot:hello", 1); sheet("sheet-hello", false); go(b.dataset.pick); }));
 addEventListener("scroll", () => $("topbar").classList.toggle("scrolled", scrollY > 4), { passive: true });
-document.querySelector(".mark").addEventListener("click", (e) => { e.preventDefault(); go("find"); });
+document.querySelector(".mark").addEventListener("click", (e) => { e.preventDefault(); go("product"); });
+// Where to open: a link's #tab wins; otherwise the tab this person uses most, once there is a habit; otherwise Check.
+function homeTab() {
+  const t = prefs().tabs || {}, total = Object.values(t).reduce((a, b) => a + b, 0), [best] = topOf(t);
+  return total >= 5 && TABS.includes(best) ? best : "product";
+}
 const start = (location.hash || "").slice(1);
 // Shared from another app (Android share sheet) or opened with ?url=: go straight to the product check.
 const shared = new URLSearchParams(location.search);
 const sharedLink = [shared.get("url"), shared.get("text"), shared.get("title")].filter(Boolean).join(" ");
+const appSource = sharedLink ? "share" : (/^android-app:\/\//.test(document.referrer) || (matchMedia("(display-mode: standalone)").matches && /Android/i.test(navigator.userAgent))) ? "apk" : "web";
+loadAnalytics();
+track("app_open", { source: appSource });
+if ((prefs().checks || 0) > 0) show("hint", false);
 if (sharedLink) {
-  store.set("boot:hello", 1);
   history.replaceState(null, "", location.pathname + "#product");
   go("product", false);
+  checkSource = "share";
   checkProduct(sharedLink);
 } else {
-  go(TABS.includes(start) ? start : (store.get("boot:tab") || "find"), false);
-  if (!store.get("boot:hello") && !TABS.includes(start)) setTimeout(() => sheet("sheet-hello", true), 350);
+  go(TABS.includes(start) ? start : homeTab(), false);
 }
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
