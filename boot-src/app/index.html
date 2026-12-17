@@ -99,6 +99,15 @@ h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{font-size:.8125rem;border-radius:999px;padding:4px 10px;background:var(--fill)}
 .list{list-style:none;padding:0}.list li a{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}.list li:first-child a{border-top:0}
 .list li a::after{content:"↗";color:var(--sub)}
+.item{position:relative}.item .ck{position:relative;z-index:2;margin-top:8px;margin-left:14px;border:0;background:none;padding:0;font-size:.875rem;font-weight:600;color:var(--red);cursor:pointer}
+.item a.hit{position:absolute;inset:0;z-index:1;border-radius:var(--r)}
+.more-btn{display:block;width:100%;margin-top:14px}
+.search{margin-top:12px}.search input{font-size:1rem}
+.ask textarea{width:100%;font:inherit;font-size:1rem;border:0;background:none;resize:vertical;min-height:72px;color:var(--ink)}
+.answer{white-space:pre-wrap;font-size:.9375rem;line-height:1.55;margin-top:8px}
+.frow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.frow:first-child{border-top:0}
+.frow b{font-size:.9375rem}.frow span{font-size:.8125rem;color:var(--sub)}.frow button{border:0;background:none;color:var(--red);font-weight:600;cursor:pointer}
+.item .pr s{font-weight:400;color:var(--sub);margin-left:4px;font-size:.875rem}
 /* product check */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px;padding:0;list-style:none;counter-reset:st}
@@ -197,6 +206,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <div class="chips seg" data-k="cat" role="group" aria-label="What">
     <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Sunglasses</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button>
   </div>
+  <div class="group search"><div class="field"><label for="q" class="sr">Search products and brands</label><input id="q" type="search" placeholder="Search: saree, coffee, sunscreen, gift…" autocomplete="off" enterkeyhint="search"></div></div>
   <div class="bar2"><span class="count" id="count" aria-live="polite"></span><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></div>
   <div id="picks"></div>
   <p class="note">Zeroing brands are marked. "Worth knowing" brands are ones we admire: not partners, and we earn nothing from them. Prices as shown on each brand's site on the date listed.</p>
@@ -205,6 +215,18 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 <!-- ============ CHECK (brands) ============ -->
 <section class="view" id="v-check" aria-labelledby="t-check">
   <h1 id="t-check">Check my brand</h1>
+  <div class="card ask">
+    <h3>Ask Boot</h3>
+    <p class="note" style="margin-top:2px">Ask in your own words. Boot picks the right skill: market research, SEO, design, honest marketing, standard check or fact desk.</p>
+    <form id="aform" novalidate>
+      <div class="group"><div class="field"><label for="atask" class="sr">Your question</label><textarea id="atask" rows="3" placeholder="e.g. Write three honest Instagram captions for my turmeric gel"></textarea></div>
+      <div class="field"><label for="aurl">Page to read (optional)</label><input id="aurl" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div></div>
+      <button class="btn" id="ago" type="submit">Ask</button>
+      <p class="loading hidden" id="aload" role="status"><i aria-hidden="true"></i><span>Boot is thinking…</span></p>
+      <p class="err hidden" id="aerr" role="alert"></p>
+    </form>
+    <div id="aout" class="hidden"><p class="tag" id="askill"></p><div id="atext" class="answer"></div><p class="note">Saved to My files on this phone.</p></div>
+  </div>
   <p class="lede">The core team a small brand can't afford yet. Free.</p>
   <ul class="team" aria-label="Your team">
     <li><h3>Researcher</h3><span>Market and competitors, every fact linked.</span></li>
@@ -273,6 +295,16 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 <!-- ============ MORE ============ -->
 <section class="view" id="v-more" aria-labelledby="t-more">
   <h1 id="t-more">More</h1>
+  <h2>My files</h2>
+  <p class="note">Every check and answer you get is kept here, on this phone only. Nothing is sent anywhere unless you export it.</p>
+  <div id="files" class="card"></div>
+  <div class="btns two"><button class="btn line" type="button" id="fexport">Export my files</button><button class="btn line" type="button" id="fclear">Clear</button></div>
+  <h2>Use Boot inside ChatGPT or Claude</h2>
+  <ul class="list card">
+    <li><b>Claude:</b> Settings → Connectors → Add custom connector → paste <code>https://zeroing-boot.zeroingindia.workers.dev/mcp</code></li>
+    <li><b>ChatGPT:</b> Create a GPT → Actions → Import from URL → paste <code>https://zeroing-boot.zeroingindia.workers.dev/openapi.json</code></li>
+    <li><b>Any other AI:</b> paste a product link and ask it to call Boot, or use the skills below.</li>
+  </ul>
   <h2>Take the team with you</h2>
   <ul class="list card">
     <li><a href="/boot/downloads/boot-skills-all.zip">Skills for Claude</a></li>
@@ -287,7 +319,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <div class="group"><div class="field"><label for="topic">Topic</label><input id="topic" placeholder="e.g. handloom sarees"></div></div>
   <ul class="list card" id="links"></ul>
   <h2 id="privacy">What we keep, and why</h2>
-  <div class="card"><p class="fix">Boot reads only the public pages you point it to, as text. It counts which tool was used each day and the overall result (for example &ldquo;product check: can't tell yet&rdquo;), never the link, what you typed, or who you are. Nothing else is saved unless you tick the box. If you do, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged, and your search word. We use it only to learn what small brands need, and publish only totals for groups of five or more brands. You get a delete code on this device. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
+  <div class="card"><p class="fix">Boot reads only the public pages you point it to, as text. It counts which tool was used each day and the overall result (for example &ldquo;product check: can't tell yet&rdquo;), never the link, what you typed, or who you are. Your own checks and answers are kept in My files on your phone only. Nothing else is saved unless you tick the box. If you do, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged, and your search word. We use it only to learn what small brands need, and publish only totals for groups of five or more brands. You get a delete code on this device. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
     <div class="btns"><button class="btn line hidden" type="button" id="forget">Delete my shared entry</button></div><p class="note" id="forgot"></p></div>
   <footer>Boot by <a href="https://zeroingnow.com">Zeroing</a> · Free and open source (MIT) · <a href="https://github.com/zeroingindia-png/zeroingnow.com/tree/main/boot-src">Code</a></footer>
 </section>
@@ -309,7 +341,8 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
     <button type="button" data-v="made-in-india" aria-pressed="false">Made in India</button><button type="button" data-v="handloom" aria-pressed="false">Handloom</button><button type="button" data-v="ingredients-listed" aria-pressed="false">Every ingredient listed</button><button type="button" data-v="indian-weather" aria-pressed="false">For Indian weather</button><button type="button" data-v="unisex" aria-pressed="false">Unisex</button><button type="button" data-v="upcycled" aria-pressed="false">Upcycled</button>
   </div>
   <div class="group">
-    <div class="field"><label for="budget">Budget</label><select id="budget"><option value="">Any</option><option value="600">Under ₹600</option><option value="2000">Under ₹2,000</option><option value="4000">Under ₹4,000</option></select></div>
+    <div class="field"><label for="budget">Budget</label><select id="budget"><option value="">Any</option><option value="600">Under ₹600</option><option value="2000">Under ₹2,000</option><option value="4000">Under ₹4,000</option><option value="10000">Under ₹10,000</option></select></div>
+    <div class="field"><label for="brand">Brand</label><select id="brand"><option value="">All brands</option></select></div>
     <div class="field"><label for="sort">Sort by</label><select id="sort"><option value="best">Best match</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="brand">Brand, A to Z</option></select></div>
   </div>
   <div class="btns"><button class="btn" type="button" data-close id="showN">Show picks</button></div>
