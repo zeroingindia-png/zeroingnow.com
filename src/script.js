@@ -243,6 +243,17 @@
       posthog.capture(event, props);
     } catch (err) { /* analytics must never break a form */ }
   };
+  // Named clicks (e.g. the Boot APK download on Get Boot): the event name and page only, never who clicked.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-track]');
+    if (!a) return;
+    try {
+      if (!window.posthog || !posthog.capture) return;
+      var props = { page: location.pathname };
+      if (a.dataset.trackKind) props.kind = a.dataset.trackKind;
+      posthog.capture(a.dataset.track, props);
+    } catch (err) { /* analytics must never break a link */ }
+  }, true);
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var status = form.querySelector('.status');
     var button = form.querySelector('button[type="submit"]');
