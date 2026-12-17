@@ -1,5 +1,5 @@
 // Keeps the app shell on the phone so Boot opens instantly and uses little data. Checks always go online.
-const SHELL = "boot-v8";
+const SHELL = "boot-v9";
 const FILES = ["./", "index.html", "app.js", "config.js", "catalog.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/satoshi-900.woff2", "fonts/general-sans-500.woff2", "fonts/general-sans-600.woff2"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
