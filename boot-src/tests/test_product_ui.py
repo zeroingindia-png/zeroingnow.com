@@ -16,10 +16,9 @@ with sync_playwright() as p:
         assert "Not yet" in pg.inner_text("#pverdict")
         sc = pg.locator(".pscore").get_attribute("aria-label"); assert sc and sc.startswith("Page score "), sc
         v = pg.inner_text("#pverdict")
-        assert "It leaves out" in v and ("Falls short on" in v) == (pg.locator(".meter button.fails").count() > 0), "fails are not called missing"
+        assert "It leaves out" in v and ("Falls short on" in v) == (pg.locator("#plist .st.fails").count() > 0), "fails are not called missing"
         assert pg.locator("#plist details.gl").count() == 7
-        assert pg.locator(".meter button").count() == 7
-        pg.click('.meter button[data-gl="origin"]')
+        pg.click('#gl-origin summary')
         assert pg.locator("#gl-origin").get_attribute("open") is not None
         assert pg.locator("#pfacts div").count() == 3
         pg.click('[data-pv="label"]'); assert pg.locator("#pv-label").is_visible() and pg.locator("#plabel .chk").count() == 7

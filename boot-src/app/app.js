@@ -11,6 +11,7 @@ const store = {
 // Only the event names and small fixed values below are ever sent: never a pasted link, a product name or typed text.
 window.__bootEvents = [];
 const NOCOUNT = () => store.get("boot:nocount") === 1;
+const CONSENT = () => { try { return localStorage.getItem("z:consent") === "yes"; } catch { return false; } };
 function track(event, props = {}) {
   const clean = {};
   for (const [k, v] of Object.entries(props)) if (typeof v === "boolean" || typeof v === "number" || (typeof v === "string" && v.length <= 40 && !/[\/:@]/.test(v))) clean[k] = v;
@@ -23,7 +24,7 @@ function loadAnalytics() {
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias reset opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   const bare = location.origin + location.pathname;   // no ?url= from a share, no #hash
   window.posthog.init("phc_oZqJvbNp6U9eteNHGcXc5b6xcu9NYzqtTNdRsxyW6eSz", {
-    api_host: "https://eu.i.posthog.com", persistence: "memory", cookieless_mode: "always",
+    api_host: "https://eu.i.posthog.com", ...(CONSENT() ? { persistence: "localStorage+cookie" } : { persistence: "memory", cookieless_mode: "always" }),
     autocapture: false, capture_pageview: false, capture_pageleave: false, disable_session_recording: true,
     disable_surveys: true, enable_heatmaps: false, capture_dead_clicks: false, rageclick: false,
     mask_all_text: true, mask_all_element_attributes: true, respect_dnt: true,
@@ -357,9 +358,7 @@ function renderProduct(r) {
   const ps = Math.round(100 * (0.6 * gp + 0.4 * lp));
   const band = ps >= 75 ? ["good", "Shows a lot"] : ps >= 50 ? ["fair", "Shows some"] : ps >= 25 ? ["weak", "Leaves a lot out"] : ["poor", "Shows very little"];
   const ring = `<div class="pscore ${band[0]}" role="img" aria-label="Page score ${ps} out of 100: ${band[1]}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" stroke-dasharray="${ps} 100"/></svg><span><b>${ps}</b><small>/100</small></span><div><strong>${esc(band[1])}</strong><p>Page score: how much this page tells you, not how good the product is.</p></div></div>`;
-  $("pverdict").innerHTML = ring + `<p class="what">${what}</p><b>${esc(r.verdict.label)}</b><p class="fix">${esc(r.verdict.line)}</p>${three}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>
-    <div class="meter" role="list" aria-label="The seven checks">${r.guidelines.map((g) => `<button type="button" role="listitem" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}" title="${esc(g.name)}: ${ST[g.status]}"></button>`).join("")}</div>
-    <p class="legend">${["meets", "partly", "fails"].filter((k) => counts[k]).map((k) => `<span class="${k}">${counts[k]} ${ST[k].toLowerCase()}</span>`).join("")}${(counts.missing || 0) + (counts.cant_tell || 0) ? `<span>${(counts.missing || 0) + (counts.cant_tell || 0)} not on the page</span>` : ""}</p>`;
+  $("pverdict").innerHTML = ring + `<p class="what">${what}</p><p class="vline">Zeroing standard: <b class="vk ${esc(r.verdict.key)}">${esc(r.verdict.label)}</b></p>${short.length ? "" : `<p class="fix">${esc(r.verdict.line)}</p>`}${three}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
   $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
     <div class="body"><p class="rule">${esc(g.rule)}</p><p class="why">${esc(g.why)}</p>${distinct(g.evidence).map((e) => `<blockquote>${esc(e.quote || e.phrase)}</blockquote>`).join("")}${g.ask ? `<p class="ask"><b>Ask:</b> ${esc(g.ask)}</p>` : ""}</div></details>`).join("");
   // facts strip, label, price, AI reading
@@ -568,6 +567,9 @@ document.querySelectorAll(".cp[data-copy]").forEach((b) => b.addEventListener("c
   setTimeout(() => { b.textContent = "Copy"; }, 2000);
 }));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(a.dataset.go); }));
+const remLabel = () => (CONSENT() ? "Forget this device" : "Remember this device");
+$("remember").textContent = remLabel();
+$("remember").addEventListener("click", () => { try { localStorage.setItem("z:consent", CONSENT() ? "no" : "yes"); } catch { /* ignore */ } $("remember").textContent = remLabel(); track("consent", { choice: CONSENT() ? "yes" : "no" }); });
 $("nocount").textContent = NOCOUNT() ? "Count my visits again" : "Don't count my visits";
 $("nocount").addEventListener("click", () => {
   if (NOCOUNT()) { store.del("boot:nocount"); $("nocount").textContent = "Don't count my visits"; }

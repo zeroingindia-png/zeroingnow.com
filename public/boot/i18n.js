@@ -187,7 +187,7 @@
     "A better score, a higher place in a list, or a mark without passing": "बेहतर स्कोर, सूची में ऊँची जगह, या बिना पास किए मार्क",
     "Removing or hiding a review or complaint": "किसी रिव्यू या शिकायत को हटाना या छिपाना",
     "Ads": "विज्ञापन",
-    "Your data. Boot has no accounts; counts are anonymous and cookieless": "आपका डेटा। Boot में कोई अकाउंट नहीं; गिनती गुमनाम और बिना कुकी के होती है",
+    "Your data. Boot has no accounts. Counts are anonymous and cookieless unless you choose \"Remember this device\", which keeps only an anonymous ID": "आपका डेटा। Boot में कोई अकाउंट नहीं। गिनती गुमनाम और बिना कुकी के होती है, जब तक आप \"यह डिवाइस याद रखें\" न चुनें, जिसमें सिर्फ़ एक गुमनाम ID रहती है",
     "Commissions that change what you see. Boot earns nothing from any sale": "ऐसा कमीशन जो आपको दिखने वाली चीज़ बदल दे। Boot किसी बिक्री से कुछ नहीं कमाता",
     "Something wrong?": "कुछ ग़लत है?",
     "If Boot got a page wrong, or you are a brand that wants to respond, write to": "अगर Boot ने कोई पेज ग़लत पढ़ा, या आप ब्रांड हैं और जवाब देना चाहते हैं, तो लिखें:",
@@ -207,6 +207,10 @@
     "The page backs up most of the standard. Ask the questions below before you trust it fully.": "पेज मानक की ज़्यादातर बातों का सबूत देता है। पूरा भरोसा करने से पहले नीचे के सवाल पूछें।",
     "The page leaves too much unsaid. The questions below are what a shopper should ask.": "पेज बहुत कुछ नहीं बताता। नीचे वे सवाल हैं जो एक ख़रीदार को पूछने चाहिए।",
     "The page says it is made outside India.": "पेज कहता है कि यह भारत के बाहर बना है।",
+    "Remember this device": "यह डिवाइस याद रखें", "Forget this device": "यह डिवाइस भूल जाएँ",
+    "Remember this device: only if you choose it, Boot keeps an anonymous ID in a cookie and this browser's storage, so we can see whether people come back and which features they return to. It never holds your name, email or anything you type, and it isn't used for ads. Turn it off any time below.": "यह डिवाइस याद रखें: सिर्फ़ आपके चुनने पर Boot एक कुकी और इस ब्राउज़र की स्टोरेज में एक गुमनाम ID रखता है, ताकि हम देख सकें कि लोग दोबारा आते हैं या नहीं और किन सुविधाओं पर लौटते हैं। इसमें आपका नाम, ईमेल या आपका लिखा कुछ नहीं होता, और यह विज्ञापन के लिए इस्तेमाल नहीं होता। नीचे से कभी भी बंद करें।",
+    "Fix my page": "पेज सुधारें", "My site": "मेरी साइट", "Zeroing standard:": "Zeroing मानक:", "Not in Boot's list": "Boot की सूची में नहीं",
+    "Paste a link from any Indian shop. Boot shows what the page promises, what it leaves out and who made it. Free, and no brand can pay to change it.": "किसी भी भारतीय दुकान का लिंक पेस्ट करें। Boot दिखाता है कि पेज क्या वादा करता है, क्या छोड़ देता है और इसे किसने बनाया। मुफ़्त, और कोई ब्रांड पैसे देकर इसे नहीं बदल सकता।",
     // more, privacy
     "Every check and answer you get is kept here, on this phone only. Nothing is sent anywhere unless you export it.": "आपकी हर जाँच और जवाब सिर्फ़ इसी फ़ोन पर रहते हैं। जब तक आप एक्सपोर्ट न करें, कुछ भी कहीं नहीं भेजा जाता।",
     "Nothing yet. Check a product or ask Boot something, and it lands here.": "अभी कुछ नहीं। कोई प्रोडक्ट जाँचें या Boot से कुछ पूछें, वह यहाँ आ जाएगा।",
@@ -254,7 +258,7 @@
   css.textContent = `@font-face{font-family:Hind;src:url(fonts/hind-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:Hind;src:url(fonts/hind-600.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 html.hi body,html.hi button,html.hi input,html.hi select,html.hi textarea{font-family:"General Sans",Hind,system-ui,sans-serif}html.hi h1,html.hi h2,html.hi h3{font-family:Satoshi,Hind,system-ui,sans-serif;line-height:1.3}html.hi body{line-height:1.6}
-.langbtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem/1 "General Sans",Hind,sans-serif;cursor:pointer;margin-right:8px}`;
+.langbtn{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem/1 "General Sans",Hind,sans-serif;cursor:pointer;margin-right:8px}`;
   document.head.appendChild(css);
   const start = () => { const hdr = document.querySelector("header .zmark") || document.querySelector("header a:last-of-type");
     if (hdr && !document.getElementById("langbtn")) { const b = document.createElement("button"); b.id = "langbtn"; b.type = "button"; b.className = "langbtn"; b.dataset.noi18n = "";
