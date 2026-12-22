@@ -12,7 +12,7 @@ with sync_playwright() as p:
     for u in P:
         if u['type'] in ('shopper','overseas'):
             pg.evaluate("location.hash='#find'"); pg.click('.tabs [data-tab=find]')
-            pg.click(f'[data-k=for] [data-v="{u["for"]}"]'); pg.click(f'[data-k=cat] [data-v="{u["cat"]}"]')
+            pg.evaluate("v => document.querySelector(`[data-k=for] [data-v='${v}']`).click()", u["for"]); pg.click(f'[data-k=cat] [data-v="{u["cat"]}"]')
             pg.click('#openFilters'); pg.click('#clearFilters')
             for t in u['tags']: pg.click(f'[data-k=tags] [data-v="{t}"]')
             pg.select_option('#budget',u['budget']); pg.click('#showN'); pg.wait_for_timeout(120)

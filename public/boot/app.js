@@ -165,8 +165,8 @@ function score(it) {
 function card(it, best) {
   const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
-    <div class="row1"><span class="b">${esc(it.brand)}${window.BootCore && window.BootCore.ownerNote(it.brand) ? `<small class="own">${esc(window.BootCore.ownerNote(it.brand))}</small>` : ""}</span><span class="lab">${esc(it.category)}</span></div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
+    <div class="row1"><span class="b">${esc(it.brand)}${window.BootCore && window.BootCore.ownerNote(it.brand) ? `<small class="own">${esc(window.BootCore.ownerNote(it.brand))}</small>` : ""}</span><span class="lab">${esc(it.category)}</span>${window.BootPrices ? window.BootPrices.saveBtn(it) : ""}</div>
+    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
 let SHOWN = 24;
@@ -187,7 +187,8 @@ function matches(it, q) {
 }
 function showPicks() {
   const budget = Number($("budget").value) || 0, sort = $("sort").value, q = $("q").value.trim(), brand = $("brand").value;
-  const pool = CAT.filter((it) => matches(it, q) && (!brand || it.brand === brand));
+  const BP = window.BootPrices, moved = (it) => { const g = BP?.get(it.url); return g?.drop && BP.recent(g.drop) && !g.gone; };
+  const pool = CAT.filter((it) => matches(it, q) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(BP?.get(it.url)?.gone && F.only !== "saved"));
   let list = pool.filter((it) => (!F.cat || it.category === F.cat) && (!F.for || it.tags.includes(F.for)) &&
     [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price < budget)));
   const by = { best: (a, b) => score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
@@ -208,12 +209,13 @@ function showPicks() {
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
   if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i) => card(i)).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
+  if (!list.length && F.only === "saved") h = `<p class="empty">Nothing saved yet. Tap the bookmark on anything you like, and Boot will keep an eye on its price.</p>`;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
   if (F.cat && !q && list.length && window.BootTop) window.BootTop(F.cat, $("catTop"), CAT);
   const brands = new Set(CAT.map((i) => i.brand)).size;
   $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${CAT.length}</b> picks from <b>${brands}</b> brands` : `<b>${list.length}</b> of ${CAT.length} picks`;
   drawUsual();
-  const nf = F.tags.size + (budget ? 1 : 0) + (sort !== "best" ? 1 : 0) + (brand ? 1 : 0);
+  const nf = F.tags.size + (F.for ? 1 : 0) + (budget ? 1 : 0) + (sort !== "best" ? 1 : 0) + (brand ? 1 : 0);
   $("fn").textContent = nf; $("fn").classList.toggle("hidden", !nf);
   $("showN").textContent = list.length ? `Show ${list.length} pick${list.length === 1 ? "" : "s"}` : "Nothing matches yet";
 }
@@ -249,7 +251,18 @@ $("budget").addEventListener("change", () => { if ($("budget").value) bump("budg
 function syncQs() { document.querySelectorAll("#qsort button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === $("sort").value)); }
 $("qsort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("sort").value = b.dataset.s; syncQs(); fresh(); }); $("brand").addEventListener("change", fresh);
 let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(fresh, 180); });
+const only = (w) => { F.only = F.only === w ? "" : w; if (F.only) { F.cat = ""; document.querySelectorAll('[data-k="cat"] button').forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === "")); } drawOnly(); fresh(); };
+function drawOnly() { const n = window.BootPrices?.saves.all().length || 0; $("savedb").setAttribute("aria-pressed", F.only === "saved"); $("savedb").textContent = n ? `Saved ${n}` : "Saved"; $("sharel").classList.toggle("hidden", F.only !== "saved" || !n); $("dropsb").classList.toggle("hidden", F.only !== "drops"); }
+$("savedb").addEventListener("click", () => only("saved")); $("dropsb").addEventListener("click", () => only("drops"));
+$("today").addEventListener("click", (e) => { if (e.target.closest("[data-drops]")) { F.only = ""; only("drops"); $("count").scrollIntoView({ block: "center", behavior: "smooth" }); } });
+$("sharel").addEventListener("click", async () => { const l = window.BootPrices.saves.all(), text = "My homegrown list:\n" + l.slice(0, 20).map((s) => `• ${s.name}, ${s.brand}: ${s.url}`).join("\n") + "\n\nMade on Boot: https://zeroingnow.com/boot/"; track("list_shared", { n: l.length });
+  if (navigator.share) { try { await navigator.share({ text }); } catch { /* closed */ } } else location.href = "https://wa.me/?text=" + encodeURIComponent(text); });
+// the daily record is newer than the catalogue file: show today's price, and the day it was read
+function livePrices() { const P = window.BootPrices; if (!P?.loaded || !CAT.length) return; for (const it of CAT) { const g = P.get(it.url); if (g && !g.gone) { it.price = g.price; it.mrp = g.mrp; it.seen = g.seen; it.price_max = g.many ? it.price_max || g.price + 1 : null; } } }
+addEventListener("boot:prices", () => { if (CAT.length) { livePrices(); showPicks(); } }); addEventListener("boot:saves", drawOnly);
+window.BootCatalog = () => CAT;
 $("picks").addEventListener("click", (e) => {
+  const sv = e.target.closest("[data-save]"); if (sv) { const it = CAT.find((x) => x.url === sv.dataset.save); if (it) { const on = window.BootPrices.saves.toggle(it); sv.setAttribute("aria-pressed", on); sv.setAttribute("aria-label", (on ? "Saved. Remove " : "Save ") + it.name); if (F.only === "saved") showPicks(); } return; }
   if (e.target.id === "more") { SHOWN += 24; showPicks(); return; }
   const c = e.target.closest("[data-check]");
   if (c) { e.preventDefault(); go("product"); checkSource = "find"; checkProduct(c.dataset.check); }
@@ -259,6 +272,7 @@ fetch("catalog.json").then((r) => r.json()).then((d) => {
   if (window.BootCore) window.BootCore.assignIds(CAT);
   const names = [...new Set(CAT.map((i) => i.brand))].sort((a, b) => a.localeCompare(b));
   $("brand").insertAdjacentHTML("beforeend", names.map((n) => `<option>${esc(n)}</option>`).join(""));
+  livePrices(); drawOnly(); setTimeout(() => window.dispatchEvent(new Event("boot:catalog")), 0);
   showPicks();
 }).catch(() => { $("picks").innerHTML = `<p class="empty">Could not load the list. Check your connection.</p>`; });
 
@@ -286,6 +300,7 @@ async function checkProduct(raw) {
     const r = await api("/api/product", { url });
     lastProduct = r;
     renderProduct(r); window.dispatchEvent(new Event("boot:checked"));
+    if (window.BootPrices) { await window.BootPrices.ready; const h = window.BootPrices.record(r.url); $("precord").innerHTML = h; show("precord", !!h); }
     fileIt("product", (r.product.name || r.url) + " · " + r.verdict.label, r);
     const p = prefs(); p.checks = (p.checks || 0) + 1; store.set("boot:prefs", p); show("hint", false);
     track("check_result", { verdict: r.verdict.key, marketplace: !!r.product.marketplace, error: "none" });
@@ -351,7 +366,7 @@ function renderProduct(r) {
     if (el && window.BootReviews) { el.dataset.reviews = "url:" + u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); window.BootReviews.mount(el); }
   } catch { /* no reviews without a page address */ }
   const p = r.product;
-  const what = [p.name || r.url, p.brand, p.price ? "₹" + p.price.toLocaleString("en-IN") : ""].filter(Boolean).map(esc).join(" · ");
+  const what = `${esc(p.name || r.url)}<small>${[p.brand, p.price ? "₹" + p.price.toLocaleString("en-IN") : ""].filter(Boolean).map(esc).join(" · ")}</small>`;
   const counts = r.guidelines.reduce((o, g) => ((o[g.status] = (o[g.status] || 0) + 1), o), {});
   $("pverdict").className = "verdict " + r.verdict.key;
   const nm = (k) => r.guidelines.filter((g) => k.includes(g.status)).map((g) => g.name.toLowerCase());
@@ -365,7 +380,9 @@ function renderProduct(r) {
   const ps = Math.round(100 * (0.6 * gp + 0.4 * lp));
   const band = ps >= 75 ? ["good", "Shows a lot"] : ps >= 50 ? ["fair", "Shows some"] : ps >= 25 ? ["weak", "Leaves a lot out"] : ["poor", "Shows very little"];
   const ring = `<div class="pscore ${band[0]}" role="img" aria-label="Page score ${ps} out of 100: ${band[1]}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" stroke-dasharray="${ps} 100"/></svg><span><b>${ps}</b><small>/100</small></span><div><strong>${esc(band[1])}</strong><p>Page score: how much this page tells you, not how good the product is.</p></div></div>`;
-  $("pverdict").innerHTML = ring + `<p class="what">${what}</p><p class="vline">Zeroing standard: <b class="vk ${esc(r.verdict.key)}">${esc(r.verdict.label)}</b></p>${short.length ? "" : `<p class="fix">${esc(r.verdict.line)}</p>`}${three}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
+  const glyph = { meets: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', partly: "½", fails: "!", missing: "?", cant_tell: "?" };
+  const beads = `<ul class="beads" aria-label="The seven checks">${r.guidelines.map((g) => `<li><button type="button" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}"><i aria-hidden="true">${glyph[g.status]}</i><span>${esc(g.name === "Sustainability" ? "Green" : g.name)}</span></button></li>`).join("")}</ul>`;
+  $("pverdict").innerHTML = `<p class="what">${what}</p>` + ring + beads + `<p class="vline">Zeroing standard: <b class="vk ${esc(r.verdict.key)}">${esc(r.verdict.label)}</b></p>${short.length ? "" : `<p class="fix">${esc(r.verdict.line)}</p>`}${three}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
   $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
     <div class="body"><p class="rule">${esc(g.rule)}</p><p class="why">${esc(g.why)}</p>${distinct(g.evidence).map((e) => `<blockquote>${esc(e.quote || e.phrase)}</blockquote>`).join("")}${g.ask ? `<p class="ask"><b>Ask:</b> ${esc(g.ask)}</p>` : ""}</div></details>`).join("");
   // facts strip, label, price, AI reading
@@ -402,6 +419,7 @@ function renderProduct(r) {
   $("pverdict").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   $("pverdict").focus({ preventScroll: true });
 }
+$("pverdict").addEventListener("click", (e) => { const b = e.target.closest("[data-gl]"); if (!b) return; pview("std"); const g = $("gl-" + b.dataset.gl); if (g) { g.open = true; g.scrollIntoView({ block: "center", behavior: "smooth" }); g.querySelector("summary").focus({ preventScroll: true }); } });
 function pview(v) {
   document.querySelectorAll("[data-pv]").forEach((b) => b.setAttribute("aria-selected", b.dataset.pv === v));
   document.querySelectorAll(".ppanel").forEach((d) => d.classList.toggle("on", d.id === "pv-" + v));

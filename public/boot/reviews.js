@@ -11,6 +11,7 @@
   const day = (iso) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
   function scoreBlock(t) {
+    if (!t.ratings && !t.complaints) return `<p class="rv-none">No ratings yet. Used it? You could be the first.</p>`; // no row of empty bars
     const extra = [t.would_again != null ? `<b>${t.would_again}%</b> would buy again` : "",
       t.by_type?.length ? "By type: " + t.by_type.map((g) => `${esc(g.group)} ${g.avg} (${g.n})`).join(" · ") : "",
       t.over_time?.length ? "Over time: " + t.over_time.map((g) => `${esc(g.group)} ${g.avg} (${g.n})`).join(" · ") : ""].filter(Boolean).map((x) => `<p class="rv-ctx">${x}</p>`).join("");
@@ -68,7 +69,7 @@
     const load = async () => {
       try {
         const d = await (await fetch(API() + "/api/reviews?item=" + encodeURIComponent(key) + "&cat=" + encodeURIComponent(cat))).json();
-        body.innerHTML = scoreBlock(d.trust) + (d.reviews.length ? `<ul class="rv-list">${d.reviews.map(item).join("")}</ul>` : `<p class="rv-hint">No one has posted yet. Be the first, and be honest.</p>`);
+        body.innerHTML = scoreBlock(d.trust) + (d.reviews.length ? `<ul class="rv-list">${d.reviews.map(item).join("")}</ul>` : (d.trust.ratings || d.trust.complaints ? `<p class="rv-hint">No one has posted yet. Be the first, and be honest.</p>` : ""));
         if (!def && d.form) { def = d.form; fw.innerHTML = form(def); wire(); }
       } catch { body.innerHTML = `<p class="rv-hint">Couldn't load reviews right now.</p>`; }
       if (!def) { // the form never depends on the list loading: fall back to the general criteria
