@@ -8,6 +8,7 @@ import { productCheck, keepQuoted, labelDetails } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
 import * as accounts from "./accounts.js";
+import * as creators from "./creators.js";
 
 const INTERNAL = new WeakSet(); // requests the MCP endpoint makes to itself, already counted there
 const NEEDS = { "/api/product": "any", "/api/lens": "any", "/api/check": "brand", "/api/ask": "brand", "/api/keywords": "brand", "/api/compare": "brand", "/api/read": "brand" };
@@ -479,6 +480,13 @@ const worker = {
         if (!run) return json({ error: "Not found" }, 404);
         try { const r = await run(); return json(r, r.error ? 400 : 200); }
         catch (e) { return json({ error: /Boot|too long/.test(e.message) ? e.message : "That didn't work. Try again." }, 400); }
+      }
+      if (pathname.startsWith("/api/creators/")) {
+        if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+        const proven = async (host) => { const owner = await ownerHash(body.key); return !!(host && owner && await env.DB.prepare("SELECT 1 ok FROM verify WHERE host=? AND owner=? AND verified=1").bind(host, owner).first()); };
+        const run = { join: creators.join, mine: creators.mine, leave: creators.leave, list: creators.list, briefs: creators.briefs, brief: (e, b) => creators.briefAdd(e, b, proven), close: creators.briefClose, interested: creators.interested, review: creators.review }[pathname.slice(14)];
+        if (!run) return json({ error: "Not found" }, 404);
+        const r = await run(env, body); return json(r, r.error ? 400 : 200);
       }
       switch (pathname) {
         case "/":
