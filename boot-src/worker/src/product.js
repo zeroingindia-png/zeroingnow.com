@@ -301,7 +301,7 @@ const LABEL = [
   ["ingredients", "Full ingredient or material list", /\b(full |all |key )?ingredients\b\s*[:\-]\s*[A-Za-z]{3,}|\binci\b|\b(composition|materials?|fabric)\s*[:\-]\s*[A-Za-z][^.\n]{2,60}|\d{1,3}\s?%\s*(cotton|linen|silk|wool|polyester)/i],
 ];
 const LICENCES = [
-  ["FSSAI", /fssai[^0-9]{0,30}(\d{14})/i, (n) => "https://foscos.fssai.gov.in/"],
+  ["FSSAI", /fssai[^0-9]{0,30}(\d{14})/i, () => "https://foscos.fssai.gov.in/"],
   ["Cosmetic licence (CDSCO)", /(cosmetic|mfg\.?|manufacturing)\s*(lic(ence|ense)?\.?|lic\.?)\s*(no\.?|number)?\s*[:\-]?\s*([A-Z0-9/\-]{5,30})/i, () => "https://cdscoonline.gov.in/"],
   ["BIS", /\b(IS\s?\d{3,5}|CM\/L-\d{7,10}|R-\d{8})\b/, () => "https://www.manakonline.in/"],
   ["AYUSH licence", /ayush[^.\n]{0,40}(lic(ence|ense)?|no\.?)\s*[:\-]?\s*([A-Z0-9/\-]{4,30})/i, () => "https://ayush.gov.in/"],

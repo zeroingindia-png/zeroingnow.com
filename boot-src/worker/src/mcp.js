@@ -24,7 +24,7 @@ export async function handleMcp(request, callApi) {
           serverInfo: { name: "boot-by-zeroing", version: "0.2" },
           instructions: "Boot checks Indian products and brand pages against the Zeroing standard. Quote its evidence; never call a brand fake." });
       case "ping": return reply(id, {});
-      case "tools/list": return reply(id, { tools: MCP_TOOLS.map(({ path, ...t }) => t) });
+      case "tools/list": return reply(id, { tools: MCP_TOOLS.map(({ path: _p, ...t }) => t) });
       case "tools/call": {
         const t = MCP_TOOLS.find((x) => x.name === params.name);
         if (!t) return fail(id, -32602, "Unknown tool");
