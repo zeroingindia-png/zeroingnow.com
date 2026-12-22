@@ -1,0 +1,17 @@
+.rv{margin:28px 0;padding-top:20px;border-top:1px solid var(--line,#e3ddd2)}
+.rv h2{font-size:1.25rem;margin:0 0 12px}
+.rv-score{display:flex;gap:16px;align-items:center}.rv-big{font:900 2.6rem/1 inherit}.rv-big small{font-size:1rem;opacity:.6}
+.rv-score p,.rv-hint,.rv-rules{color:var(--sub,#6b655c);font-size:.9rem;margin:6px 0}
+.rv-bars{list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:6px}.rv-bars li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.88rem}
+.rv-bars i{grid-column:1/-1;height:5px;border-radius:3px;background:linear-gradient(90deg,#C1272D var(--w),#e9e3d8 var(--w))}
+.rv-list{list-style:none;padding:0;display:grid;gap:10px}.rv-item{border:1px solid var(--line,#e3ddd2);border-radius:12px;padding:12px 14px;background:#fff}
+.rv-item.complaint{border-left:3px solid #C1272D}.rv-head{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.85rem}.rv-head span{color:var(--sub,#6b655c)}
+.rv-item p{margin:6px 0}.rv-reply{background:#f6f2ea;border-radius:8px;padding:8px}.rv-help{font:inherit;font-size:.8rem;border:1px solid var(--line,#e3ddd2);background:none;border-radius:20px;padding:4px 10px;cursor:pointer}
+.rv-form{display:grid;gap:12px;margin-top:16px;padding:14px;border-radius:14px;background:#f6f2ea}
+.rv-kinds,.rv-rate{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}.rv-rate legend{font-size:.88rem;margin-bottom:4px;width:100%}
+.rv-kinds input,.rv-rate input{position:absolute;opacity:0}.rv-kinds span,.rv-rate span{display:inline-block;min-width:40px;text-align:center;padding:8px 12px;border-radius:20px;border:1px solid #d8d1c4;background:#fff;cursor:pointer;font-size:.9rem}
+.rv-kinds input:checked+span,.rv-rate input:checked+span{background:#24211D;color:#fff;border-color:#24211D}
+.rv-kinds input:focus-visible+span,.rv-rate input:focus-visible+span{outline:2px solid #C1272D;outline-offset:2px}
+.rv-l{display:grid;gap:4px;font-size:.88rem}.rv-l textarea,.rv-l input,.rv-l select{font:inherit;padding:10px;border-radius:10px;border:1px solid #d8d1c4;background:#fff}
+.rv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rv-hp{position:absolute;left:-9999px}.rv-msg{min-height:1.2em;margin:0;font-size:.9rem}
+@media(max-width:480px){.rv-row{grid-template-columns:1fr}}

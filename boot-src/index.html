@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="reviews.css">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -307,6 +308,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
     <div class="ppanel" id="pv-price"><div class="card"><h3>Price, in detail</h3><dl class="kv" id="pprice"></dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p></div></div>
     <div class="ppanel" id="pv-ai"><div class="card"><h3>AI reading <span class="tag">Quoted only</span></h3><div id="pai"></div><p class="note">An AI model read the page. Boot keeps a line only if its words appear on the page exactly; anything it could not quote is dropped.</p></div></div>
     <div class="card"><h3>Ask the brand</h3><ol id="pask"></ol><div class="btns"><button class="btn line" type="button" id="pcopy">Copy these questions</button></div></div>
+    <section class="rv card" id="previews"></section>
     <div class="btns two"><button class="btn" type="button" id="pshare">Share this check</button><button class="btn line" type="button" id="pagain">Check another</button></div>
     <details class="more"><summary>What this can't see</summary><ul id="plimits"></ul></details>
     <p class="note">A reading of what the page says, not a verdict on the brand. Not legal advice. <a href="https://zeroingnow.com/standards" target="_blank" rel="noopener">Read the standard</a>.</p>
@@ -373,6 +375,8 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 
 <script src="config.js"></script>
 <script src="guides-core.js"></script>
+<script src="reviews.js"></script>
+<script src="intake.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
