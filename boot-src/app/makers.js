@@ -12,7 +12,7 @@
       return { top: `<section class="mk"><h2>Brands</h2><ul>${l.slice(0, 5).map(row).join("")}</ul>${l.length > 5 ? `<a class="mka" href="brands/">${l.length} brands match. See the directory</a>` : ""}</section>`, any: true }; }
     if (cat) { const l = all.filter((b) => b.category === cat && !b.owner && !b.linked); return l.length ? { end: `<section class="mk"><h2>Who makes it</h2><ul>${l.map(row).join("")}</ul></section>`, any: true } : {}; }
     const z = all.filter((b) => b.z100), pick = Array.from({ length: 5 }, (_, i) => z[(day * 5 + i) % z.length]).filter(Boolean);
-    return z.length ? { middle: `<section class="mk"><h2>The Zeroing 100</h2><p>${z.length} Indian makers, each with a name, a place and a craft. Five for today.</p><ul>${pick.map(row).join("")}</ul><a class="mka" href="brands/100.html">See all ${z.length}</a></section>` } : {};
+    return z.length ? { middle: `<section class="mk"><h2>The Zeroing 100</h2><p>${z.length} Indian makers so far, each with a name, a place and a craft. Five for today.</p><ul>${pick.map(row).join("")}</ul><a class="mka" href="brands/100.html">See all ${z.length}</a></section>` } : {};
   }
   window.BootMakers = { around, total: () => all.length };
   fetch("brands/brands.json").then((r) => r.json()).then((d) => { all = d.brands; window.dispatchEvent(new Event("boot:makers")); }).catch(() => {});

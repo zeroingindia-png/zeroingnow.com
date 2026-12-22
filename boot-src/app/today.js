@@ -19,7 +19,7 @@ button.tc{cursor:pointer}.tc ul{list-style:none;margin:0;padding:0;display:grid;
     const b = brands.length ? brands[(n * 7) % brands.length] : null;
     if (b) cards.push(`<a class="tc" href="brands/${esc(b.id)}.html"><span class="k">Today's maker${b.place ? " · " + esc(b.place) : ""}</span><b>${esc(b.name)}</b><p>${esc(b.story || b.makes)}</p><em>Meet them</em></a>`);
     const z = brands.filter((b) => b.z100).length;
-    if (z) cards.unshift(`<a class="tc" href="brands/100.html"><span class="k">New list</span><b class="ser" lang="en">The Zeroing ${z}: Made by Name</b><p>Makers with a name, a place and a craft.</p><em>See who's in</em></a>`);
+    if (z) cards.unshift(`<a class="tc" href="brands/100.html"><span class="k">New list</span><b class="ser" lang="en">The Zeroing 100: Made by Name</b><p>Makers with a name, a place and a craft.</p><em>See who's in</em></a>`);
     const f = window.BootShorts?.first();
     if (f) cards.unshift(`<button type="button" class="tc sc" data-shorts><span class="k">Seven shorts</span><b class="ser" lang="en">${esc(f.t)}</b><em>Swipe through today's</em></button>`);
     box.innerHTML = `<h2>Today</h2><div class="td">${cards.join("")}</div>`;

@@ -23,7 +23,7 @@
 
 ## Boot: open data on Indian brands
 - [Boot](https://zeroingnow.com/boot/): free tool that reads an Indian product page and quotes what it shows and what it leaves out
-- [The Zeroing 100: Made by Name](https://zeroingnow.com/boot/brands/100.html): 100 independent Indian makers that pass six stated tests; not ranked, no fee
+- [The Zeroing 100: Made by Name](https://zeroingnow.com/boot/brands/100.html): Indian makers checked from public sources against six stated tests; not ranked, no fee
 - [Indian brands, A to Z](https://zeroingnow.com/boot/brands/): 121 brands with founders, place, craft, owner and sources
 - [Brand data as JSON](https://zeroingnow.com/boot/brands/brands.json): free to use with credit
 - [Daily price record as JSON](https://raw.githubusercontent.com/zeroingindia-png/zeroing-boot/data/prices.json): dated prices read from brands' own pages since 23 December 2026

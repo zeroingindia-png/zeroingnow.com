@@ -1,11 +1,11 @@
 [
   {
-    "name": "INDSO",
+    "name": "Indso",
     "slug": "indso",
     "colour": "peepal",
     "line": "Botanical skincare, made in India.",
     "makes": "Botanical skincare",
-    "about": "Anshul Kumar, who runs Zeroing and hosts Independent Society, is also involved with INDSO. So INDSO's first job in Zeroing is to open doors for the brands beside it.\n\nIts gels start from what already sits in an Indian kitchen, and every ingredient is written on the label.",
+    "about": "Anshul Kumar, who runs Zeroing and hosts Independent Society, is also involved with Indso. So Indso's first job in Zeroing is to open doors for the brands beside it.\n\nIts gels start from what already sits in an Indian kitchen, and every ingredient is written on the label.",
     "nature": "Turmeric, saffron, honey, ashwagandha, coffee, orange, white tea and black lotus.",
     "culture": "It starts from haldi doodh, the glass of turmeric milk made at home.",
     "role": "Presents Independent Society",
@@ -19,7 +19,7 @@
     "card_image": "/media/indso-spread-card.jpg",
     "tape_image": "",
     "craft_title": "What goes in",
-    "craft_text": "Each gel beside what goes into it. Photographs from INDSO.",
+    "craft_text": "Each gel beside what goes into it. Photographs from Indso.",
     "craft": [
       {
         "image": "https://indso.in/cdn/shop/files/turmeric_indso.png?width=900",
@@ -67,15 +67,15 @@
     ],
     "logo": "/media/logo-indso.png",
     "show_on_home": true,
-    "community_title": "What INDSO does for the others",
+    "community_title": "What Indso does for the others",
     "community": [
       {
         "title": "Presents the conversations",
-        "text": "INDSO and Ampor Eyewear present Independent Society, so long conversations about working life in India reach people who may never have shopped for skincare."
+        "text": "Indso and Ampor Eyewear present Independent Society, so long conversations about working life in India reach people who may never have shopped for skincare."
       },
       {
         "title": "Shares the credits",
-        "text": "The end of every episode credits the Zeroing community with its brands’ logos, not INDSO alone."
+        "text": "The end of every episode credits the Zeroing community with its brands’ logos, not Indso alone."
       },
       {
         "title": "Sends people on",
@@ -83,14 +83,14 @@
       },
       {
         "title": "Shows how it makes things",
-        "text": "INDSO’s ingredients are on show below, so other brands can see what sharing how you make things looks like."
+        "text": "Indso’s ingredients are on show below, so other brands can see what sharing how you make things looks like."
       }
     ],
     "hero_video": "/media/indso-loop-tall.mp4",
     "hero_video_wide": "/media/indso-loop-wide.mp4",
     "hero_video_poster": "/media/indso-loop-poster.jpg",
-    "films_title": "INDSO in motion",
-    "films_text": "Short films INDSO made for its own channels, from ingredient to jar. Tap to play with sound.",
+    "films_title": "Indso in motion",
+    "films_text": "Short films Indso made for its own channels, from ingredient to jar. Tap to play with sound.",
     "films": [
       {
         "video": "/media/indso-film-hands.mp4",
@@ -112,7 +112,7 @@
     "colour": "haldi",
     "line": "Sunglasses with plant-based acetate frames, designed and made in India.",
     "makes": "Sunglasses",
-    "about": "Ampor makes sunglasses in India, for India, as the brand puts it. The frames are plant-based acetate. Its aim is premium materials at fair prices, without the usual retail markup.\n\nWith INDSO, it presents Independent Society.",
+    "about": "Ampor makes sunglasses in India, for India, as the brand puts it. The frames are plant-based acetate. Its aim is premium materials at fair prices, without the usual retail markup.\n\nWith Indso, it presents Independent Society.",
     "nature": "",
     "culture": "",
     "role": "Presents Independent Society",
@@ -162,7 +162,7 @@
     "community": [
       {
         "title": "Presents the conversations",
-        "text": "Ampor Eyewear and INDSO present Independent Society, the podcast of Zeroing."
+        "text": "Ampor Eyewear and Indso present Independent Society, the podcast of Zeroing."
       },
       {
         "title": "Shares the credits",
