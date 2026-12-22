@@ -9,3 +9,5 @@ preview.html
 !public/boot/*.png
 __pycache__/
 .claude/worktrees/
+graphify-out/
+src/graphify-out/

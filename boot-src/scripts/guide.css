@@ -1,24 +1,24 @@
-@font-face{font-family:Satoshi;src:url(../fonts/satoshi-900.woff2) format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:"General Sans";src:url(../fonts/general-sans-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
-@font-face{font-family:"General Sans";src:url(../fonts/general-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
-:root{--bg:#f7f4ee;--card:#fff;--ink:#2b2924;--sub:#6e695f;--line:#e7e1d6;--fill:#efeae1;--red:#a2242f;--r:18px;--sans:"General Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@font-face{font-family:"Anek Latin";src:url(../fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{--bg:#f6f2ea;--card:#fffdf9;--ink:#24211d;--sub:#625c53;--line:#e6dfd2;--fill:#eee8dd;--red:#a2242f;--r:18px;--display:"Bricolage Grotesque","Anek Latin",system-ui,sans-serif;--sans:"Anek Latin",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#171614;--card:#201e1b;--ink:#ebe6dc;--sub:#a29c90;--line:#2e2b27;--fill:#2a2723;--red:#e46a73}}
 *{box-sizing:border-box;margin:0}
 body{font:400 1.0625rem/1.6 var(--sans);color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto;padding:12px 18px;background:var(--bg)}
-.mark{font:600 1.375rem/1 var(--sans);letter-spacing:-.035em;text-decoration:none}
+.mark{font:700 1.375rem/1 var(--display);letter-spacing:-.035em;text-decoration:none}
 .mark i{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:var(--red);margin-left:.06em}
-.all{font-size:.875rem;font-weight:600;text-decoration:none;color:var(--red)}
+.all{font-size:.875rem;font-weight:600;text-decoration:none;color:var(--ink)}
 main{max-width:720px;margin:0 auto;padding:0 18px 48px}
-h1{font:600 clamp(1.75rem,7vw,2.25rem)/1.12 var(--sans);letter-spacing:-.025em;margin:12px 0 6px}
+h1{font:600 clamp(1.75rem,7vw,2.25rem)/1.12 var(--display);letter-spacing:-.025em;margin:12px 0 6px}
 .lede{color:var(--sub);max-width:52ch}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
 .cats a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:.9375rem;font-weight:500}
 section{margin-top:28px}
-h2{font:600 1.125rem/1.3 var(--sans);letter-spacing:-.01em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h2{font:600 1.125rem/1.3 var(--display);letter-spacing:-.01em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 h2 small{font-weight:500;color:var(--sub);font-size:.875rem}
-.ic{flex:none;color:var(--red)}
+.ic{flex:none;color:var(--sub)}
 footer{max-width:720px;margin:0 auto;padding:24px 18px 40px;color:var(--sub);font-size:.8125rem;border-top:1px solid var(--line)}
 @media print{.top,footer{display:none}}
 /* guide (same rules are copied into the app) */
@@ -39,3 +39,15 @@ footer{max-width:720px;margin:0 auto;padding:24px 18px 40px;color:var(--sub);fon
 .mb{font-size:.75rem;color:var(--sub)}.mn{font-weight:600;font-size:.9375rem;line-height:1.3}.mp{font-weight:600;font-size:.9375rem;margin-top:2px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;margin-top:12px;cursor:pointer;font:inherit;font-weight:600}
 .btn.line{background:transparent;color:var(--ink)}
+
+/* brand directory */
+.bf{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}.bf input,.bf select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}.bf input{flex:1 1 280px}.bf select{flex:1 1 150px;min-width:0}
+.bcount{color:var(--sub);font-size:.9rem;margin:6px 0 0}
+.blist{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.blist a{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none}
+.blist a:focus-visible,.bf :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.blist b{font:600 1.12rem/1.25 var(--display)}.blist .w{color:var(--sub);font-size:.8125rem}.blist .m{font-size:.95rem;line-height:1.45}.blist .o{font-size:.8125rem;color:var(--sub);margin-top:auto;padding-top:6px}
+.bstory{font:italic 400 1.35rem/1.35 "Instrument Serif",Georgia,serif;margin:14px 0 0;max-width:34ch}
+.bpage dl.kv dd{text-align:left}.srcs{padding-left:1.1em;display:grid;gap:6px;font-size:.9375rem}
+body.wide main,body.wide .top,body.wide footer{max-width:1040px}
+[hidden]{display:none!important}
