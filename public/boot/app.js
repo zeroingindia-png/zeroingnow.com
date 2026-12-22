@@ -260,7 +260,7 @@ fetch("catalog.json").then((r) => r.json()).then((d) => {
 
 
 // ---------- check a product against the Zeroing standard ----------
-const ST = { meets: "Meets", partly: "Partly", fails: "Falls short", missing: "Not shown", cant_tell: "Can't tell" };
+const ST = { meets: "Meets", partly: "Partly", fails: "Falls short", missing: "Not shown", cant_tell: "Unclear" };
 let lastProduct = null;
 const show = (id, on) => $(id).classList.toggle("hidden", !on);
 function linkFrom(raw) {
@@ -346,7 +346,10 @@ function renderProduct(r) {
   const what = [p.name || r.url, p.brand, p.price ? "₹" + p.price.toLocaleString("en-IN") : ""].filter(Boolean).map(esc).join(" · ");
   const counts = r.guidelines.reduce((o, g) => ((o[g.status] = (o[g.status] || 0) + 1), o), {});
   $("pverdict").className = "verdict " + r.verdict.key;
-  $("pverdict").innerHTML = `<p class="what">${what}</p><b>${esc(r.verdict.label)}</b><p class="fix">${esc(r.verdict.line)}</p>
+  const nm = (k) => r.guidelines.filter((g) => k.includes(g.status)).map((g) => g.name.toLowerCase());
+  const says = nm(["meets", "partly"]), gaps = nm(["missing", "fails", "cant_tell"]);
+  const three = `<ul class="three"><li><span>The page shows</span>${says.length ? esc(says.slice(0, 4).join(", ")) : "very little Boot could confirm"}</li><li><span>It leaves out</span>${gaps.length ? esc(gaps.slice(0, 4).join(", ")) : "nothing Boot checks for"}</li><li><span>Ask the brand</span>${r.questions[0] ? esc(r.questions[0].ask) : "nothing left to ask"}</li></ul>`;
+  $("pverdict").innerHTML = `<p class="what">${what}</p><b>${esc(r.verdict.label)}</b><p class="fix">${esc(r.verdict.line)}</p>${three}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>
     <div class="meter" role="list" aria-label="The seven checks">${r.guidelines.map((g) => `<button type="button" role="listitem" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}" title="${esc(g.name)}: ${ST[g.status]}"></button>`).join("")}</div>
     <p class="legend">${["meets", "partly", "fails"].filter((k) => counts[k]).map((k) => `<span class="${k}">${counts[k]} ${ST[k].toLowerCase()}</span>`).join("")}${(counts.missing || 0) + (counts.cant_tell || 0) ? `<span>${(counts.missing || 0) + (counts.cant_tell || 0)} not on the page</span>` : ""}</p>`;
   $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
@@ -398,6 +401,31 @@ if (navigator.clipboard?.readText) {
   show("ppaste", true);
   $("ppaste").addEventListener("click", async () => { try { const t = await navigator.clipboard.readText(); if (t) { $("purl").value = linkFrom(t); checkProduct(t); } } catch { $("purl").focus(); } });
 }
+$("ptry").addEventListener("click", () => { const u = "https://okhai.org/products/okhai-bloom-hand-block-printed-pure-cotton-kurta"; $("purl").value = u; track("try_example", {}); checkProduct(u); });
+$("hdraft").addEventListener("click", async () => {
+  if (!lastProduct) return;
+  const p = lastProduct.product, what = $("hwhat").value;
+  const t = `Hello,\n\nI ordered ${p.name || "a product"}${p.brand ? " from " + p.brand : ""}${p.price ? " (listed at ₹" + p.price.toLocaleString("en-IN") + ")" : ""} from this page: ${lastProduct.url}\n\nThe problem: ${what}.\nOrder number: [add yours]\nOrder date: [add date]\n\nPlease resolve this within 48 hours and share your grievance officer's contact, as the Consumer Protection (E-Commerce) Rules require.\n\nThank you`;
+  try { await navigator.clipboard.writeText(t); $("hdraft").textContent = "Copied. Add your order number and send"; track("support_draft", { what }); } catch { $("hdraft").textContent = "Couldn't copy"; }
+  setTimeout(() => { $("hdraft").textContent = "Copy message"; }, 3000);
+});
+$("pcall").addEventListener("click", async () => {
+  if (!lastProduct) return;
+  const r = lastProduct, gaps = r.guidelines.filter((g) => ["missing", "fails", "cant_tell"].includes(g.status)).map((g) => g.name.toLowerCase());
+  const text = `${r.product.brand ? r.product.brand + ", y" : "Y"}our page for ${r.product.name || "this product"} doesn't show ${gaps.slice(0, 3).join(", ") || "everything shoppers need"}. Could you add it? ${r.questions[0] ? r.questions[0].ask + " " : ""}Checked with Boot by Zeroing.`;
+  track("call_out", {});
+  if (navigator.share) { try { await navigator.share({ text, url: r.url }); return; } catch { return; } }
+  window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(r.url), "_blank", "noopener");
+});
+$("sugg").addEventListener("submit", async (e) => {
+  e.preventDefault(); const m = $("smsg");
+  if ($("sbrand").value.trim().length < 2) { m.textContent = "Name the brand."; return; }
+  m.textContent = "Sending…";
+  try {
+    const r = await (await fetch((window.BOOT_ENGINE || "") + "/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ brand: $("sbrand").value, url: $("surl").value, why: $("swhy").value, website: $("sweb").value }) })).json();
+    m.textContent = r.error || r.note || "Thank you."; if (r.saved) { $("sugg").reset(); track("brand_suggested", {}); }
+  } catch { m.textContent = "Couldn't send right now. Try again in a minute."; }
+});
 $("pagain").addEventListener("click", () => { show("presult", false); show("jump", true); $("purl").value = ""; drawRecent(); scrollTo({ top: 0, behavior: "smooth" }); $("purl").focus(); });
 $("pcopy").addEventListener("click", async () => {
   if (!lastProduct) return;

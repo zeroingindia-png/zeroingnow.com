@@ -3,7 +3,7 @@
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
 import { lens } from "./lens.js";
-import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated } from "./reviews.js";
+import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency } from "./reviews.js";
 import { productCheck, keepQuoted } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
@@ -395,6 +395,11 @@ const worker = {
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
           tally("ok");
           return json(await intakeAdd(env, body));
+        case "/api/suggest":
+          if (req.method !== "POST") return json({ error: "POST only." }, 405);
+          return json(await suggestAdd(env, body, req));
+        case "/api/transparency":
+          return json(await transparency(env));
         case "/api/needs":
           return json(await monthlyNeeds(env));
         case "/api/skills":
