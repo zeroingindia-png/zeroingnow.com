@@ -34,13 +34,17 @@ const parts = async (type, challenge, origin = ORIGIN, rp = "zeroingnow.com") =>
 const der = (raw) => { const int = (x) => { let i = 0; while (i < 31 && x[i] === 0) i++; x = x.slice(i); if (x[0] & 0x80) x = Buffer.concat([Buffer.from([0]), x]); return Buffer.concat([Buffer.from([2, x.length]), x]); }; const b = Buffer.concat([int(Buffer.from(raw.slice(0, 32))), int(Buffer.from(raw.slice(32)))]); return Buffer.concat([Buffer.from([0x30, b.length]), b]); };
 const reg = async (ch, o) => { const { cd, ad } = await parts("webauthn.create", ch, o); return { id: cid, alg: -7, publicKey: b64(await wc.subtle.exportKey("spki", kp.publicKey)), clientDataJSON: b64(cd), authenticatorData: b64(ad) }; };
 const sign = async (ch, key = kp.privateKey, o, rp) => { const { cd, ad } = await parts("webauthn.get", ch, o, rp); const sig = u8(await wc.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, Buffer.concat([ad, await sha(cd)]))); return { id: cid, clientDataJSON: b64(cd), authenticatorData: b64(ad), signature: b64(der(sig)) }; };
+const C = { email: "Asha@Example.in ", phone: "098765 43210" };
 const ch = async () => (await post("/api/account/challenge", {})).challenge;
 
 assert.match((await post("/api/account/create", { kind: "shopper", cred: await reg(await ch()) })).error, /18 or older/);
 assert.match((await post("/api/account/create", { kind: "brand", agree: true, name: "X" })).error, /website/);
-assert.match((await post("/api/account/create", { kind: "shopper", agree: true, cred: await reg(await ch(), "https://evil.example") })).error, /didn't come from Boot/);
-assert.match((await post("/api/account/create", { kind: "shopper", agree: true, cred: await reg("made-up") })).error, /too long/);
-const made = await post("/api/account/create", { kind: "shopper", agree: true, name: "<b>Asha</b>", cred: await reg(await ch()) });
+assert.match((await post("/api/account/create", { ...C, kind: "shopper", agree: true, cred: await reg(await ch(), "https://evil.example") })).error, /didn't come from Boot/);
+assert.match((await post("/api/account/create", { ...C, kind: "shopper", agree: true, cred: await reg("made-up") })).error, /too long/);
+const made = await post("/api/account/create", { ...C, kind: "shopper", agree: true, name: "<b>Asha</b>", cred: await reg(await ch()) });
+assert.equal(made.account.email, "asha@example.in"); assert.equal(made.account.phone, "+919876543210");
+assert.match((await post("/api/account/create", { kind: "shopper", agree: true })).error, /email/); assert.match((await post("/api/account/create", { kind: "shopper", agree: true, email: "a@b.in", phone: "12345" })).error, /phone/);
+assert.match((await post("/api/account/create", { kind: "shopper", agree: true, email: "a@b", phone: "9876543210" })).error, /email/);
 assert.ok(made.token && /^([A-Z2-9]{5}-){3}[A-Z2-9]{5}$/.test(made.code)); assert.equal(made.account.name, "bAsha/b");
 assert.equal((await post("/api/product", { url, device, token: made.token, ai: false })).status, 200, "an account lifts the limit");
 r = await post("/api/check", { url, token: made.token }); assert.equal(r.need, "brand", "a shopper account can't run brand tools");

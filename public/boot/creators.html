@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creators and homegrown brands, paid fairly · Boot by Zeroing</title>
+<meta name="description" content="A free desk where Indian homegrown brands find creators and creators find paid briefs. Open your own list from Excel, Google Forms or WhatsApp, on your own device. Every brief says what it pays.">
+<link rel="canonical" href="https://zeroingnow.com/boot/creators.html">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#efe9df">
+<style>
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#f6f2ea;--card:#fffdf9;--ink:#1f1d19;--sub:#57524a;--line:#d8cfc0;--red:#C1272D}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--card:#201e1b;--ink:#ebe6dc;--sub:#b9b2a5;--line:#3d3933;--red:#e46a73}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Anek Latin",Hind,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto;padding:16px 20px}
+header a{color:var(--ink);text-decoration:none;font:700 1.375rem "Bricolage Grotesque",sans-serif}header a i{color:var(--red);font-style:normal}
+header .open{font:600 .95rem "Anek Latin",sans-serif;background:none;border:1px solid var(--ink);color:var(--ink);padding:10px 16px;border-radius:999px}
+h1{font:600 clamp(1.9rem,6vw,2.5rem)/1.1 "Bricolage Grotesque",sans-serif;margin:8px 0 12px}
+h2{font:600 1.3rem/1.2 "Bricolage Grotesque",sans-serif;margin:40px 0 10px}
+p.lede{font-size:1.15rem;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--sub);border-top:0}
+ul,ol{padding-left:1.2em}li{margin:6px 0}
+.never li::marker{content:"✕  ";color:var(--red)}
+a{color:var(--ink)}small{color:var(--sub)}
+
+:root{--fill:#efe8dc;--green:#2c6b45}@media (prefers-color-scheme:dark){:root{--fill:#2b2824;--green:#8fcaa5}}
+button{font-family:inherit;font-size:1rem}main{max-width:760px}.card>p:first-child{margin-top:4px}.sw{display:flex;gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin:22px 0}.sw button{flex:1;border:0;background:none;color:inherit;font-family:inherit;font-size:1.02rem;font-weight:600;padding:12px;border-radius:11px;cursor:pointer;min-height:44px}.sw button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(30,20,10,.12)}
+label.l{display:block;font-size:.88rem;color:var(--sub);margin:14px 0 5px}input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ink);margin:0}input[type=file]{padding:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.btn{font-family:inherit;font-size:1.02rem;font-weight:600;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:14px;padding:13px 20px;min-height:48px;cursor:pointer;margin-top:14px}.btn.line{background:none;color:var(--ink)}.row{display:flex;flex-wrap:wrap;gap:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:.95rem;background:var(--card)}.chips input{position:absolute;opacity:0;width:1px;min-height:1px;height:1px}.chips label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}.chips label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.ck{display:grid;grid-template-columns:24px 1fr;gap:10px;margin:16px 0;font-size:.95rem;cursor:pointer}.msg{min-height:1.5em;margin:10px 0 0}.msg.e{color:var(--red)}.mut{color:var(--sub);font-size:.95rem}
+.cr{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}.cr b{font-size:1.06rem;overflow-wrap:anywhere}.cr p{margin:0;grid-column:1/-1;font-size:.93rem;color:var(--sub);overflow-wrap:anywhere}.cr select{width:auto;min-height:44px;padding:8px 10px}.cr .fit{color:var(--green);font-weight:600}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}pre{white-space:pre-wrap;font:inherit;background:var(--fill);border-radius:12px;padding:14px;margin:0 0 6px;overflow-wrap:anywhere}[hidden]{display:none!important}.code{font:600 1.3rem ui-monospace,Menlo,monospace;letter-spacing:.05em}
+.btn{width:auto}@media (max-width:520px){.two{grid-template-columns:1fr}.btn{width:100%}}
+/* the account sheet shares these names with the app */
+:root{--serif:"Bricolage Grotesque"}
+</style>
+</head>
+<body>
+<header><a href="./">boot<i>.</i></a><a class="open" href="./">Open Boot</a></header>
+<main>
+<h1>Creators and brands, on fair terms</h1>
+<p class="lede">Brands say what they need and what they pay. Creators choose. Boot takes no cut from either.</p>
+<div class="sw" role="group" aria-label="Who are you?"><button type="button" data-side="brand" aria-pressed="true">I run a brand</button><button type="button" data-side="creator" aria-pressed="false">I'm a creator</button></div>
+
+<section id="side-brand">
+<h2>1. Say what you need</h2>
+<div class="card"><p class="mut">Boot uses this to mark who fits. It stays on this device.</p>
+<div class="two"><div><label class="l" for="n-cat">Category</label><select id="n-cat"></select></div><div><label class="l" for="n-city">City (optional)</label><input id="n-city" maxlength="40" placeholder="Jaipur"></div>
+<div><label class="l" for="n-lang">Language</label><select id="n-lang"></select></div><div><label class="l" for="n-bud">Most you can pay per post (₹)</label><input id="n-bud" type="number" inputmode="numeric" min="0" step="100"></div>
+<div><label class="l" for="n-min">Followers, from</label><input id="n-min" type="number" inputmode="numeric" min="0" placeholder="1000"></div><div><label class="l" for="n-max">to</label><input id="n-max" type="number" inputmode="numeric" min="0" placeholder="50000"></div></div></div>
+<h2>2. Open your own list</h2>
+<div class="card"><p>Excel, CSV, Google Form answers, or a WhatsApp chat you exported. You can also paste handles.</p><p class="mut">Your file is read on this device and is never sent to Boot, because it can hold other people's phone numbers.</p>
+<label class="l" for="f">Choose a file (.xlsx, .csv, .txt)</label><input id="f" type="file" accept=".xlsx,.csv,.tsv,.txt">
+<label class="l" for="pst">Or paste here</label><textarea id="pst" rows="3" placeholder="@handle, city, followers"></textarea>
+<div class="row"><button class="btn" type="button" id="add">Read my list</button><button class="btn line" type="button" id="tpl">Get the Excel template</button></div><p class="msg" id="lmsg" role="status"></p></div>
+<div id="mine" hidden><h2>Your list</h2><div class="card"><p id="lsum" class="mut"></p><div id="rows"></div>
+<div class="row"><button class="btn" type="button" id="dl">Download with my marks</button><button class="btn line" type="button" id="sh">Share the shortlist</button><button class="btn line" type="button" id="clr">Clear the list</button></div><p class="mut">Saved in this browser only. Download a copy to keep it. The shared shortlist holds handles, never phone numbers.</p></div></div>
+<h2>3. Creators on Boot</h2>
+<div class="card"><p>They added themselves and showed the account is theirs.</p><button class="btn" type="button" id="see">See creators</button><p class="msg" id="smsg" role="status"></p><div id="crs"></div></div>
+<h2>4. Post a brief</h2>
+<div class="card"><p>Anyone can read it. Creators who want it send you their handle.</p><form id="bf" novalidate>
+<label class="l" for="b-t">Title</label><input id="b-t" maxlength="90" placeholder="Two reels on how our block prints are made">
+<label class="l" for="b-n">What you need</label><textarea id="b-n" rows="5" maxlength="900" placeholder="What to make, how many, where you'll use it and for how long, and what must be true in it."></textarea>
+<div class="two"><div><label class="l" for="b-c">Category</label><select id="b-c"></select></div><div><label class="l" for="b-l">Language</label><select id="b-l"></select></div><div><label class="l" for="b-ci">City (optional)</label><input id="b-ci" maxlength="40"></div><div><label class="l" for="b-u">Last date to answer</label><input id="b-u" type="date"></div>
+<div><label class="l" for="b-p">Pay</label><select id="b-p"><option value="paid">Money</option><option value="both">Money and product</option><option value="product">Product only</option></select></div><div id="b-aw"><label class="l" for="b-a">Amount per creator (₹)</label><input id="b-a" type="number" inputmode="numeric" min="100" step="100"></div></div>
+<button class="btn" type="submit">Post this brief</button><p class="msg" id="bmsg" role="alert"></p></form><div id="vf" hidden></div></div>
+<div id="mybr"></div>
+<h2>Ready-made words</h2>
+<details><summary>Google Form questions for creators</summary><pre>1. Your Instagram or YouTube handle
+2. Your city
+3. What do you make? (skincare, clothing, food, home, craft, travel)
+4. Languages you post in
+5. How many followers do you have?
+6. Your rate for one reel, in rupees
+7. Do you work for money, product, or both?
+8. A link to one post you're proud of
+9. I agree that this brand may contact me about work. (tick box)</pre><p class="mut">In Google Forms, open Responses, then Download responses (.csv), and open that file above.</p></details>
+<details><summary>WhatsApp message to creators</summary><pre>Hello! We're a small Indian brand and we liked your work. We'd like to pay you for one reel about [product]. The fee is ₹[amount], paid within [7] days of posting. You keep creative control; we only check the facts. If you're interested, please send your handle, city and rate. Thank you!</pre></details>
+<details><summary>What to agree in writing</summary><pre>- What will be made, how many, and by when
+- The fee, and the day it will be paid
+- Where the brand may use it, and for how long
+- One round of changes, for facts only
+- The post carries a clear label: "Ad", "Sponsored" or "Free gift"
+- What happens if either side cancels</pre><p class="mut">India's advertising rules ask for that label even when the only payment is a free product.</p></details>
+</section>
+
+<section id="side-creator" hidden>
+<h2>Open briefs</h2><div class="card"><div id="brs"><p class="mut">Loading…</p></div></div>
+<h2>Add yourself</h2>
+<div class="card"><p>Brands see your public handle and what you fill in here. They never see your email or phone.</p><form id="cf" novalidate>
+<div class="two"><div><label class="l" for="c-p">Where you post</label><select id="c-p"><option value="instagram">Instagram</option><option value="youtube">YouTube</option></select></div><div><label class="l" for="c-h">Your handle</label><input id="c-h" maxlength="80" placeholder="@yourname" autocapitalize="none" spellcheck="false"></div></div>
+<label class="l">What you make (up to 4)</label><div class="chips" id="c-cats"></div><label class="l">Languages</label><div class="chips" id="c-langs"></div>
+<div class="two"><div><label class="l" for="c-city">City</label><input id="c-city" maxlength="40"></div><div><label class="l" for="c-b">Followers</label><select id="c-b"></select></div><div><label class="l" for="c-t">You work for</label><select id="c-t"><option value="paid">Money</option><option value="both">Money or product</option><option value="product">Product</option></select></div><div><label class="l" for="c-r">Your rate for one reel (₹, optional)</label><input id="c-r" type="number" inputmode="numeric" min="0" step="100"></div></div>
+<label class="l" for="c-a">About your work (optional)</label><textarea id="c-a" rows="3" maxlength="300"></textarea>
+<label class="ck"><input type="checkbox" id="c-ok"><span>This is my own account, and brands may see this.</span></label>
+<button class="btn" type="submit">Add me</button><p class="msg" id="cmsg" role="alert"></p></form><div id="cst"></div></div>
+<h2>Before you say yes</h2><ul><li>Get the fee and the payment date in writing before you start.</li><li>Label every ad, even when you were only given the product.</li><li>Say only what you have seen or tried. You are responsible for claims too.</li><li>Never pay a brand to work with it, and never share a one-time code.</li></ul>
+</section>
+<section id="staff" hidden><h2>Waiting for a check</h2><div class="card" id="stl"></div></section>
+</main>
+<script src="config.js"></script>
+<script src="account.js"></script>
+<script src="creator-list.js"></script>
+<script src="creators.js"></script>
+</body>
+</html>

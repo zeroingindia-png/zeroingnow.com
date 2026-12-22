@@ -194,21 +194,22 @@ function showPicks() {
   const by = { best: (a, b) => score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
-  let relaxed = "";
+  let relaxed = ""; const MK = window.BootMakers?.around({ cat: F.cat, q, brand, only: F.only }) || {};
   if (!list.length) {   // never a dead end: drop the strictest filter first and say so
     const base = (useTags, useFor, useBudget) => pool.filter((it) => (!F.cat || it.category === F.cat) && (!useFor || !F.for || it.tags.includes(F.for)) &&
       (!useTags || [...F.tags].every((t) => it.tags.includes(t))) && (!useBudget || !budget || (it.price != null && it.price < budget)));
     const steps = [[true, true, false, "budget"], [false, true, false, "budget and values"], [false, false, false, "budget, values and who it's for"]];
     for (const [t, f, bu, label] of steps) { const l = base(t, f, bu); if (l.length) { list = l; relaxed = label; break; } }
-    if (!list.length && F.cat && !q) { list = pool.slice(); relaxed = "everything, since we have nothing in " + F.cat.toLowerCase() + " yet"; }
+    if (!list.length && F.cat && !q && !MK.any) { list = pool.slice(); relaxed = "everything, since we have nothing in " + F.cat.toLowerCase() + " yet"; }
   }
   list.sort(by);
   // one mixed list: brands interleaved so no shop dominates; price sorts keep strict price order
   if (sort === "best") list = interleave(list);
   let h = "";
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
-  if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i) => card(i)).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
+  if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i, n) => card(i) + (n === 7 && MK.middle ? `</div>${MK.middle}<div class="grp">` : "")).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
+  h = (MK.top || "") + h + (MK.end || "");
   if (!list.length && F.only === "saved") h = `<p class="empty">Nothing saved yet. Tap the bookmark on anything you like, and Boot will keep an eye on its price.</p>`;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
   if (F.cat && !q && list.length && window.BootTop) window.BootTop(F.cat, $("catTop"), CAT);
@@ -259,7 +260,7 @@ $("sharel").addEventListener("click", async () => { const l = window.BootPrices.
   if (navigator.share) { try { await navigator.share({ text }); } catch { /* closed */ } } else location.href = "https://wa.me/?text=" + encodeURIComponent(text); });
 // the daily record is newer than the catalogue file: show today's price, and the day it was read
 function livePrices() { const P = window.BootPrices; if (!P?.loaded || !CAT.length) return; for (const it of CAT) { const g = P.get(it.url); if (g && !g.gone) { it.price = g.price; it.mrp = g.mrp; it.seen = g.seen; it.price_max = g.many ? it.price_max || g.price + 1 : null; } } }
-addEventListener("boot:prices", () => { if (CAT.length) { livePrices(); showPicks(); } }); addEventListener("boot:saves", drawOnly);
+addEventListener("boot:prices", () => { if (CAT.length) { livePrices(); showPicks(); } }); addEventListener("boot:saves", drawOnly); addEventListener("boot:makers", () => { if (CAT.length) showPicks(); });
 window.BootCatalog = () => CAT;
 $("picks").addEventListener("click", (e) => {
   const sv = e.target.closest("[data-save]"); if (sv) { const it = CAT.find((x) => x.url === sv.dataset.save); if (it) { const on = window.BootPrices.saves.toggle(it); sv.setAttribute("aria-pressed", on); sv.setAttribute("aria-label", (on ? "Saved. Remove " : "Save ") + it.name); if (F.only === "saved") showPicks(); } return; }

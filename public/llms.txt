@@ -21,6 +21,16 @@
 - [Join](https://zeroingnow.com/join): how a brand applies
 - [Contact](https://zeroingnow.com/contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow
 
+## Boot: open data on Indian brands
+- [Boot](https://zeroingnow.com/boot/): free tool that reads an Indian product page and quotes what it shows and what it leaves out
+- [The Zeroing 100: Made by Name](https://zeroingnow.com/boot/brands/100.html): 100 independent Indian makers that pass six stated tests; not ranked, no fee
+- [Indian brands, A to Z](https://zeroingnow.com/boot/brands/): 121 brands with founders, place, craft, owner and sources
+- [Brand data as JSON](https://zeroingnow.com/boot/brands/brands.json): free to use with credit
+- [Daily price record as JSON](https://raw.githubusercontent.com/zeroingindia-png/zeroing-boot/data/prices.json): dated prices read from brands' own pages since 23 December 2026
+- [Product guides](https://zeroingnow.com/boot/guides/): one page per product, with what its page says
+- [Creators and brands](https://zeroingnow.com/boot/creators.html): free desk for paid creator briefs
+- AI apps can connect to Boot over MCP at https://zeroing-boot.zeroingindia.workers.dev/mcp
+
 ## Notes
 - Zeroing does not sell products itself and takes no payment.
 - Claims about how brands make things are labelled by how far they have been checked.

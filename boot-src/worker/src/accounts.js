@@ -1,5 +1,6 @@
-// Boot accounts without email, phone or password. A person signs in with a passkey (the phone's own fingerprint,
-// face or screen lock) or with a one-time-shown recovery code. The server keeps only public keys and hashes.
+// Boot accounts. A person gives an email and a phone number and signs in with a passkey (the phone's own fingerprint,
+// face or screen lock) or a one-time-shown recovery code. There is no password: only public keys and hashes are kept.
+// Email and phone are never shown to anyone but their owner, never logged, and not yet proven by a code (verified = 0).
 // Two product checks are free without an account; brand tools need a brand account.
 
 export const FREE_CHECKS = 2;
@@ -65,12 +66,23 @@ async function open(env, account) {
   await env.DB.prepare("UPDATE accounts SET seen = ? WHERE id = ?").bind(today(), account).run();
   return token;
 }
-const view = (a) => ({ kind: a.kind, name: a.name || "", site: a.site || "", since: a.created.slice(0, 10) });
+const view = (a) => ({ kind: a.kind, name: a.name || "", site: a.site || "", since: a.created.slice(0, 10), email: a.email || "", phone: a.phone || "", news: !!a.news, ...(a.staff ? { staff: true } : {}) });
+const KINDS = new Set(["shopper", "brand", "creator"]);
+
+// An email and a phone number, tidied. Indian numbers can be typed as 10 digits; others need their country code.
+export function contact(b) {
+  const email = String(b.email || "").trim().toLowerCase();
+  if (email.length > 200 || !/^[^\s@<>"',;:]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(email)) return { error: "Check your email address, e.g. name@example.com" };
+  const raw = String(b.phone || "").trim(), d = raw.replace(/\D/g, ""), india = d.replace(/^(?:0091|91|0)(?=[6-9]\d{9}$)/, "");
+  const phone = /^[6-9]\d{9}$/.test(india) && (!raw.startsWith("+") || d.startsWith("91")) ? "+91" + india : raw.startsWith("+") && !d.startsWith("91") && d.length >= 8 && d.length <= 15 ? "+" + d : "";
+  return phone ? { email, phone } : { error: "Check your phone number. Indian numbers have 10 digits; for others, start with + and the country code." };
+}
 
 export async function create(env, req, b) {
-  const kind = b.kind === "brand" ? "brand" : "shopper", web = hostOf(b.site || "");
+  const kind = KINDS.has(b.kind) ? b.kind : "shopper", web = hostOf(b.site || "");
   if (b.agree !== true) return { error: "Tick the box to say you're 18 or older and have read what we keep." };
   if (kind === "brand" && (!tidy(b.name, 60) || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
+  const c = contact(b); if (c.error) return c;
   if (!(await bump(env, await ipKey(req, "new"), 40))) return { error: "Too many new accounts from this connection today. Try again tomorrow." };
   const id = random(16), code = makeCode();
   let key = null;
@@ -82,9 +94,9 @@ export async function create(env, req, b) {
     if (await env.DB.prepare("SELECT cred FROM passkeys WHERE cred = ?").bind(b.cred.id).first()) return { error: "This passkey already has an account. Sign in instead." };
     key = [String(b.cred.id), b.cred.publicKey, alg];
   }
-  await env.DB.prepare("INSERT INTO accounts (id, kind, name, site, code_hash, created, seen) VALUES (?,?,?,?,?,?,?)").bind(id, kind, tidy(b.name, 60), kind === "brand" ? web : "", await hash("c", cleanCode(code)), now(), today()).run();
+  await env.DB.prepare("INSERT INTO accounts (id, kind, name, site, code_hash, created, seen, email, phone, news) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(id, kind, tidy(b.name, 60), kind === "brand" ? web : "", await hash("c", cleanCode(code)), now(), today(), c.email, c.phone, b.news === true ? 1 : 0).run();
   if (key) await env.DB.prepare("INSERT INTO passkeys (cred, account, pub, alg, created) VALUES (?,?,?,?,?)").bind(key[0], id, key[1], key[2], now()).run();
-  return { token: await open(env, id), code, account: view({ kind, name: tidy(b.name, 60), site: kind === "brand" ? web : "", created: now() }) };
+  return { token: await open(env, id), code, account: view({ kind, name: tidy(b.name, 60), site: kind === "brand" ? web : "", created: now(), ...c, news: b.news === true }) };
 }
 
 export async function login(env, req, b) {
@@ -121,10 +133,12 @@ export async function me(env, b) {
 
 export async function update(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
-  const kind = b.kind === "brand" || a.kind === "brand" ? "brand" : "shopper", name = tidy(b.name ?? a.name, 60), web = hostOf(b.site || a.site || "");
+  const kind = b.kind === "brand" || a.kind === "brand" ? "brand" : KINDS.has(b.kind) ? b.kind : a.kind, name = tidy(b.name ?? a.name, 60), web = hostOf(b.site || a.site || "");
   if (kind === "brand" && (!name || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
-  await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", a.id).run();
-  return { account: view({ ...a, kind, name, site: kind === "brand" ? web : "" }) };
+  let c = { email: a.email, phone: a.phone }; if (b.email !== undefined || b.phone !== undefined) { c = contact({ email: b.email ?? a.email, phone: b.phone ?? a.phone }); if (c.error) return c; }
+  const news = b.news === undefined ? a.news || 0 : b.news === true ? 1 : 0;
+  await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=?, email=?, phone=?, news=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", c.email, c.phone, news, a.id).run();
+  return { account: view({ ...a, kind, name, site: kind === "brand" ? web : "", ...c, news }) };
 }
 
 export async function logout(env, b) {
@@ -134,7 +148,7 @@ export async function logout(env, b) {
 
 export async function remove(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
-  for (const q of ["DELETE FROM sessions WHERE account=?", "DELETE FROM passkeys WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
+  for (const q of ["DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM passkeys WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
   return { deleted: true };
 }
 

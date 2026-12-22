@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS ratelimit (day TEXT, ip TEXT, n INTEGER DEFAULT 0, PR
 CREATE TABLE IF NOT EXISTS verify (code TEXT PRIMARY KEY, host TEXT NOT NULL, owner TEXT NOT NULL, verified INTEGER DEFAULT 0, created TEXT, checked TEXT);
 CREATE INDEX IF NOT EXISTS verify_host ON verify(host, owner);
 -- Accounts: no email, phone or password. A nickname or brand name and site, public keys, and hashes only.
-CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT, site TEXT, code_hash TEXT NOT NULL, created TEXT NOT NULL, seen TEXT);
+CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT, site TEXT, code_hash TEXT NOT NULL, created TEXT NOT NULL, seen TEXT, email TEXT, phone TEXT, news INTEGER DEFAULT 0, staff INTEGER DEFAULT 0);
 CREATE UNIQUE INDEX IF NOT EXISTS accounts_code ON accounts(code_hash);
 CREATE TABLE IF NOT EXISTS passkeys (cred TEXT PRIMARY KEY, account TEXT NOT NULL, pub TEXT NOT NULL, alg TEXT NOT NULL, created TEXT);
 CREATE INDEX IF NOT EXISTS passkeys_account ON passkeys(account);
@@ -48,3 +48,8 @@ CREATE INDEX IF NOT EXISTS sessions_account ON sessions(account);
 CREATE TABLE IF NOT EXISTS challenges (c TEXT PRIMARY KEY, created INTEGER NOT NULL);
 -- How many of the free checks a device has used (a scrambled random ID, not the person)
 CREATE TABLE IF NOT EXISTS freeuse (device TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, day TEXT);
+
+-- Creators who add themselves, brands' briefs, and who is interested. Contact details stay in accounts and are never listed.
+CREATE TABLE IF NOT EXISTS creators (account TEXT PRIMARY KEY, handle TEXT NOT NULL, platform TEXT NOT NULL, cats TEXT, city TEXT, langs TEXT, band TEXT, takes TEXT, rate INTEGER, about TEXT, code TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS briefs (id INTEGER PRIMARY KEY AUTOINCREMENT, account TEXT NOT NULL, brand TEXT NOT NULL, site TEXT NOT NULL, title TEXT NOT NULL, need TEXT NOT NULL, cat TEXT, city TEXT, lang TEXT, pay TEXT NOT NULL, amount INTEGER, until TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS interest (brief INTEGER NOT NULL, creator TEXT NOT NULL, note TEXT, created TEXT NOT NULL, PRIMARY KEY (brief, creator));
