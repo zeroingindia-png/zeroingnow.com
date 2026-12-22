@@ -23,3 +23,15 @@ CREATE TABLE IF NOT EXISTS usage (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, tool, result)
 );
+
+-- Reviews, ratings and complaints (category criteria in scores, reviewer context in ctx)
+CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, item TEXT NOT NULL, kind TEXT NOT NULL, stars INTEGER, scores TEXT, body TEXT NOT NULL, name TEXT, role TEXT, status TEXT NOT NULL DEFAULT 'shown', flags TEXT, helpful INTEGER DEFAULT 0, reply TEXT, ip_hash TEXT, created TEXT NOT NULL, cat TEXT, ctx TEXT);
+CREATE INDEX IF NOT EXISTS reviews_cat ON reviews(cat, status);
+-- Anonymous first-visit answers, kept as monthly totals
+CREATE TABLE IF NOT EXISTS intake (id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT NOT NULL, who TEXT, wants TEXT, cats TEXT, budget TEXT, lang TEXT, city_tier TEXT, created TEXT NOT NULL);
+-- Brands shoppers suggest, read by a person before anything is added
+CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, brand TEXT, url TEXT, why TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', created TEXT);
+-- Brand appeals. contact is optional and deleted when the appeal is closed.
+CREATE TABLE IF NOT EXISTS appeals (id INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT, what TEXT, contact TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', outcome TEXT, created TEXT);
+-- Daily per-connection limit for brand-pages lookups (scrambled, changes daily)
+CREATE TABLE IF NOT EXISTS ratelimit (day TEXT, ip TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (day, ip));

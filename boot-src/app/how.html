@@ -45,14 +45,14 @@ a{color:var(--ink)}small{color:var(--sub)}
 </ol>
 
 <h2>What Boot cannot see</h2>
-<div class="card"><p>Boot reads the page, not the product. It cannot test what's inside, visit the workshop or confirm a certificate. A brand can be honest and still have a thin page; that's why Boot offers questions, not verdicts, and why every brand can reply.</p></div>
+<div class="card"><p>Boot reads the page, not the product. It cannot test what's inside, visit the workshop or confirm a certificate. A brand can be honest and still have a thin page; that's why Boot offers questions, not verdicts, and why every brand can appeal.</p></div>
 
 <h2>How ratings and reviews work</h2>
 <ul>
 <li>Each category is rated on six things that matter to its buyers. Clothing, for example, is rated on true size, fabric, washing and stitching; skincare on results over weeks, gentleness and a full label.</li>
 <li>A score appears only after three ratings, is held near the middle until many people rate, and drops with each complaint.</li>
 <li>Hard criticism stays up. Abuse is starred out; threats, slurs and anyone's phone number or address are held back.</li>
-<li>Brands can reply in public and appeal if they think Boot read a page wrongly. A person reviews each appeal.</li>
+<li>Brands can appeal if they think Boot read a page wrongly. A person reviews each appeal within 7 days. Public brand replies under reviews are coming next.</li>
 </ul>
 
 <h2>How Boot pays for itself</h2>
@@ -80,17 +80,18 @@ a{color:var(--ink)}small{color:var(--sub)}
 </ul>
 
 <h2>Something wrong?</h2>
-<p>If Boot got a page wrong, or you are a brand that wants to reply, write to <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>. For a problem with an order, the National Consumer Helpline is on <a href="tel:1915">1915</a> and WhatsApp <a href="https://wa.me/918800001915">8800001915</a>.</p>
+<p>If Boot got a page wrong, or you are a brand that wants to respond, write to <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>. For a problem with an order, the National Consumer Helpline is on <a href="tel:1915">1915</a> and WhatsApp <a href="https://wa.me/918800001915">8800001915</a>.</p>
 <p><small>Boot is open source. <a href="https://github.com/zeroingindia-png/zeroing-boot">Read the code and the bot guidelines on GitHub</a>.</small></p>
 </main>
 <script src="config.js"></script>
+<script src="i18n.js"></script>
 <script>
 (async () => { const el = document.getElementById("tp");
   try { const d = await (await fetch((window.BOOT_ENGINE || "") + "/api/transparency")).json(), a = d.all_time || {}, m = d.last_30_days || {};
     el.innerHTML = `<table><thead><tr><th></th><th>Last 30 days</th><th>All time</th></tr></thead><tbody>
 <tr><td>Reviews, tips and complaints posted</td><td>${m.total || 0}</td><td>${a.total || 0}</td></tr>
 <tr><td>Live on Boot</td><td>${m.shown || 0}</td><td>${a.shown || 0}</td></tr>
-<tr><td>Held back (threats, slurs, personal details)</td><td>${m.held || 0}</td><td>${a.held || 0}</td></tr>
+<tr><td>Held back (too short, threats, slurs or personal details)</td><td>${m.held || 0}</td><td>${a.held || 0}</td></tr>
 <tr><td>Complaints</td><td>${m.complaint || 0}</td><td>${a.complaint || 0}</td></tr>
 <tr><td>Removed because a brand paid</td><td>0</td><td>0</td></tr></tbody></table><p><small>Live from Boot's database. Brands can't pay to remove anything, so the last row is always zero.</small></p>`;
   } catch { el.innerHTML = "<p>Couldn't load the numbers right now.</p>"; } })();

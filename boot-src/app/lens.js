@@ -51,6 +51,9 @@
     }
     wrap.hidden = false;
   }
+  // whole-word brand match, at least 3 letters, so "Om" read off a pack doesn't lift "Bombay Sweet Shop"
+  const nb = (x) => String(x || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const brandHit = (a, b) => { const A = nb(a), B = nb(b); return B.length >= 3 && (A === B || (" " + A + " ").includes(" " + B + " ")); };
   async function read(mode) {
     const res = wrap.querySelector(".lens-res"); if (!photo) return;
     res.innerHTML = "<p>Reading your photo…</p>";
@@ -59,7 +62,10 @@
     catch { res.innerHTML = "<p>Couldn't reach Boot. Check your connection and try again.</p>"; return; }
     if (r.error) { res.innerHTML = `<p>${esc(r.error)}</p>`; return; }
     if (window.posthog?.capture) window.posthog.capture("lens_used", { mode, confidence: r.seen.confidence });
-    const s = r.seen, what = `<p><b>Boot sees:</b> ${esc([s.colours.join(", "), s.material, s.craft, s.item].filter(Boolean).join(" "))}${s.brand ? ` · brand on the pack: ${esc(s.brand)}` : ""} <small>(${esc(s.confidence)} confidence)</small></p>`;
+    const s = r.seen, KIND = { screenshot: "a screenshot", ad: "an ad", bill: "a bill", worn: "someone wearing or using it", label: "a label", product: "a product" };
+    let what = `<p><b>Boot sees:</b> ${s.kind && KIND[s.kind] ? esc(KIND[s.kind]) + " · " : ""}${esc([s.colours.join(", "), s.material, s.craft, s.name || s.item].filter(Boolean).join(" "))}${s.brand ? ` · brand: ${esc(s.brand)}` : ""}${s.price ? ` · price shown: ${esc(s.price)}` : ""} <small>(${esc(s.confidence)} confidence)</small></p>`;
+    // a shop link in a screenshot or ad: offer the full page check, the most useful thing Boot can do with it
+    if (r.link) what += `<p><button type="button" class="btn lens-checklink" data-link="${esc(r.link)}">Check this page: ${esc(r.link.replace(/^https?:\/\//, "").slice(0, 40))}</button></p>`;
     if (mode === "label") {
       const L = r.label;
       res.innerHTML = what + (L ? `<ul>${L.items.map((i) => `<li>${i.na ? "–" : i.found ? "✓" : "✗"} <b>${esc(i.name)}</b><br><small>${esc(i.na ? i.quote : i.found ? i.quote : "Not readable in this photo.")}</small></li>`).join("")}</ul>` : "<p>No label text could be read. Try a closer, well-lit photo of the back of the pack.</p>") + `<p>${esc(r.note)}</p>`;
@@ -67,9 +73,12 @@
     }
     const C = window.BootCore, cat = (window.CAT || []);
     const pool = (typeof CAT !== "undefined" ? CAT : cat);
-    const scored = C ? pool.map((it) => ({ it, sc: C.matchScore(it, r.search) * 1 + (it.category === s.category ? 2 : 0) + (C.matchScore(it, s.item) ? 3 : 0) })).filter((x) => x.sc > 2).sort((a, b) => b.sc - a.sc).slice(0, 12) : [];
+    const scored = C ? pool.map((it) => ({ it, sc: C.matchScore(it, r.search) * 1 + (it.category === s.category ? 2 : 0) + (C.matchScore(it, s.item) ? 3 : 0) + (brandHit(it.brand, s.brand) ? 6 : 0) })).filter((x) => x.sc > 2).sort((a, b) => b.sc - a.sc).slice(0, 12) : [];
     res.innerHTML = what + (scored.length ? `<p>Similar kinds of thing from homegrown Indian brands, not the same product:</p><ul>${scored.map(({ it }) => `<li><a href="${it.gid ? "guides/" + esc(it.gid) + ".html" : esc(it.url)}"><b>${esc(it.name)}</b></a><br><small>${esc(it.brand)}${it.price ? " · ₹" + Number(it.price).toLocaleString("en-IN") : ""}</small></li>`).join("")}</ul>` : `<p>Nothing close in Boot's list yet. Try searching “${esc(s.item)}” in Find.</p>`) + `<p>${esc(r.note)}</p>`;
   }
+  document.addEventListener("click", (e) => { const b = e.target.closest(".lens-checklink"); if (!b) return;
+    const u = b.dataset.link, f = document.getElementById("purl"); if (!f) return; if (wrap) wrap.hidden = true;
+    document.querySelector('.tabs [data-tab="product"]')?.click(); f.value = u; document.getElementById("pform").requestSubmit(); });
   function addButtons() {
     const q = document.getElementById("q"), p = document.getElementById("pform");
     const field = q && q.closest(".field");
