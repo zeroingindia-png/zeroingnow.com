@@ -279,7 +279,7 @@ async function checkProduct(raw) {
   try {
     const r = await api("/api/product", { url });
     lastProduct = r;
-    renderProduct(r);
+    renderProduct(r); window.dispatchEvent(new Event("boot:checked"));
     fileIt("product", (r.product.name || r.url) + " · " + r.verdict.label, r);
     const p = prefs(); p.checks = (p.checks || 0) + 1; store.set("boot:prefs", p); show("hint", false);
     track("check_result", { verdict: r.verdict.key, marketplace: !!r.product.marketplace, error: "none" });
@@ -336,6 +336,10 @@ function distinct(ev) {
   return out;
 }
 function renderProduct(r) {
+  try { // reviews for this exact page: host and path, no query string
+    const u = new URL(r.url || r.product?.url || ""); const el = $("previews");
+    if (el && window.BootReviews) { el.dataset.reviews = "url:" + u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); window.BootReviews.mount(el); }
+  } catch { /* no reviews without a page address */ }
   const p = r.product;
   const what = [p.name || r.url, p.brand, p.price ? "₹" + p.price.toLocaleString("en-IN") : ""].filter(Boolean).map(esc).join(" · ");
   const counts = r.guidelines.reduce((o, g) => ((o[g.status] = (o[g.status] || 0) + 1), o), {});
