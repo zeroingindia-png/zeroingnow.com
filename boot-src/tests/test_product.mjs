@@ -126,3 +126,7 @@ console.log("label and AI guard: ok");
   if ((plain.label.gi || []).length) throw new Error("GI found on a plain page");
   console.log("handloom and GI helper: ok");
 }
+
+{ // the product's own public picture, for a Google Lens link; never anything but http(s)
+  const { productFacts } = await import("../worker/src/product.js"); const P = (m, prod = {}) => productFacts("https://a.in/p/x", { products: [prod], meta: m, title: "x", heads: [], text: "" }).image;
+  if (P({ "og:image": "//cdn.a.in/x.jpg" }) !== "https://cdn.a.in/x.jpg" || P({}, { image: ["https://a.in/y.png"] }) !== "https://a.in/y.png" || P({ "og:image": "javascript:alert(1)" }) !== "" ) throw new Error("product picture"); console.log("product picture: ok"); }

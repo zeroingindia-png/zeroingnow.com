@@ -18,7 +18,7 @@
 .lens-prev{width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:#efe9de;margin-top:12px}
 .lens-res ul{list-style:none;padding:0;display:grid;gap:8px}.lens-res li{background:var(--card,#fff);border:1px solid var(--line,#e3ddd2);border-radius:12px;padding:10px 12px}.lens-res a{color:inherit}
 .lens-res h4{margin:18px 0 4px;font-size:1.12rem}.lens-res p{margin:0 0 10px}.lens-res li a{display:block;text-decoration:none}.lens-res small{display:block;color:var(--sub,#6b655c);margin-top:2px}.lens-res dl{margin:0 0 10px}.lens-res dt{color:var(--sub,#6b655c);font-size:.86rem;margin-top:8px}.lens-res dd{margin:0;overflow-wrap:anywhere}.lens-res .btn{width:100%;margin:4px 0 10px}.lens-res .lens-sub{color:var(--sub,#6b655c);font-size:.88rem;margin-top:12px}
-.lens-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.lens-kinds p{width:100%;margin:0;font-size:.92rem;color:var(--sub,#6b655c)}.lens-kinds button{font:inherit;font-size:.93rem;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#e3ddd2);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}.lens-kinds button[aria-pressed=true]{border-color:var(--ink,#24211D);font-weight:600}
+.lens-g{margin-top:18px}.lens-g a{display:inline-block;padding:10px 0;text-underline-offset:4px}.lens-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.lens-kinds p{width:100%;margin:0;font-size:.92rem;color:var(--sub,#6b655c)}.lens-kinds button{font:inherit;font-size:.93rem;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#e3ddd2);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}.lens-kinds button[aria-pressed=true]{border-color:var(--ink,#24211D);font-weight:600}
 .lens-x{float:right;width:44px;height:44px;color:inherit;border-radius:50%;border:0;background:var(--card,#fff);font-size:1.3rem;cursor:pointer}`;
   let wrap, photo = null;
   const gallery = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
@@ -47,7 +47,7 @@
         try { photo = await shrink(f); const pv = wrap.querySelector(".lens-prev"); pv.src = photo; pv.hidden = false; last = null; read(); }
         catch { res.innerHTML = `<p><b>That file isn't a photo Boot can open.</b> Choose another, or tell Boot what it is.</p>` + chips(""); } e.target.value = "";
       }));
-      wrap.addEventListener("click", (e) => { const k = e.target.closest("[data-kind]"); if (k) show(k.dataset.kind); if (e.target.closest("[data-again]")) read(); });
+      wrap.addEventListener("click", (e) => { const k = e.target.closest("[data-kind]"); if (k) show(k.dataset.kind); if (e.target.closest("[data-again]")) read(); const g = e.target.closest("[data-google]"); if (g) toGoogle(g); });
     }
     wrap.hidden = false;
   }
@@ -67,8 +67,15 @@
     if (scored.length) return { near: true, items: scored.slice(0, 8).map((x) => x.it) };
     const seen = new Set(); return { near: false, items: [...list()].sort(fair).filter((it) => (!cat || cat === "Other" || it.category === cat) && !seen.has(it.brand) && seen.add(it.brand)).slice(0, 8) };
   }
+  // Google has no Lens for apps to call, so hand the photo over: the phone's share sheet (choose Google or Lens), or Google's own upload page.
+  async function toGoogle(b) {
+    if (window.posthog?.capture) window.posthog.capture("google_lens", { from: "photo" });
+    try { const f = new File([await (await fetch(photo)).blob()], "photo.jpg", { type: "image/jpeg" }); if (navigator.canShare?.({ files: [f] })) { b.nextElementSibling.textContent = "Choose Google or Lens in the list."; await navigator.share({ files: [f] }); return; } } catch (e) { if (e?.name === "AbortError") return; }
+    window.open("https://images.google.com/", "_blank", "noopener"); b.nextElementSibling.textContent = "Tap the camera in Google's search box and choose the same photo.";
+  }
+  const google = (name) => `<div class="lens-g"><button type="button" class="btn line" data-google>See more like this on Google Lens</button><p class="lens-sub">Your photo goes to Google only if you choose this.</p>${name ? `<a href="https://www.google.com/search?udm=28&q=${encodeURIComponent(name + " India")}" target="_blank" rel="noopener">Search shops for “${esc(name)}” ↗</a>` : ""}</div>`;
   const chips = (now) => `<div class="lens-kinds"><p>${now && now !== "Other" ? "Not right? Pick what it is:" : "What is it? Tap one:"}</p>${KINDS.map((k) => `<button type="button" data-kind="${k}" aria-pressed="${k === now}">${k}</button>`).join("")}</div>`;
-  const failed = (m) => `<p><b>${esc(m)}</b></p><button type="button" class="btn" data-again>Try again</button>` + chips("");
+  const failed = (m) => `<p><b>${esc(m)}</b></p><button type="button" class="btn" data-again>Try again</button>` + (photo ? google("") : "") + chips("");
   async function read() {
     const res = wrap.querySelector(".lens-res"); if (!photo) return;
     res.innerHTML = '<p class="lens-wait">Looking at your photo…</p>';
@@ -89,7 +96,7 @@
       + (r.link ? `<button type="button" class="btn lens-checklink" data-link="${esc(r.link)}">Check this page: ${esc(r.link.replace(/^https?:\/\//, "").slice(0, 40))}</button>` : "")
       + (mine ? `<p><a href="brands/${esc(mine.id)}.html">Who makes it: ${esc(mine.name)}</a></p>` : "")
       + (got.length ? `<h4>On the pack</h4><dl>${got.map((i) => `<dt>${esc(i.name)}</dt><dd>${esc(i.quote)}</dd>`).join("")}</dl>${got.length < 5 ? '<p class="lens-sub">For the rest, take a photo of the back.</p>' : ""}` : "")
-      + (sm.items.length ? `<h4>${sm.near ? "Similar, from Indian brands" : cat && cat !== "Other" ? "From Indian brands" : "While you're here"}</h4><ul>${sm.items.map(tile).join("")}</ul>` : "") + (unsure ? "" : chips(cat)) + '<p class="lens-sub">Your photo was read once and not stored.</p>';
+      + (sm.items.length ? `<h4>${sm.near ? "Similar, from Indian brands" : cat && cat !== "Other" ? "From Indian brands" : "While you're here"}</h4><ul>${sm.items.map(tile).join("")}</ul>` : "") + (photo ? google([s.brand, name].filter(Boolean).join(" ")) : "") + (unsure ? "" : chips(cat)) + '<p class="lens-sub">Your photo was read once and not stored.</p>';
   }
   document.addEventListener("click", (e) => { const b = e.target.closest(".lens-checklink"); if (!b) return;
     const u = b.dataset.link, f = document.getElementById("purl"); if (!f) return; if (wrap) wrap.hidden = true;

@@ -52,6 +52,7 @@ export function productFacts(url, p) {
     currency: offer.currency || p.meta["product:price:currency"] || p.meta["og:price:currency"] || "",
     country_of_origin: nameOf(ld.countryOfOrigin),
     material: [].concat(ld.material || []).map(nameOf).join(", "),
+    image: (() => { try { const i = [].concat(ld.image || [])[0], u = new URL(p.meta["og:image"] || p.meta["og:image:secure_url"] || (typeof i === "string" ? i : i?.url) || "", url); return /^https?:$/.test(u.protocol) ? u.href.replace(/^http:/, "https:") : ""; } catch { return ""; } })(),
     marketplace: MARKETPLACES.test(new URL(url).hostname),
     structured: Boolean(p.products.length),
   };
