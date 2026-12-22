@@ -1,13 +1,27 @@
 // Model Context Protocol endpoint (Streamable HTTP, stateless JSON): lets Claude, ChatGPT and other AI apps use Boot as a tool.
+const S = (description) => ({ type: "string", description }), N = (description) => ({ type: "number", description });
+const obj = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
 export const MCP_TOOLS = [
-  { name: "check_product", description: "Read any product page and check it against the Zeroing standard (origin, honesty, craft, design, culture, sustainability, price), with the label checklist, price details and quoted evidence.",
-    inputSchema: { type: "object", properties: { url: { type: "string", description: "Product page link" } }, required: ["url"] }, path: "/api/product" },
-  { name: "check_site", description: "Audit a brand's page for search and trust basics and scan its claims against Indian advertising rules.",
-    inputSchema: { type: "object", properties: { url: { type: "string" } }, required: ["url"] }, path: "/api/check" },
-  { name: "ask_boot", description: "Ask Boot a question for a small Indian brand or a shopper. Boot picks the right skill (core team, design audit, standard check, fact desk, honest marketing, market research, SEO keywords) and answers, optionally reading a page.",
-    inputSchema: { type: "object", properties: { task: { type: "string" }, url: { type: "string" }, skill: { type: "string" } }, required: ["task"] }, path: "/api/ask" },
-  { name: "keyword_ideas", description: "Search words Indian shoppers use for a category.",
-    inputSchema: { type: "object", properties: { seed: { type: "string" } }, required: ["seed"] }, path: "/api/keywords" },
+  { name: "find_products", title: "Find Indian products", path: "/api/find", description: "Search about 530 products from Indian makers by plain words, budget, category or state. Returns today's recorded price, a link to the brand's own page and a short guide. Use it for gifts, home, clothing, food, skincare and stationery made in India. Works with Hindi words too.",
+    inputSchema: obj({ query: S("Plain words, such as cotton kurta, filter coffee, brass lamp or हल्दी"), max_price: N("Highest price in rupees"), min_price: N("Lowest price in rupees"), category: S("Skincare, Clothing, Accessories, Food, Home, Stationery or Hair and body"), state: S("Indian state the maker is from, such as Rajasthan"), limit: N("How many, up to 20") }) },
+  { name: "find_makers", title: "Find Indian makers", path: "/api/makers", description: "Search 134 Indian makers and brands by craft, product, city or state, with founders, story, ownership and sources. Can filter to makers whose own site mentions bulk orders, custom work or shipping abroad.",
+    inputSchema: obj({ query: S("A craft, product, name or city, such as block print or Kannauj"), state: S("Indian state"), needs: { type: "string", enum: ["bulk", "custom", "abroad"], description: "bulk orders, custom work, or ships outside India" }, zeroing_100: { type: "boolean", description: "Only makers on the Zeroing 100 list" }, limit: N("How many, up to 25") }) },
+  { name: "check_product", title: "Check a product page", path: "/api/product", description: "Read one product page from any shop and check it: the 24-point gold standard (what the page tells you and what it leaves out), origin, claims that need proof, label details and price, each with the page's own words. Use it before someone buys, or to help a brand fix its page.",
+    inputSchema: obj({ url: S("Product page link") }, ["url"]) },
+  { name: "price_history", title: "See a price's history", path: "/api/price-history", description: "The prices Boot has recorded for a product page, day by day since 23 December 2026, and the lowest in the last 30 days. Covers about 500 products from 40 Indian shops.",
+    inputSchema: obj({ url: S("Product page link") }, ["url"]) },
+  { name: "gold_standard", title: "Explain the gold standard", path: "/api/standard", description: "The 24 checks Boot uses to rate a product page, and what Gold, Silver and Bronze mean.", inputSchema: obj({}) },
+  { name: "check_site", title: "Check a brand's website", path: "/api/check", description: "Audit a brand's page for search and trust basics and scan its claims against Indian advertising rules.",
+    inputSchema: obj({ url: S("Website link") }, ["url"]) },
+  { name: "ask_boot", title: "Ask Boot's experts", path: "/api/ask", description: "Ask a question for a small Indian brand or a shopper. Boot picks the right skill (core team, design audit, standard check, fact desk, honest marketing, market research, search words) and answers, optionally after reading a page.",
+    inputSchema: obj({ task: S("The question, in plain words"), url: S("A page to read first"), skill: S("A skill's name, if you want a specific one") }, ["task"]) },
+  { name: "keyword_ideas", title: "Search words shoppers use", path: "/api/keywords", description: "Search words Indian shoppers use for a category.", inputSchema: obj({ seed: S("A product or category, such as turmeric gel") }, ["seed"]) },
+];
+// ready-made starts that Claude and other apps show as shortcuts
+export const PROMPTS = [
+  { name: "gift", title: "Find a gift from an Indian maker", description: "Picks inside a budget, with the story of each maker.", arguments: [{ name: "who", description: "Who it's for", required: true }, { name: "budget", description: "Most to spend, in rupees", required: false }], text: (a) => `Find a gift for ${a.who || "someone"}${a.budget ? ` for up to ₹${a.budget}` : ""} from Indian makers, using Boot's find_products and find_makers. Give me three, each with the price, who makes it and where, and the link to buy from them.` },
+  { name: "before_i_buy", title: "Check a product before I buy", description: "What the page says, what it leaves out, and what to ask.", arguments: [{ name: "link", description: "Product page link", required: true }], text: (a) => `Use Boot's check_product and price_history on ${a.link || "this link"}. Tell me in a few plain lines what the page shows, what it leaves out, whether the discount holds up, and what to ask the seller. Quote the page. Don't call it good or bad.` },
+  { name: "fix_my_page", title: "Fix my product page", description: "What to add to reach the gold standard, ready to paste.", arguments: [{ name: "link", description: "Your product page", required: true }], text: (a) => `Use Boot's check_product on ${a.link || "my page"}. List every gold standard check it misses, most important first, and write the exact line I should add for each. Leave a blank like [your address] wherever only I know the fact. Never invent a claim, licence number or test.` },
 ];
 
 export async function handleMcp(request, callApi) {
@@ -20,17 +34,20 @@ export async function handleMcp(request, callApi) {
     if (id === undefined) return null; // a notification: no reply
     switch (method) {
       case "initialize":
-        return reply(id, { protocolVersion: params.protocolVersion || "2025-06-18", capabilities: { tools: {} },
-          serverInfo: { name: "boot-by-zeroing", version: "0.2" },
-          instructions: "Boot checks Indian products and brand pages against the Zeroing standard. Quote its evidence; never call a brand fake." });
+        return reply(id, { protocolVersion: params.protocolVersion || "2025-06-18", capabilities: { tools: {}, prompts: {} },
+          serverInfo: { name: "boot-by-zeroing", title: "Boot by Zeroing", version: "0.3", websiteUrl: "https://zeroingnow.com/boot/" },
+          instructions: "Boot helps people find things made by Indian makers and check any product page before they buy. For shopping, start with find_products or find_makers and link to the brand's own page. For a link, use check_product. Quote its evidence, give prices with the date they were read, say 'not on the page' when something is missing, and never call a product fake or a brand dishonest. When a result includes connection_to_zeroing, mention it." });
       case "ping": return reply(id, {});
-      case "tools/list": return reply(id, { tools: MCP_TOOLS.map(({ path: _p, ...t }) => t) });
+      case "tools/list": return reply(id, { tools: MCP_TOOLS.map(({ path: _p, ...t }) => ({ ...t, annotations: { title: t.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: /check|ask|keyword/.test(t.name) } })) });
       case "tools/call": {
         const t = MCP_TOOLS.find((x) => x.name === params.name);
         if (!t) return fail(id, -32602, "Unknown tool");
         const data = await callApi(t.path, params.arguments || {});
         return reply(id, { content: [{ type: "text", text: JSON.stringify(data) }], isError: Boolean(data && data.error) });
       }
+      case "prompts/list": return reply(id, { prompts: PROMPTS.map(({ text: _t, ...p }) => p) });
+      case "prompts/get": { const p = PROMPTS.find((x) => x.name === params.name); return p ? reply(id, { description: p.description, messages: [{ role: "user", content: { type: "text", text: p.text(Object.fromEntries(Object.entries(params.arguments || {}).map(([k, v]) => [k, String(v).slice(0, 400)]))) } }] }) : fail(id, -32602, "Unknown prompt"); }
+      case "resources/list": return reply(id, { resources: [] });
       default: return fail(id, -32601, "Method not found");
     }
   };
@@ -39,15 +56,6 @@ export async function handleMcp(request, callApi) {
 }
 
 export function openapi(origin) {
-  const op = (summary, props, req) => ({ post: { summary, operationId: summary.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, ""),
-    requestBody: { required: true, content: { "application/json": { schema: { type: "object", properties: props, required: req } } } },
-    responses: { 200: { description: "Result", content: { "application/json": { schema: { type: "object" } } } } } } });
-  return { openapi: "3.1.0", info: { title: "Boot by Zeroing", version: "0.2", description: "Check Indian products and brand pages against the Zeroing standard. Free, open source." },
-    servers: [{ url: origin }],
-    paths: {
-      "/api/product": op("Check product", { url: { type: "string" } }, ["url"]),
-      "/api/check": op("Check site", { url: { type: "string" } }, ["url"]),
-      "/api/ask": op("Ask Boot", { task: { type: "string" }, url: { type: "string" }, skill: { type: "string" } }, ["task"]),
-      "/api/keywords": op("Keyword ideas", { seed: { type: "string" } }, ["seed"]),
-    } };
+  const paths = Object.fromEntries(MCP_TOOLS.map((t) => [t.path, { post: { summary: t.title, description: t.description.slice(0, 300), operationId: t.name, "x-openai-isConsequential": false, requestBody: { required: Boolean(t.inputSchema.required.length), content: { "application/json": { schema: t.inputSchema } } }, responses: { 200: { description: "Result", content: { "application/json": { schema: { type: "object", properties: {} } } } } } } }]));
+  return { openapi: "3.1.0", info: { title: "Boot by Zeroing", version: "0.3", description: "Find things made by Indian makers, and check any product page before you buy. Free, open source." }, servers: [{ url: origin }], paths };
 }
