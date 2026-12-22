@@ -51,6 +51,9 @@
     }
     wrap.hidden = false;
   }
+  // whole-word brand match, at least 3 letters, so "Om" read off a pack doesn't lift "Bombay Sweet Shop"
+  const nb = (x) => String(x || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const brandHit = (a, b) => { const A = nb(a), B = nb(b); return B.length >= 3 && (A === B || (" " + A + " ").includes(" " + B + " ")); };
   async function read(mode) {
     const res = wrap.querySelector(".lens-res"); if (!photo) return;
     res.innerHTML = "<p>Reading your photo…</p>";
@@ -70,7 +73,7 @@
     }
     const C = window.BootCore, cat = (window.CAT || []);
     const pool = (typeof CAT !== "undefined" ? CAT : cat);
-    const scored = C ? pool.map((it) => ({ it, sc: C.matchScore(it, r.search) * 1 + (it.category === s.category ? 2 : 0) + (C.matchScore(it, s.item) ? 3 : 0) + (s.brand && it.brand.toLowerCase().includes(s.brand.toLowerCase()) ? 6 : 0) })).filter((x) => x.sc > 2).sort((a, b) => b.sc - a.sc).slice(0, 12) : [];
+    const scored = C ? pool.map((it) => ({ it, sc: C.matchScore(it, r.search) * 1 + (it.category === s.category ? 2 : 0) + (C.matchScore(it, s.item) ? 3 : 0) + (brandHit(it.brand, s.brand) ? 6 : 0) })).filter((x) => x.sc > 2).sort((a, b) => b.sc - a.sc).slice(0, 12) : [];
     res.innerHTML = what + (scored.length ? `<p>Similar kinds of thing from homegrown Indian brands, not the same product:</p><ul>${scored.map(({ it }) => `<li><a href="${it.gid ? "guides/" + esc(it.gid) + ".html" : esc(it.url)}"><b>${esc(it.name)}</b></a><br><small>${esc(it.brand)}${it.price ? " · ₹" + Number(it.price).toLocaleString("en-IN") : ""}</small></li>`).join("")}</ul>` : `<p>Nothing close in Boot's list yet. Try searching “${esc(s.item)}” in Find.</p>`) + `<p>${esc(r.note)}</p>`;
   }
   document.addEventListener("click", (e) => { const b = e.target.closest(".lens-checklink"); if (!b) return;

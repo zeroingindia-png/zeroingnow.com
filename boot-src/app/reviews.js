@@ -46,8 +46,12 @@
       try {
         const d = await (await fetch(API() + "/api/reviews?item=" + encodeURIComponent(key) + "&cat=" + encodeURIComponent(cat))).json();
         body.innerHTML = scoreBlock(d.trust) + (d.reviews.length ? `<ul class="rv-list">${d.reviews.map(item).join("")}</ul>` : `<p class="rv-hint">No one has posted yet. Be the first, and be honest.</p>`);
-        if (!def) { def = d.form; fw.innerHTML = form(def); wire(); }
+        if (!def && d.form) { def = d.form; fw.innerHTML = form(def); wire(); }
       } catch { body.innerHTML = `<p class="rv-hint">Couldn't load reviews right now.</p>`; }
+      if (!def) { // the form never depends on the list loading: fall back to the general criteria
+        def = { criteria: [["matches_page", "Matches what the page said"], ["quality", "Quality and how long it lasts"], ["value", "Worth the money"], ["label_info", "Label and information complete"], ["service", "Delivery, returns and replies"], ["maker", "Open about who made it"]].map(([key, label]) => ({ key, label, hint: "" })), context: [{ key: "used_for", label: "Used it for", options: ["1 week", "1 month", "6 months+"] }] };
+        fw.innerHTML = form(def); wire();
+      }
     };
     const wire = () => {
       const f = fw.querySelector("form");

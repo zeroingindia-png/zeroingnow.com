@@ -36,10 +36,21 @@ export function checkUrl(raw) {
 
 // When the product page leaves out the maker, care contact or origin, read the same brand's own contact, about and policy pages.
 // Shown separately: the law wants these on the product page itself, so the page's own reading does not change.
-const BRAND_PATHS = ["/pages/contact", "/pages/contact-us", "/pages/about-us", "/pages/about", "/contact", "/about", "/policies/refund-policy", "/policies/terms-of-service"];
-async function brandPages(url, r, ctx) {
-  const missing = (r.label?.items || []).filter((i) => !i.na && !i.found && ["maker", "care", "origin"].includes(i.key));
+// Only the brand's own shop: a marketplace's contact page belongs to the marketplace, not the seller.
+// Origin is not looked up: a brand-wide "made in India" on an About page doesn't prove where this product was made.
+const BRAND_PATHS = ["/pages/contact", "/pages/contact-us", "/pages/about-us", "/policies/refund-policy"];
+async function brandPages(url, r, ctx, env, req) {
+  if (r.product?.marketplace) return [];
+  const missing = (r.label?.items || []).filter((i) => !i.na && !i.found && ["maker", "care"].includes(i.key));
   if (!missing.length) return [];
+  if (env.DB) { // at most 60 extra-page lookups a day per connection, so Boot can't be used to flood a shop
+    try {
+      const ip = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode((req.headers.get("cf-connecting-ip") || "0") + "|bp|" + new Date().toISOString().slice(0, 10))))].slice(0, 10).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const day = new Date().toISOString().slice(0, 10);
+      const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(day, ip).first();
+      if ((row?.n || 0) > 60) return [];
+    } catch { /* no limit table: carry on */ }
+  }
   let origin; try { origin = new URL(url).origin; } catch { return []; }
   const found = [], need = new Set(missing.map((i) => i.key));
   const pages = await Promise.allSettled(BRAND_PATHS.map((path) => fetchText(origin + path, ctx).then(({ url: u, html }) => ({ u, text: parse(html).text }))));
@@ -47,6 +58,11 @@ async function brandPages(url, r, ctx) {
     if (pg.status !== "fulfilled" || !pg.value.text || pg.value.text.length < 200) continue;
     const d = labelDetails(pg.value.text, r.product || {});
     for (const i of d.items) if (need.has(i.key) && i.found) { found.push({ key: i.key, name: i.name, quote: i.quote, from: pg.value.u }); need.delete(i.key); }
+    // a contact page that gives an email or an Indian phone number is a customer-care contact, even without those words
+    if (need.has("care") && /contact/i.test(pg.value.u)) {
+      const m = pg.value.text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || pg.value.text.match(/(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/);
+      if (m) { found.push({ key: "care", name: "Customer care contact", quote: m[0], from: pg.value.u }); need.delete("care"); }
+    }
     if (!need.size) break;
   }
   return found;
@@ -442,7 +458,7 @@ const worker = {
           const p = parse(html);
           const r = productCheck(url, p);
           tally(r.verdict.key);
-          const [ai, elsewhere] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, r), Promise.race([brandPages(url, r, ctx), new Promise((res) => setTimeout(() => res([]), 6000))])]);
+          const [ai, elsewhere] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, r), Promise.race([brandPages(url, r, ctx, env, req), new Promise((res) => setTimeout(() => res([]), 6000))])]);
           if (elsewhere.length) r.label.elsewhere = elsewhere;
           return json({ ...r, ai, checked: new Date().toISOString() });
         }

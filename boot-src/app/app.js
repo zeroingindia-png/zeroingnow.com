@@ -203,9 +203,9 @@ function showPicks() {
   let h = "";
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
   if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i) => card(i)).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
-  if (F.cat && !q) h = `<div id="catTop"></div>` + h;
+  if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
-  if (F.cat && !q && window.BootTop) window.BootTop(F.cat, $("catTop"), CAT);
+  if (F.cat && !q && list.length && window.BootTop) window.BootTop(F.cat, $("catTop"), CAT);
   const brands = new Set(CAT.map((i) => i.brand)).size;
   $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${CAT.length}</b> picks from <b>${brands}</b> brands` : `<b>${list.length}</b> of ${CAT.length} picks`;
   drawUsual();
@@ -347,10 +347,13 @@ function renderProduct(r) {
   const counts = r.guidelines.reduce((o, g) => ((o[g.status] = (o[g.status] || 0) + 1), o), {});
   $("pverdict").className = "verdict " + r.verdict.key;
   const nm = (k) => r.guidelines.filter((g) => k.includes(g.status)).map((g) => g.name.toLowerCase());
-  const says = nm(["meets", "partly"]), gaps = nm(["missing", "fails", "cant_tell"]);
-  const three = `<ul class="three"><li><span>The page shows</span>${says.length ? esc(says.slice(0, 4).join(", ")) : "very little Boot could confirm"}</li><li><span>It leaves out</span>${gaps.length ? esc(gaps.slice(0, 4).join(", ")) : "nothing Boot checks for"}</li><li><span>Ask the brand</span>${r.questions[0] ? esc(r.questions[0].ask) : "nothing left to ask"}</li></ul>`;
+  const T2 = (a) => a.map((x) => (window.BootI18n ? window.BootI18n.t(x[0].toUpperCase() + x.slice(1)) : x)).join(", ");
+  const says = nm(["meets", "partly"]), gaps = nm(["missing", "cant_tell"]), short = nm(["fails"]);
+  const three = `<ul class="three"><li><span>The page shows</span>${says.length ? esc(T2(says.slice(0, 4))) : "very little Boot could confirm"}</li><li><span>It leaves out</span>${gaps.length ? esc(T2(gaps.slice(0, 4))) : "nothing Boot checks for"}</li>${short.length ? `<li><span>Falls short on</span>${esc(T2(short))}</li>` : ""}<li><span>Ask the brand</span>${r.questions[0] ? esc(r.questions[0].ask) : "nothing left to ask"}</li></ul>`;
   // One easy number, like Yuka's: how much the page tells you (not how good the product is). 60% the seven checks, 40% the legal label.
-  const lb = r.label || {}, gp = r.score ? Math.max(0, r.score.points / (r.score.out_of || 14)) : 0, lp = lb.of ? (lb.shown || 0) / lb.of : 0;
+  // coverage, not judgement: a page that clearly states something (even "made outside India") tells you more than one that says nothing
+  const told = r.guidelines.reduce((n, g) => n + (g.status === "meets" || g.status === "fails" ? 1 : g.status === "partly" ? 0.5 : 0), 0);
+  const lb = r.label || {}, gp = r.guidelines.length ? told / r.guidelines.length : 0, lp = lb.of ? (lb.shown || 0) / lb.of : 0;
   const ps = Math.round(100 * (0.6 * gp + 0.4 * lp));
   const band = ps >= 75 ? ["good", "Shows a lot"] : ps >= 50 ? ["fair", "Shows some"] : ps >= 25 ? ["weak", "Leaves a lot out"] : ["poor", "Shows very little"];
   const ring = `<div class="pscore ${band[0]}" role="img" aria-label="Page score ${ps} out of 100: ${band[1]}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" stroke-dasharray="${ps} 100"/></svg><span><b>${ps}</b><small>/100</small></span><div><strong>${esc(band[1])}</strong><p>Page score: how much this page tells you, not how good the product is.</p></div></div>`;
@@ -412,14 +415,15 @@ $("ptry").addEventListener("click", () => { const u = "https://okhai.org/product
 $("hdraft").addEventListener("click", async () => {
   if (!lastProduct) return;
   const p = lastProduct.product, what = $("hwhat").value;
-  const t = `Hello,\n\nI ordered ${p.name || "a product"}${p.brand ? " from " + p.brand : ""}${p.price ? " (listed at ₹" + p.price.toLocaleString("en-IN") + ")" : ""} from this page: ${lastProduct.url}\n\nThe problem: ${what}.\nOrder number: [add yours]\nOrder date: [add date]\n\nPlease resolve this within 48 hours and share your grievance officer's contact, as the Consumer Protection (E-Commerce) Rules require.\n\nThank you`;
+  const t = `Hello,\n\nI ordered ${p.name || "a product"}${p.brand ? " from " + p.brand : ""}${p.price ? " (listed at ₹" + p.price.toLocaleString("en-IN") + ")" : ""} from this page: ${lastProduct.url}\n\nThe problem: ${what}.\nOrder number: [add yours]\nOrder date: [add date]\n\nPlease acknowledge this within 48 hours and resolve it within one month, and share your grievance officer's contact, as Rule 4(5) of the Consumer Protection (E-Commerce) Rules, 2020 requires.\n\nThank you`;
   try { await navigator.clipboard.writeText(t); $("hdraft").textContent = "Copied. Add your order number and send"; track("support_draft", { what }); } catch { $("hdraft").textContent = "Couldn't copy"; }
   setTimeout(() => { $("hdraft").textContent = "Copy message"; }, 3000);
 });
 $("pcall").addEventListener("click", async () => {
   if (!lastProduct) return;
-  const r = lastProduct, gaps = r.guidelines.filter((g) => ["missing", "fails", "cant_tell"].includes(g.status)).map((g) => g.name.toLowerCase());
-  const text = `${r.product.brand ? r.product.brand + ", y" : "Y"}our page for ${r.product.name || "this product"} doesn't show ${gaps.slice(0, 3).join(", ") || "everything shoppers need"}. Could you add it? ${r.questions[0] ? r.questions[0].ask + " " : ""}Checked with Boot by Zeroing.`;
+  const r = lastProduct, gaps = r.guidelines.filter((g) => ["missing", "cant_tell"].includes(g.status)).map((g) => g.name.toLowerCase());
+  const lead = gaps.length ? `your page for ${r.product.name || "this product"} doesn't show ${gaps.slice(0, 3).join(", ")}. Could you add it?` : `a question about ${r.product.name || "this product"}:`;
+  const text = `${r.product.brand ? r.product.brand + ", " : ""}${lead} ${r.questions[0] ? r.questions[0].ask + " " : ""}Checked with Boot by Zeroing.`.replace(/^./, (c) => c.toUpperCase());
   track("call_out", {});
   if (navigator.share) { try { await navigator.share({ text, url: r.url }); return; } catch { return; } }
   window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(r.url), "_blank", "noopener");
@@ -471,8 +475,8 @@ $("fxform").addEventListener("submit", async (e) => {
 const badgeFor = (url) => { let key = "url:"; try { const u = new URL(url); key += u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); } catch { key += "your-page"; }
   const E = window.BOOT_ENGINE || "https://zeroing-boot.zeroingindia.workers.dev";
   return `<a href="https://zeroingnow.com/boot/?url=${encodeURIComponent(url || "")}"><img src="${E}/api/badge?item=${encodeURIComponent(key)}" alt="Check this page with Boot" height="40"></a>`; };
-$("badgecode").value = badgeFor("");
-$("fxurl").addEventListener("input", () => { $("badgecode").value = badgeFor(linkFrom($("fxurl").value)); });
+$("badgecode").placeholder = "Paste your product link above first; the badge code appears here.";
+$("fxurl").addEventListener("input", () => { const u = linkFrom($("fxurl").value); $("badgecode").value = /^https?:\/\/[^\s/]+\.[^\s]+/i.test(u) ? badgeFor(u) : ""; });
 $("badgecopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("badgecode").value); $("badgecopy").textContent = "Copied"; track("badge_copied", {}); } catch { $("badgecode").select(); } });
 // Open Food Facts-style open data: the whole catalogue, free to download and reuse.
 $("opendata").addEventListener("click", (e) => {

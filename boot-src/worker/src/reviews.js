@@ -169,7 +169,7 @@ export async function monthlyNeeds(env) {
 export async function topRated(env, cat) {
   cat = catOf(cat);
   if (!env.DB) return { category: cat, top: [] };
-  const r = await env.DB.prepare("SELECT item, kind, scores, ctx FROM reviews WHERE cat=? AND status='shown' AND item IN (SELECT item FROM reviews WHERE cat=? AND status='shown' AND kind='review' GROUP BY item HAVING COUNT(*)>=3) LIMIT 2000").bind(cat, cat).all();
+  const r = await env.DB.prepare("SELECT item, kind, scores, ctx FROM reviews WHERE cat=? AND status='shown' AND item IN (SELECT item FROM reviews WHERE cat=? AND status='shown' AND kind='review' GROUP BY item HAVING COUNT(*)>=3 ORDER BY COUNT(*) DESC LIMIT 200) ORDER BY id DESC LIMIT 5000").bind(cat, cat).all();
   const by = {}; for (const x of r.results || []) (by[x.item] ||= []).push(x);
   const top = Object.entries(by).map(([item, rows]) => ({ item, ...trustScore(rows, cat) })).filter((t) => t.score != null).sort((a, b) => b.score - a.score || b.ratings - a.ratings).slice(0, 10)
     .map((t) => ({ item: t.item, score: t.score, ratings: t.ratings, complaints: t.complaints, would_again: t.would_again }));
@@ -215,7 +215,7 @@ export async function appealAdd(env, b, req) {
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM appeals WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
   if ((n?.n || 0) >= 5) return { saved: false, error: "That's five appeals today. Please come back tomorrow." };
   await env.DB.prepare("INSERT INTO appeals (url, what, contact, ip_hash, created) VALUES (?,?,?,?,?)").bind(url, what, contact, ip, new Date().toISOString()).run();
-  return { saved: true, note: "Received. A person reviews every appeal within 7 days. If Boot misread the page, the reading is corrected for everyone." };
+  return { saved: true, note: "Received. A person reviews every appeal within 7 days and replies if you left a contact. If Boot misread the page, we fix how Boot reads pages like it." };
 }
 
 // Good On You-style stamp, earned not bought: shows the live shopper score only with 3+ ratings, otherwise invites a check.

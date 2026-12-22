@@ -14,6 +14,9 @@ with sync_playwright() as p:
         pg.wait_for_selector("#presult:not(.hidden)")
         assert pg.input_value("#purl") == "https://glowco.example.in/products/glow-cream"
         assert "Not yet" in pg.inner_text("#pverdict")
+        sc = pg.locator(".pscore").get_attribute("aria-label"); assert sc and sc.startswith("Page score "), sc
+        v = pg.inner_text("#pverdict")
+        assert "It leaves out" in v and ("Falls short on" in v) == (pg.locator(".meter button.fails").count() > 0), "fails are not called missing"
         assert pg.locator("#plist details.gl").count() == 7
         assert pg.locator(".meter button").count() == 7
         pg.click('.meter button[data-gl="origin"]')
@@ -36,5 +39,15 @@ with sync_playwright() as p:
         pg.click('[data-tab="check"]'); pg.wait_for_timeout(200); pg.fill("#atask", "Write three honest captions for my gel"); pg.click("#ago")
         pg.wait_for_selector("#aout:not(.hidden)"); assert "honest marketing" in pg.inner_text("#askill").lower()
         assert not errors, errors
+    # Hindi: the result screen reads in Hindi, quotes stay as written, no page errors
+    pg = b.new_page(viewport={"width": 390, "height": 860}); errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.add_init_script("window.BOOT_ENGINE='http://127.0.0.1:8799'; localStorage.setItem('boot:hello','1'); localStorage.setItem('boot:lang','hi')")
+    pg.goto("http://127.0.0.1:8798/index.html#product"); pg.fill("#purl", "https://glowco.example.in/products/glow-cream"); pg.click("#pgo")
+    pg.wait_for_selector("#presult:not(.hidden)"); pg.wait_for_timeout(300)
+    v = pg.inner_text("#pverdict"); assert "पेज स्कोर" in v or "बताता" in v, v[:200]
+    assert "इसमें नहीं है" in v, "three-line labels in Hindi"
+    pg.screenshot(path="/tmp/product-hi.png", full_page=False)
+    assert not errors, errors
     b.close()
 print("product screen: ok")
