@@ -162,7 +162,7 @@ function card(it, best) {
   const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
     <div class="row1"><span class="b">${esc(it.brand)}</span><span class="lab">${esc(it.category)}</span></div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
+    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
 let SHOWN = 24;
@@ -176,7 +176,9 @@ function interleave(items) {
 const norm = (t) => String(t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
 function matches(it, q) {
   if (!q) return true;
-  const hay = norm([it.brand, it.name, it.category, it.why, it.price_note, ...(it.tags || [])].join(" "));
+  // Tolerant search (typos, Hindi/English words) from guides-core.js; falls back to plain words if it didn't load.
+  if (window.BootCore) return window.BootCore.matchScore(it, q) > 0;
+  const hay = norm([it.brand, it.name, it.category, (it.tags || []).join(" "), it.why].join(" "));
   return norm(q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
 function showPicks() {
@@ -248,6 +250,7 @@ $("picks").addEventListener("click", (e) => {
 });
 fetch("catalog.json").then((r) => r.json()).then((d) => {
   CAT = d.items;
+  if (window.BootCore) window.BootCore.assignIds(CAT);
   const names = [...new Set(CAT.map((i) => i.brand))].sort((a, b) => a.localeCompare(b));
   $("brand").insertAdjacentHTML("beforeend", names.map((n) => `<option>${esc(n)}</option>`).join(""));
   showPicks();

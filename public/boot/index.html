@@ -10,7 +10,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Boot">
@@ -209,11 +209,13 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 .crow code{display:block;font-size:.75rem;word-break:break-all;margin-top:6px;background:var(--fill);border-radius:8px;padding:6px 8px}
 .cp{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:.8125rem;cursor:pointer}
 #bmode{margin-bottom:4px}
+.gd{margin-left:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.zmark{display:inline-flex;margin-left:10px;vertical-align:middle}.zmark img{width:28px;height:28px;border-radius:7px;display:block}
 </style>
 </head>
 <body>
 <header class="top" id="topbar"><div class="wrap">
-  <a class="mark" href="#product" aria-label="Boot, home">boot<i></i></a>
+  <a class="mark" href="#product" aria-label="Boot, home">boot<i></i></a><a class="zmark" href="https://zeroingnow.com/" aria-label="By Zeroing: open zeroingnow.com"><img src="zeroing-mark.png" alt="" width="28" height="28"></a>
 </div></header>
 
 <main class="wrap">
@@ -370,6 +372,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 </div></div>
 
 <script src="config.js"></script>
+<script src="guides-core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
