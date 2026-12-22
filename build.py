@@ -1100,7 +1100,7 @@ def share_tags():
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{_dt.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
-    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml")))
     lines = ["# Zeroing", "",
              "> Zeroing is a community of homegrown, made-in-India brands based in New Delhi. Brands stand together like stalls in one lane: they open doors for each other, share customers and suppliers, and each sells from its own shop. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
              "## Brands"]

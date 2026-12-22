@@ -57,7 +57,7 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
     const svc = (D.services || []).map((s) => s.tab
       ? `<button type="button" data-svc-tab="${esc(s.tab)}"><strong>${esc(s.title)}</strong><span>${esc(s.line)}</span><em>${esc(s.cta)} ›</em></button>`
       : `<a href="${esc(s.href)}" target="_blank" rel="noopener"><strong>${esc(s.title)}</strong><span>${esc(s.line)}</span><em>${esc(s.cta)} ↗</em></a>`).join("");
-    return `<div class="sr-why"><b>Every rupee here goes to the people who made it.</b>When you buy through Boot you pay the brand on its own shop. Zeroing takes no cut, and no brand can pay to be shown or rated higher.</div>
+    return `<div class="sr-why"><b>You pay the brand, not us.</b>Boot is free. Every Buy button opens the brand's own shop, Boot takes no cut, and no brand can pay to be shown or rated higher.</div>
 <section class="zsec" aria-labelledby="dr-t"><div class="sr-h"><h2 id="dr-t">Doors we open</h2></div><p class="sr-k">Makers, collectives and craft communities behind the brands here.</p><div class="dr">${doors}
 <button type="button" data-suggest-ngo><p class="k">Tell us</p><strong>Know a self-help group or NGO that makes things?</strong><span>Suggest it below. A person reads every suggestion against the Zeroing standard.</span><em>Suggest one ›</em></button></div></section>
 <section class="zsec" aria-labelledby="sv-t"><div class="sr-h"><h2 id="sv-t">Free from Zeroing</h2></div><div class="dr">${svc}</div></section>`;
@@ -95,7 +95,7 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
   let thxT;
   function thank(brand) {
     let t = $("thx"); if (!t) { t = document.createElement("div"); t.id = "thx"; t.className = "thx"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-    t.textContent = `Off to ${brand}'s own shop. Your money goes to them, all of it. Thank you for buying homegrown.`;
+    t.textContent = `Off to ${brand}'s own shop. You pay them directly. Thank you for buying homegrown.`;
     t.classList.add("on"); clearTimeout(thxT); thxT = setTimeout(() => t.classList.remove("on"), 4200);
   }
 

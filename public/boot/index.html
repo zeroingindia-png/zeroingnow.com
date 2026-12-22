@@ -286,10 +286,12 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 .tabs button[aria-selected=true]::before{background:var(--fill)}
 .tabs button[aria-selected=true] svg{stroke:var(--ink)}
 .btn{font-weight:600}
+.item .own{display:block;font-weight:400;font-size:.78rem;color:var(--sub);margin-top:1px}
+.dirlink{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}.dirlink b{font-family:var(--display);font-weight:600}.dirlink span{color:var(--sub);font-size:.9rem;white-space:nowrap}
 /* wide screens: fill the width with a calm two-column shop instead of empty margins */
 @media (min-width:1100px){
   main.wrap:has(#v-find.on){max-width:1080px}
-  #v-find > :is(h1,.lede,.std,.segc,.usual){max-width:720px}
+  #v-find > :is(h1,.lede,.std,.segc,.usual,.dirlink){max-width:720px}
   #picks .grp{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:stretch}
   #picks .grp > :not(.item){grid-column:1/-1}
   #picks .grp > .item{display:flex;flex-direction:column}
@@ -308,8 +310,9 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 <!-- ============ FIND (shoppers) ============ -->
 <section class="view" id="v-find" aria-labelledby="t-find">
   <h1 id="t-find">Shop homegrown</h1>
-  <p class="lede">Honest Indian brands, side by side. You buy straight from each brand's own shop; Zeroing takes no cut.</p>
+  <p class="lede">Honest Indian brands, side by side. You buy straight from each brand's own shop; Boot takes no cut.</p>
   <a class="std" href="https://zeroingnow.com/standards"><span>Made in India</span><span>Maker named</span><span>Honest label</span><span>One fair price</span><b>Every brand here is read against the Zeroing standard ›</b></a>
+  <a class="dirlink" href="brands/"><b>Meet the brands</b><span id="dirn">Indian brands, A to Z ›</span></a>
   <button type="button" class="usual hidden" id="usual"></button>
   <div class="segc seg" data-k="for" role="group" aria-label="Who it is for">
     <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button>

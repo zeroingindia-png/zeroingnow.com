@@ -227,7 +227,7 @@
     return `<article class="guide">
 <p class="crumb">${icon(m.category, 16)} <span>${esc(m.category)}</span></p>
 <h1>${esc(m.name)}</h1>
-<p class="by">by <b>${esc(m.brand)}</b></p>
+<p class="by">by <b>${esc(m.brand)}</b>${ownerNote(m.brand) ? ` · ${esc(ownerNote(m.brand))}` : ""}</p>
 <section><h2>What it is</h2><p>${m.what ? esc(m.what) : '<span class="ns">Not shown in Boot\'s catalogue. See the brand\'s page.</span>'}</p></section>
 <section><h2>Who makes it, and where</h2><dl class="kv"><dt>Brand</dt><dd>${esc(m.brand)}</dd><dt>Made in</dt><dd>${std.known.some(([n]) => n === "Origin") ? "India" : '<span class="ns">Not shown</span>'}</dd><dt>Maker's address</dt><dd><span class="ns">Not in Boot's list</span></dd></dl><p class="note">From Boot's list of homegrown brands. Check the pack, or run a live check of the page for the maker's address.</p>${m.source ? `<p class="note">Source: <a href="${esc(m.source)}" rel="noopener" target="_blank">the brand's page</a></p>` : ""}</section>
 <section><h2>Price</h2><dl class="kv">${priceRows.map(([k, v]) => `<dt>${k}</dt><dd>${yes(v)}</dd>`).join("")}</dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p></section>
@@ -240,7 +240,17 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
 </article>`;
   }
 
-  const api = { norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard };
+  // Who owns a brand now, when it is not independent. Plain fact with a public source; shown wherever the brand is.
+  const OWNERS = {
+    "Forest Essentials": ["Part of Estée Lauder (USA)", "https://www.businesswire.com/news/home/20260304943103/en"],
+    "Kama Ayurveda": ["Majority owned by Puig (Spain)", "https://www.cosmeticsdesign-asia.com/Article/2022/09/15/puig-acquires-majority-stake-in-kama-ayurveda-to-drive-india-presence-and-global-wellness-offerings"],
+    "Earth Rhythm": ["Majority owned by Nykaa (India)", "https://yourstory.com/2026/09/nykaa-completes-acquisition-additional-stake-earth-rhythm"],
+    "Chumbak": ["Owned by G.O.A.T Brand Labs (India)", "https://apparelresources.com/business-news/retail/g-o-t-brand-labs-acquires-chumbak-along-four-d2c-brands/"],
+    "Paul and Mike": ["Owned by Synthite (India)", "https://zeezest.com/food/paul-and-mike-founder-vikas-temani-in-an-interview-724"],
+  };
+  const LINKED = { "INDSO": "Run by Zeroing's founder", "Ampor": "Works with Zeroing", "Vedi Kade": "Works with Zeroing" };
+  const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : LINKED[brand] || "");
+  const api = { OWNERS, LINKED, ownerNote, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BootCore = api;
 })(typeof self !== "undefined" ? self : this);
