@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-22",
  "note": "Homegrown Indian brands, shown side by side. Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale.",
  "items": [
   {
@@ -18,7 +18,8 @@
     "for-me"
    ],
    "why": "Starts from haldi doodh, the turmeric milk made at home.",
-   "url": "https://indso.in/products/turmeric-milk-gel-with-saffron-honey?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/turmeric-milk-gel-with-saffron-honey?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799
   },
   {
    "brand": "INDSO",
@@ -36,7 +37,9 @@
     "for-me"
    ],
    "why": "Coffee and cocoa with niacinamide, for daily use.",
-   "url": "https://indso.in/products/coffee-cocoa-gel-with-niacinamide-chamomile-extract?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/coffee-cocoa-gel-with-niacinamide-chamomile-extract?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -54,7 +57,9 @@
     "for-me"
    ],
    "why": "Vitamin C with niacinamide, the brightening pair.",
-   "url": "https://indso.in/products/orange-gel-with-advanced-vitamin-c?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/orange-gel-with-advanced-vitamin-c?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -72,7 +77,9 @@
     "for-me"
    ],
    "why": "A night gel with retinol and black lotus.",
-   "url": "https://indso.in/products/black-lotus-night-gel-with-retinol?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/black-lotus-night-gel-with-retinol?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -90,7 +97,9 @@
     "for-me"
    ],
    "why": "A gel cream for city days.",
-   "url": "https://indso.in/products/anti-pollution-gel-cream-with-hydration-boosters?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/anti-pollution-gel-cream-with-hydration-boosters?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -108,7 +117,9 @@
     "for-me"
    ],
    "why": "Fruit extracts with salicylic acid and jojoba oil.",
-   "url": "https://indso.in/products/tropical-mix-fruit-gel-with-jojoba-oil-salicylic-acid?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/tropical-mix-fruit-gel-with-jojoba-oil-salicylic-acid?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -126,7 +137,8 @@
     "for-me"
    ],
    "why": "White tea and goji berry, made for oily skin.",
-   "url": "https://indso.in/products/white-tea-gel-with-goji-berry-extract-for-acne-oily-skin?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/white-tea-gel-with-goji-berry-extract-for-acne-oily-skin?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899
   },
   {
    "brand": "INDSO",
@@ -144,7 +156,9 @@
     "for-me"
    ],
    "why": "Ashwagandha with niacinamide and hyaluronic acid.",
-   "url": "https://indso.in/products/ashwagandha-gel-with-niacinamide-hyaluronic-acid?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/ashwagandha-gel-with-niacinamide-hyaluronic-acid?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899,
+   "seen": "2026-12-22"
   },
   {
    "brand": "Suta",
@@ -160,7 +174,7 @@
    ],
    "why": "Indian saree and clothing label working with over 17,000 artisans and weavers across India.",
    "url": "https://suta.in/products/tan-and-freckles",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://suta.in/pages/about-us"
   },
   {
@@ -287,7 +301,7 @@
    "zeroing": false,
    "name": "FloMotif Sling Bag",
    "category": "Accessories",
-   "price": 1399,
+   "price": 1499,
    "mrp": null,
    "price_note": "",
    "tags": [
@@ -297,7 +311,7 @@
    ],
    "why": "Vegan bags and wallets in Indian craft prints, described by the brand as handcrafted and proudly Indian.",
    "url": "https://zouk.co.in/products/flomotif-sling-bag",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://zouk.co.in/pages/about-us"
   },
   {
@@ -387,7 +401,7 @@
    ],
    "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/enso-vintage-blush",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://ampor.in/pages/about-us"
   },
   {
@@ -567,7 +581,7 @@
    ],
    "why": "Tamil Nadu label selling handloom sarees and playful Madras-check clothing.",
    "url": "https://vedikade.com/products/stormy-dusk-chedi-butta-handloom-saree",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://vedikade.com/pages/about-us"
   },
   {
@@ -638,7 +652,7 @@
    ],
    "why": "Delhi eco-fashion label making upcycled, recycled and zero-waste clothing from fabric waste.",
    "url": "https://doodlage.in/products/dl26-sk-018-abby-beige-skirt",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://doodlage.in/"
   },
   {
@@ -844,7 +858,7 @@
    ],
    "why": "Bombay-born label built on relationships with Indian artisans and textile crafts.",
    "url": "https://norblacknorwhite.in/products/empress-dress-lime",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.burntroti.com/blog/norblack-norwhite-design-and-discovery"
   },
   {
@@ -1015,7 +1029,7 @@
    ],
    "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandana-in-space-blue-women",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://11-11.in/pages/about-us"
   },
   {
@@ -1207,7 +1221,7 @@
    ],
    "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/abigail-adorn-white-printed-designer-cotton-co-ord-set-for-women-online",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
@@ -1412,7 +1426,7 @@
    ],
    "why": "Goa-based organic cotton label whose clothes are made in India in Fairtrade and GOTS-certified factories.",
    "url": "https://www.nonasties.in/products/opal-blue-knitted-beanie-cap-for-men-online",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.nonasties.in/pages/about-us"
   },
   {
@@ -1616,7 +1630,7 @@
    ],
    "why": "Conscious Indian fashion label making handcrafted, hand block-printed clothing and sarees.",
    "url": "https://chidiyaa.com/products/blue-blockprinted-jal-dress",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://chidiyaa.com/pages/about-us"
   },
   {
@@ -1820,7 +1834,7 @@
    ],
    "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/yava-top-satin-blend-loose-fit",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
   },
   {
@@ -1990,7 +2004,7 @@
    ],
    "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-bloom-hand-block-printed-pure-cotton-kurta",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://okhai.org/pages/about-us"
   },
   {
@@ -2374,7 +2388,7 @@
    ],
    "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/bela-rani",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://rawmango.com/pages/raw-mango"
   },
   {
@@ -2586,7 +2600,7 @@
    ],
    "why": "Leather goods brand started by Dilip Kapur near Pondicherry in 1978, using vegetable-tanned leather.",
    "url": "https://hidesign.com/products/sunrise-w1-womens-red-bi-fold-wallet",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://hidesign.com/pages/the-icon-book"
   },
   {
@@ -2886,7 +2900,7 @@
    ],
    "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/attikan-estate",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
   },
   {
@@ -3147,7 +3161,7 @@
    "zeroing": false,
    "name": "Almond Cocoa Snackbar | Pack of 15",
    "category": "Food",
-   "price": 1079,
+   "price": 1085,
    "mrp": 1275,
    "price_note": "15 x 35 g; price shown with auto-applied",
    "tags": [
@@ -3157,7 +3171,7 @@
    ],
    "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/almond-cocoa-snackbar",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
   },
   {
@@ -3432,7 +3446,7 @@
    ],
    "why": "Family-run, ECOCERT-certified organic farm in Bhodani village, Maharashtra, making ghee, flours and pantry foods since 2012.",
    "url": "https://twobrothersindiashop.com/products/chettinad-masala-20gm-10-packs",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://twobrothersindiashop.com/pages/about-us"
   },
   {
@@ -3688,7 +3702,7 @@
    ],
    "why": "Indian coffee brand started in 2016 by three friends to make real good coffee easy to brew at home.",
    "url": "https://sleepyowl.co/products/cold-brew-coffee-packs-dark-roast",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://sleepyowl.co/pages/about-us"
   },
   {
@@ -3851,7 +3865,7 @@
    ],
    "why": "Farm-to-bar chocolate maker headquartered in Kochi, Kerala, that grows and ferments cocoa on its own farms.",
    "url": "https://www.paulandmike.co/products/fine-milk-chocolate",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.paulandmike.co/pages/about-us"
   },
   {
@@ -4122,7 +4136,7 @@
    ],
    "why": "Mumbai specialty coffee roaster, craft bakehouse and cacao mill working with Indian coffee estates and cacao farms.",
    "url": "https://www.subko.coffee/products/spinstant-15-ml-pack-of-10",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.subko.coffee/pages/locations"
   },
   {
@@ -4394,7 +4408,7 @@
    ],
    "why": "Chennai (Kilpauk) roastery selling traceable coffee sourced directly from Indian farms that grow under forest-like canopy.",
    "url": "https://kapikottai.coffee/products/hamirkalyani",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://kapikottai.coffee/pages/our-roastery"
   },
   {
@@ -4556,7 +4570,7 @@
    ],
    "why": "Indian hot sauce brand founded in 2019 by three friends, built around Indian chillies.",
    "url": "https://www.naaginsauce.com/products/pizza-and-pasta-sauce",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.naaginsauce.com/pages/our-story"
   },
   {
@@ -4737,7 +4751,7 @@
    ],
    "why": "Specialty coffee grown by smallholder farmers in Araku Valley, Andhra Pradesh, using regenerative practices.",
    "url": "https://www.arakucoffee.in/products/selection",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.arakucoffee.in/pages/about"
   },
   {
@@ -4900,7 +4914,7 @@
    ],
    "why": "Mumbai mithai and snack shop by Hunger Inc. Hospitality, the company behind The Bombay Canteen.",
    "url": "https://bombaysweetshop.com/products/best-kaju-katli-chocolate-barfi",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://bombaysweetshop.com/pages/about-us"
   },
   {
@@ -5173,7 +5187,7 @@
    ],
    "why": "Noida-based tea company founded in 2015 that sources teas directly from Indian growers and packs them at origin.",
    "url": "https://www.vahdam.in/products/turmeric-ashwagandha-herbal-tea-tisane-15-tea-bags",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.vahdam.in/pages/our-story"
   },
   {
@@ -5264,7 +5278,7 @@
    ],
    "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/81-dark-kerala-75g",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://pascati.com/pages/our-story"
   },
   {
@@ -5499,7 +5513,7 @@
    ],
    "why": "Sells handmade home decor, kitchenware, tableware, furniture and lighting.",
    "url": "https://www.ellementry.com/products/glass-water-dispenser-gstea1905",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://yourstory.com/smbstory/indian-handicrafts-products-kitchenware-online-ellementry"
   },
   {
@@ -6042,7 +6056,7 @@
    ],
    "why": "Indian design house from Mumbai, set up in 2010, making handcrafted, original-print home decor.",
    "url": "https://freedomtree.in/collections/all/products/riverfront-toile-digitally-printed-pearl-white-dinner-napkin",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://freedomtree.in/pages/our-story"
   },
   {
@@ -6312,7 +6326,7 @@
    ],
    "why": "For two decades has made handcrafted objects rooted in Indian craft, in brass, paper and textile.",
    "url": "https://anandprakash.com/products/arcana-red-silk-journal",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://anandprakash.com/pages/our-journey"
   },
   {
@@ -6582,7 +6596,7 @@
    ],
    "why": "Set up in 2014 to revive the traditional copper craft of Maharashtra with its artisans.",
    "url": "https://www.studiocoppre.com/collections/all/products/amritsar-kansa-thali",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.studiocoppre.com/pages/our-story"
   },
   {
@@ -6780,7 +6794,7 @@
    ],
    "why": "Handmade clay collectables and lights by artist Aman Khanna, who runs a design studio in New Delhi.",
    "url": "https://claymen.in/collections/all/products/clayhead",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://claymen.in/pages/about"
   },
   {
@@ -7482,7 +7496,7 @@
    ],
    "why": "Bengaluru lifestyle brand founded in 2010; these product pages list India as the country of origin.",
    "url": "https://www.chumbak.com/products/guldasta-gossip-table-runner-haveli-socials",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.chumbak.com/products/guldasta-gossip-table-runner-haveli-socials"
   },
   {
