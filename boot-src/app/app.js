@@ -163,11 +163,11 @@ function score(it) {
   return s;
 }
 function card(it, best) {
-  const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
+  const price = it.price != null ? `<div class="pr">${it.price_max || it.from ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
     ${(() => { const u = window.BootPrices?.picture(it.url); return u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="ph none">${window.BootCore?.icon ? window.BootCore.icon(it.category, 64) : ""}</span>`; })()}
     <div class="row1"><span class="b">${esc(it.brand)}${window.BootCore && window.BootCore.ownerNote(it.brand) ? `<small class="own">${esc(window.BootCore.ownerNote(it.brand))}</small>` : ""}</span><span class="lab">${esc(it.category)}</span>${window.BootPrices ? window.BootPrices.saveBtn(it) : ""}</div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
+    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
 let SHOWN = 24;
@@ -195,7 +195,7 @@ function showPicks() {
   const by = { best: (a, b) => score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
-  for (const id of ["today", "z100", "play", "guess", "hero"]) $(id)?.classList.toggle("off", !!(q || F.cat || brand || F.only || F.tags.size || budget)); // once someone is looking for something, show results first
+  for (const id of ["today", "z100", "mixes", "play", "guess", "hero"]) $(id)?.classList.toggle("off", !!(q || F.cat || brand || F.only || F.tags.size || budget)); // once someone is looking for something, show results first
   if (/^(https?:\/\/|www\.)\S+$/i.test(q) || /^[a-z0-9-]+\.(in|com|co\.in|shop|store|org)\/\S+$/i.test(q)) { $("count").textContent = ""; $("picks").innerHTML = `<div class="card"><p><b>That's a link.</b> Boot can read the page for you.</p><button class="btn" type="button" data-check="${esc(/^https?:/i.test(q) ? q : "https://" + q)}">Check this product</button></div>`; return; }
   let relaxed = ""; const MK = window.BootMakers?.around({ cat: F.cat, q, brand, only: F.only }) || {};
   if (!list.length) {   // never a dead end: drop the strictest filter first and say so
@@ -390,9 +390,15 @@ function renderProduct(r) {
   const ps = Math.round(100 * (0.6 * gp + 0.4 * lp));
   const band = ps >= 75 ? ["good", "Shows a lot"] : ps >= 50 ? ["fair", "Shows some"] : ps >= 25 ? ["weak", "Leaves a lot out"] : ["poor", "Shows very little"];
   const ring = `<div class="pscore ${band[0]}" role="img" aria-label="Page score ${ps} out of 100: ${band[1]}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" stroke-dasharray="${ps} 100"/></svg><span><b>${ps}</b><small>/100</small></span><div><strong>${esc(band[1])}</strong><p>Page score: how much this page tells you, not how good the product is.</p></div></div>`;
+  const G = r.gold, tr = (x) => (window.BootI18n ? window.BootI18n.t(x) : x);
+  const gring = G ? `<div class="gold ${G.tier.toLowerCase()}" role="img" aria-label="Meets ${G.met} of ${G.of} checks${G.tier === "None" ? "" : ": " + G.tier}"><p class="gn"><b>${G.met}</b><span>of ${G.of}</span></p><div><strong>${G.tier === "None" ? "Not at the standard yet" : G.tier + " standard"}</strong><p>${G.tier === "Gold" ? "This page answers almost everything a shopper should know." : `Gold needs ${Math.ceil(G.of * .9)}, with the maker, origin, full contents and price all shown and every bold claim backed.`}</p></div></div>
+<div class="gdots" aria-hidden="true">${G.checks.map((c) => `<i class="${c.met === null ? "na" : c.met ? "y" : "n"}"></i>`).join("")}</div>` : "";
   const glyph = { meets: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', partly: "½", fails: "!", missing: "?", cant_tell: "?" };
   const beads = `<ul class="beads" aria-label="The seven checks">${r.guidelines.map((g) => `<li><button type="button" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}"><i aria-hidden="true">${glyph[g.status]}</i><span>${esc(g.name === "Sustainability" ? "Green" : g.name)}</span></button></li>`).join("")}</ul>`;
-  $("pverdict").innerHTML = `<p class="what">${what}</p>` + ring + beads + `<p class="vline">Zeroing standard: <b class="vk ${esc(r.verdict.key)}">${esc(r.verdict.label)}</b></p>${short.length ? "" : `<p class="fix">${esc(r.verdict.line)}</p>`}${three}${/^https:/.test(p.image || "") ? `<a class="howlink glens" href="https://lens.google.com/uploadbyurl?url=${encodeURIComponent(p.image)}" target="_blank" rel="noopener">Find this elsewhere with Google Lens ↗</a>` : ""}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
+  $("pverdict").innerHTML = `<p class="what">${what}</p>` + (gring || ring) + beads + `<p class="vline">Zeroing standard: <b class="vk ${esc(r.verdict.key)}">${esc(r.verdict.label)}</b></p>${short.length ? "" : `<p class="fix">${esc(r.verdict.line)}</p>`}${three}${/^https:/.test(p.image || "") ? `<a class="howlink glens" href="https://lens.google.com/uploadbyurl?url=${encodeURIComponent(p.image)}" target="_blank" rel="noopener">Find this elsewhere with Google Lens ↗</a>` : ""}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
+  const gbox = $("pgold"); if (gbox) { gbox.classList.toggle("hidden", !G); if (G) { const grp = [...new Set(G.checks.map((c) => c.group))];
+    gbox.innerHTML = `<h3>The gold standard, check by check</h3><p class="note">The same checks for every brand. It rates what the page tells you, not how good the product is.</p>` + grp.map((n) => { const c = G.checks.filter((x) => x.group === n), k = c.filter((x) => x.met !== null);
+      return `<details class="gl"><summary><h4>${esc(n)}</h4><span class="st ${k.every((x) => x.met) ? "meets" : k.some((x) => x.met) ? "partly" : ""}">${k.filter((x) => x.met).length} of ${k.length}</span></summary><div class="body">${k.map((x) => `<div class="gc ${x.met ? "y" : "n"}"><i aria-hidden="true">${x.met ? "✓" : "–"}</i><div><b>${esc(x.name)}</b><span class="sr"> ${x.met ? "shown" : "not shown"}</span>${x.met ? `<p data-noi18n>${esc(x.quote)}</p>` : "<p>Not on the page.</p>"}</div></div>`).join("")}</div></details>`; }).join(""); } }
   $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
     <div class="body"><p class="rule">${esc(g.rule)}</p><p class="why">${esc(g.why)}</p>${distinct(g.evidence).map((e) => `<blockquote>${esc(e.quote || e.phrase)}</blockquote>`).join("")}${g.ask ? `<p class="ask"><b>Ask:</b> ${esc(g.ask)}</p>` : ""}</div></details>`).join("");
   // facts strip, label, price, AI reading
@@ -502,6 +508,7 @@ $("fxform").addEventListener("submit", async (e) => {
       <ul class="fx">${add.map((i) => `<li class="add"><b>${esc(T(FIX[i.k][0]))}</b><p>${esc(T(FIX[i.k][1]))}</p></li>`).join("")}
       ${good.map((i) => `<li class="ok"><b>${esc(T("Already good"))}: ${esc(T(i.name))}</b>${i.quote ? `<p>“${esc(String(i.quote).slice(0, 140))}”</p>` : ""}</li>`).join("")}</ul>
       <p class="note">Fix the page, then check it again. Boot reads the live page, so the public reading updates on its own.</p>`;
+    if (r.gold) { const miss = r.gold.checks.filter((c) => c.met === false); $("fxout").innerHTML = `<div class="gold ${r.gold.tier.toLowerCase()}"><p class="gn"><b>${r.gold.met}</b><span>of ${r.gold.of}</span></p><div><strong>${r.gold.tier === "None" ? "Not at the standard yet" : r.gold.tier + " standard"}</strong><p>${miss.length ? `${miss.length} to go. Each line says what to add.` : "Every check met."}</p></div></div><ol class="gfix">${miss.map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.fix)}</span></li>`).join("")}</ol>` + $("fxout").innerHTML; }
     show("fxout", true); track("fix_list", { to_add: add.length });
   } catch (err) { $("fxerr").textContent = "Couldn't read that page: " + (err.message || "try again"); show("fxerr", true); }
   show("fxload", false);
@@ -551,7 +558,7 @@ function fileIt(kind, title, data) {
   store.set(FILES_KEY, all.slice(0, 60)); drawFiles(); drawRecent();
 }
 function drawFiles() {
-  const all = files();
+  const all = files(); for (const b of ["fexport", "fclear"]) $(b).hidden = !all.length;
   $("files").innerHTML = all.length ? all.map((f) => `<div class="frow"><div><b>${esc(f.title)}</b><br><span>${f.kind === "product" ? "Product check" : f.kind === "ask" ? "Answer · " + esc(f.data.skill || "") : "Check"} · ${new Date(f.at).toLocaleDateString("en-IN")}</span></div><button type="button" data-open="${f.id}">Open</button></div>`).join("")
     : '<p class="fix">Nothing yet. Check a product or ask Boot something, and it lands here.</p>';
 }
@@ -645,6 +652,7 @@ function homeTab() {
   return total >= 5 && TABS.includes(best) ? best : "find"; // shop first: a new visitor lands on the shelves
 }
 const start = (location.hash || "").slice(1);
+addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t) && !$("v-" + t).classList.contains("on")) go(t); });
 // Shared from another app (Android share sheet) or opened with ?url=: go straight to the product check.
 const shared = new URLSearchParams(location.search);
 const sharedLink = [shared.get("url"), shared.get("text"), shared.get("title")].filter(Boolean).join(" ");

@@ -9,7 +9,7 @@
   const track = (e, p) => { try { window.posthog && window.posthog.capture(e, p); } catch { /* fine */ } };
   let device = get("boot:device");
   if (device.length < 16) { device = b64u(crypto.getRandomValues(new Uint8Array(18))); set("boot:device", device); }
-  let state = { account: null, free_left: 2 };
+  let state = { account: null, free_left: 4 };
   const ids = () => ({ device, ...(get("boot:session") ? { token: get("boot:session") } : {}) });
   const post = async (path, body = {}) => { try { return await (await fetch(API() + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...ids(), ...body }) })).json(); } catch { return { error: "Couldn't reach Boot. Check your connection and try again." }; } };
   const canPasskey = () => !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
@@ -109,15 +109,16 @@ ${canPasskey() ? '<button class="alt" type="button" id="ac-nc">Use a recovery co
   function draw() {
     const box = document.getElementById("acct"), a = state.account;
     if (box) box.innerHTML = a
-      ? `<b data-noi18n>${esc(a.name || "Your account")}</b><p class="note">${a.kind === "brand" ? "Brand account" : a.kind === "creator" ? "Creator account" : "Shopper account"}${a.site ? ` · <span data-noi18n>${esc(a.site)}</span>` : ""}</p><div class="btns two">${a.kind === "brand" ? "" : '<button class="btn line" type="button" data-ac="brand">Add my brand</button>'}<button class="btn line" type="button" data-ac="details">My details</button><button class="btn line" type="button" data-ac="out">Sign out</button><button class="btn line" type="button" data-ac="del">Delete my account</button></div>`
-      : `<p class="fix">2 product checks are free. After that, a free account keeps checks going. Brand tools need a brand account.</p><div class="btns two"><button class="btn" type="button" data-ac="new">Create an account</button><button class="btn line" type="button" data-ac="in">Sign in</button></div>`;
+      ? `<b data-noi18n>${esc(a.name || "Your account")}</b><p class="note">${a.kind === "brand" ? "Brand account" : a.kind === "creator" ? "Creator account" : "Shopper account"}${a.site ? ` · <span data-noi18n>${esc(a.site)}</span>` : ""}</p><div class="btns two">${a.kind === "brand" ? "" : '<button class="btn line" type="button" data-ac="brand">Add my brand</button>'}<button class="btn line" type="button" data-ac="details">My details</button><button class="btn line" type="button" data-ac="out">Sign out</button><button class="btn line" type="button" data-ac="outall">Sign out on every device</button><button class="btn line" type="button" data-ac="del">Delete my account</button></div>`
+      : `<p class="fix">4 product checks are free. After that, a free account keeps checks going. Brand tools need a brand account.</p><div class="btns two"><button class="btn" type="button" data-ac="new">Create an account</button><button class="btn line" type="button" data-ac="in">Sign in</button></div>`;
     const left = document.getElementById("freeleft");
-    if (left) { left.classList.toggle("hidden", !!a); left.textContent = state.free_left === 2 ? "2 free checks, then a free account." : state.free_left === 1 ? "1 free check left, then a free account." : "Create a free account to keep checking."; }
+    if (left) { left.classList.toggle("hidden", !!a); left.textContent = state.free_left > 1 ? `${state.free_left} free checks, then a free account.` : state.free_left === 1 ? "1 free check left, then a free account." : "Create a free account to keep checking."; }
     const bn = document.getElementById("brandneed"); if (bn) bn.classList.toggle("hidden", a?.kind === "brand");
   }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-ac]"); if (!b) return; const w = b.dataset.ac; done = null;
     if (w === "new") createSheet("shopper"); else if (w === "newbrand") state.account ? upgradeSheet() : createSheet("brand"); else if (w === "in") loginSheet("shopper"); else if (w === "brand") upgradeSheet(); else if (w === "del") removeSheet(); else if (w === "details") detailsSheet();
+    else if (w === "outall") { await post("/api/account/logout", { all: true }); set("boot:session", ""); refresh(); }
     else if (w === "out") { await post("/api/account/logout"); set("boot:session", ""); refresh(); }
   });
   window.BootAccount = { ids, need, post, refresh, get account() { return state.account; } };

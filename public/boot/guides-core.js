@@ -11,17 +11,17 @@
 
   // Words shoppers use interchangeably, in English, Hindi and Indian English. Each group is one meaning.
   const SYN = [
-    ["kurta", "kurti", "kurtha"], ["saree", "sari", "saari"], ["dupatta", "stole", "chunni", "odhni"], ["pyjama", "pajama", "pyjamas"],
-    ["lehenga", "lehnga"], ["salwar", "shalwar"], ["jhola", "tote", "bag"], ["sling", "crossbody"], ["wallet", "purse"],
-    ["sunglass", "shade", "eyewear"], ["earring", "jhumka", "jhumki"], ["necklace", "haar"], ["bangle", "kada", "chudi"],
-    ["ghee", "ghi"], ["chai", "tea"], ["coffee", "kaapi", "kapi"], ["haldi", "turmeric"], ["honey", "shahad"], ["jaggery", "gur", "gud"],
-    ["achaar", "achar", "pickle"], ["masala", "spice"], ["atta", "flour"], ["namkeen", "snack", "chip"], ["mithai", "sweet"],
-    ["chocolate", "choco", "cacao", "cocoa"], ["millet", "ragi", "bajra", "jowar"], ["muesli", "granola"],
-    ["sabun", "soap"], ["tel", "oil"], ["moisturiser", "moisturizer", "cream", "lotion"], ["sunscreen", "sunblock", "spf"],
-    ["facewash", "cleanser"], ["serum", "essence"], ["kajal", "kohl"], ["lip", "lipbalm"], ["shampoo"], ["deodorant", "deo"],
-    ["diya", "lamp"], ["agarbatti", "incense", "dhoop"], ["candle"], ["mug", "cup", "kulhad"], ["thali", "plate"], ["katori", "bowl"],
-    ["dhurrie", "durrie", "rug", "carpet"], ["chadar", "bedsheet", "bedcover"], ["cushion", "pillow"], ["towel", "gamcha"],
-    ["notebook", "journal", "diary"], ["gift", "present", "tohfa"], ["handloom", "handwoven"], ["blockprint", "block"],
+    ["kurta", "kurti", "कुर्ता", "कुर्ती", "kurtha"], ["saree", "sari", "साड़ी", "saari"], ["dupatta", "stole", "दुपट्टा", "chunni", "odhni"], ["pyjama", "pajama", "पजामा", "pyjamas"],
+    ["lehenga", "लहंगा", "lehnga"], ["salwar", "सलवार", "shalwar"], ["jhola", "tote", "bag", "बैग", "झोला"], ["sling", "crossbody"], ["wallet", "purse"],
+    ["sunglass", "shade", "चश्मा", "eyewear"], ["earring", "झुमका", "झुमके", "jhumka", "jhumki"], ["necklace", "हार", "haar"], ["bangle", "चूड़ी", "कड़ा", "kada", "chudi"],
+    ["ghee", "घी", "ghi"], ["chai", "tea", "चाय"], ["coffee", "kaapi", "कॉफी", "कॉफ़ी", "kapi"], ["haldi", "turmeric", "हल्दी"], ["honey", "शहद", "shahad"], ["jaggery", "गुड़", "gur", "gud"],
+    ["achaar", "अचार", "achar", "pickle"], ["masala", "मसाला", "spice"], ["atta", "आटा", "flour"], ["namkeen", "नमकीन", "snack", "chip"], ["mithai", "मिठाई", "sweet"],
+    ["chocolate", "चॉकलेट", "choco", "cacao", "cocoa"], ["millet", "ragi", "bajra", "jowar"], ["muesli", "granola"],
+    ["sabun", "soap", "साबुन"], ["tel", "oil", "तेल"], ["moisturiser", "क्रीम", "moisturizer", "cream", "lotion"], ["sunscreen", "सनस्क्रीन", "sunblock", "spf"],
+    ["facewash", "cleanser"], ["serum", "essence"], ["kajal", "काजल", "kohl"], ["lip", "lipbalm"], ["shampoo", "शैंपू", "शैम्पू"], ["deodorant", "deo"],
+    ["diya", "lamp", "दीया", "दीपक"], ["agarbatti", "अगरबत्ती", "incense", "dhoop"], ["candle", "मोमबत्ती"], ["mug", "cup", "कप", "कुल्हड़", "kulhad"], ["thali", "plate", "थाली"], ["katori", "कटोरी", "bowl"],
+    ["dhurrie", "durrie", "rug", "carpet"], ["chadar", "चादर", "bedsheet", "bedcover"], ["cushion", "pillow"], ["towel", "तौलिया", "gamcha"],
+    ["notebook", "कॉपी", "डायरी", "journal", "diary"], ["gift", "तोहफ़ा", "उपहार", "गिफ्ट", "present", "tohfa"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block"],
   ].map((g) => g.map(stem));
   const SYN_OF = new Map();
   for (const g of SYN) for (const w of g) SYN_OF.set(w, g);
@@ -121,7 +121,7 @@
   // Similar picks from other brands (one per brand first), and cheaper things of a similar kind.
   // Honest wording lives with the caller: "similar kind", never "the same product".
   function similar(item, catalog, { others = 4, cheaper = 3 } = {}) {
-    const scored = catalog.filter((c) => !same(c, item)).map((c) => ({ c, s: likeness(item, c) })).filter((x) => x.s >= 1.5)
+    const scored = catalog.filter((c) => !c.gone && !same(c, item)).map((c) => ({ c, s: likeness(item, c) })).filter((x) => x.s >= 1.5)
       .sort((x, y) => y.s - x.s || (x.c.price ?? 1e9) - (y.c.price ?? 1e9));
     const out = [], seen = new Set();
     for (const { c } of scored) if (c.brand !== item.brand && !seen.has(c.brand)) { out.push(c); seen.add(c.brand); if (out.length >= others) break; }
@@ -192,7 +192,7 @@
       id: it.gid, name: it.name, brand: it.brand, category: it.category, kind: kindOf(it), what: it.why || "",
       price: it.price ?? null, mrp: it.mrp ?? null, discount: disc, price_note: it.price_note || "", seen: it.seen || "",
       url: it.url, source: it.brand_source || "", label: labelChecklist(it.category), questions: questionsFor(it),
-      standard: standardKnown(it), similar: similar(it, catalog),
+      standard: standardKnown(it), similar: similar(it, catalog), image: it.image || "", from: !!it.from, gone: it.gone || "", gold: it.gold || null,
     };
   }
 
@@ -212,31 +212,39 @@
   };
   const icon = (cat, size = 22) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[cat] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
 
+  // the shop's own link-preview picture, asked for small where its server allows
+  const small = (u, w = 500) => !/^https:\/\//.test(u || "") ? "" : /\/cdn\/shop\/|cdn\.shopify\.com/.test(u) ? (() => { const x = u.replace(/([?&])(width|height)=\d+&?/g, "$1").replace(/[?&]$/, ""); return x + (x.includes("?") ? "&" : "?") + "width=" + w; })() : u;
+  const pic = (u, w, cls = "") => (small(u, w) ? `<img${cls ? ` class="${cls}"` : ""} src="${esc(small(u, w))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
+  const TIER = { G: "Gold", S: "Silver", B: "Bronze", N: "" };
+  const LACK = { maker: "maker's address", origin: "country of origin", town: "the place or people behind it", contact: "customer care contact", full_list: "full list of contents", amounts: "amounts or measurements", quantity: "net quantity", making: "how it is made", how: "how to use or care for it", suits: "who it suits", caution: "cautions", date: "shelf life", bold: "proof for a bold claim", green: "the practice behind a green claim", licence: "licence number", checked: "who tested it", price: "a clear price", mrp: "MRP with taxes", pressure: "no pressure lines", lowest30: "30-day lowest price", delivery: "delivery time or cost", returns: "returns", pay: "ways to pay", voices: "buyer reviews" };
+  const medal = (q) => (q && TIER[q[2]] ? `<span class="md ${(TIER[q[2]] || "none").toLowerCase()}">${TIER[q[2]] ? TIER[q[2]] + " · " : ""}${q[0]} of ${q[1]}</span>` : "");
   function miniCard(c, link) {
-    return `<li><a class="mini" href="${esc(link(c))}"><span class="mb">${esc(c.brand)}</span><span class="mn">${esc(c.name)}</span>${c.price != null ? `<span class="mp">${rupees(c.price)}</span>` : ""}</a></li>`;
+    return `<li><a class="mini${c.image ? " wp" : ""}" href="${esc(link(c))}">${pic(c.image, 400)}<span class="mb">${esc(c.brand)}</span><span class="mn">${esc(c.name)}</span>${c.price != null ? `<span class="mp">${c.from ? "from " : ""}${rupees(c.price)}</span>` : ""}${medal(c.gold)}</a></li>`;
   }
   // mode: { link(item) -> href of that item's guide, live -> html for the "check this page now" control }
   function guideHtml(m, mode) {
     const yes = (v) => (v ? esc(v) : '<span class="ns">Not shown</span>');
     const priceRows = [
-      ["Price", m.price != null ? rupees(m.price) : null], ["MRP", m.mrp != null ? rupees(m.mrp) : null],
+      ["Price", m.price != null ? (m.from ? "from " : "") + rupees(m.price) : null], ["MRP", m.mrp != null ? rupees(m.mrp) : null],
       ["Discount", m.discount != null ? m.discount + "% off the MRP" : (m.mrp != null && m.price != null ? "None shown" : null)],
       ["Pack or size", m.price_note || null], ["Seen on", m.seen ? dateText(m.seen) + ", on the brand's own site" : null],
     ];
     const std = m.standard;
+    const go = `<div class="act"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.gone ? "See" : "Buy from"} ${esc(m.brand)} ↗</a>${mode.live}</div>`;
     return `<article class="guide">
 <p class="crumb">${icon(m.category, 16)} <span>${esc(m.category)}</span></p>
-<h1>${esc(m.name)}</h1>
+${pic(m.image, 900, "gpic")}<h1>${esc(m.name)}</h1>
 <p class="by">by <b>${esc(m.brand)}</b>${ownerNote(m.brand) ? ` · ${esc(ownerNote(m.brand))}` : ""}</p>
-<section><h2>What it is</h2><p>${m.what ? esc(m.what) : '<span class="ns">Not shown in Boot\'s catalogue. See the brand\'s page.</span>'}</p></section>
-<section><h2>Who makes it, and where</h2><dl class="kv"><dt>Brand</dt><dd>${esc(m.brand)}</dd><dt>Made in</dt><dd>${std.known.some(([n]) => n === "Origin") ? "India" : '<span class="ns">Not shown</span>'}</dd><dt>Maker's address</dt><dd><span class="ns">Not in Boot's list</span></dd></dl><p class="note">From Boot's list of homegrown brands. Check the pack, or run a live check of the page for the maker's address.</p>${m.source ? `<p class="note">Source: <a href="${esc(m.source)}" rel="noopener" target="_blank">the brand's page</a></p>` : ""}</section>
-<section><h2>Price</h2><dl class="kv">${priceRows.map(([k, v]) => `<dt>${k}</dt><dd>${yes(v)}</dd>`).join("")}</dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p></section>
-<section><h2>What to check on the label</h2><ul class="chk">${m.label.items.map(([n, w]) => `<li><b>${esc(n)}</b><span>${esc(w)}</span></li>`).join("")}${m.label.licences.map(([n, w, u]) => `<li><b>${esc(n)}</b><span>${esc(w)} <a href="${esc(u)}" target="_blank" rel="noopener">Look it up ↗</a></span></li>`).join("")}</ul><p class="note">${esc(m.label.note)}</p></section>
-<section><h2>Questions to ask the seller</h2><ol class="qs">${m.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ol></section>
-<section><h2>Against the Zeroing standard</h2>${std.known.length ? `<ul class="known">${std.known.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}<p>Not known yet: ${std.unknown.map(esc).join(", ")}. Boot reads the brand's page live and quotes what it finds.</p>${mode.live}</section>
-${m.similar.others.length ? `<section><h2>Similar picks from other brands</h2><p class="note">A similar kind of thing, not the same product.</p><ul class="minis">${m.similar.others.map((c) => miniCard(c, mode.link)).join("")}</ul></section>` : ""}
-${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p class="note">Cheaper and alike in kind. Compare the size, material and label before you choose.</p><ul class="minis">${m.similar.cheaper.map((c) => miniCard(c, mode.link)).join("")}</ul></section>` : ""}
-<section class="out"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Visit ${esc(m.brand)}'s page ↗</a><p class="note">Prices as shown on the brand's own website on the date given. Boot earns nothing from any sale.</p></section>
+${m.gone ? `<p class="goneb">This page was not on the brand's shop when Boot looked on ${dateText(m.gone)}. See what's similar below.</p>` : m.price != null ? `<p class="gtop">${m.from ? "from " : ""}${rupees(m.price)}${m.mrp ? ` <s>${rupees(m.mrp)}</s>` : ""}${m.price_note ? ` <span>${esc(m.price_note)}</span>` : ""}</p>` : ""}${go}
+${m.gold && !m.gone && m.gold[0] / m.gold[1] < .4 ? `<section class="gs1"><h2>How much the page tells you</h2><p>Boot could read only part of this page, so it isn't rated. Look at the brand's own page for the details.</p></section>` : m.gold && !m.gone ? `<section class="gs1"><h2>How much the page tells you</h2><p class="gbig ${(TIER[m.gold[2]] || "none").toLowerCase()}"><b>${m.gold[0]}</b> of ${m.gold[1]}${TIER[m.gold[2]] ? ` · ${TIER[m.gold[2]]}` : ""}</p>${m.gold[3] ? `<p>Not on the page: ${esc(m.gold[3].split(" ").map((k) => LACK[k] || k).slice(0, 6).join(", "))}${m.gold[3].split(" ").length > 6 ? ", and more" : ""}.</p>` : ""}<p class="note">The same 24 checks for every brand. It rates the page, not the product. <a href="../how.html#gold">How it works</a></p></section>` : ""}
+${m.what ? `<section><h2>What it is</h2><p>${esc(m.what)}</p></section>` : ""}
+<section><h2>The basics</h2><dl class="kv">${[["Brand", m.brand], ["Made in", std.known.some(([n]) => n === "Origin") ? "India" : null], ...(m.gone ? [] : priceRows)].map(([k, v]) => `<dt>${k}</dt><dd>${yes(v)}</dd>`).join("")}</dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p>${m.source ? `<p class="note">Source: <a href="${esc(m.source)}" target="_blank" rel="noopener">the brand's page</a></p>` : ""}</section>
+${m.similar.others.length ? `<section><h2>Similar, from other makers</h2><ul class="minis">${m.similar.others.map((c) => miniCard(c, mode.link)).join("")}</ul></section>` : ""}
+${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p class="note">Compare the size, material and label before you choose.</p><ul class="minis">${m.similar.cheaper.map((c) => miniCard(c, mode.link)).join("")}</ul></section>` : ""}
+<details class="fold"><summary>Questions to ask the seller</summary><ol class="qs">${m.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ol></details>
+<details class="fold"><summary>What to check on the label</summary><ul class="chk">${m.label.items.map(([n, w]) => `<li><b>${esc(n)}</b><span>${esc(w)}</span></li>`).join("")}${m.label.licences.map(([n, w, u]) => `<li><b>${esc(n)}</b><span>${esc(w)} <a href="${esc(u)}" target="_blank" rel="noopener">Look it up ↗</a></span></li>`).join("")}</ul><p class="note">${esc(m.label.note)}</p></details>
+<details class="fold"><summary>Against the Zeroing standard</summary>${std.known.length ? `<ul class="known">${std.known.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}<p>Not known yet: ${std.unknown.map(esc).join(", ")}. Boot reads the brand's page live and quotes what it finds.</p></details>
+<p class="note">Prices as shown on the brand's own website on the date given. Boot earns nothing from any sale.</p>
 </article>`;
   }
 
@@ -258,7 +266,7 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
   // a number that looks random but is the same all day: used only to order equal matches fairly
   const mix = (t, day = 0) => { let h = (2166136261 ^ day) >>> 0; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 13)) >>> 0; };
   const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : LINKED[brand] || "");
-  const api = { OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard };
+  const api = { OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, small, pic, TIER, LACK, medal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BootCore = api;
 })(typeof self !== "undefined" ? self : this);

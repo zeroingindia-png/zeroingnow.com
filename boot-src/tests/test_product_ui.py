@@ -14,7 +14,7 @@ with sync_playwright() as p:
         pg.wait_for_selector("#presult:not(.hidden)")
         assert pg.input_value("#purl") == "https://glowco.example.in/products/glow-cream"
         assert "Not yet" in pg.inner_text("#pverdict")
-        sc = pg.locator(".pscore").get_attribute("aria-label"); assert sc and sc.startswith("Page score "), sc
+        sc = pg.locator("#pverdict .gold").get_attribute("aria-label"); assert sc and sc.startswith("Meets "), sc
         v = pg.inner_text("#pverdict")
         assert "It leaves out" in v and ("Falls short on" in v) == (pg.locator("#plist .st.fails").count() > 0), "fails are not called missing"
         assert pg.locator("#plist details.gl").count() == 7
@@ -44,7 +44,7 @@ with sync_playwright() as p:
     pg.add_init_script("window.BOOT_ENGINE='http://127.0.0.1:8799'; localStorage.setItem('boot:hello','1'); localStorage.setItem('boot:lang','hi')")
     pg.goto("http://127.0.0.1:8798/index.html#product"); pg.fill("#purl", "https://glowco.example.in/products/glow-cream"); pg.click("#pgo")
     pg.wait_for_selector("#presult:not(.hidden)"); pg.wait_for_timeout(300)
-    v = pg.inner_text("#pverdict"); assert "पेज स्कोर" in v or "बताता" in v, v[:200]
+    v = pg.inner_text("#pverdict"); assert "स्टैंडर्ड" in v, v[:200]
     assert "इसमें नहीं है" in v, "three-line labels in Hindi"
     pg.screenshot(path="/tmp/product-hi.png", full_page=False)
     assert not errors, errors

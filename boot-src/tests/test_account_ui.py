@@ -20,13 +20,13 @@ try:
         pg.goto("http://localhost:8798/?nointake=1")
         pg.click('[data-tab="product"]')
         pg.wait_for_selector("#freeleft:not(.hidden)")
-        assert "2 free checks" in pg.inner_text("#freeleft")
+        assert "4 free checks" in pg.inner_text("#freeleft")
 
         def check(n):
             pg.fill("#purl", f"https://haldi.example.in/p/gel-{n}")
             pg.click("#pgo")
 
-        for n in (1, 2):
+        for n in (1, 2, 4, 5):
             check(n)
             pg.wait_for_selector("#presult:not(.hidden)", timeout=30000)
             pg.click("#pagain")

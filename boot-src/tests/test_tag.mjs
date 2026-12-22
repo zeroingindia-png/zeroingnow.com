@@ -1,0 +1,11 @@
+import { createRequire } from "node:module"; import assert from "node:assert"; import { execFileSync } from "node:child_process"; import { writeFileSync, readFileSync, mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
+const { decide, key } = createRequire(import.meta.url)("../app/tag.js"), now = Date.parse("2027-02-10");
+assert.equal(decide([300, "2026-12-23", "2027-02-09", 0], now), 300);
+assert.equal(decide([300, "2027-01-20", "2027-02-09", 0], now), 0, "under 30 days: silent");
+assert.equal(decide([300, "2026-12-23", "2027-01-30", 0], now), 0, "stale record: silent");
+assert.equal(decide([300, "2026-12-23", "2027-02-09", 1], now), 0, "sizes differ: silent"); assert.equal(decide(null, now), 0);
+assert.equal(key("/en/collections/all/products/a-b/"), "/products/a-b");
+const d = mkdtempSync(join(tmpdir(), "tag")); writeFileSync(join(d, "p.json"), JSON.stringify({ items: { "x.in/products/a": { p: [["2026-12-23", 500, 0], ["2026-12-30", 200, 500], ["2027-01-05", 450, 500]], c: "2027-02-09" }, "x.in/products/b": { p: [["2027-02-01", 90, 0]], c: "2027-02-09", m: 1 } } }));
+execFileSync("node", ["scripts/build-tags.mjs", join(d, "p.json"), join(d, "o")]); const o = JSON.parse(readFileSync(join(d, "o/x.in.json")));
+assert.deepEqual(o["/products/a"], [450, "2027-01-05", "2027-02-09", 0], "a price that ended before the window doesn't count, the one in force at its start does"); assert.equal(o["/products/b"][3], 1);
+assert.equal(readFileSync("app/tag.js", "utf8"), readFileSync("shopify/extensions/boot-price/assets/boot-price.js", "utf8"), "extension copy in step"); console.log("tag ok");

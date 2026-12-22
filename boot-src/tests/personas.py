@@ -11,7 +11,7 @@ ABROAD = ["Dubai, UAE (retail buyer)","London, UK (diaspora gift)","New Jersey, 
  "Sydney, Australia (boutique)","Tokyo, Japan (craft importer)","Nairobi, Kenya (distributor)","Kathmandu, Nepal (stockist)","Dhaka, Bangladesh (supplier of jute)","Colombo, Sri Lanka (spa chain)",
  "Paris, France (designer sourcing handloom)","Riyadh, Saudi Arabia (gifting company)","Los Angeles, USA (influencer)"]
 CATS=["","Skincare","Hair and body","Clothing","Accessories","Food","Home","Stationery"]
-TAGS=["made-in-india","handloom","ingredients-listed","indian-weather","unisex","upcycled"]
+TAGS=["made-in-india","handloom","upcycled"]
 FOR=["","for-me","gift"]
 BUD=["","600","2000","4000"]
 EXTRA_SHOP=["pay cash on delivery","ships to my pincode","under ₹300","Hindi interface","Tamil interface","Bengali interface","men's grooming","kids","festival gifting (Diwali, Eid, Christmas, Onam)",
