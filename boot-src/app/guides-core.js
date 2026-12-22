@@ -242,6 +242,12 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
 
   // Who owns a brand now, when it is not independent. Plain fact with a public source; shown wherever the brand is.
   const OWNERS = {
+    "SoulTree": ["Owned by Lotus Herbals", "https://beautymatter.com/articles/lotus-herbals-acquires-100-stake-in-soultree"],
+    "Ellementry": ["Part of Dileep Industries", "https://yourstory.com/smbstory/indian-handicrafts-products-kitchenware-online-ellementry"],
+    "Manam Chocolate": ["Parent company: Almond House", "https://yourstory.com/ys-life/manam-indian-craft-chocolate-distinct-origins-almond-house"],
+    "Bombay Sweet Shop": ["Part of Hunger Inc", "https://www.dsgcp.com/brands/hunger-inc"],
+    "Okhai": ["A Tata Group initiative", "https://www.tata.com/newsroom/community/building-the-business-of-craft"],
+    "Nicobar": ["Founded under Eicher Goodearth", "https://www.nicobar.com/blogs/press-story/where-culture-meets-commerce"],
     "Forest Essentials": ["Part of Estée Lauder (USA)", "https://www.businesswire.com/news/home/20260304943103/en"],
     "Kama Ayurveda": ["Majority owned by Puig (Spain)", "https://www.cosmeticsdesign-asia.com/Article/2022/09/15/puig-acquires-majority-stake-in-kama-ayurveda-to-drive-india-presence-and-global-wellness-offerings"],
     "Earth Rhythm": ["Majority owned by Nykaa (India)", "https://yourstory.com/2026/09/nykaa-completes-acquisition-additional-stake-earth-rhythm"],

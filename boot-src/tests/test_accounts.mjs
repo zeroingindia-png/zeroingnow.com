@@ -25,6 +25,8 @@ let r = await post("/api/product", { url, device, ai: false }); assert.equal(r.s
 assert.equal((await post("/api/product", { url, device: "other-" + "y".repeat(20), ai: false })).status, 200);
 // no device id: two per connection
 for (const want of [200, 200, 401]) assert.equal((await post("/api/product", { url, ai: false }, "9.9.9.9")).status, want);
+// inventing device ids doesn't give unlimited checks
+{ let stopped = 0; for (let i = 0; i < 125; i++) if ((await post("/api/product", { url, device: "fake-" + i + "z".repeat(20), ai: false }, "7.7.7.7")).status === 401) stopped++; assert.ok(stopped >= 5 && stopped <= 6, "guest ceiling " + stopped); }
 // brand tools need a brand account
 r = await post("/api/check", { url, device }); assert.equal(r.status, 401); assert.equal(r.need, "brand");
 

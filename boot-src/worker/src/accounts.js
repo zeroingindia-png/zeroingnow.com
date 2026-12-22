@@ -5,6 +5,7 @@
 
 export const FREE_CHECKS = 2;
 const DAY_LIMIT = 60; // AI reads per account per day
+const GUEST_LIMIT = 120; // checks a day without an account, per connection
 const SESSION_DAYS = 180;
 const ORIGINS = ["https://zeroingnow.com", "https://www.zeroingnow.com"];
 const RP = "zeroingnow.com";
@@ -36,6 +37,7 @@ export async function challenge(env, req) {
   if (!(await bump(env, await ipKey(req, "ch"), 300))) return { error: "Too many tries from this connection today." };
   const c = random(32);
   await env.DB.prepare("DELETE FROM challenges WHERE created < ?").bind(Date.now() - 600000).run();
+  await env.DB.prepare("DELETE FROM ratelimit WHERE day < ?").bind(new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)).run(); // connection counts are kept two days at most
   await env.DB.prepare("INSERT INTO challenges (c, created) VALUES (?, ?)").bind(c, Date.now()).run();
   return { challenge: c, rp: site(env).rp };
 }
@@ -166,6 +168,8 @@ export async function gate(env, req, b, role) {
   if (role === "brand") return { refuse: { error: "This tool is for brands. Create a free brand account to use it.", need: "brand" } };
   // no device id (another app calling the engine): count the connection for today instead
   const device = String(b.device || "").length >= 16 ? await hash("d", b.device) : "ip:" + await ipKey(req, "free");
+  // a new device id is easy to invent, so the connection has a daily ceiling too: high enough for a shared mobile network, low enough that no one can use up everyone's checks
+  if (!(await bump(env, await ipKey(req, "guest"), GUEST_LIMIT))) return { refuse: { error: "Too many free checks from this connection today. Create a free account to keep checking.", need: "account" } };
   const n = (await env.DB.prepare("SELECT n FROM freeuse WHERE device = ?").bind(device).first())?.n || 0;
   if (n >= FREE_CHECKS) return { refuse: { error: `You've used your ${FREE_CHECKS} free checks. Create a free account to keep checking.`, need: "account" } };
   return { ok: true, spend: async () => { await env.DB.prepare("INSERT INTO freeuse (device, n, day) VALUES (?, 1, ?) ON CONFLICT(device) DO UPDATE SET n = n + 1").bind(device, today()).run(); } };
