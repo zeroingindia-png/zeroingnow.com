@@ -17,4 +17,5 @@ python3 tests/run_personas.py
 python3 tests/check_personas.py
 python3 tests/test_product_ui.py
 python3 tests/test_ux.py
+python3 tests/test_search_never_empty.py
 python3 tests/test_account_ui.py
