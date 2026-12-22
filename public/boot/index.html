@@ -19,6 +19,9 @@
 <meta property="og:image" content="icon-512.png">
 <link rel="preload" href="fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:Satoshi;src:url(fonts/satoshi-900.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"General Sans";src:url(fonts/general-sans-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"General Sans";src:url(fonts/general-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
@@ -254,6 +257,46 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 .tabs button:active{transform:scale(.96)}
 main,.views{padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 24px)}
 @media (min-width:960px){.tabs{box-shadow:none}.tabs button[aria-selected=true]::before{display:none}}
+
+/* ===== quiet (Dec 2026): Zeroing type, calm colour, one accent used sparingly ===== */
+:root{--sans:"Anek Latin","Anek Devanagari",Hind,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Bricolage Grotesque","Anek Latin",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --bg:#f6f2ea;--card:#fffdf9;--line:#e6dfd2;--fill:#eee8dd;--sub:#625c53;--ink:#24211d;--tint:#efe9df;--tint-ink:#24211d;--bar:rgba(246,242,234,.985)}
+@media (prefers-color-scheme:dark){:root{--bg:#191816;--card:#211f1c;--line:#36322d;--fill:#2a2724;--sub:#b3ac9f;--ink:#ece7dd;--tint:#2a2724;--tint-ink:#ece7dd;--bar:rgba(25,24,22,.985)}}
+body{font-size:1.0625rem;line-height:1.6}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,7.4vw,2.5rem);letter-spacing:-.02em;line-height:1.08}
+h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.mark{font-family:var(--display);font-weight:700}
+.lede{color:var(--sub);font-size:1.05rem;line-height:1.55}
+.chips button,.qsort button{border:1px solid var(--line);background:transparent;font-weight:500;color:var(--ink)}
+.chips button[aria-pressed=true],.qsort button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--ink);font-weight:600;box-shadow:none}
+.pill{background:transparent}.pill .n{background:var(--ink);color:var(--bg)}
+.std{background:transparent;border-color:var(--line);gap:4px 14px}.std span{background:none;padding:0;font-weight:500;color:var(--ink)}.std span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#2e7d4f;margin-right:7px;vertical-align:.18em}.std b{font-weight:500}
+.item{border-color:var(--line);padding:20px;border-radius:16px;box-shadow:none}
+.item.best{box-shadow:none}
+.item .b{font-weight:500;letter-spacing:.01em}
+.item .n{font-family:var(--display);font-weight:600;font-size:1.08rem;letter-spacing:-.005em}
+.item .go{background:transparent;color:var(--ink);border:1px solid var(--ink);font-weight:600;padding:8px 14px}
+.item .go:hover{background:var(--ink);color:var(--bg)}
+.item .more2 .ck{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.item .more2 .gd{color:var(--sub)}
+.try b{color:var(--ink);text-decoration-color:var(--sub)}
+.sr-heart{font-family:var(--serif)!important;font-size:1.12rem!important}
+.sr-why{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.dr em{color:var(--ink)!important;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.tabs button[aria-selected=true]::before{background:var(--fill)}
+.tabs button[aria-selected=true] svg{stroke:var(--ink)}
+.btn{font-weight:600}
+/* wide screens: fill the width with a calm two-column shop instead of empty margins */
+@media (min-width:1100px){
+  main.wrap:has(#v-find.on){max-width:1080px}
+  #v-find > :is(h1,.lede,.std,.segc,.usual){max-width:720px}
+  #picks .grp{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:stretch}
+  #picks .grp > :not(.item){grid-column:1/-1}
+  #picks .grp > .item{display:flex;flex-direction:column}
+  #picks .grp > .item .acts{margin-top:auto;padding-top:12px}
+  #sr-doors-box .dr{grid-template-columns:repeat(3,1fr)}
+  .sr-c{flex-basis:320px}
+}
 </style>
 </head>
 <body>

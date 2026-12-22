@@ -1132,3 +1132,33 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
   .jmore a { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .shelf-ico, .jfig img { transition: none; } }
+
+/* ---------- 14 quiet (Dec 2026): calmer type, one accent used sparingly, tighter rhythm ---------- */
+:root {
+  --h1: clamp(2.3rem, 4.8vw, 4.1rem);
+  --h2: clamp(1.7rem, 2.8vw, 2.5rem);
+  --lede: clamp(1.1rem, 1.4vw, 1.28rem);
+  --sec-y: clamp(56px, 7vw, 112px);
+  --grain: none; --grain-lt: none;
+  --line: rgba(36, 33, 29, 0.10);
+}
+h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
+.case-head::before, .why-head::before, .how-head::before, .brands-head::before { width: 18px; height: 2px; background: var(--ink-2); opacity: .5; }
+.home-sec :is(.why-head, .how-head, .brands-head)::before { content: ""; width: 18px; height: 2px; padding: 0; background: var(--ink-2); }
+.hero3 .kicker { color: var(--ink-2); letter-spacing: .06em; }
+.idea-eg { gap: 32px; margin-top: 36px; }
+.idea-eg li { border-top: 1px solid var(--line); }
+.idea-eg .n { font-family: var(--font-mono); font-weight: 500; font-size: .8rem; letter-spacing: .08em; color: var(--ink-2); margin-bottom: 12px; }
+.facts .fig { color: var(--ink); font-weight: 600; }
+.stepper .dot, .track li::before { color: var(--ink-2); }
+.track ol.plain li::before { background: var(--ink-2); }
+.stepper li::before { border-color: var(--ink-2); }
+.join .watermark, .amb-awning { display: none; }
+.new { background: var(--paper-2); color: var(--ink); font-weight: 600; }
+/* one gentle card for the device question and the welcome note, never both at once */
+.zpop { background: rgba(250, 247, 241, .97); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(36, 33, 29, .16); border-radius: 22px; }
+.zpop h2 { color: var(--ink); font-size: 1.5rem; font-weight: 600; }
+.zpop-sub, .zpop-k { opacity: 1; color: var(--ink-2); }
+.zpop-x { background: var(--paper-2); color: var(--ink); }
+.zpop-opts a { background: #fff; border-color: var(--line); color: var(--ink); }
+.zpop-opts a:hover, .zpop-opts a:focus-visible { background: var(--paper-2); }
