@@ -211,6 +211,30 @@
     "Remember this device: only if you choose it, Boot keeps an anonymous ID in a cookie and this browser's storage, so we can see whether people come back and which features they return to. It never holds your name, email or anything you type, and it isn't used for ads. Turn it off any time below.": "यह डिवाइस याद रखें: सिर्फ़ आपके चुनने पर Boot एक कुकी और इस ब्राउज़र की स्टोरेज में एक गुमनाम ID रखता है, ताकि हम देख सकें कि लोग दोबारा आते हैं या नहीं और किन सुविधाओं पर लौटते हैं। इसमें आपका नाम, ईमेल या आपका लिखा कुछ नहीं होता, और यह विज्ञापन के लिए इस्तेमाल नहीं होता। नीचे से कभी भी बंद करें।",
     "Fix my page": "पेज सुधारें", "My site": "मेरी साइट", "Zeroing standard:": "Zeroing मानक:", "Not in Boot's list": "Boot की सूची में नहीं",
     "Paste a link from any Indian shop. Boot shows what the page promises, what it leaves out and who made it. Free, and no brand can pay to change it.": "किसी भी भारतीय दुकान का लिंक पेस्ट करें। Boot दिखाता है कि पेज क्या वादा करता है, क्या छोड़ देता है और इसे किसने बनाया। मुफ़्त, और कोई ब्रांड पैसे देकर इसे नहीं बदल सकता।",
+    // questions to ask the brand
+    "How is this made, and by hand or machine at which steps?": "यह कैसे बनता है, और किन चरणों में हाथ से या मशीन से?",
+    "Is the MRP a price this actually sold at, and is the offer the same everywhere you show it?": "क्या MRP वह कीमत है जिस पर यह सच में बिका, और क्या हर जगह एक ही ऑफ़र दिखाते हैं?",
+    "Is the price the same in your ads, on this page and at checkout?": "क्या आपके विज्ञापन, इस पेज और चेकआउट पर कीमत एक ही है?",
+    "Is there a tradition or place this product comes from?": "क्या यह प्रोडक्ट किसी परंपरा या जगह से आता है?",
+    "Is this your own design, or bought in and sold under your name? Who designed it?": "क्या यह आपका अपना डिज़ाइन है, या कहीं से ख़रीदकर अपने नाम से बेचा जा रहा है? इसे किसने डिज़ाइन किया?",
+    "Is this your own design? Who designed it, and can you show the sampling or sketches?": "क्या यह आपका अपना डिज़ाइन है? इसे किसने डिज़ाइन किया, और क्या आप सैंपल या स्केच दिखा सकते हैं?",
+    "It says handloom. Does it carry the Handloom Mark or the India Handloom Brand, and can you share the registration?": "इसमें हथकरघा लिखा है। क्या इस पर हैंडलूम मार्क या इंडिया हैंडलूम ब्रांड है, और क्या आप रजिस्ट्रेशन दिखा सकते हैं?",
+    "What is it made of, in full, and how is it made?": "यह पूरी तरह किससे बना है, और कैसे बनता है?",
+    "What is it packed in, and how should it be cared for or disposed of?": "यह किसमें पैक है, और इसकी देखभाल या निपटान कैसे करें?",
+    "What is the full material or ingredient list?": "पूरी मटीरियल या सामग्री सूची क्या है?",
+    "Where is this made, and by whom? What does the label give as country of origin?": "यह कहाँ और किसने बनाया? लेबल पर मूल देश क्या लिखा है?",
+    "Which place and which makers does this tradition come from, by name?": "यह परंपरा किस जगह और किन कारीगरों से आती है, नाम सहित?",
+    "Who makes this, and where exactly: the workshop or unit and the town?": "इसे कौन बनाता है, और ठीक कहाँ: वर्कशॉप या यूनिट और शहर?",
+    // brand replies
+    "Reply as the brand": "ब्रांड के रूप में जवाब दें",
+    "Reply from the brand": "ब्रांड का जवाब",
+    "Get my code": "मेरा कोड पाएँ",
+    "I've added it. Verify": "जोड़ दिया। जाँचें",
+    "Post reply": "जवाब पोस्ट करें",
+    "Your shop's website": "आपकी दुकान की वेबसाइट",
+    "Only the brand can reply. First prove you run the website: Boot gives you a code to put on your homepage, like Google Search Console.": "सिर्फ़ ब्रांड जवाब दे सकता है। पहले साबित करें कि वेबसाइट आप चलाते हैं: Boot आपको होमपेज पर लगाने के लिए एक कोड देता है, Google Search Console की तरह।",
+    "Checking your homepage…": "आपका होमपेज जाँचा जा रहा है…",
+    "Brands can reply under reviews of their own products after proving they run the website (a code on their homepage, like Google Search Console). Each reply shows the verified domain. Brands can also appeal if they think Boot read a page wrongly; a person reviews each appeal within 7 days.": "ब्रांड यह साबित करने के बाद कि वेबसाइट वे चलाते हैं (होमपेज पर एक कोड, Google Search Console की तरह), अपने प्रोडक्ट के रिव्यू के नीचे जवाब दे सकते हैं। हर जवाब के साथ सत्यापित डोमेन दिखता है। अगर ब्रांड को लगे कि Boot ने पेज ग़लत पढ़ा, तो वह अपील भी कर सकता है; हर अपील को एक व्यक्ति 7 दिनों में देखता है।",
     // more, privacy
     "Every check and answer you get is kept here, on this phone only. Nothing is sent anywhere unless you export it.": "आपकी हर जाँच और जवाब सिर्फ़ इसी फ़ोन पर रहते हैं। जब तक आप एक्सपोर्ट न करें, कुछ भी कहीं नहीं भेजा जाता।",
     "Nothing yet. Check a product or ask Boot something, and it lands here.": "अभी कुछ नहीं। कोई प्रोडक्ट जाँचें या Boot से कुछ पूछें, वह यहाँ आ जाएगा।",
@@ -225,6 +249,13 @@
   };
   // patterns for strings with names or numbers inside
   const RX = [
+
+    [/^Verified: (.+)\. Reply politely and specifically; your reply shows under the review with your website\.$/, "सत्यापित: $1। विनम्रता और साफ़ बात के साथ जवाब दें; आपका जवाब रिव्यू के नीचे आपकी वेबसाइट के साथ दिखेगा।"], [/^verified: (.+)$/, "सत्यापित: $1"],
+    [/^Can you share the document behind "(.+)"\?$/, "क्या आप \"$1\" के पीछे का दस्तावेज़ दिखा सकते हैं?"],
+    [/^What is the proof behind "(.+)"\? A test report, certificate or licence number\?$/, "\"$1\" का सबूत क्या है? कोई टेस्ट रिपोर्ट, सर्टिफ़िकेट या लाइसेंस नंबर?"],
+    [/^Who checked "(.+)"\?$/, "\"$1\" की जाँच किसने की?"],
+    [/^What exactly makes it "(.+)": which material, packaging or process, and who checked it\?$/, "इसे ठीक-ठीक क्या \"$1\" बनाता है: कौन सा मटीरियल, पैकेजिंग या प्रक्रिया, और इसकी जाँच किसने की?"],
+    [/^The page uses "(.+)", a registered Geographical Indication \((.+)\)\. Is the maker a registered authorised user, and what is the number\?$/, "पेज पर \"$1\" लिखा है, जो एक पंजीकृत भौगोलिक संकेत (GI) है ($2)। क्या निर्माता पंजीकृत अधिकृत उपयोगकर्ता है, और उसका नंबर क्या है?"],
     [/^(.+), opens the brand's shop$/, "$1, ब्रांड की दुकान खोलता है"],
     [/^Show (\d+) more of (\d+)$/, "$2 में से $1 और दिखाएँ"], [/^Show (\d+) picks?$/, "$1 चीज़ें दिखाएँ"],
     [/^Price on the brand's site, (.+)$/, "ब्रांड की साइट पर कीमत, $1"], [/^(\d+) of (\d+) shown$/, "$2 में से $1 दिखाए"],

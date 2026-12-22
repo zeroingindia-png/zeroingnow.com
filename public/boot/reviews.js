@@ -17,10 +17,33 @@
     const bars = t.criteria.map((c) => `<li><span>${esc(c.label)}${c.hint ? ` <small>${esc(c.hint)}</small>` : ""}</span><b>${c.avg ?? "–"}</b><i style="--w:${((c.avg || 0) / 5) * 100}%"></i></li>`).join("");
     return extra + `<div class="rv-score"><div class="rv-big">${t.score ?? "–"}<small>/5</small></div><p>${t.score == null ? esc(t.note) : `${t.ratings} ratings · ${t.complaints} complaints. ${esc(t.note)}`}</p></div><ul class="rv-bars">${bars}</ul>`;
   }
+  function replyHtml(rep) {
+    if (!rep) return "";
+    let o; try { o = JSON.parse(rep); } catch { o = { text: rep }; }
+    return `<p class="rv-reply"><b>Reply from the brand</b>${o.host ? ` <span class="rv-ver">verified: ${esc(o.host)}</span>` : ""}<br>${esc(o.text || "")}</p>`;
+  }
+  const brandKey = () => { let k = ""; try { k = localStorage.getItem("boot:brandkey") || ""; if (!k) { k = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join(""); localStorage.setItem("boot:brandkey", k); } } catch { /* storage off */ } return k; };
+  const post = async (path, body) => (await fetch(API() + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, key: brandKey() }) })).json();
+  async function brandFlow(box, id, reload) {
+    let host = ""; try { host = localStorage.getItem("boot:brandhost") || ""; } catch { /* ignore */ }
+    const step1 = () => { box.innerHTML = `<p class="rv-hint">Only the brand can reply. First prove you run the website: Boot gives you a code to put on your homepage, like Google Search Console.</p>
+      <label class="rv-l">Your shop's website<input class="bx-host" placeholder="yourbrand.in" value="${esc(host)}" autocomplete="url"></label><button class="btn line bx-go" type="button">Get my code</button><p class="rv-msg" role="status"></p>`;
+      box.querySelector(".bx-go").onclick = async () => { const m = box.querySelector(".rv-msg"); m.textContent = "…"; const r = await post("/api/verify/start", { host: box.querySelector(".bx-host").value }).catch(() => ({ error: "Couldn't reach Boot." }));
+        if (r.error) { m.textContent = r.error; return; } host = r.host; try { localStorage.setItem("boot:brandhost", host); } catch { /* ignore */ } r.verified ? step3() : step2(r.code); }; };
+    const step2 = (code) => { const tag = `<meta name="boot-verify" content="${code}">`;
+      box.innerHTML = `<p class="rv-hint">Add this line to your homepage (in Shopify: Online Store → Themes → Edit code → theme.liquid, inside &lt;head&gt;; or paste the code anywhere on the page). Then come back and verify.</p>
+      <textarea class="bx-tag" rows="2" readonly data-noi18n>${esc(tag)}</textarea><div class="rv-row"><button class="btn line bx-copy" type="button">Copy</button><button class="btn bx-check" type="button">I've added it. Verify</button></div><p class="rv-msg" role="status"></p>`;
+      box.querySelector(".bx-copy").onclick = async () => { try { await navigator.clipboard.writeText(tag); box.querySelector(".bx-copy").textContent = "Copied"; } catch { box.querySelector(".bx-tag").select(); } };
+      box.querySelector(".bx-check").onclick = async () => { const m = box.querySelector(".rv-msg"); m.textContent = "Checking your homepage…"; const r = await post("/api/verify/check", { host }).catch(() => ({ error: "Couldn't reach Boot." })); r.verified ? step3() : (m.textContent = r.error || "Not found yet."); }; };
+    const step3 = () => { box.innerHTML = `<p class="rv-hint">Verified: ${esc(host)}. Reply politely and specifically; your reply shows under the review with your website.</p><textarea class="bx-body" rows="3" maxlength="1500"></textarea><button class="btn bx-send" type="button">Post reply</button><p class="rv-msg" role="status"></p>`;
+      box.querySelector(".bx-send").onclick = async () => { const m = box.querySelector(".rv-msg"); m.textContent = "Posting…"; const r = await post("/api/reply", { host, id, body: box.querySelector(".bx-body").value }).catch(() => ({ error: "Couldn't reach Boot." }));
+        m.textContent = r.error || r.note || "Posted."; if (r.saved) { if (window.posthog?.capture) window.posthog.capture("brand_reply", {}); setTimeout(reload, 900); } }; };
+    host ? (await post("/api/verify/start", { host }).then((r) => (r.verified ? step3() : r.code ? step2(r.code) : step1())).catch(step1)) : step1();
+  }
   function item(r) {
     const comp = (r.flags || []).find((f) => f.startsWith("complaint:"));
     const label = comp ? (COMP.find((c) => c[0] === comp.slice(10)) || [, "Complaint"])[1] : r.kind === "tip" ? "Tip" : r.stars ? "★".repeat(r.stars) + "☆".repeat(5 - r.stars) : "";
-    return `<li class="rv-item ${r.kind}"><div class="rv-head"><b>${esc(label)}</b><span>${esc(r.name || "Anonymous")} · ${esc(ROLE[r.role] || "Shopper")} · ${day(r.created)}</span></div>${r.ctx && Object.keys(r.ctx).length ? `<p class="rv-tags">${Object.entries(r.ctx).map(([k, v]) => `<span>${esc(k === "again" ? (v === "yes" ? "Would buy again" : "Wouldn't buy again") : v)}</span>`).join("")}</p>` : ""}<p>${esc(r.body)}</p>${r.reply ? `<p class="rv-reply"><b>Brand replied:</b> ${esc(r.reply)}</p>` : ""}<button type="button" class="rv-help" data-id="${r.id}">Helpful · ${r.helpful || 0}</button></li>`;
+    return `<li class="rv-item ${r.kind}"><div class="rv-head"><b>${esc(label)}</b><span>${esc(r.name || "Anonymous")} · ${esc(ROLE[r.role] || "Shopper")} · ${day(r.created)}</span></div>${r.ctx && Object.keys(r.ctx).length ? `<p class="rv-tags">${Object.entries(r.ctx).map(([k, v]) => `<span>${esc(k === "again" ? (v === "yes" ? "Would buy again" : "Wouldn't buy again") : v)}</span>`).join("")}</p>` : ""}<p>${esc(r.body)}</p>${replyHtml(r.reply)}<div class="rv-acts"><button type="button" class="rv-help" data-id="${r.id}">Helpful · ${r.helpful || 0}</button>${r.reply ? "" : `<button type="button" class="rv-asbrand" data-id="${r.id}">Reply as the brand</button>`}</div><div class="rv-brandbox" hidden></div></li>`;
   }
   function form(def) {
     const rate = def.criteria.map((c) => `<fieldset class="rv-rate"><legend>${esc(c.label)}${c.hint ? ` <small>${esc(c.hint)}</small>` : ""}</legend>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="s_${c.key}" value="${n}"><span>${n}</span></label>`).join("")}</fieldset>`).join("");
@@ -73,6 +96,8 @@
     };
     load();
     el.addEventListener("click", async (e) => {
+      const ab = e.target.closest(".rv-asbrand");
+      if (ab) { const box = ab.closest("li").querySelector(".rv-brandbox"); box.hidden = !box.hidden; if (!box.hidden) brandFlow(box, ab.dataset.id, load); return; }
       const b = e.target.closest(".rv-help"); if (!b || b.disabled) return; b.disabled = true;
       try { await fetch(API() + "/api/helpful", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: b.dataset.id }) }); b.textContent = b.textContent.replace(/\d+$/, (n) => +n + 1); } catch { /* ignore */ }
     });

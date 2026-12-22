@@ -3,7 +3,7 @@
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
 import { lens } from "./lens.js";
-import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency, appealAdd, badgeSvg } from "./reviews.js";
+import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency, appealAdd, badgeSvg, moderate } from "./reviews.js";
 import { productCheck, keepQuoted, labelDetails } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
@@ -66,6 +66,56 @@ async function brandPages(url, r, ctx, env, req) {
     if (!need.size) break;
   }
   return found;
+}
+
+// Brand replies, earned like a Search Console check: a brand proves it owns its site by putting a code on its homepage,
+// then may reply only under reviews of its own pages. Every reply shows the verified domain.
+const hostOf = (u) => { try { return new URL(/^https?:/i.test(u) ? u : "https://" + u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+const ownerHash = async (key) => { const k = String(key || ""); if (k.length < 20) return ""; const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("boot-owner|" + k)); return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
+// Each brand device keeps its own secret key; the server stores only its hash. A code proves the site only for the key that asked for it.
+async function verifyStart(env, b) {
+  const host = hostOf(b.host || ""), owner = await ownerHash(b.key);
+  if (!host || !host.includes(".")) return { error: "Give your shop's website, e.g. yourbrand.in" };
+  if (!owner) return { error: "Missing device key. Reload Boot and try again." };
+  const row = await env.DB.prepare("SELECT code, verified FROM verify WHERE host=? AND owner=?").bind(host, owner).first();
+  if (row) return { host, code: row.code, verified: !!row.verified };
+  const n = await env.DB.prepare("SELECT COUNT(*) n FROM verify WHERE host=?").bind(host).first();
+  if ((n?.n || 0) >= 20) return { error: "Too many verification requests for this site. Write to zeroingindia@gmail.com." };
+  const code = "boot-verify-" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare("INSERT INTO verify (code, host, owner, created) VALUES (?,?,?,?)").bind(code, host, owner, new Date().toISOString()).run();
+  return { host, code, verified: false };
+}
+async function verifyCheck(env, b, ctx) {
+  const host = hostOf(b.host || ""), owner = await ownerHash(b.key);
+  const row = host && owner && await env.DB.prepare("SELECT code, verified FROM verify WHERE host=? AND owner=?").bind(host, owner).first();
+  if (!row) return { error: "Start by asking for a code." };
+  if (row.verified) return { host, verified: true };
+  let html = "";
+  try { ({ html } = await fetchText("https://" + host + "/", ctx)); } catch { try { ({ html } = await fetchText("https://www." + host + "/", ctx)); } catch { return { host, verified: false, error: "Couldn't open your homepage." }; } }
+  const ok = html.includes(row.code);
+  await env.DB.prepare("UPDATE verify SET verified=?, checked=? WHERE code=?").bind(ok ? 1 : 0, new Date().toISOString(), row.code).run();
+  return { host, verified: ok, ...(ok ? {} : { error: "The code isn't on your homepage yet. It can take a few minutes after you publish." }) };
+}
+async function replyAdd(env, b, ctx) {
+  const host = hostOf(b.host || ""), id = Number(b.id) || 0;
+  const owner = await ownerHash(b.key);
+  const v = host && owner && await env.DB.prepare("SELECT verified FROM verify WHERE host=? AND owner=? AND verified=1").bind(host, owner).first();
+  if (!v) return { saved: false, error: "Verify your website first." };
+  const rv = id && await env.DB.prepare("SELECT item FROM reviews WHERE id=? AND status='shown'").bind(id).first();
+  if (!rv) return { saved: false, error: "That review isn't there." };
+  // the review must be about this brand's own page: a checked page on the same site, or a guide that links to it
+  let mine = false;
+  if (rv.item.startsWith("url:")) mine = hostOf(rv.item.slice(4).split("/")[0]) === host;
+  else if (rv.item.startsWith("guide:")) {
+    try { const { html } = await fetchText("https://zeroingnow.com/boot/guides/" + encodeURIComponent(rv.item.slice(6)) + ".html", ctx);
+      const hosts = new Set([...html.matchAll(/href="https?:\/\/([^/"]+)/g)].map((m) => hostOf(m[1])).filter((h) => h && !/zeroingnow\.com$/.test(h)));
+      mine = hosts.size === 1 && hosts.has(host); } catch { mine = false; }
+  }
+  if (!mine) return { saved: false, error: "You can reply only under reviews of your own products." };
+  const m = moderate(b.body);
+  if (m.status === "held" || m.text.length < 12) return { saved: false, error: "Replies must be at least a sentence, and polite." };
+  await env.DB.prepare("UPDATE reviews SET reply=? WHERE id=?").bind(JSON.stringify({ text: m.text, host, at: new Date().toISOString().slice(0, 10) }), id).run();
+  return { saved: true, note: "Your reply is live under the review, marked with your verified website." };
 }
 
 export async function fetchText(raw, ctx) {
@@ -433,6 +483,15 @@ const worker = {
         case "/api/suggest":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
           return json(await suggestAdd(env, body, req));
+        case "/api/verify/start":
+          if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+          return json(await verifyStart(env, body));
+        case "/api/verify/check":
+          if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+          return json(await verifyCheck(env, body, ctx));
+        case "/api/reply":
+          if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+          return json(await replyAdd(env, body, ctx));
         case "/api/badge":
           return new Response(await badgeSvg(env, String(q("item") || ""), String(q("cat") || "")), { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
         case "/api/appeal":
