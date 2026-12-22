@@ -1,6 +1,6 @@
 // Keeps the app shell on the phone so Boot opens instantly and uses little data. Checks always go online.
-const SHELL = "boot-v16";
-const FILES = ["./", "index.html", "app.js", "guides-core.js", "reviews.js", "reviews.css", "intake.js", "config.js", "catalog.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "zeroing-mark.png", "apple-touch-icon.png", "fonts/satoshi-900.woff2", "fonts/general-sans-500.woff2", "fonts/general-sans-600.woff2"];
+const SHELL = "boot-v17";
+const FILES = ["./", "index.html", "app.js", "guides-core.js", "reviews.js", "reviews.css", "intake.js", "lens.js", "config.js", "catalog.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "zeroing-mark.png", "apple-touch-icon.png", "fonts/satoshi-900.woff2", "fonts/general-sans-500.woff2", "fonts/general-sans-600.woff2"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
