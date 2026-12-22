@@ -3,24 +3,13 @@
   "use strict";
   const API = () => (window.BOOT_ENGINE || "").replace(/\/$/, "");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const css = `.lens-in{display:flex;align-items:center}.lens-in .field{flex:1}
-.lens-cam{flex:none;width:52px;align-self:stretch;display:grid;place-items:center;gap:0;border:0;border-left:1px solid var(--line,#e3ddd2);background:none;color:var(--red,#C1272D);cursor:pointer;font:600 .6875rem/1 var(--sans,inherit);padding:6px 0}
-.lens-cam svg{width:24px;height:24px}.lens-cam span{color:var(--sub,#6b655c);margin-top:2px}.lens-cam:hover{background:var(--tint,#f6f2ea)}.lens-cam:focus-visible{outline:2px solid var(--red,#C1272D);outline-offset:-3px}
-.lens-tile{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border:1px dashed var(--line,#d8d1c4);border-radius:var(--r,16px);background:var(--card,#fff);cursor:pointer;text-align:left;font:inherit;color:var(--ink,#24211D)}
-.lens-tile:hover{border-style:solid;border-color:var(--ink,#24211D)}.lens-tile:focus-visible{outline:2px solid var(--red,#C1272D);outline-offset:2px}
-.lens-tile i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red,#C1272D);color:#fff}.lens-tile i svg{width:22px;height:22px}
-.lens-tile b{display:block;font-size:1rem}.lens-tile small{display:block;color:var(--sub,#6b655c);font-size:.8125rem;margin-top:2px}.lens-tile em{margin-left:auto;font-style:normal;color:var(--sub,#6b655c);font-size:1.2rem}
-.lens{position:fixed;inset:0;z-index:70;background:rgba(36,33,29,.5);display:flex;align-items:flex-end;justify-content:center}.lens[hidden]{display:none}
-.lens-box{background:var(--bg,#fbf8f2);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 28px;box-shadow:0 -10px 40px rgba(0,0,0,.15)}
-.lens-box h3{margin:0 0 4px;font-size:1.25rem}.lens-box>p{color:var(--sub,#6b655c);font-size:.9rem;margin:0 0 14px}
-.lens-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lens-pick label{display:grid;place-items:center;gap:6px;padding:18px 10px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line,#e3ddd2);cursor:pointer;font-weight:600;font-size:.9rem;text-align:center}
-.lens-pick label svg{width:28px;height:28px;color:var(--red,#C1272D)}.lens-pick label:hover{border-color:var(--ink,#24211D)}
-.lens-prev{width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:#efe9de;margin-top:12px}
-.lens-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.lens-row[hidden]{display:none}
-.lens-res ul{list-style:none;padding:0;display:grid;gap:8px}.lens-res li{background:var(--card,#fff);border:1px solid var(--line,#e3ddd2);border-radius:12px;padding:10px 12px}.lens-res a{color:inherit}
-.lens-x{float:right;width:36px;height:36px;border-radius:50%;border:0;background:var(--card,#fff);font-size:1.3rem;cursor:pointer}`;
+  const css = `.lens-btn{font:inherit;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:24px;border:1px solid #d8d1c4;background:#fff;cursor:pointer;margin-top:8px}
+.lens{position:fixed;inset:0;z-index:70;background:rgba(36,33,29,.45);display:flex;align-items:flex-end;justify-content:center}
+.lens-box{background:#fbf8f2;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
+.lens-box h3{margin:0 0 6px}.lens-box p{color:#6b655c;font-size:.9rem;margin:4px 0 10px}.lens-prev{width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#eee}
+.lens-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.lens-row .btn{flex:1}.lens-res ul{list-style:none;padding:0;display:grid;gap:8px}
+.lens-res li{background:#fff;border:1px solid #e3ddd2;border-radius:12px;padding:10px}.lens-res a{color:inherit}.lens-x{float:right;font:inherit;background:none;border:0;font-size:1.4rem;cursor:pointer}`;
   let wrap, photo = null;
-  const gallery = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
   const icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
   function shrink(file) {
@@ -35,18 +24,19 @@
   }
   function open() {
     if (!wrap) {
-            wrap = document.createElement("div"); wrap.className = "lens"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Boot Lens");
+      const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+      wrap = document.createElement("div"); wrap.className = "lens"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Boot Lens");
       wrap.innerHTML = `<div class="lens-box"><button class="lens-x" type="button" aria-label="Close">×</button><h3>Lens</h3><p>Take or choose a photo of a product or its label. It's read once and not stored.</p>
-<div class="lens-pick"><label>${icon}<span>Take a photo</span><input type="file" accept="image/*" capture="environment" hidden></label><label>${gallery}<span>Choose from gallery</span><input type="file" accept="image/*" hidden></label></div>
+<label class="btn line" style="display:block;text-align:center">${icon} Take or choose a photo<input type="file" accept="image/*" capture="environment" hidden></label>
 <img class="lens-prev" alt="Your photo" hidden><div class="lens-row" hidden><button class="btn" type="button" data-m="find">Find similar</button><button class="btn line" type="button" data-m="label">Read this label</button></div>
 <div class="lens-res" role="status"></div></div>`;
       document.body.appendChild(wrap);
       wrap.addEventListener("click", (e) => { if (e.target === wrap || e.target.closest(".lens-x")) wrap.hidden = true; });
-      wrap.querySelectorAll("input[type=file]").forEach((inp) => inp.addEventListener("change", async (e) => {
+      wrap.querySelector("input").addEventListener("change", async (e) => {
         const f = e.target.files[0]; if (!f) return; const res = wrap.querySelector(".lens-res");
         try { photo = await shrink(f); const pv = wrap.querySelector(".lens-prev"); pv.src = photo; pv.hidden = false; wrap.querySelector(".lens-row").hidden = false; res.textContent = ""; }
         catch (err) { res.textContent = err.message; }
-      }));
+      });
       wrap.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => read(b.dataset.m)));
     }
     wrap.hidden = false;
@@ -72,18 +62,9 @@
   }
   function addButtons() {
     const q = document.getElementById("q"), p = document.getElementById("pform");
-    const field = q && q.closest(".field");
-    if (field) { // a camera button inside the search box
-      field.parentElement.classList.add("lens-in");
-      const b = document.createElement("button"); b.type = "button"; b.className = "lens-cam"; b.setAttribute("aria-label", "Search with a photo");
-      b.innerHTML = icon + "<span>Photo</span>"; b.addEventListener("click", open); field.after(b);
-    }
-    if (p) { // a clear tile under the link box
-      const t = document.createElement("button"); t.type = "button"; t.className = "lens-tile";
-      t.innerHTML = `<i>${icon}</i><span><b>Scan a label or product</b><small>Point your camera at the pack. Boot reads it and finds similar.</small></span><em aria-hidden="true">›</em>`;
-      t.addEventListener("click", open); p.after(t);
-    }
-    if (!document.getElementById("lens-css")) { const st = document.createElement("style"); st.id = "lens-css"; st.textContent = css; document.head.appendChild(st); }
+    [[q && q.closest(".group"), "Search with a photo"], [p, "Read a label with Lens"]].forEach(([at, label]) => {
+      if (!at) return; const b = document.createElement("button"); b.type = "button"; b.className = "lens-btn"; b.innerHTML = icon + " " + label; b.addEventListener("click", open); at.after(b);
+    });
   }
   window.BootLens = { open };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addButtons); else addButtons();

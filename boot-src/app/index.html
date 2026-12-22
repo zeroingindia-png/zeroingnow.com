@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boot · Check before you buy. Free.</title>
+<meta name="description" content="Paste any product link and see what the page really says: where it's made, who makes it, the label, the price and the claims, with the words quoted. Find good things from homegrown Indian brands. Free and open source.">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="reviews.css">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Boot">
+<meta property="og:description" content="Check before you buy. Back the people who make it honestly. Free.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preload" href="fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"General Sans";src:url(fonts/general-sans-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"General Sans";src:url(fonts/general-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--bg:#f7f4ee;--card:#ffffff;--ink:#2b2924;--sub:#6e695f;--line:#e7e1d6;--fill:#efeae1;--red:#a2242f;--accent:#2b2924;--on-accent:#fbf9f5;--tint:#f4e4e2;--tint-ink:#8a1f29;--bar:rgba(247,244,238,.86);--r:18px;--tab:64px;
+  --sans:"General Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--display:Satoshi,"General Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--card:#201e1b;--ink:#ebe6dc;--sub:#a29c90;--line:#2e2b27;--fill:#2a2723;--red:#e46a73;--accent:#ebe6dc;--on-accent:#1a1917;--tint:#3a2326;--tint-ink:#f2a7ad;--bar:rgba(23,22,20,.86)}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 var(--sans);letter-spacing:.003em;color:var(--ink);background:var(--bg);min-height:100dvh;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 24px);overflow-wrap:anywhere}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+/* top bar: one line at every width */
+.top{position:sticky;top:0;z-index:5;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:.5px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;padding-top:env(safe-area-inset-top)}
+.mark{font:600 1.375rem/1 var(--sans);letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+.mark i{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:var(--red);margin-left:.06em;vertical-align:.02em}
+.mark small{font:500 .75rem var(--sans);color:var(--sub);margin-left:.4em;letter-spacing:0}
+.who{font-size:.8125rem;color:var(--sub);background:var(--fill);border:0;border-radius:999px;padding:6px 12px;min-height:32px;white-space:nowrap}
+/* large titles */
+.view{display:none;padding-top:8px}.view.on{display:block;animation:in .24s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font:600 clamp(1.875rem,8vw,2.375rem)/1.1 var(--sans);letter-spacing:-.025em;margin:14px 0 8px}
+h2{font:600 1.25rem/1.25 var(--sans);letter-spacing:-.015em;margin:36px 0 12px}
+h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
+.lede{font-size:1.0625rem;color:var(--sub);max-width:34ch}
+.note{font-size:.8125rem;color:var(--sub);margin-top:10px}
+/* segmented control (iOS) */
+.segc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;margin-top:18px}
+.segc button{border:0;background:none;border-radius:8px;min-height:36px;font-size:.9375rem;font-weight:500;padding:0 6px;white-space:nowrap}
+.segc button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+/* one-line chip row that scrolls sideways */
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 18px 4px;margin:0 -18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 15px;font-size:.9375rem;font-weight:500;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--tint);color:var(--tint-ink);border-color:transparent;font-weight:600}
+.bar2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.count{font-size:.875rem;color:var(--sub)}
+.count b{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 15px;font-weight:600;font-size:.9375rem;white-space:nowrap}
+.pill .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:.75rem;padding:0 6px}
+/* cards */
+.grp h3.gt{font-size:.9375rem;color:var(--sub);font-weight:500;margin:30px 0 6px}
+.item{display:block;background:var(--card);border-radius:var(--r);padding:18px;margin-top:12px;text-decoration:none;border:1px solid var(--line)}
+.item.best{border-color:var(--line);box-shadow:0 1px 2px rgba(43,41,36,.04),0 8px 24px rgba(43,41,36,.06)}
+.item .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.item .b{font-size:.8125rem;font-weight:500;color:var(--sub)}
+.item .lab{font-size:.75rem;color:var(--sub);text-align:right}.item .lab.z{color:var(--red)}
+.item .n{font-weight:600;font-size:1.0625rem;line-height:1.3;margin-top:4px}
+.item .w{font-size:.9375rem;color:var(--sub);margin-top:2px}
+.item .pr{font-weight:600;margin-top:8px}.item .pr small{font-weight:400;color:var(--sub);margin-left:6px}
+.item .go{display:inline-block;margin-top:8px;font-size:.875rem;font-weight:600}
+.empty{margin-top:24px;color:var(--sub)}
+/* forms (grouped list style) */
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:16px}
+.field{display:flex;flex-direction:column;padding:10px 16px;border-top:1px solid var(--line)}.field:first-child{border-top:0}
+.field label{font-size:.8125rem;color:var(--sub)}
+.field input,.field select{border:0;background:none;padding:6px 0;min-height:36px;font-size:1.0625rem;width:100%;appearance:none;-webkit-appearance:none}
+.field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") right center no-repeat;padding-right:20px}
+.field input:focus,.field select:focus{outline:none}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:16px 2px;font-size:.875rem;color:var(--sub)}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--red)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:600;font-size:1.0625rem;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.5}
+.btns{display:grid;gap:10px;margin-top:14px}
+@media (min-width:560px){.btns.two{grid-template-columns:1fr 1fr}}
+.err{color:var(--red);font-weight:500;margin-top:10px}
+.team{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 2px;margin:0 -18px;scrollbar-width:none}.team::-webkit-scrollbar{display:none}
+.team li{flex:none;width:168px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.team li span{display:block;font-size:.8125rem;color:var(--sub);margin-top:2px}
+.f{padding:12px 0;border-top:1px solid var(--line)}.f:first-child{border-top:0}
+.sev{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-right:6px}
+.sev.high{color:var(--red)}.sev.medium{color:#b07400}.sev.low{color:var(--sub)}
+.fix{font-size:.875rem;color:var(--sub);margin-top:2px}.ctx{font-size:.8125rem;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{font-size:.8125rem;border-radius:999px;padding:4px 10px;background:var(--fill)}
+.list{list-style:none;padding:0}.list li a{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}.list li:first-child a{border-top:0}
+.list li a::after{content:"↗";color:var(--sub)}
+.item{position:relative}.item .ck{position:relative;z-index:2;margin-top:8px;margin-left:14px;border:0;background:none;padding:0;font-size:.875rem;font-weight:600;color:var(--red);cursor:pointer}
+.item a.hit{position:absolute;inset:0;z-index:1;border-radius:var(--r)}
+.more-btn{display:block;width:100%;margin-top:14px}
+.search{margin-top:12px}.search input{font-size:1rem}
+.ask textarea{width:100%;font:inherit;font-size:1rem;border:0;background:none;resize:vertical;min-height:72px;color:var(--ink)}
+.answer{white-space:pre-wrap;font-size:.9375rem;line-height:1.55;margin-top:8px}
+.frow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.frow:first-child{border-top:0}
+.frow b{font-size:.9375rem}.frow span{font-size:.8125rem;color:var(--sub)}.frow button{border:0;background:none;color:var(--red);font-weight:600;cursor:pointer}
+.item .pr s{font-weight:400;color:var(--sub);margin-left:4px;font-size:.875rem}
+.qsort{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}.qsort::-webkit-scrollbar{display:none}
+.qsort button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.8125rem;font-weight:600;color:var(--sub);cursor:pointer;min-height:36px}
+.qsort button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* product check */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px;padding:0;list-style:none;counter-reset:st}
+.steps3 li{font-size:.8125rem;color:var(--sub);line-height:1.35;counter-increment:st}
+.steps3 li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fill);color:var(--ink);font-weight:600;font-size:.75rem;margin-bottom:6px}
+.urlrow{display:flex;align-items:flex-end;gap:8px}.urlrow .field{flex:1}
+.paste{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.8125rem;font-weight:600;color:var(--ink);margin-bottom:8px}
+.loading{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:.9375rem;margin-top:14px}
+.loading i{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.loading i{animation:none}.verdict,.gl{transition:none!important;animation:none!important}}
+.verdict{border-radius:var(--r);padding:18px 16px;margin-top:14px;border:1px solid var(--line);background:var(--card);animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verdict .what{font-size:.8125rem;color:var(--sub);margin:0 0 8px;overflow-wrap:anywhere}
+.verdict b{display:block;font-size:1.375rem;line-height:1.2;letter-spacing:-.01em}
+.verdict.strong b{color:#2f6b3a}.verdict.not_yet b,.verdict.no_fit b{color:var(--red)}
+.verdict .fix{margin-top:6px}
+.verdict{scroll-margin-top:88px}details.gl{scroll-margin-top:88px}
+.meter{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0 8px}
+.meter button{height:28px;border:0;background:none;padding:9px 0;cursor:pointer}
+.meter button::before{content:"";display:block;height:10px;border-radius:5px;background:var(--fill);transition:transform .15s}
+.meter button:hover::before,.meter button:focus-visible::before{transform:scaleY(1.5)}
+.meter button.meets::before{background:#7fb38a}.meter button.partly::before{background:#e3b45b}.meter button.fails::before{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--sub)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--fill)}
+.legend .meets::before{background:#7fb38a}.legend .partly::before{background:#e3b45b}.legend .fails::before{background:var(--red)}
+details.gl{border-top:1px solid var(--line)}details.gl:first-child{border-top:0}
+details.gl summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer;min-height:48px}
+details.gl summary::-webkit-details-marker{display:none}
+details.gl summary h4{flex:1;font-size:1rem;margin:0}
+details.gl summary::after{content:"";width:8px;height:8px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.gl[open] summary::after{transform:rotate(-135deg)}
+details.gl .body{padding:0 0 14px}
+details.gl .rule{font-size:.8125rem;color:var(--sub);margin:0 0 6px}
+details.gl .why{font-size:.9375rem;margin:0}
+details.gl blockquote{margin:8px 0 0;font-size:.8125rem;color:var(--sub);border-left:2px solid var(--line);padding-left:10px;overflow-wrap:anywhere}
+details.gl .ask{margin:10px 0 0;font-size:.875rem;background:var(--fill);border-radius:10px;padding:8px 10px}
+.st{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:3px 7px;background:var(--fill);color:var(--sub);white-space:nowrap}
+.st.meets{background:#dcebdc;color:#2f6b3a}.st.partly{background:#f6e7c8;color:#8a5a00}.st.fails{background:var(--tint);color:var(--red)}
+#pask{margin:8px 0 0;padding-left:20px}#pask li{margin:8px 0 0;font-size:.9375rem}
+details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:600;font-size:.9375rem;padding:10px 0}
+details.more li{margin:6px 0 0 18px;font-size:.875rem;color:var(--sub)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.facts div{background:var(--fill);border-radius:12px;padding:8px 10px;min-width:0}
+.facts span{display:block;font-size:.6875rem;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+.facts b{font-size:.9375rem;font-weight:600;overflow-wrap:anywhere}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--fill);border-radius:12px;padding:4px;margin-top:14px}
+.ptabs button{border:0;background:none;border-radius:9px;min-height:40px;font-size:.8125rem;font-weight:600;color:var(--sub);cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ppanel{display:none}.ppanel.on{display:block}
+.chk{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.chk:first-child{border-top:0}.chk svg{width:20px;height:20px;margin-top:2px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chk .y{stroke:#2f6b3a}.chk .n{stroke:var(--red)}.chk p{grid-column:2;margin:0;font-size:.8125rem;color:var(--sub);overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.9375rem}.kv dt{color:var(--sub)}.kv dd{margin:0;font-weight:600;text-align:right}
+.ai-sum{font-size:1rem;line-height:1.5;margin:4px 0 8px}
+.tag{display:inline-block;font-size:.6875rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--fill);border-radius:6px;padding:3px 7px;color:var(--sub)}
+/* tab bar (iOS) */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:var(--tab)}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.6875rem;font-weight:500;color:var(--sub);min-height:44px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true] svg{stroke:var(--red)}
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-radius:20px 20px 0 0;max-height:88dvh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:8px 0 calc(20px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+.sheet .head{display:flex;justify-content:space-between;align-items:center}
+.sheet .head button{border:0;background:none;color:var(--red);font-weight:600;min-height:44px;padding:0 4px}
+.wrapchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wrapchips button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 15px;font-size:.9375rem;font-weight:500}
+.wrapchips button[aria-pressed=true]{background:var(--tint);color:var(--tint-ink);border-color:transparent;font-weight:600}
+.hello .choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:12px}
+.hello .choice b{display:block;font:600 1.1875rem/1.3 var(--sans);letter-spacing:-.01em}
+.hello .choice span{color:var(--sub);font-size:.9375rem}
+.hidden{display:none!important}
+footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chk.na{opacity:.65}.chk .na-dot{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);color:var(--sub);font-size:.8rem;margin-right:2px}
+/* adaptive bits */
+.recent{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 2px;margin:4px -18px 0;scrollbar-width:none}.recent::-webkit-scrollbar{display:none}
+.recent h3{flex:none;align-self:center;font-size:.8125rem;font-weight:500;color:var(--sub);margin-right:2px}
+.recent button{flex:none;max-width:220px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 12px;min-height:44px;cursor:pointer}
+.recent button b{display:block;font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent button span{font-size:.75rem;color:var(--sub)}
+.recent .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--sub);vertical-align:1px}.recent .dot.strong{background:#2f6b3a}.recent .dot.not_yet,.recent .dot.no_fit{background:var(--red)}.recent .dot.unclear{background:#c9922e}
+.jump{font-size:.875rem;color:var(--sub);margin-top:18px}.jump a{color:var(--ink);font-weight:600}
+.usual{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:1px dashed var(--red);background:var(--tint);color:var(--tint-ink);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:.875rem;cursor:pointer}
+.tipb{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:6px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:.75rem;font-weight:700;cursor:pointer;vertical-align:1px;padding:0}
+.tipb[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tipp{grid-column:1/-1;font-size:.8125rem;color:var(--ink);background:var(--fill);border-radius:10px;padding:8px 10px;margin:2px 0 4px;font-weight:400;text-align:left}
+.chk .tipp{grid-column:2}
+.crow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.crow:first-child{border-top:0;padding-top:0}
+.crow span{display:block;font-size:.8125rem;color:var(--sub);margin-top:2px}
+.crow code{display:block;font-size:.75rem;word-break:break-all;margin-top:6px;background:var(--fill);border-radius:8px;padding:6px 8px}
+.cp{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:.8125rem;cursor:pointer}
+#bmode{margin-bottom:4px}
+.gd{margin-left:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.zmark{display:inline-flex;margin-left:10px;vertical-align:middle}.zmark img{width:28px;height:28px;border-radius:7px;display:block}
+</style>
+</head>
+<body>
+<header class="top" id="topbar"><div class="wrap">
+  <a class="mark" href="#product" aria-label="Boot, home">boot<i></i></a><a class="zmark" href="https://zeroingnow.com/" aria-label="By Zeroing: open zeroingnow.com"><img src="zeroing-mark.png" alt="" width="28" height="28"></a>
+</div></header>
+
+<main class="wrap">
+<!-- ============ FIND (shoppers) ============ -->
+<section class="view" id="v-find" aria-labelledby="t-find">
+  <h1 id="t-find">Find</h1>
+  <p class="lede">Good things from homegrown Indian brands, side by side.</p>
+  <button type="button" class="usual hidden" id="usual"></button>
+  <div class="segc seg" data-k="for" role="group" aria-label="Who it is for">
+    <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button>
+  </div>
+  <div class="chips seg" data-k="cat" role="group" aria-label="What">
+    <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Hair and body" aria-pressed="false">Hair and body</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Bags and accessories</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button><button type="button" data-v="Stationery" aria-pressed="false">Stationery</button>
+  </div>
+  <div class="group search"><div class="field"><label for="q" class="sr">Search products and brands</label><input id="q" type="search" placeholder="Search: saree, coffee, sunscreen, gift…" autocomplete="off" enterkeyhint="search"></div></div>
+  <div class="qsort" id="qsort" role="group" aria-label="Sort"><button type="button" data-s="best" aria-pressed="true">Mixed</button><button type="button" data-s="low" aria-pressed="false">Price: low to high</button><button type="button" data-s="high" aria-pressed="false">Price: high to low</button></div>
+  <div class="bar2"><span class="count" id="count" aria-live="polite"></span><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></div>
+  <div id="picks"></div>
+</section>
+
+<!-- ============ CHECK (brands) ============ -->
+<section class="view" id="v-check" aria-labelledby="t-check">
+  <h1 id="t-check">My brand</h1>
+  <p class="lede">A free core team for a small brand: research, search, design, honest marketing and fact-checking.</p>
+  <div class="segc" id="bmode" role="group" aria-label="What to do">
+    <button type="button" data-bm="ask" aria-pressed="true">Ask a question</button><button type="button" data-bm="full" aria-pressed="false">Check my site</button>
+  </div>
+  <div class="card ask" id="bm-ask">
+    <p class="note" style="margin-top:0">Ask in your own words. Boot picks the right expert.</p>
+    <form id="aform" novalidate>
+      <div class="group"><div class="field"><label for="atask" class="sr">Your question</label><textarea id="atask" rows="3" placeholder="e.g. Write three honest Instagram captions for my turmeric gel"></textarea></div>
+      <div class="field"><label for="aurl">Page to read (optional)</label><input id="aurl" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div></div>
+      <button class="btn" id="ago" type="submit">Ask</button>
+      <p class="loading hidden" id="aload" role="status"><i aria-hidden="true"></i><span>Boot is thinking…</span></p>
+      <p class="err hidden" id="aerr" role="alert"></p>
+    </form>
+    <div id="aout" class="hidden"><p class="tag" id="askill"></p><div id="atext" class="answer"></div><p class="note">Saved to My files on this phone.</p></div>
+  </div>
+  <form id="form" class="hidden" novalidate>
+    <p class="note">Boot reads your page for the basics, claims that need proof and what shoppers search, then hands a brief to your own Claude or ChatGPT for the full plan.</p>
+    <div class="group">
+      <div class="field"><label for="site">Website, Instagram or shop link</label><input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="yourbrand.in, @yourbrand, or leave blank"></div>
+      <div class="field"><label for="category">What you sell</label><select id="category" name="category"><option value="">Choose one</option><option>Skincare and personal care</option><option>Clothing and textiles</option><option>Food and drinks</option><option>Home and decor</option><option>Jewellery and accessories</option><option>Eyewear</option><option>Wellness</option><option>Kids</option><option>Crafts and art</option><option>Other</option></select></div>
+      <div class="field"><label for="city_tier">Where most buyers are</label><select id="city_tier" name="city_tier"><option value="">Choose one</option><option>Metro</option><option>Tier 2</option><option>Tier 3 and smaller</option><option>All over India</option><option>Outside India</option></select></div>
+      <div class="field"><label for="goal">Goal for the next 90 days</label><select id="goal" name="goal"><option>First 100 customers</option><option>More repeat orders</option><option>A launch</option><option>Press and credibility</option><option>Get on a marketplace</option><option>Lower ad costs</option></select></div>
+      <div class="field"><label for="seed">A word shoppers would search</label><input id="seed" name="seed" placeholder="e.g. turmeric face gel"></div>
+    </div>
+    <label class="consent"><input type="checkbox" id="consent"><span>Help Boot learn: share an anonymous summary (category, city tier, goal, types of findings, search word). Never your name, email or phone. Delete it any time.</span></label>
+    <button class="btn" id="go" type="submit">Run the check</button>
+    <p class="err hidden" id="err" role="alert"></p>
+  </form>
+
+  <div id="results" class="hidden" aria-live="polite">
+    <h2>What we found</h2>
+    <p class="note" id="checked"></p>
+    <div class="card"><h3>Website basics</h3><div id="audit"></div></div>
+    <div class="card"><h3>Claims that need proof</h3><p class="note">A flag is a question to answer, not a verdict. Not legal advice.</p><div id="claims"></div></div>
+    <div class="card"><h3>What shoppers type</h3><div id="kw"></div></div>
+    <div class="card" id="plan"><h3>Get your full plan</h3>
+      <p class="fix">Your free Claude or ChatGPT account does the research and writes it: three best moves, competitors, a 30-day rhythm, every source linked.</p>
+      <div class="btns two"><a class="btn" id="toClaude" target="_blank" rel="noopener">Open in Claude</a><a class="btn line" id="toGPT" target="_blank" rel="noopener">Open in ChatGPT</a></div>
+      <div class="btns"><button class="btn line" type="button" id="copy">Copy the brief</button></div>
+      <p class="note" id="shared"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT (anyone) ============ -->
+<section class="view" id="v-product" aria-labelledby="t-product">
+  <h1 id="t-product">Check a product</h1>
+  <p class="lede">Paste a link from any shop. Boot reads the page and shows what it says, and what it leaves out.</p>
+  <ol class="steps3" id="hint" aria-label="How it works"><li>Copy a product link</li><li>Paste it here</li><li>See the facts and what to ask</li></ol>
+  <form id="pform" novalidate>
+    <div class="group urlrow"><div class="field"><label for="purl">Product link</label><input id="purl" name="purl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></div><button class="paste hidden" type="button" id="ppaste">Paste</button></div>
+    <button class="btn" id="pgo" type="submit">Check this product</button>
+    <p class="loading hidden" id="pload" role="status"><i aria-hidden="true"></i><span id="ploadt">Reading the page…</span></p>
+    <p class="err hidden" id="perr" role="alert"></p>
+  </form>
+  <div id="recent" class="recent hidden" aria-label="Your last checks"></div>
+  <p class="jump" id="jump">Shopping, not checking? <a href="#find" data-go="find">Find something good</a> · Run a brand? <a href="#check" data-go="check">Get help</a></p>
+  <div id="presult" class="hidden">
+    <div class="verdict" id="pverdict" tabindex="-1"></div>
+    <div class="facts" id="pfacts" aria-label="Key facts"></div>
+    <div class="ptabs" role="tablist" aria-label="Views of this check">
+      <button type="button" role="tab" data-pv="std" aria-selected="true">Standard</button><button type="button" role="tab" data-pv="label" aria-selected="false">Label</button><button type="button" role="tab" data-pv="price" aria-selected="false">Price</button><button type="button" role="tab" data-pv="ai" aria-selected="false">AI reading</button>
+    </div>
+    <div class="ppanel on" id="pv-std"><div class="card"><h3>Seven checks</h3><p class="note" style="margin-top:2px">Tap one to see why, the words Boot found, and what to ask.</p><div id="plist"></div></div></div>
+    <div class="ppanel" id="pv-label"><div class="card"><h3>What the label should show</h3><p class="note" id="plabelnote"></p><div id="plabel"></div></div><div class="card" id="plic"></div></div>
+    <div class="ppanel" id="pv-price"><div class="card"><h3>Price, in detail</h3><dl class="kv" id="pprice"></dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p></div></div>
+    <div class="ppanel" id="pv-ai"><div class="card"><h3>AI reading <span class="tag">Quoted only</span></h3><div id="pai"></div><p class="note">An AI model read the page. Boot keeps a line only if its words appear on the page exactly; anything it could not quote is dropped.</p></div></div>
+    <div class="card"><h3>Ask the brand</h3><ol id="pask"></ol><div class="btns"><button class="btn line" type="button" id="pcopy">Copy these questions</button></div></div>
+    <section class="rv card" id="previews"></section>
+    <div class="btns two"><button class="btn" type="button" id="pshare">Share this check</button><button class="btn line" type="button" id="pagain">Check another</button></div>
+    <details class="more"><summary>What this can't see</summary><ul id="plimits"></ul></details>
+    <p class="note">A reading of what the page says, not a verdict on the brand. Not legal advice. <a href="https://zeroingnow.com/standards" target="_blank" rel="noopener">Read the standard</a>.</p>
+  </div>
+</section>
+
+<!-- ============ MORE ============ -->
+<section class="view" id="v-more" aria-labelledby="t-more">
+  <h1 id="t-more">More</h1>
+  <h2>My files</h2>
+  <p class="note">Every check and answer you get is kept here, on this phone only. Nothing is sent anywhere unless you export it.</p>
+  <div id="files" class="card"></div>
+  <div class="btns two"><button class="btn line" type="button" id="fexport">Export my files</button><button class="btn line" type="button" id="fclear">Clear</button></div>
+  <h2>Use Boot inside ChatGPT or Claude</h2>
+  <div class="card">
+    <div class="crow"><div><b>Claude</b><span>Settings → Connectors → Add custom connector, then paste:</span><code>https://zeroing-boot.zeroingindia.workers.dev/mcp</code></div><button type="button" class="cp" data-copy="https://zeroing-boot.zeroingindia.workers.dev/mcp">Copy</button></div>
+    <div class="crow"><div><b>ChatGPT</b><span>Create a GPT → Actions → Import from URL, then paste:</span><code>https://zeroing-boot.zeroingindia.workers.dev/openapi.json</code></div><button type="button" class="cp" data-copy="https://zeroing-boot.zeroingindia.workers.dev/openapi.json">Copy</button></div>
+  </div>
+  <h2>Take the team with you</h2>
+  <ul class="list card">
+    <li><a href="/boot/downloads/boot-skills-all.zip">Skills for Claude</a></li>
+    <li><a href="https://github.com/zeroingindia-png/zeroingnow.com/blob/main/boot-src/chatgpt/INSTRUCTIONS.md">Instructions for ChatGPT</a></li>
+    <li><a href="https://github.com/zeroingindia-png/zeroingnow.com/blob/main/boot-src/README.md#the-connector">The connector, for your computer</a></li>
+    <li><a href="https://zeroingnow.com/get-boot">Get Boot: phone, computer, Claude, ChatGPT</a></li>
+    <li><a href="https://zeroingnow.com/brands-we-admire">Homegrown brands worth knowing</a></li>
+    <li><a href="https://zeroingnow.com/standards">The standard brands are read against</a></li>
+    <li><a href="https://zeroingnow.com/join">List your brand on Boot</a></li>
+  </ul>
+  <h2>Free research sources</h2>
+  <div class="group"><div class="field"><label for="topic">Topic</label><input id="topic" placeholder="e.g. handloom sarees"></div></div>
+  <ul class="list card" id="links"></ul>
+  <h2 id="privacy">What we keep, and why</h2>
+  <div class="card"><p class="fix">Boot reads only the public page you point it to, as text. <b>Your checks and answers stay on this phone</b>, in My files. Boot also remembers here which tab you use most and your usual Find choices, so it can open where you left off.</p>
+    <p class="fix" style="margin-top:10px"><b>What we count.</b> Without cookies and without knowing who you are (PostHog, EU servers), Boot counts: that the app was opened (from the web, the Android app or a share), which tab was viewed, that a check started and its overall result (for example &ldquo;not yet&rdquo;, whether it was a marketplace, or the kind of error), Find choices (category and sort, and only whether you typed a search, never the words), and that Ask or Share was used. <b>Never the link you paste, product names, what you type, or anything that identifies you.</b> The engine also keeps a daily count of which tool ran and its overall result.</p>
+    <p class="fix" style="margin-top:10px">If you tick &ldquo;Help Boot learn&rdquo; in My brand, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged and your search word. We publish only totals for groups of five or more brands, and you get a delete code on this device. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
+    <p class="fix" style="margin-top:10px"><b>Photos (Lens).</b> A photo is shrunk on your phone, sent once to Boot's engine on Cloudflare to be read, and not stored anywhere. <b>Reviews and complaints</b> you post are public, with the name you choose or none; phone numbers, emails and links are removed, and we keep only a daily scrambled code of your connection to stop spam. The four first-visit questions are saved as anonymous totals.</p>
+    <div class="btns"><button class="btn line" type="button" id="nocount">Don't count my visits</button></div>
+    <div class="btns"><button class="btn line hidden" type="button" id="forget">Delete my shared entry</button></div><p class="note" id="forgot"></p></div>
+  <footer>Boot by <a href="https://zeroingnow.com">Zeroing</a> · Free and open source (MIT) · <a href="https://github.com/zeroingindia-png/zeroingnow.com/tree/main/boot-src">Code</a></footer>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="product" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Check</button>
+  <button role="tab" data-tab="find" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find</button>
+  <button role="tab" data-tab="check" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>My brand</button>
+  <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
+</div></nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet-filters" role="dialog" aria-modal="true" aria-labelledby="t-filters"><div class="wrap">
+  <div class="grab"></div>
+  <div class="head"><button type="button" id="clearFilters">Clear</button><h3 id="t-filters">Filters</h3><button type="button" data-close>Done</button></div>
+  <h3 style="margin-top:14px">What matters</h3>
+  <div class="wrapchips seg multi" data-k="tags">
+    <button type="button" data-v="made-in-india" aria-pressed="false">Made in India</button><button type="button" data-v="handloom" aria-pressed="false">Handloom</button><button type="button" data-v="ingredients-listed" aria-pressed="false">Every ingredient listed</button><button type="button" data-v="indian-weather" aria-pressed="false">For Indian weather</button><button type="button" data-v="unisex" aria-pressed="false">Unisex</button><button type="button" data-v="upcycled" aria-pressed="false">Upcycled</button>
+  </div>
+  <div class="group">
+    <div class="field"><label for="budget">Budget</label><select id="budget"><option value="">Any</option><option value="600">Under ₹600</option><option value="2000">Under ₹2,000</option><option value="4000">Under ₹4,000</option><option value="10000">Under ₹10,000</option></select></div>
+    <div class="field"><label for="brand">Brand</label><select id="brand"><option value="">All brands</option></select></div>
+    <div class="field"><label for="sort">Sort by</label><select id="sort"><option value="best">Mixed</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="brand">Brand, A to Z</option></select></div>
+  </div>
+  <div class="btns"><button class="btn" type="button" data-close id="showN">Show picks</button></div>
+</div></div>
+
+<script src="config.js"></script>
+<script src="guides-core.js"></script>
+<script src="reviews.js"></script>
+<script src="intake.js"></script>
+<script src="topcat.js"></script>
+<script src="lens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

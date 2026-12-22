@@ -203,9 +203,7 @@ function showPicks() {
   let h = "";
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
   if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i) => card(i)).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
-  if (F.cat && !q) h = `<div id="catTop"></div>` + h;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
-  if (F.cat && !q && window.BootTop) window.BootTop(F.cat, $("catTop"), CAT);
   const brands = new Set(CAT.map((i) => i.brand)).size;
   $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${CAT.length}</b> picks from <b>${brands}</b> brands` : `<b>${list.length}</b> of ${CAT.length} picks`;
   drawUsual();

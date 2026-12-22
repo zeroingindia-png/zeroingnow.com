@@ -1,0 +1,18 @@
+import { parseLens, lens } from "../worker/src/lens.js";
+const a = (c, m) => { if (!c) throw new Error(m); };
+const p = parseLens('Here: {"item":"cotton kurta","category":"Clothing","colours":["blue","white"],"material":"cotton","pattern_or_craft":"block print","brand_seen":"","label_text":"","confidence":"high"}');
+a(p.item === "cotton kurta" && p.category === "Clothing" && p.colours.length === 2, "parses JSON inside prose");
+a(parseLens("nonsense").category === "Other", "bad output is safe");
+let sent = null;
+const env = { AI: { run: async (m, i) => { sent = i; return { response: '{"item":"turmeric gel","category":"Skincare","label_text":"Net Wt. 100 g MRP Rs. 799 (incl. of all taxes) Mfd by INDSO, New Delhi Country of Origin: India","confidence":"medium"}' }; } } };
+const r = await lens(env, { image: "data:image/jpeg;base64," + Buffer.from("fakejpegbytes").toString("base64") });
+a(Array.isArray(sent.image) && sent.image.length > 0, "image bytes sent to the model");
+a(r.label && r.label.items.find((i) => i.key === "quantity").found, "label read from photo text");
+a(/not stored/.test(r.note), "privacy note");
+a((await lens(env, { image: "A".repeat(1_700_000) })).error, "size limit");
+console.log("lens: ok");
+const o = parseLens({ item: "gel jar", category: "Skincare", colours: ["orange"], confidence: "high" });
+if (o.item !== "gel jar" || o.category !== "Skincare") throw new Error("already-parsed JSON");
+console.log("lens object output: ok");
+if (parseLens({ item: "jar", material: "empty", brand_seen: "none" }).material !== "") throw new Error("'empty' is blank");
+console.log("lens blanks: ok");

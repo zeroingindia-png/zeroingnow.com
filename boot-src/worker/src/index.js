@@ -1,0 +1,460 @@
+// Boot by Zeroing: the free online engine behind the Boot app.
+// Runs on Cloudflare Workers (free tier). Reads public pages as text only, checks them, and stores
+// a run in the database ONLY when the founder ticks "share to improve Boot".
+
+import { lens } from "./lens.js";
+import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated } from "./reviews.js";
+import { productCheck, keepQuoted } from "./product.js";
+import { listSkills, runSkill } from "./router.js";
+import { handleMcp, openapi } from "./mcp.js";
+
+const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroing-boot)";
+const MAX_BYTES = 2_000_000;
+
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET,POST,OPTIONS",
+  "access-control-allow-headers": "content-type",
+};
+
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", ...CORS } });
+
+// ---------- safe fetch ----------
+export function checkUrl(raw) {
+  let url = String(raw || "").trim();
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^https?:\/\//i.test(url)) throw new Error("Only http and https web addresses are allowed.");
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  const u = new URL(url);
+  const h = u.hostname.toLowerCase();
+  if (h === "localhost" || h.endsWith(".local") || h.endsWith(".internal") ||
+      /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || h.startsWith("[") || !h.includes("."))
+    throw new Error("Private or local network addresses are blocked.");
+  return u.toString();
+}
+
+export async function fetchText(raw, ctx) {
+  const url = checkUrl(raw);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request("https://boot-cache/" + encodeURIComponent(url));
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) return { url: hit.headers.get("x-final-url") || url, html: await hit.text() };
+  }
+  // Follow redirects by hand so every hop is checked against the same rules (no private or local addresses), with a time limit.
+  let r, at = url;
+  for (let hop = 0; hop < 5; hop++) {
+    r = await fetch(at, { headers: { "user-agent": UA, accept: "text/html,text/plain;q=0.9" }, redirect: "manual", signal: AbortSignal.timeout(15000) });
+    if (r.status < 300 || r.status >= 400 || !r.headers.get("location")) break;
+    at = checkUrl(new URL(r.headers.get("location"), at).href);
+    if (hop === 4) throw new Error("Too many redirects.");
+  }
+  if (!r.ok) throw new Error(`The page answered ${r.status}.`);
+  const ct = r.headers.get("content-type") || "";
+  if (!/html|text|xml/.test(ct)) throw new Error("Not a text page; skipped to save data.");
+  const reader = r.body.getReader();
+  const parts = [];
+  let size = 0;
+  while (size < MAX_BYTES) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    size += value.length;
+  }
+  reader.cancel().catch(() => {});
+  const html = new TextDecoder().decode(concat(parts).slice(0, MAX_BYTES));
+  const finalUrl = checkUrl(at);
+  if (cache) {
+    const res = new Response(html, { headers: { "cache-control": "max-age=86400", "x-final-url": finalUrl } });
+    const p = cache.put(key, res);
+    ctx?.waitUntil ? ctx.waitUntil(p) : await p;
+  }
+  return { url: finalUrl, html };
+}
+
+function concat(parts) {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+// ---------- parse ----------
+// A single forward pass over the page: no backtracking regular expressions, so a hostile page cannot stall the engine.
+const ENT = { nbsp: " ", amp: "&", quot: '"', lt: "<", gt: ">", rsquo: "'", "#39": "'", "#8377": "\u20b9", "#x20b9": "\u20b9" };
+const decode = (s) => s.replace(/&(nbsp|amp|quot|lt|gt|rsquo|#39|#8377|#x20b9);/gi, (m, k) => ENT[k.toLowerCase()] ?? m);
+const attr = (tag, name) => {
+  const t = tag.slice(0, 4000), lower = t.toLowerCase(), key = name.toLowerCase();
+  let i = 0;
+  while ((i = lower.indexOf(key, i)) !== -1) {
+    const before = i === 0 ? " " : lower[i - 1];
+    let j = i + key.length;
+    i = j;
+    if (!/[\s"'<]/.test(before)) continue;
+    while (j < t.length && /\s/.test(t[j])) j++;
+    if (t[j] !== "=") continue;
+    j++;
+    while (j < t.length && /\s/.test(t[j])) j++;
+    const q = t[j];
+    if (q !== '"' && q !== "'") continue;
+    const close = t.indexOf(q, j + 1);
+    return close === -1 ? "" : t.slice(j + 1, close);
+  }
+  return "";
+};
+
+function tagsOf(html) {
+  const out = [];
+  const lower = html.toLowerCase();
+  let i = 0, gt = 0; // gt: position of the next ">", reused so stray "<" cannot make the scan quadratic
+  while ((i = html.indexOf("<", i)) !== -1) {
+    if (html.startsWith("<!--", i)) {
+      const c = html.indexOf("-->", i + 4);
+      out.push({ name: "#comment", close: false, raw: "", start: i, end: c === -1 ? html.length : c + 3 });
+      if (c === -1) break;
+      i = c + 3;
+      continue;
+    }
+    if (gt <= i) gt = html.indexOf(">", i + 1);
+    if (gt === -1) break;
+    const e = gt;
+    const m = /^<\/?([a-zA-Z!][a-zA-Z0-9]*)/.exec(html.slice(i, i + 64));
+    // A "<" that does not start a tag (e.g. "a<b" in text) is plain text: step past it, do not swallow up to the next ">".
+    if (!m) { i++; continue; }
+    const raw = html.slice(i, e + 1);
+    const name = m[1].toLowerCase(), close = raw[1] === "/";
+    out.push({ name, close, raw, start: i, end: e + 1 });
+    i = e + 1;
+    // Inside script, style and the like, the content is raw text that may hold "<" and ">": jump straight to the closing tag.
+    if (!close && SKIP.has(name) && !raw.endsWith("/>")) {
+      const c = lower.indexOf("</" + name, i);
+      i = c === -1 ? html.length : c;
+    }
+  }
+  return out;
+}
+
+const SKIP = new Set(["script", "style", "noscript", "svg", "template", "iframe"]);
+const CHROME = new Set(["nav", "header", "footer", "aside"]);
+const clean = (s) => decode(s).replace(/\s+/g, " ").trim();
+
+export function parse(html) {
+  const tags = tagsOf(html);
+  const meta = {}, heads = [], ld = [], products = [];
+  let title = "", canonical = "", lang = "", imgs = 0, imgsNoAlt = 0;
+  const text = [], body = [];
+  let chrome = 0; // depth inside nav, header, footer or aside: site-wide menus and banners, not the product
+  let pos = 0, skipUntil = null, head = null, inTitle = false, inLd = false, ldStart = 0;
+  for (const t of tags) {
+    if (!skipUntil && t.start > pos) {
+      const chunk = html.slice(pos, t.start);
+      text.push(chunk);
+      if (!chrome) body.push(chunk);
+      if (head) head.text.push(chunk);
+      if (inTitle) title += chunk;
+    }
+    pos = t.end;
+    if (skipUntil) {
+      if (t.close && t.name === skipUntil) {
+        if (inLd) {
+          inLd = false;
+          try {
+            const d = JSON.parse(html.slice(ldStart, t.start));
+            for (const x of Array.isArray(d) ? d : d["@graph"] || [d]) {
+              const ty = x && x["@type"];
+              if (!ty) continue;
+              ld.push(...[].concat(ty));
+              if ([].concat(ty).some((y) => /^Product(Group)?$/.test(y)) && products.length < 5) products.push(x);
+            }
+          } catch { /* broken JSON-LD on the page is ignored, not fatal */ }
+        }
+        skipUntil = null;
+      }
+      continue;
+    }
+    if (SKIP.has(t.name) && !t.close && !t.raw.endsWith("/>")) {
+      skipUntil = t.name;
+      if (t.name === "script" && t.raw.toLowerCase().includes("application/ld+json")) { inLd = true; ldStart = t.end; }
+      continue;
+    }
+    if (CHROME.has(t.name) && !t.raw.endsWith("/>")) chrome = Math.max(0, chrome + (t.close ? -1 : 1));
+    if (t.name === "meta") {
+      const k = (attr(t.raw, "name") || attr(t.raw, "property")).toLowerCase();
+      if (k) meta[k] = decode(attr(t.raw, "content"));
+    } else if (t.name === "img") {
+      imgs++;
+      if (!attr(t.raw, "alt").trim()) imgsNoAlt++;
+    } else if (t.name === "link" && attr(t.raw, "rel").toLowerCase() === "canonical") {
+      canonical = attr(t.raw, "href");
+    } else if (t.name === "html" && !t.close) {
+      lang = attr(t.raw, "lang");
+    } else if (t.name === "title") {
+      inTitle = !t.close;
+    } else if (/^h[1-3]$/.test(t.name)) {
+      if (!t.close) head = { name: t.name, text: [] };
+      else if (head && head.name === t.name) { const h = clean(head.text.join(" ")); if (h) heads.push([head.name, h]); head = null; }
+    }
+    text.push(" ");
+    body.push(" ");
+  }
+  if (!skipUntil && pos < html.length) { text.push(html.slice(pos)); if (!chrome) body.push(html.slice(pos)); }
+  return {
+    title: clean(title), meta, heads, text: clean(text.join("")), body: clean(body.join("")), ld: [...new Set(ld)],
+    imgs, imgsNoAlt, canonical, lang, products,
+  };
+}
+
+// ---------- checks ----------
+export const CLAIMS = [
+  [/clinically (proven|tested|backed)|dermatologi(st|cally) (tested|approved|recommended)/gi, "Test report naming the lab, sample size and date."],
+  [/\bFDA[- ]approved|FDA[- ]registered|approved by (CDSCO|FSSAI)/gi, "In India CDSCO/FSSAI license products; they don't 'approve' brands. Show the licence number, or reword."],
+  [/certified organic|\borganic\b/gi, "Certificate from an accredited body (e.g. NPOP/India Organic, Jaivik Bharat) with its number."],
+  [/\bISO\s?\d{3,5}|\bGMP[- ]certified/gi, "Certificate number and who holds it (the brand or its manufacturer)."],
+  [/100%\s*natural|chemical[- ]free|toxin[- ]free|non[- ]toxic/gi, "Usually impossible to prove; reword to the actual ingredients."],
+  [/\bno\.?\s?1\b|number one|india'?s (first|best|only)|\bbest\b/gi, "Independent ranking or market data, dated; or remove."],
+  [/\bcures?\b|\bheals?\b|\btreats?\b|\bprevents?\b/gi, "Health or medical effect: not allowed for cosmetics and most foods. Remove."],
+  [/eco[- ]friendly|sustainable|plastic[- ]free|carbon[- ]neutral|biodegradable/gi, "The specific practice, and who checked it."],
+  [/hand[- ]?made|handloom|handcrafted|artisan/gi, "Who makes it and where; first-hand or documented."],
+  [/only \d+ left|hurry|ends (today|tonight|in)|limited time|last chance/gi, "Must be true at that moment, or it is a false-urgency dark pattern (CCPA 2023)."],
+  [/\b(was|mrp)\s*:?\s*(₹|rs\.?|inr)\s?[\d,]+/gi, "The 'was'/MRP price must be real, not inflated to enlarge the discount."],
+  [/guarantee(d)?|money[- ]back|results? in \d+ days/gi, "The exact terms, and that they are honoured."],
+];
+
+export function claimScan(text) {
+  const seen = new Set(), flags = [];
+  for (const [re, proof] of CLAIMS) {
+    for (const m of text.matchAll(re)) {
+      const s = Math.max(0, m.index - 70), e = Math.min(text.length, m.index + m[0].length + 70);
+      const k = m[0].toLowerCase() + "|" + s;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      flags.push({ phrase: m[0], context: "…" + text.slice(s, e).trim() + "…", proof_needed: proof });
+    }
+  }
+  return flags.slice(0, 60);
+}
+
+export function auditPage(url, p) {
+  const f = [];
+  const add = (severity, finding, fix) => f.push({ severity, finding, fix });
+  if (!url.startsWith("https://")) add("high", "Page is not served over HTTPS.", "Turn on HTTPS and redirect http to https.");
+  if (!p.title) add("high", "No page title.", "Add a title under 60 characters with the main keyword first.");
+  else if (p.title.length > 60) add("medium", `Title is ${p.title.length} characters; search results cut it near 60.`, "Shorten it, main keyword first, brand last.");
+  const d = p.meta.description || "";
+  if (!d) add("high", "No meta description.", "Write one under 155 characters with one concrete fact and a reason to click.");
+  else if (d.length > 160) add("low", `Description is ${d.length} characters.`, "Trim it to about 155.");
+  const h1 = p.heads.filter((h) => h[0] === "h1").map((h) => h[1]);
+  if (h1.length !== 1) add("medium", `${h1.length} H1 headings on the page.`, "Use exactly one H1 that says what the page is about.");
+  if (p.imgsNoAlt) add("medium", `${p.imgsNoAlt} of ${p.imgs} images have no alt text.`, "Describe what each image shows, in plain words.");
+  if (!p.canonical) add("low", "No canonical link.", 'Add <link rel="canonical"> pointing to the page\'s own clean address.');
+  if (!p.lang) add("low", "No language set on <html>.", 'Use lang="en-IN" (or hi-IN etc.).');
+  if (!p.ld.length) add("medium", "No structured data.", "Add Organization on the home page, Product with INR price on product pages, BreadcrumbList.");
+  if (!p.meta["og:image"]) add("low", "No og:image, so shared links show no picture.", "Add og:title, og:description and a 1200x630 og:image.");
+  if (!p.meta.viewport) add("high", "No mobile viewport tag.", 'Add <meta name="viewport" content="width=device-width, initial-scale=1">.');
+  const order = { high: 0, medium: 1, low: 2 };
+  return { title: p.title, description: d, h1, structured_data: p.ld, findings: f.sort((a, b) => order[a.severity] - order[b.severity]) };
+}
+
+async function keywordIdeas(seed, expand) {
+  const qs = [seed];
+  if (expand) {
+    for (const m of ["best", "how to", "why", "is"]) qs.push(`${m} ${seed}`);
+    for (const m of ["price", "for", "online", "vs", "review", "near me", "india", "under"]) qs.push(`${seed} ${m}`);
+  }
+  const found = new Map();
+  await Promise.all(qs.map(async (q) => {
+    const got = [];
+    try {
+      const r = await fetch("https://duckduckgo.com/ac/?kl=in-en&q=" + encodeURIComponent(q), { headers: { "user-agent": UA } });
+      got.push(...(await r.json()).map((x) => x.phrase));
+    } catch { /* free endpoint may be down */ }
+    try {
+      const r = await fetch("https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=in&q=" + encodeURIComponent(q), { headers: { "user-agent": UA } });
+      got.push(...(await r.json())[1]);
+    } catch { /* free endpoint may be down */ }
+    for (const s of got.filter(Boolean)) { const k = s.toLowerCase().trim(); found.set(k, (found.get(k) || 0) + 1); }
+  }));
+  return {
+    seed, ideas: [...found.keys()].sort((a, b) => found.get(b) - found.get(a) || a.localeCompare(b)).slice(0, 120),
+    check_demand: "https://trends.google.com/trends/explore?geo=IN&date=today%205-y&q=" + encodeURIComponent(seed),
+    note: "Autocomplete lists real searches but not how many. Compare demand in Google Trends.",
+  };
+}
+
+const PRICE = /(?:₹|rs\.?|inr)\s?([\d,]+(?:\.\d{1,2})?)/gi;
+
+// ---------- the anonymous learning database (opt-in only) ----------
+// Stores: category, city tier, goal, which checks fired, keyword seeds. Never stores names, emails, phone numbers.
+async function share(env, body) {
+  if (!env.DB) return { saved: false, note: "No database is connected to this engine." };
+  if (body.consent !== true) return { saved: false, note: "Nothing saved: consent was not given." };
+  const clean = (s, n = 80) => String(s || "").replace(/[^\p{L}\p{N} .,&'/-]/gu, "").slice(0, n);
+  const domain = (() => { try { return new URL(checkUrl(body.site)).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+  const id = crypto.randomUUID();
+  await env.DB.prepare(
+    "INSERT INTO runs (id, created, domain, category, city_tier, goal, high_findings, medium_findings, claim_types, keyword_seed, delete_token) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+  ).bind(id, new Date().toISOString(), domain, clean(body.category), clean(body.city_tier, 20), clean(body.goal, 120),
+    Number(body.high) || 0, Number(body.medium) || 0, clean((body.claim_types || []).join("|"), 400), clean(body.seed),
+    crypto.randomUUID()).run();
+  const row = await env.DB.prepare("SELECT delete_token FROM runs WHERE id=?").bind(id).first();
+  return { saved: true, id, delete_token: row.delete_token, note: "Keep this token to delete your entry any time." };
+}
+
+async function forget(env, body) {
+  if (!env.DB) return { deleted: 0 };
+  const r = await env.DB.prepare("DELETE FROM runs WHERE id=? AND delete_token=?").bind(String(body.id || ""), String(body.delete_token || "")).run();
+  return { deleted: r.meta?.changes || 0 };
+}
+
+async function insights(env) {
+  if (!env.DB) return { runs: 0 };
+  const total = await env.DB.prepare("SELECT COUNT(*) n FROM runs").first();
+  const cats = await env.DB.prepare("SELECT category, COUNT(*) n, ROUND(AVG(high_findings),1) avg_high FROM runs GROUP BY category HAVING n>=5 ORDER BY n DESC LIMIT 20").all();
+  const used = await env.DB.prepare("SELECT tool, result, SUM(n) n FROM usage WHERE day >= date('now','-30 day') GROUP BY tool, result ORDER BY n DESC").all().catch(() => ({ results: [] }));
+  // Per-day counts for the last 60 days, so week-on-week can be worked out by anyone. Tool and result only; nothing personal.
+  const daily = await env.DB.prepare("SELECT day, tool, result, n FROM usage WHERE day >= date('now','-60 day') ORDER BY day").all().catch(() => ({ results: [] }));
+  return { runs: total.n, by_category: cats.results, usage_last_30_days: used.results, usage_by_day: daily.results, note: "Groups with fewer than 5 brands are hidden. Usage counts only which tool ran and its overall result, never what was typed or checked." };
+}
+
+// ---------- AI reading of a product page (Cloudflare Workers AI) ----------
+// The model reads the page text and proposes facts, each with a word-for-word quote; keepQuoted drops any it cannot quote.
+const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+async function aiRead(env, p, r) {
+  if (!env.AI) return null;
+  // Start where the product is named, so menus and banners don't fill the window.
+  const name = (r.product.name || "").split(/[|\-\u2013]/)[0].trim().slice(0, 40);
+  const src = p.body && p.body.length > 300 ? p.body : p.text;
+  const at = name ? Math.max(0, src.indexOf(name) - 300) : 0;
+  const text = src.slice(at, at + 7000);
+  const prompt = `Read this Indian product page and reply with JSON only, no other words, in exactly this shape:
+{"summary":"one plain sentence saying what the product is; never say the page lacks something","facts":[{"label":"Ingredients","value":"short value","quote":"exact words copied from the page"}]}
+Rules: report only what the page says; every quote must be copied word for word from the page text; up to 8 facts; useful labels: Product type, Ingredients or materials, Made in, Made or marketed by, Net quantity, Price, MRP, How to use, Returns, Certifications or licence numbers. No praise, no verdict, no health or legal advice.
+
+Page title: ${p.title}
+Page text:
+${text}`;
+  try {
+    const out = await Promise.race([
+      env.AI.run(AI_MODEL, { messages: [{ role: "user", content: prompt }], max_tokens: 900, temperature: 0 }),
+      new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 20000)),
+    ]);
+    const raw = typeof out?.response === "string" ? out.response : JSON.stringify(out?.response ?? out);
+    const m = raw.match(/\{[\s\S]*\}/);
+    const parsed = m ? JSON.parse(m[0]) : {};
+    return { model: AI_MODEL, ...keepQuoted(parsed, p.text) };
+  } catch {
+    return { model: AI_MODEL, error: "The AI reading was not available this time.", facts: [], summary: "" };
+  }
+}
+
+// Counts which tool ran and its overall result per day. No URL, text, IP or identifier is stored.
+const TOOLS = new Set(["check", "read", "keywords", "compare", "product", "ask", "review", "intake", "lens"]);
+async function count(env, tool, result) {
+  if (!env.DB || !TOOLS.has(tool)) return;
+  await env.DB.prepare("INSERT INTO usage (day, tool, result, n) VALUES (date('now'), ?, ?, 1) ON CONFLICT(day, tool, result) DO UPDATE SET n = n + 1")
+    .bind(tool, String(result).slice(0, 20)).run().catch(() => {});
+}
+
+// ---------- router ----------
+const worker = {
+  async fetch(req, env, ctx) {
+    if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+    const { pathname, searchParams, origin } = new URL(req.url);
+    if (pathname === "/openapi.json") return json(openapi(origin));
+    if (pathname === "/mcp") {
+      if (req.method !== "POST") return json({ name: "boot-by-zeroing", transport: "streamable-http", post: "JSON-RPC 2.0 here" });
+      const callApi = async (path, args) => (await worker.fetch(new Request(origin + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(args) }), env, ctx)).json();
+      const out = await handleMcp(req, callApi);
+      return out === null || (Array.isArray(out) && !out.length) ? new Response(null, { status: 202, headers: CORS }) : json(out);
+    }
+    const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+    const q = (k) => body[k] ?? searchParams.get(k);
+    const tool = pathname.replace(/^\/api\//, "");
+    const tally = (result) => { if (ctx?.waitUntil) ctx.waitUntil(count(env, tool, result)); };
+    try {
+      switch (pathname) {
+        case "/":
+        case "/api":
+          return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/ask", "/api/skills", "/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+        case "/api/lens": {
+          if (req.method !== "POST") return json({ error: "Send a photo with POST." }, 405);
+          const r = await lens(env, body);
+          tally(r.error ? "error" : r.seen.confidence);
+          return json(r, r.error ? 400 : 200);
+        }
+        case "/api/reviews":
+          return json(await reviewsList(env, String(q("item") || ""), String(q("cat") || "")));
+        case "/api/top":
+          return json(await topRated(env, String(q("cat") || "")));
+        case "/api/review":
+          if (req.method !== "POST") return json({ error: "Send a review with POST." }, 405);
+          { const r = await reviewAdd(env, body, req); tally(r.shown ? "shown" : r.saved ? "held" : "refused"); return json(r); }
+        case "/api/helpful":
+          return json(await reviewHelpful(env, body));
+        case "/api/intake":
+          if (req.method !== "POST") return json({ error: "POST only." }, 405);
+          tally("ok");
+          return json(await intakeAdd(env, body));
+        case "/api/needs":
+          return json(await monthlyNeeds(env));
+        case "/api/skills":
+          return json({ skills: listSkills(), add: "Add a folder with a SKILL.md under skills/ in github.com/zeroingindia-png/zeroing-boot; the next push deploys it." });
+        case "/api/ask": {
+          const task = String(q("task") || "").trim().slice(0, 2000);
+          if (task.length < 4) return json({ error: "Ask a question first." }, 400);
+          let pageText = "", pageTitle = "";
+          if (q("url")) { const { html } = await fetchText(q("url"), ctx); const p = parse(html); pageText = p.text; pageTitle = p.title; }
+          const r = await runSkill(env, AI_MODEL, { task, pageText, pageTitle, skill: q("skill") });
+          tally(r.skill);
+          return json({ ...r, checked: new Date().toISOString() });
+        }
+        case "/api/product": {
+          const { url, html } = await fetchText(q("url"), ctx);
+          const p = parse(html);
+          const r = productCheck(url, p);
+          tally(r.verdict.key);
+          const ai = q("ai") === false || q("ai") === "false" ? null : await aiRead(env, p, r);
+          return json({ ...r, ai, checked: new Date().toISOString() });
+        }
+        case "/api/check": {
+          const { url, html } = await fetchText(q("url"), ctx);
+          const p = parse(html);
+          tally("ok");
+          return json({ url, audit: auditPage(url, p), claims: claimScan(p.text), checked: new Date().toISOString() });
+        }
+        case "/api/read": {
+          const { url, html } = await fetchText(q("url"), ctx);
+          const p = parse(html);
+          const max = Math.min(Number(q("max_chars")) || 6000, 20000);
+          tally("ok");
+          return json({ url, title: p.title, description: p.meta.description || "", headings: p.heads.slice(0, 40).map((h) => `${h[0].toUpperCase()}: ${h[1]}`), text: p.text.slice(0, max), truncated: p.text.length > max });
+        }
+        case "/api/keywords":
+          tally("ok");
+          return json(await keywordIdeas(String(q("seed") || "").slice(0, 80), q("expand") === true || q("expand") === "true"));
+        case "/api/compare": {
+          const urls = [].concat(q("urls") || []).slice(0, 5);
+          const rows = await Promise.all(urls.map(async (u) => {
+            try {
+              const { url, html } = await fetchText(u, ctx);
+              const p = parse(html);
+              const prices = [...new Set([...p.text.matchAll(PRICE)].map((m) => Number(m[1].replace(/,/g, ""))).filter((n) => n > 0))].sort((a, b) => a - b);
+              return { url, title: p.title, promise: p.meta.description || (p.heads[0] || [, ""])[1], headings: p.heads.slice(0, 12).map((h) => h[1]), prices_seen_inr: prices.slice(0, 20) };
+            } catch (e) { return { url: u, error: e.message }; }
+          }));
+          tally("ok");
+          return json({ compared: rows });
+        }
+        case "/api/share": return json(await share(env, body));
+        case "/api/forget": return json(await forget(env, body));
+        case "/api/insights": return json(await insights(env));
+        default: return json({ error: "Not found" }, 404);
+      }
+    } catch (e) {
+      tally("error");
+      const blocked = /\b(403|429|503)\b/.test(e.message);
+      return json({ error: blocked ? "That shop blocks automatic reading. Try the brand's own product page, or another link." : e.message }, 400);
+    }
+  },
+};
+export default worker;
