@@ -233,7 +233,7 @@
     const ff = k.match(/^Fix first: (.+)\.$/); if (ff) return s.replace(k, "पहले ठीक करें: " + ff[1].split(", ").map(cap).join(", ") + "।");
     for (const [re, to] of RX) if (re.test(k)) return s.replace(k, k.replace(re, to)); return null; };
   const KEY = "boot:lang"; let lang = "en";
-  try { lang = localStorage.getItem(KEY) || (navigator.language || "").startsWith("hi") && "hi" || "en"; } catch { /* storage off */ }
+  try { lang = localStorage.getItem(KEY) || localStorage.getItem("z:lang") || ((navigator.language || "").startsWith("hi") ? "hi" : "en"); } catch { /* storage off */ }
   const orig = new WeakMap(), attrsOrig = new WeakMap();
   const SKIP = "script,style,blockquote,q,.quote,.rv-body li p,input,textarea,[data-noi18n]";
   function walk(root) {
@@ -246,7 +246,7 @@
   function restore() { location.reload(); }
   const mo = new MutationObserver((ms) => { if (lang !== "hi") return; mo.disconnect(); for (const m of ms) { m.addedNodes.forEach((x) => (x.nodeType === 1 ? walk(x) : x.nodeType === 3 && x.parentElement && walk(x.parentElement))); if (m.type === "characterData" && m.target.parentElement) walk(m.target.parentElement); } observe(); });
   const observe = () => mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-  function set(l) { lang = l; try { localStorage.setItem(KEY, l); } catch { /* ignore */ } document.documentElement.lang = l === "hi" ? "hi" : "en"; document.documentElement.classList.toggle("hi", l === "hi");
+  function set(l) { lang = l; try { localStorage.setItem(KEY, l); localStorage.setItem("z:lang", l); } catch { /* ignore */ } document.documentElement.lang = l === "hi" ? "hi" : "en"; document.documentElement.classList.toggle("hi", l === "hi");
     const b = document.getElementById("langbtn"); if (b) { b.textContent = l === "hi" ? "English" : "हिंदी"; b.setAttribute("aria-label", l === "hi" ? "Switch to English" : "हिंदी में देखें"); }
     if (l === "hi") { walk(document.body); observe(); } }
   window.BootI18n = { t: (s) => (lang === "hi" && tr(s)) || s, lang: () => lang, set };
