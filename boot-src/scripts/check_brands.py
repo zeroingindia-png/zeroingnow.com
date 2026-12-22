@@ -6,7 +6,7 @@ import sys
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "research" / "brands"
-CATS = {"Skincare", "Hair and body", "Clothing", "Accessories", "Food", "Home", "Stationery", "Toys and kids", "Wellness"}
+CATS = {"Skincare", "Hair and body", "Clothing", "Accessories", "Food", "Home", "Stationery", "Toys and kids", "Wellness", "Art and culture", "Experiences and services"}
 LOUD = re.compile(r"\b(best|leading|premier|finest|number one|world-class|only brand|cures?|heals?)\b", re.IGNORECASE)
 
 

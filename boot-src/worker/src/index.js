@@ -133,7 +133,7 @@ export async function fetchText(raw, ctx) {
   // Follow redirects by hand so every hop is checked against the same rules (no private or local addresses), with a time limit.
   let r, at = url;
   for (let hop = 0; hop < 5; hop++) {
-    r = await fetch(at, { headers: { "user-agent": UA, accept: "text/html,text/plain;q=0.9" }, redirect: "manual", signal: AbortSignal.timeout(15000) });
+    r = await fetch(at, { headers: { "user-agent": UA, accept: "text/html,text/plain;q=0.9", "accept-language": "en-IN", cookie: "localization=IN" /* show India's prices, as an Indian shopper sees them */ }, redirect: "manual", signal: AbortSignal.timeout(15000) });
     if (r.status < 300 || r.status >= 400 || !r.headers.get("location")) break;
     at = checkUrl(new URL(r.headers.get("location"), at).href);
     if (hop === 4) throw new Error("Too many redirects.");

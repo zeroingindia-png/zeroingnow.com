@@ -289,10 +289,21 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 .item .own{display:block;font-weight:400;font-size:.78rem;color:var(--sub);margin-top:1px}
 .dirlink{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}.dirlink b{font-family:var(--display);font-weight:600}.dirlink span{color:var(--sub);font-size:.9rem;white-space:nowrap}
 .frow button,.frow a{white-space:nowrap;overflow-wrap:normal;flex:none}
+.stdl{display:flex;flex-wrap:wrap;gap:2px 14px;margin:10px 0 2px;text-decoration:none;color:var(--sub);font-size:.86rem}.stdl span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#2e7d4f;margin-right:6px;vertical-align:.18em}
+.b2r{display:flex;gap:8px;flex:none}.pill[aria-pressed=true]{background:var(--card);border-color:var(--ink)}
+#sr-rail-box{margin-top:28px}
+.item .row1{align-items:center}.item .row1 .b{flex:1}
+@media (prefers-color-scheme:dark){.pscore.good strong{color:#8fd0a8}.pscore.poor strong{color:#f2a7ad}}
+.chips,.td,.sr-rail{scroll-padding-left:18px}.chips{scroll-snap-type:none}#sharel{margin-top:12px}
+.beads{list-style:none;padding:0;margin:4px 0 16px;display:grid;grid-template-columns:repeat(7,1fr);position:relative}.beads::before{content:"";position:absolute;left:7%;right:7%;top:14px;height:1.5px;background:var(--line)}
+.beads button{width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:grid;justify-items:center;gap:6px;position:relative}.beads i{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.9rem;background:var(--card);border:1.5px solid var(--line);color:var(--sub)}
+.beads i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beads .meets i{background:#2e7d4f;border-color:#2e7d4f;color:#fff}.beads .partly i{background:linear-gradient(90deg,#2e7d4f 50%,var(--card) 50%);border-color:#2e7d4f;color:transparent}.beads .fails i{background:var(--card);border-color:#a9392f;color:#a9392f}
+.beads span{font-size:.69rem;line-height:1.2;color:var(--sub);overflow-wrap:normal}.verdict .what{font-family:var(--display);font-weight:600;font-size:1.12rem;line-height:1.3;color:var(--ink);margin-bottom:14px}.verdict .what small{display:block;font:400 .9rem var(--sans);color:var(--sub);margin-top:3px}
+.rv-none{margin:4px 0 12px;color:var(--sub)}
 /* wide screens: fill the width with a calm two-column shop instead of empty margins */
 @media (min-width:1100px){
   main.wrap:has(#v-find.on){max-width:1080px}
-  #v-find > :is(h1,.lede,.std,.segc,.usual,.dirlink){max-width:720px}
+  #v-find > :is(h1,.lede,.stdl,.segc,.usual,.dirlink){max-width:720px}
   #picks .grp{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:stretch}
   #picks .grp > :not(.item){grid-column:1/-1}
   #picks .grp > .item{display:flex;flex-direction:column}
@@ -312,19 +323,18 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 <section class="view" id="v-find" aria-labelledby="t-find">
   <h1 id="t-find">Shop homegrown</h1>
   <p class="lede">Honest Indian brands, side by side. You buy straight from each brand's own shop; Boot takes no cut.</p>
-  <a class="std" href="https://zeroingnow.com/standards"><span>Made in India</span><span>Maker named</span><span>Honest label</span><span>One fair price</span><b>Every brand here is read against the Zeroing standard ›</b></a>
-  <a class="dirlink" href="brands/"><b>Meet the brands</b><span id="dirn">Indian brands, A to Z ›</span></a>
-  <button type="button" class="usual hidden" id="usual"></button>
-  <div class="segc seg" data-k="for" role="group" aria-label="Who it is for">
-    <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button>
-  </div>
+  <a class="stdl" href="https://zeroingnow.com/standards"><span>Made in India</span><span>Maker named</span><span>Honest label</span><span>One fair price</span></a>
+  <div class="group search"><div class="field"><label for="q" class="sr">Search products and brands</label><input id="q" type="search" placeholder="Search: saree, coffee, sunscreen, gift…" autocomplete="off" enterkeyhint="search"></div></div>
   <div class="chips seg" data-k="cat" role="group" aria-label="What">
     <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Hair and body" aria-pressed="false">Hair and body</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Bags and accessories</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button><button type="button" data-v="Stationery" aria-pressed="false">Stationery</button>
   </div>
-  <div class="group search"><div class="field"><label for="q" class="sr">Search products and brands</label><input id="q" type="search" placeholder="Search: saree, coffee, sunscreen, gift…" autocomplete="off" enterkeyhint="search"></div></div>
-  <div class="qsort" id="qsort" role="group" aria-label="Sort"><button type="button" data-s="best" aria-pressed="true">Mixed</button><button type="button" data-s="low" aria-pressed="false">Price: low to high</button><button type="button" data-s="high" aria-pressed="false">Price: high to low</button></div>
-  <div class="bar2"><span class="count" id="count" aria-live="polite"></span><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></div>
+  <button type="button" class="usual hidden" id="usual"></button>
+  <div id="today"></div>
+  <div class="bar2"><span class="count" id="count" aria-live="polite"></span><span class="b2r"><button class="pill hidden" id="dropsb" type="button" aria-pressed="true">Price drops ×</button><button class="pill" id="savedb" type="button" aria-pressed="false">Saved</button><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></span></div>
+  <button class="btn line hidden" type="button" id="sharel">Share my list</button>
   <div id="picks"></div>
+  <div id="sr-rail-box"></div>
+  <a class="dirlink" href="brands/"><b>Meet the brands</b><span id="dirn">Indian brands, A to Z ›</span></a>
   <form class="card sugg" id="sugg" novalidate><h3>Know an honest Indian brand we're missing?</h3><p class="note">Suggest it. A person checks every suggestion against the Zeroing standard before it's added.</p>
     <div class="field"><label for="sbrand">Brand name</label><input id="sbrand" maxlength="80" autocomplete="off"></div>
     <div class="field"><label for="surl">Their website (optional)</label><input id="surl" type="url" inputmode="url" maxlength="300" placeholder="https://" autocomplete="off"></div>
@@ -421,6 +431,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
     <div class="ppanel" id="pv-label"><div class="card"><h3>What the label should show</h3><p class="note" id="plabelnote"></p><div id="plabel"></div></div><div class="card" id="plic"></div></div>
     <div class="ppanel" id="pv-price"><div class="card"><h3>Price, in detail</h3><dl class="kv" id="pprice"></dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p></div></div>
     <div class="ppanel" id="pv-ai"><div class="card"><h3>AI reading <span class="tag">Quoted only</span></h3><div id="pai"></div><p class="note">An AI model read the page. Boot keeps a line only if its words appear on the page exactly; anything it could not quote is dropped.</p></div></div>
+    <div class="card hidden" id="precord"></div>
     <div class="card"><h3>Ask the brand</h3><ol id="pask"></ol><div class="btns two"><button class="btn line" type="button" id="pcopy">Copy these questions</button><button class="btn line" type="button" id="pcall">Ask them publicly</button></div><p class="note">Asking in public works: brands fix pages faster when shoppers ask where others can see.</p></div>
     <section class="rv card" id="previews"></section>
     <details class="card help" id="phelp"><summary><b>Something went wrong with an order?</b><span>Get it fixed, step by step</span></summary>
@@ -430,6 +441,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
         <li><b>Still stuck?</b> Call the National Consumer Helpline on <a href="tel:1915">1915</a> or WhatsApp <a href="https://wa.me/918800001915" target="_blank" rel="noopener">8800001915</a> (8 am to 8 pm, 17 languages), or file at <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener">consumerhelpline.gov.in</a>.</li>
         <li><b>Warn others.</b> Post it below as a complaint. It stays up and lowers this page's score.</li>
       </ol></details>
+    
     <div class="btns two"><button class="btn" type="button" id="pshare">Share this check</button><button class="btn line" type="button" id="pagain">Check another</button></div>
     <details class="more"><summary>What this can't see</summary><ul id="plimits"></ul></details>
     <p class="note">A reading of what the page says, not a verdict on the brand. Not legal advice. <a href="https://zeroingnow.com/standards" target="_blank" rel="noopener">Read the standard</a>.</p>
@@ -492,7 +504,12 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 <div class="sheet" id="sheet-filters" role="dialog" aria-modal="true" aria-labelledby="t-filters"><div class="wrap">
   <div class="grab"></div>
   <div class="head"><button type="button" id="clearFilters">Clear</button><h3 id="t-filters">Filters</h3><button type="button" data-close>Done</button></div>
-  <h3 style="margin-top:14px">What matters</h3>
+  <h3 style="margin-top:14px">Who it is for</h3>
+  <div class="segc seg" data-k="for" role="group" aria-label="Who it is for">
+    <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button>
+  </div>
+  <div class="hidden"><div class="qsort" id="qsort" role="group" aria-label="Sort"><button type="button" data-s="best" aria-pressed="true">Mixed</button><button type="button" data-s="low" aria-pressed="false">Price: low to high</button><button type="button" data-s="high" aria-pressed="false">Price: high to low</button></div></div>
+  <h3 style="margin-top:20px">What matters</h3>
   <div class="wrapchips seg multi" data-k="tags">
     <button type="button" data-v="made-in-india" aria-pressed="false">Made in India</button><button type="button" data-v="handloom" aria-pressed="false">Handloom</button><button type="button" data-v="ingredients-listed" aria-pressed="false">Every ingredient listed</button><button type="button" data-v="indian-weather" aria-pressed="false">For Indian weather</button><button type="button" data-v="unisex" aria-pressed="false">Unisex</button><button type="button" data-v="upcycled" aria-pressed="false">Upcycled</button>
   </div>
@@ -506,6 +523,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 
 <script src="config.js"></script>
 <script src="guides-core.js"></script>
+<script src="prices.js"></script>
 <script src="reviews.js"></script>
 <script src="intake.js"></script>
 <script src="i18n.js"></script>
@@ -515,5 +533,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 <script src="account.js"></script>
 <script src="lens.js"></script>
 <script src="app.js"></script>
+<script src="shorts.js"></script>
+<script src="today.js"></script>
 </body>
 </html>

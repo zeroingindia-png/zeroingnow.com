@@ -1,6 +1,6 @@
 .rv{margin:28px 0;padding-top:20px;border-top:1px solid var(--line,#e3ddd2)}
 .rv h2{font-size:1.25rem;margin:0 0 12px}
-.rv-score{display:flex;gap:16px;align-items:center}.rv-big{font:900 2.6rem/1 inherit}.rv-big small{font-size:1rem;opacity:.6}
+.rv-score{display:flex;gap:16px;align-items:center}.rv-big{font:900 2.6rem/1 inherit}.rv-big small{font-size:1rem;color:var(--sub)}
 .rv-score p,.rv-hint,.rv-rules{color:var(--sub);font-size:.9rem;margin:6px 0}
 .rv-bars{list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:6px}.rv-bars li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.88rem}
 .rv-bars i{grid-column:1/-1;height:5px;border-radius:3px;background:linear-gradient(90deg,#C1272D var(--w),#e9e3d8 var(--w))}

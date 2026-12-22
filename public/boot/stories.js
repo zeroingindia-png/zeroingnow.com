@@ -102,7 +102,7 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
   function mount() {
     if (!D || !$("v-find")) return;
     if (!$("sr-css")) { const st = document.createElement("style"); st.id = "sr-css"; st.textContent = css; document.head.appendChild(st); }
-    if (!$("sr-rail-box")) { const box = document.createElement("div"); box.id = "sr-rail-box"; const std = document.querySelector("#v-find .std"); std && std.after(box); }
+    if (!$("sr-rail-box")) { const box = document.createElement("div"); box.id = "sr-rail-box"; document.getElementById("picks")?.after(box); }
     if (!$("sr-doors-box")) { const box = document.createElement("div"); box.id = "sr-doors-box"; const sg = $("sugg"); sg && sg.before(box); }
     const list = D.stories.slice().sort((a, b) => b.score - a.score);
     $("sr-rail-box").innerHTML = railHtml(list);

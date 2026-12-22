@@ -18,7 +18,7 @@ with sync_playwright() as p:
     # 1. first visit: opens on Shop with the standard shown first, no modal sheet in the way; Check is one tap away
     pg.goto(BASE); pg.wait_for_timeout(500)
     assert pg.locator("#v-find.on").count() == 1, "first screen should be Shop"
-    assert pg.is_visible(".std"), "the standard is shown first"
+    assert pg.is_visible(".stdl"), "the standard is shown first"
     assert pg.locator("#sheet-hello").count() == 0
     ev = events(pg)
     assert ev[0] == {"event": "app_open", "props": {"source": "web"}}, ev[:2]

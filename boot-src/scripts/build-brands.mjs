@@ -13,7 +13,7 @@ const dir = join(root, "research/brands");
 const hold = new Map(JSON.parse(readFileSync(join(root, "research/held.json"), "utf8")).map((h) => [h.name, h.why]));
 const catalog = assignIds(JSON.parse(readFileSync(join(root, "app/catalog.json"), "utf8")).items);
 // a woman is named among the founders in the linked sources
-const WOMEN = new Set(["11.11 / eleven eleven", "Bare Necessities", "Blue Tokai", "Bluecat Paper", "Bunai", "Chidiyaa", "Chumbak", "Doodlage", "Earth Rhythm", "Ethicus", "Fizzy Goblet", "Forest Essentials", "Freedom Tree", "Juicy Chemistry", "Ka-Sha", "Khara Kapas", "Kiniho", "Nicobar", "Nor Black Nor White", "P-TAL", "Sarita Handa", "Sirohi", "Studio Coppre", "Suta", "The Good Gift (The Good Doll)", "Upasana", "Vilvah", "Zishta", "Zouk"]);
+const WOMEN = new Set(["11.11 / eleven eleven", "Bare Necessities", "Blue Tokai", "Bluecat Paper", "Bunai", "Chidiyaa", "Chumbak", "Doodlage", "Earth Rhythm", "Ethicus", "Fizzy Goblet", "Forest Essentials", "Freedom Tree", "Juicy Chemistry", "Ka-Sha", "Khara Kapas", "Kiniho", "Nicobar", "Nor Black Nor White", "P-TAL", "Sarita Handa", "Sirohi", "Studio Coppre", "Suta", "The Good Gift (The Good Doll)", "Upasana", "Vilvah", "Zishta", "Zouk", "Thenga", "Kara Weaves", "Runway Nagaland", "Boito", "Meiraas", "Kadam Haat", "Avani", "House of Ekam", "Tara Books", "MeMeraki", "Tharangini Studio", "Kreeda", "Boond Fragrances", "Spiti Ecosphere", "Porgai Artisans", "Bandhej", "Kullvi Whims", "Kashmir Loom", "Tamul Plates"]);
 const has = (r, re) => (r.flags || []).some((f) => re.test(f));
 
 const brands = readdirSync(dir).filter((f) => f.endsWith(".json"))
@@ -23,9 +23,13 @@ const brands = readdirSync(dir).filter((f) => f.endsWith(".json"))
     return { ...r, id: slug(r.name), items: catalog.filter((i) => i.brand === r.name),
       story: weak ? "" : r.story, founders: weak || has(r, /founders? (sources )?differ/i) ? [] : r.founders || [],
       city: has(r, /city (unclear|taken)/i) ? "" : r.city, founded: weak ? null : r.founded,
-      women: WOMEN.has(r.name) || has(r, /women/i), social: has(r, /social enterprise|collective/i) || ["Sadhna", "Okhai", "Rehwa Society"].includes(r.name),
+      women: WOMEN.has(r.name) || has(r, /women/i), social: has(r, /social enterprise|collective/i) || ["Sadhna", "Okhai", "Rehwa Society", "Khamir", "Sasha", "Porgai Artisans", "Anahad Foundation", "Avani", "Cananor Guild"].includes(r.name),
       note: OWNERS[r.name] || (LINKED[r.name] ? [LINKED[r.name], ""] : null) };
   }).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+// The Zeroing 100: a brand is in when all six hold. No score, no rank, no fee.
+const TESTS = { "independent": (b) => !OWNERS[b.name] && !LINKED[b.name], "people named": (b) => b.founders.length > 0 || b.social, "a place": (b) => !!(b.city || b.state),
+  "a craft, material or skill named": (b) => !!b.craft, "a story with a source": (b) => !!b.story && (b.sources || []).some((s) => /story/.test(s.fact)), "someone other than the brand has written about it": (b) => !has(b, /brand source only/i) };
+const passes = (b) => Object.values(TESTS).every((t) => t(b)), missing = (b) => Object.entries(TESTS).filter(([, t]) => !t(b)).map(([n]) => n);
 const place = (b) => [b.city, b.state].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");
 
 const out = join(root, "app/brands");
@@ -46,7 +50,7 @@ for (const b of brands) {
   const src = (b.sources || []).filter((s) => !seen.has(s.href) && seen.add(s.href));
   const own = b.note ? `<section><h2>${OWNERS[b.name] ? "Who owns it now" : "Our connection"}</h2><p>${esc(b.note[0])}.${b.note[1] ? ` <a href="${esc(b.note[1])}" target="_blank" rel="noopener">Source ↗</a>` : ""}</p></section>` : "";
   const body = `<article class="guide bpage"><p class="crumb">${icon(b.category, 16)} <span>${esc(b.category)}</span></p><h1>${esc(b.name)}</h1>
-${b.story ? `<p class="bstory">${esc(b.story)}</p>` : ""}
+${b.story ? `<p class="bstory">${esc(b.story)}</p>` : ""}<button type="button" class="fol" data-follow="${esc(b.name)}" aria-pressed="false">Follow ${esc(b.name)}</button><script src="../prices.js" defer></script>
 <section><h2>The basics</h2><dl class="kv">${rows.filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${rows.some(([, v]) => !v) ? `<p class="note">Not confirmed yet: ${rows.filter(([, v]) => !v).map(([k]) => ({ "Founded by": "founders", Started: "starting year", Where: "town" })[k] || k.toLowerCase()).join(", ")}.</p>` : ""}</section>${own}
 <section class="out"><a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener">Visit ${esc(b.name)} ↗</a><p class="note">You buy from the brand on its own site. Boot takes no cut.</p></section>
 ${b.items.length ? `<section><h2>On Boot</h2><ul class="minis">${b.items.slice(0, 6).map((i) => miniCard(i, (c) => `../guides/${c.gid}.html`)).join("")}</ul></section>` : ""}
@@ -70,5 +74,7 @@ const index = `<h1>Indian brands, A to Z</h1><p class="lede">${brands.length} In
 <p class="lede" id="bnone" hidden>No brand matches yet. Try a wider search, or <a href="../#find">suggest one</a>.</p>
 <script>(function(){var g=function(i){return document.getElementById(i)},L=[].slice.call(document.querySelectorAll("#bl li"));function f(){var q=g("bq").value.trim().toLowerCase(),c=g("bc").value,s=g("bs").value,w=g("bw").value,n=0;L.forEach(function(l){var ok=(!q||l.textContent.toLowerCase().indexOf(q)>-1)&&(!c||l.dataset.c===c)&&(!s||l.dataset.s===s)&&(!w||(" "+l.dataset.w+" ").indexOf(" "+w+" ")>-1);l.hidden=!ok;if(ok)n++});g("bn").textContent=n+(n===1?" brand":" brands");g("bnone").hidden=n>0}g("bf").addEventListener("input",f);g("bf").addEventListener("submit",function(e){e.preventDefault()});f()})()</script>`;
 writeFileSync(join(out, "index.html"), page("Indian brands, A to Z · Boot by Zeroing", `${brands.length} Indian brands: what each makes, where it is from, who founded it and who owns it now. Buy direct from each brand.`, SITE, index, { wide: true }));
+writeFileSync(join(out, "brands.json"), JSON.stringify({ note: "Free to use with credit to Boot by Zeroing (zeroingnow.com/boot/brands). Every fact has a public source on the brand's page.", brands: brands.map((b) => ({ name: b.name, id: b.id, url: b.url, category: b.category, place: place(b), founded: b.founded, founders: b.founders, makes: b.makes, craft: b.craft, story: b.story, owner: OWNERS[b.name]?.[0], linked: LINKED[b.name], sources: [...new Set((b.sources || []).map((s) => s.href))] })) }));
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", ...brands.map((b) => b.id + ".html")].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+console.log(`all six tests: ${brands.filter(passes).length}`); for (const b of brands) if (!OWNERS[b.name] && !LINKED[b.name] && !passes(b)) console.log("  not yet:", b.name, "→", missing(b).join("; "));
 console.log(`brands: ${brands.length} pages (${brands.filter((b) => !OWNERS[b.name] && !LINKED[b.name]).length} eligible for the Zeroing 100), ${states.length} states`);
