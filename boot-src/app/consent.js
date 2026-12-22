@@ -21,13 +21,15 @@
       d.remove();
     });
     const s = document.createElement("style");
-    s.textContent = `#zconsent{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:60;max-width:440px;margin:0 auto;background:#1f1d19;color:#f3efe6;border-radius:18px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:500 15px/1.5 "General Sans",system-ui,"Anek Devanagari",Hind,sans-serif}
-#zconsent b{display:block;font-size:1rem;margin-bottom:4px}#zconsent p{margin:0 0 12px;color:#d8d2c6;font-size:.9rem}#zconsent a{color:#f3efe6}
-#zconsent div{display:flex;gap:8px;justify-content:flex-end}#zconsent button{font:inherit;font-weight:600;border-radius:999px;padding:10px 16px;cursor:pointer;border:1px solid #57524a;background:none;color:#f3efe6}
-#zconsent button[data-v=yes]{background:#f3efe6;color:#1f1d19;border-color:#f3efe6}@media (min-width:900px){#zconsent{bottom:24px;left:auto;right:24px;margin:0}}`;
+    s.textContent = `#zconsent{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:60;max-width:440px;margin:0 auto;background:#faf7f1;color:#24211d;border:1px solid rgba(36,33,29,.12);border-radius:18px;padding:16px 18px;box-shadow:0 14px 40px rgba(36,33,29,.14);font:400 15px/1.5 "Anek Latin",system-ui,"Anek Devanagari",Hind,sans-serif}
+#zconsent b{display:block;font-size:1rem;font-weight:600;margin-bottom:4px}#zconsent p{margin:0 0 12px;color:#5c564e;font-size:.9rem}#zconsent a{color:#24211d}
+#zconsent div{display:flex;gap:8px;justify-content:flex-end}#zconsent button{font:inherit;font-weight:600;border-radius:999px;padding:10px 16px;cursor:pointer;border:1px solid rgba(36,33,29,.2);background:none;color:#24211d}
+#zconsent button[data-v=yes]{background:#24211d;color:#faf7f1;border-color:#24211d}@media (min-width:900px){#zconsent{bottom:24px;left:auto;right:24px;margin:0}}`;
     document.head.appendChild(s); document.body.appendChild(d);
   }
   // ask after the visitor has had a look: 20 seconds, or their second page
   let seen = 0; try { seen = +(sessionStorage.getItem("z:pv") || 0) + 1; sessionStorage.setItem("z:pv", seen); } catch { /* ignore */ }
-  if (seen >= 2) setTimeout(show, 1500); else setTimeout(show, 20000);
+  // one card at a time: never over the welcome note, and only from the second page on
+  const calm = () => (document.querySelector(".zpop.show") ? setTimeout(calm, 8000) : show());
+  if (seen >= 2) setTimeout(calm, 2500);
 })();
