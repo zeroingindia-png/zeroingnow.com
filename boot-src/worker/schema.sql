@@ -38,3 +38,13 @@ CREATE TABLE IF NOT EXISTS ratelimit (day TEXT, ip TEXT, n INTEGER DEFAULT 0, PR
 -- Brand site verification for replies: one row per (site, device key); only the key's hash is stored
 CREATE TABLE IF NOT EXISTS verify (code TEXT PRIMARY KEY, host TEXT NOT NULL, owner TEXT NOT NULL, verified INTEGER DEFAULT 0, created TEXT, checked TEXT);
 CREATE INDEX IF NOT EXISTS verify_host ON verify(host, owner);
+-- Accounts: no email, phone or password. A nickname or brand name and site, public keys, and hashes only.
+CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT, site TEXT, code_hash TEXT NOT NULL, created TEXT NOT NULL, seen TEXT);
+CREATE UNIQUE INDEX IF NOT EXISTS accounts_code ON accounts(code_hash);
+CREATE TABLE IF NOT EXISTS passkeys (cred TEXT PRIMARY KEY, account TEXT NOT NULL, pub TEXT NOT NULL, alg TEXT NOT NULL, created TEXT);
+CREATE INDEX IF NOT EXISTS passkeys_account ON passkeys(account);
+CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, account TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_account ON sessions(account);
+CREATE TABLE IF NOT EXISTS challenges (c TEXT PRIMARY KEY, created INTEGER NOT NULL);
+-- How many of the free checks a device has used (a scrambled random ID, not the person)
+CREATE TABLE IF NOT EXISTS freeuse (device TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, day TEXT);

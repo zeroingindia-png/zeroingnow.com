@@ -44,9 +44,12 @@ const prefs = () => store.get("boot:prefs") || { tabs: {}, cats: {}, budgets: {}
 function bump(kind, key) { const p = prefs(); p[kind] = p[kind] || {}; p[kind][key] = (p[kind][key] || 0) + 1; store.set("boot:prefs", p); }
 const topOf = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1])[0] || [null, 0];
 
-async function api(path, body) {
-  const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+async function api(path, body, again = true) {
+  const A = window.BootAccount;
+  const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(A ? A.ids() : {}) }) });
   const d = await r.json().catch(() => ({ error: "The engine did not answer. Try again in a minute." }));
+  if (d.need && A && again && await A.need(d.need, d.error)) return api(path, body, false); // signed in: carry on with what they asked for
+  if (A && path === "/api/product") A.refresh();
   if (d.error) { const e = new Error(d.error); e.fallback = d.fallback || ""; throw e; }
   return d;
 }

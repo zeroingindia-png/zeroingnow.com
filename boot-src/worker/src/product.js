@@ -292,7 +292,7 @@ function craftQuestions(text, gi) {
 
 // ---------- label and price details: what Indian rules ask a listing to show ----------
 const LABEL = [
-  ["maker", "Maker or marketer, with address", /((manufactured|marketed|packed|imported) by|manufacturer is|address of (the )?manufacturer)\s*[:\-]?\s*[A-Z][^\n]{6,120}/i],
+  ["maker", "Maker or marketer, with address", /((manufactured|marketed|packed|imported) by|manufacturer is|address of (the )?manufacturer|\b(manufacturer|packer|importer)\s*:)\s*[:\-]?\s*[A-Z0-9][^\n]{6,160}/i],
   ["origin", "Country of origin", /country of origin\s*[:\-]?\s*[a-z ]{3,30}|made in india/i],
   ["quantity", "Net quantity", /\bnet\s*(qty|quantity|wt|weight|content|vol(ume)?)\.?\s*[:\-]?\s*\d+(\.\d+)?\s*(g|gm|kg|ml|l|pcs|pieces?|units?|sets?|pairs?|items?|nos?\.?|[A-Za-z]{3,20})\b/i],
   ["mrp", "MRP (inclusive of all taxes)", /\bm\.?r\.?p\.?\b[^.\n]{0,40}(₹|rs\.?|inr)?\s?[\d,]+|\bm\.?r\.?p\.?\s*\(\s*incl[^)]{0,40}\)|incl(usive|\.)? of all taxes/i],
@@ -314,6 +314,8 @@ const PERISHABLE = /\b(ingredients?|fssai|edible|food|tea|coffee|chocolate|sauce
 const DURABLE = /\b(kurta|saree|sari|shirt|dress|skirt|pants|trousers|top|jacket|dupatta|stole|scarf|bag|wallet|belt|sunglasses|cushion|rug|mug|plate|bowl|vase|lamp|journal|notebook|fabric|cotton|linen|silk|wool|leather|brass|copper|ceramic|wood(en)?)\b/i;
 
 export function labelDetails(text, f = {}) {
+  // marketplaces put invisible direction marks between a label and its value ("Country of Origin ‏ : ‎ India")
+  text = String(text || "").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[ \t]*:[ \t]*/g, ": ");
   const durable = DURABLE.test(f.name || "") && !PERISHABLE.test(f.name || "");
   const items = LABEL.map(([key, name, re]) => {
     if (key === "best_before" && durable) return { key, name, found: null, na: true, quote: "Not needed for this kind of product." };

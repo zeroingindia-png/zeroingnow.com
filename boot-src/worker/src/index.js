@@ -7,9 +7,13 @@ import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRate
 import { productCheck, keepQuoted, labelDetails } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
+import * as accounts from "./accounts.js";
+
+const INTERNAL = new WeakSet(); // requests the MCP endpoint makes to itself, already counted there
+const NEEDS = { "/api/product": "any", "/api/lens": "any", "/api/check": "brand", "/api/ask": "brand", "/api/keywords": "brand", "/api/compare": "brand", "/api/read": "brand" };
 
 const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroing-boot)";
-const MAX_BYTES = 2_000_000;
+const MAX_BYTES = 4_000_000; // big marketplace pages keep product details near the end
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -448,7 +452,12 @@ const worker = {
     if (pathname === "/openapi.json") return json(openapi(origin));
     if (pathname === "/mcp") {
       if (req.method !== "POST") return json({ name: "boot-by-zeroing", transport: "streamable-http", post: "JSON-RPC 2.0 here" });
-      const callApi = async (path, args) => (await worker.fetch(new Request(origin + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(args) }), env, ctx)).json();
+      const callApi = async (path, args) => {
+        if (!(await accounts.mcpAllowed(env, req).catch(() => true))) return { error: "Boot has reached today's limit for this app. Try again tomorrow." };
+        const inner = new Request(origin + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(args) });
+        INTERNAL.add(inner);
+        return (await worker.fetch(inner, env, ctx)).json();
+      };
       const out = await handleMcp(req, callApi);
       return out === null || (Array.isArray(out) && !out.length) ? new Response(null, { status: 202, headers: CORS }) : json(out);
     }
@@ -456,7 +465,21 @@ const worker = {
     const q = (k) => body[k] ?? searchParams.get(k);
     const tool = pathname.replace(/^\/api\//, "");
     const tally = (result) => { if (ctx?.waitUntil) ctx.waitUntil(count(env, tool, result)); };
+    let spend = async () => {};
     try {
+      if (NEEDS[pathname] && !INTERNAL.has(req)) {
+        const g = await accounts.gate(env, req, body, NEEDS[pathname]);
+        if (g.refuse) return json(g.refuse, g.refuse.need ? 401 : 429);
+        spend = g.spend;
+      }
+      if (pathname.startsWith("/api/account/")) {
+        if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+        const run = { challenge: () => accounts.challenge(env, req), create: () => accounts.create(env, req, body), login: () => accounts.login(env, req, body),
+          me: () => accounts.me(env, body), update: () => accounts.update(env, body), logout: () => accounts.logout(env, body), delete: () => accounts.remove(env, body) }[pathname.slice(13)];
+        if (!run) return json({ error: "Not found" }, 404);
+        try { const r = await run(); return json(r, r.error ? 400 : 200); }
+        catch (e) { return json({ error: /Boot|too long/.test(e.message) ? e.message : "That didn't work. Try again." }, 400); }
+      }
       switch (pathname) {
         case "/":
         case "/api":
@@ -465,6 +488,7 @@ const worker = {
           if (req.method !== "POST") return json({ error: "Send a photo with POST." }, 405);
           const r = await lens(env, body);
           tally(r.error ? "error" : r.seen.confidence);
+          if (!r.error) await spend();
           return json(r, r.error ? 400 : 200);
         }
         case "/api/reviews":
@@ -519,6 +543,7 @@ const worker = {
           tally(r.verdict.key);
           const [ai, elsewhere] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, r), Promise.race([brandPages(url, r, ctx, env, req), new Promise((res) => setTimeout(() => res([]), 6000))])]);
           if (elsewhere.length) r.label.elsewhere = elsewhere;
+          await spend();
           return json({ ...r, ai, checked: new Date().toISOString() });
         }
         case "/api/check": {
@@ -557,8 +582,14 @@ const worker = {
       }
     } catch (e) {
       tally("error");
-      const blocked = /\b(403|429|503)\b/.test(e.message);
-      return json({ error: blocked ? "That shop blocks automatic reading. Try the brand's own product page, or another link." : e.message }, 400);
+      // plain words, and always a way forward: a shop that blocks reading can still be read from a screenshot (Lens)
+      const m = String(e.message || ""), code = Number((m.match(/answered (\d{3})/) || [])[1] || 0);
+      let error = m, fallback = "";
+      if (/\b(401|403|429|503|520|521|522|523|524|525|526)\b/.test(m)) { error = "This shop doesn't let apps read its pages. Take a screenshot of the product page, including the product details, and Boot will read that instead."; fallback = "screenshot"; }
+      else if (code === 404 || code === 410) error = "That page doesn't exist any more. Check the link, or copy it again from the shop.";
+      else if (code >= 500) { error = "The shop's website didn't respond properly. Try again in a minute, or use a screenshot."; fallback = "screenshot"; }
+      else if (/timeout|timed out|aborted/i.test(m)) { error = "The shop took too long to answer. Try again, or use a screenshot."; fallback = "screenshot"; }
+      return json({ error, ...(fallback ? { fallback } : {}) }, 400);
     }
   },
 };

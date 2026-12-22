@@ -3,7 +3,7 @@ R={"/api/check":{"url":"https://haldi.example.in/","checked":"2026-12-16T09:00:0
 "/api/keywords":{"seed":"haldi gel","ideas":["haldi gel for face","haldi gel price","best haldi gel for oily skin","haldi gel benefits"],"check_demand":"https://trends.google.com/trends/explore?geo=IN&q=haldi+gel"},
 "/api/product":json.load(open(os.path.join(os.path.dirname(__file__),"fixtures","product.json"))),
 "/api/ask":{"skill":"honest-marketing-india","picked":"matched","answer":"1. Haldi, honestly.\n2. Made in India.\n3. No claims we cannot show."},
-"/api/share":{"saved":True,"id":"abc","delete_token":"tok"},"/api/forget":{"deleted":1}}
+"/api/share":{"saved":True,"id":"abc","delete_token":"tok"},"/api/forget":{"deleted":1},"/api/account/me":{"account":{"kind":"brand","name":"Test","site":"haldi.example.in","since":"2026-12-23"}}}
 class H(http.server.SimpleHTTPRequestHandler):
     def cors(self):
         self.send_header("access-control-allow-origin","*"); self.send_header("access-control-allow-headers","content-type")

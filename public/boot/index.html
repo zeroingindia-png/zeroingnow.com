@@ -288,6 +288,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 .btn{font-weight:600}
 .item .own{display:block;font-weight:400;font-size:.78rem;color:var(--sub);margin-top:1px}
 .dirlink{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}.dirlink b{font-family:var(--display);font-weight:600}.dirlink span{color:var(--sub);font-size:.9rem;white-space:nowrap}
+.frow button,.frow a{white-space:nowrap;overflow-wrap:normal;flex:none}
 /* wide screens: fill the width with a calm two-column shop instead of empty margins */
 @media (min-width:1100px){
   main.wrap:has(#v-find.on){max-width:1080px}
@@ -336,6 +337,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 <section class="view" id="v-check" aria-labelledby="t-check">
   <h1 id="t-check">My brand</h1>
   <p class="lede">A free core team for a small brand: research, search, design, honest marketing and fact-checking.</p>
+  <div class="card" id="brandneed"><p class="fix">These tools need a free brand account. No email or phone number.</p><div class="btns two"><button class="btn" type="button" data-ac="newbrand">Create a brand account</button><button class="btn line" type="button" data-ac="in">Sign in</button></div></div>
   <div class="segc" id="bmode" role="group" aria-label="What to do">
     <button type="button" data-bm="ask" aria-pressed="true">Ask</button><button type="button" data-bm="fix" aria-pressed="false">Fix my page</button><button type="button" data-bm="full" aria-pressed="false">My site</button>
   </div>
@@ -405,6 +407,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
     <p class="loading hidden" id="pload" role="status"><i aria-hidden="true"></i><span id="ploadt">Reading the page…</span></p>
     <p class="err hidden" id="perr" role="alert"></p>
   </form>
+  <p class="note hidden" id="freeleft"></p>
   <button type="button" class="try" id="ptry">No link handy? <b>Try a real example</b> <span aria-hidden="true">→</span></button>
   <div id="recent" class="recent hidden" aria-label="Your last checks"></div>
   <p class="jump" id="jump">Shopping, not checking? <a href="#find" data-go="find">Find something good</a> · Run a brand? <a href="#check" data-go="check">Get help</a></p>
@@ -436,6 +439,8 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 <!-- ============ MORE ============ -->
 <section class="view" id="v-more" aria-labelledby="t-more">
   <h1 id="t-more">More</h1>
+  <h2>Your account</h2>
+  <div class="card" id="acct"></div>
   <h2>My files</h2>
   <p class="note">Every check and answer you get is kept here, on this phone only. Nothing is sent anywhere unless you export it.</p>
   <div id="files" class="card"></div>
@@ -464,6 +469,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <div class="card"><p class="fix">Boot reads only the public page you point it to, as text. Your checks and answers stay on this phone, in My files. Boot also remembers here which tab you use most, your usual Find choices and your language, so it can open where you left off.</p>
     <p class="fix" style="margin-top:10px">What we count, without cookies and without knowing who you are (PostHog, EU servers): that the app was opened and how, which tab was viewed, that a check ran and its overall result, Find choices (category and sort, and only whether you typed a search), and that a feature was used: Ask, Share, Try a real example, order help, Ask them publicly, the fix list, the badge, open data, Lens, a review or appeal being sent, a brand being suggested, and the language switch. Never the link you paste, product names, what you type, or anything that identifies you. The engine also keeps a daily count of which tool ran and its overall result.</p>
     <p class="fix" style="margin-top:10px">If you tick “Help Boot learn” in My brand, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged and your search word. We publish only totals for groups of five or more brands, and you get a delete code on this device.</p>
+    <p class="fix" style="margin-top:10px">Your account, if you make one: the name you choose (a nickname is fine), whether you are a shopper or a brand, a brand's website, the day you joined and the day you last signed in. We don't ask for an email, phone number or password. Your fingerprint or face never leaves your phone; it only unlocks a key kept there, and Boot stores the matching public key. Recovery codes and sign-ins are stored scrambled. To count the 2 free checks, this browser keeps a random ID and Boot stores a scrambled copy of it. Accounts are for people 18 or older. Delete yours any time under Your account, and it is removed at once.</p>
     <p class="fix" style="margin-top:10px">Photos for Lens are shrunk on your phone, sent once to Boot's engine on Cloudflare to be read, and not stored anywhere.</p>
     <p class="fix" style="margin-top:10px">Reviews, tips and complaints you post are public, with the name you choose or none. Phone numbers, emails and links in them are removed, and we keep only a daily scrambled code of your connection to stop spam. The four first-visit questions are saved as anonymous totals.</p>
     <p class="fix" style="margin-top:10px">Brand suggestions and appeals are read by a person. An appeal keeps the email or phone you choose to give, only so we can reply, and we delete it once the appeal is closed. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
@@ -506,6 +512,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 <script src="consent.js" defer></script>
 <script src="topcat.js"></script>
 <script src="stories.js" defer></script>
+<script src="account.js"></script>
 <script src="lens.js"></script>
 <script src="app.js"></script>
 </body>
