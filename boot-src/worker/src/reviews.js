@@ -175,3 +175,30 @@ export async function topRated(env, cat) {
     .map((t) => ({ item: t.item, score: t.score, ratings: t.ratings, complaints: t.complaints, would_again: t.would_again }));
   return { category: cat, top, note: "Ranked only among products with 3 or more ratings." };
 }
+
+// Open Food Facts-style: anyone can suggest an honest Indian brand for Boot to add. Reviewed by a person before it appears.
+export async function suggestAdd(env, b, req) {
+  if (!env.DB) return { saved: false, note: "No database is connected." };
+  if (b.website) return { saved: true };
+  const brand = clean(b.brand, 80), url = clean(b.url, 300), why = clean(b.why, 500);
+  if (brand.length < 2) return { saved: false, error: "Name the brand." };
+  if (url && !/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) return { saved: false, error: "That link doesn't look right." };
+  const ip = await hashIp(req);
+  const n = await env.DB.prepare("SELECT COUNT(*) n FROM suggestions WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
+  if ((n?.n || 0) >= 5) return { saved: false, error: "That's five suggestions today. Thank you, come back tomorrow." };
+  await env.DB.prepare("INSERT INTO suggestions (brand, url, why, ip_hash, created) VALUES (?,?,?,?,?)").bind(brand, url, why, ip, new Date().toISOString()).run();
+  return { saved: true, note: "Thank you. A person checks every suggestion against the Zeroing standard before it's added." };
+}
+
+// Trustpilot-style transparency, without the conflict: live counts of what moderation did, for anyone to see.
+export async function transparency(env) {
+  if (!env.DB) return { note: "No database is connected." };
+  const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const q = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [];
+  const all = await q("SELECT status, kind, COUNT(*) n FROM reviews GROUP BY status, kind");
+  const month = await q("SELECT status, kind, COUNT(*) n FROM reviews WHERE created >= ? GROUP BY status, kind", since);
+  const sug = await q("SELECT status, COUNT(*) n FROM suggestions GROUP BY status");
+  const sum = (rows) => rows.reduce((o, r) => { o[r.status] = (o[r.status] || 0) + r.n; o[r.kind] = (o[r.kind] || 0) + r.n; o.total = (o.total || 0) + r.n; return o; }, {});
+  return { all_time: sum(all), last_30_days: sum(month), suggestions: Object.fromEntries(sug.map((r) => [r.status, r.n])),
+    paid_removals: 0, note: "Shown = live. Held = threats, slurs or personal details, kept back. No brand can pay to remove or hide anything, so paid removals is always 0." };
+}

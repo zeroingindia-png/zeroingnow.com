@@ -46,7 +46,13 @@ button,input,select{font:inherit;color:inherit}
 h1{font:600 clamp(1.875rem,8vw,2.375rem)/1.1 var(--sans);letter-spacing:-.025em;margin:14px 0 8px}
 h2{font:600 1.25rem/1.25 var(--sans);letter-spacing:-.015em;margin:36px 0 12px}
 h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
-.lede{font-size:1.0625rem;color:var(--sub);max-width:34ch}
+.lede{font-size:1.0625rem;color:var(--sub);max-width:40ch}
+.try{display:block;margin:12px 0 0;background:none;border:0;padding:8px 0;color:var(--ink);font:inherit;cursor:pointer;text-align:left}.try b{color:#C1272D;text-decoration:underline;text-underline-offset:3px}
+.three{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.three li{display:grid;grid-template-columns:7.5em 1fr;gap:8px;font-size:.95rem;line-height:1.4}.three li span{color:var(--sub);font-weight:600}
+.help summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.help summary span{color:var(--sub);font-size:.9rem}.helpsteps{margin:12px 0 0;padding-left:1.2em;display:grid;gap:10px;font-size:.95rem}.helprow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.helprow select{flex:1;min-width:150px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.sugg{margin-top:24px}.sugg .field{margin:8px 0}.sugg input{width:100%}
+.howlink{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--sub)}
+
 .note{font-size:.8125rem;color:var(--sub);margin-top:10px}
 /* segmented control (iOS) */
 .segc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;margin-top:18px}
@@ -235,6 +241,12 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <div class="qsort" id="qsort" role="group" aria-label="Sort"><button type="button" data-s="best" aria-pressed="true">Mixed</button><button type="button" data-s="low" aria-pressed="false">Price: low to high</button><button type="button" data-s="high" aria-pressed="false">Price: high to low</button></div>
   <div class="bar2"><span class="count" id="count" aria-live="polite"></span><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></div>
   <div id="picks"></div>
+  <form class="card sugg" id="sugg" novalidate><h3>Know an honest Indian brand we're missing?</h3><p class="note">Suggest it. A person checks every suggestion against the Zeroing standard before it's added.</p>
+    <div class="field"><label for="sbrand">Brand name</label><input id="sbrand" maxlength="80" autocomplete="off"></div>
+    <div class="field"><label for="surl">Their website (optional)</label><input id="surl" type="url" inputmode="url" maxlength="300" placeholder="https://" autocomplete="off"></div>
+    <div class="field"><label for="swhy">Why they're good (optional)</label><input id="swhy" maxlength="500" autocomplete="off"></div>
+    <input id="sweb" tabindex="-1" autocomplete="off" class="rv-hp" aria-hidden="true">
+    <button class="btn line" type="submit">Suggest this brand</button><p class="note" id="smsg" role="status"></p></form>
 </section>
 
 <!-- ============ CHECK (brands) ============ -->
@@ -286,8 +298,8 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 
 <!-- ============ PRODUCT (anyone) ============ -->
 <section class="view" id="v-product" aria-labelledby="t-product">
-  <h1 id="t-product">Check a product</h1>
-  <p class="lede">Paste a link from any shop. Boot reads the page and shows what it says, and what it leaves out.</p>
+  <h1 id="t-product">Before you pay, see what the page really says.</h1>
+  <p class="lede">Paste a product link from any Indian shop. In seconds Boot shows what the page promises, what the law says it must show, what it leaves out, and who made it. Free. No brand can pay to change it.</p>
   <ol class="steps3" id="hint" aria-label="How it works"><li>Copy a product link</li><li>Paste it here</li><li>See the facts and what to ask</li></ol>
   <form id="pform" novalidate>
     <div class="group urlrow"><div class="field"><label for="purl">Product link</label><input id="purl" name="purl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></div><button class="paste hidden" type="button" id="ppaste">Paste</button></div>
@@ -295,20 +307,28 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
     <p class="loading hidden" id="pload" role="status"><i aria-hidden="true"></i><span id="ploadt">Reading the page…</span></p>
     <p class="err hidden" id="perr" role="alert"></p>
   </form>
+  <button type="button" class="try" id="ptry">No link handy? <b>Try a real example</b> <span aria-hidden="true">→</span></button>
   <div id="recent" class="recent hidden" aria-label="Your last checks"></div>
   <p class="jump" id="jump">Shopping, not checking? <a href="#find" data-go="find">Find something good</a> · Run a brand? <a href="#check" data-go="check">Get help</a></p>
   <div id="presult" class="hidden">
     <div class="verdict" id="pverdict" tabindex="-1"></div>
     <div class="facts" id="pfacts" aria-label="Key facts"></div>
     <div class="ptabs" role="tablist" aria-label="Views of this check">
-      <button type="button" role="tab" data-pv="std" aria-selected="true">Standard</button><button type="button" role="tab" data-pv="label" aria-selected="false">Label</button><button type="button" role="tab" data-pv="price" aria-selected="false">Price</button><button type="button" role="tab" data-pv="ai" aria-selected="false">AI reading</button>
+      <button type="button" role="tab" data-pv="std" aria-selected="true">Checks</button><button type="button" role="tab" data-pv="label" aria-selected="false">Label</button><button type="button" role="tab" data-pv="price" aria-selected="false">Price</button><button type="button" role="tab" data-pv="ai" aria-selected="false">Summary</button>
     </div>
     <div class="ppanel on" id="pv-std"><div class="card"><h3>Seven checks</h3><p class="note" style="margin-top:2px">Tap one to see why, the words Boot found, and what to ask.</p><div id="plist"></div></div></div>
     <div class="ppanel" id="pv-label"><div class="card"><h3>What the label should show</h3><p class="note" id="plabelnote"></p><div id="plabel"></div></div><div class="card" id="plic"></div></div>
     <div class="ppanel" id="pv-price"><div class="card"><h3>Price, in detail</h3><dl class="kv" id="pprice"></dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p></div></div>
     <div class="ppanel" id="pv-ai"><div class="card"><h3>AI reading <span class="tag">Quoted only</span></h3><div id="pai"></div><p class="note">An AI model read the page. Boot keeps a line only if its words appear on the page exactly; anything it could not quote is dropped.</p></div></div>
-    <div class="card"><h3>Ask the brand</h3><ol id="pask"></ol><div class="btns"><button class="btn line" type="button" id="pcopy">Copy these questions</button></div></div>
+    <div class="card"><h3>Ask the brand</h3><ol id="pask"></ol><div class="btns two"><button class="btn line" type="button" id="pcopy">Copy these questions</button><button class="btn line" type="button" id="pcall">Ask them publicly</button></div><p class="note">Asking in public works: brands fix pages faster when shoppers ask where others can see.</p></div>
     <section class="rv card" id="previews"></section>
+    <details class="card help" id="phelp"><summary><b>Something went wrong with an order?</b><span>Get it fixed, step by step</span></summary>
+      <ol class="helpsteps">
+        <li><b>Write to the seller first.</b> Boot drafts the message with this page's details. Send it from your own email or chat.<div class="helprow"><select id="hwhat" aria-label="What went wrong"><option value="not delivered">Not delivered</option><option value="the wrong item">Wrong item</option><option value="a damaged item">Damaged</option><option value="no refund yet">Refund not received</option><option value="a claim on the page that wasn't true">Misleading claim</option></select><button class="btn line" type="button" id="hdraft">Copy message</button></div></li>
+        <li><b>No reply in 48 hours?</b> Ask for the seller's grievance officer. Shops in India must name one on their site.</li>
+        <li><b>Still stuck?</b> Call the National Consumer Helpline on <a href="tel:1915">1915</a> or WhatsApp <a href="https://wa.me/918800001915" target="_blank" rel="noopener">8800001915</a> (8 am to 8 pm, 17 languages), or file at <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener">consumerhelpline.gov.in</a>.</li>
+        <li><b>Warn others.</b> Post it below as a complaint. It stays up and lowers this page's score.</li>
+      </ol></details>
     <div class="btns two"><button class="btn" type="button" id="pshare">Share this check</button><button class="btn line" type="button" id="pagain">Check another</button></div>
     <details class="more"><summary>What this can't see</summary><ul id="plimits"></ul></details>
     <p class="note">A reading of what the page says, not a verdict on the brand. Not legal advice. <a href="https://zeroingnow.com/standards" target="_blank" rel="noopener">Read the standard</a>.</p>
