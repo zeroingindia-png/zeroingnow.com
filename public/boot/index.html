@@ -55,12 +55,13 @@ h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
 .pscore{display:grid;grid-template-columns:64px auto 1fr;align-items:center;gap:12px;margin:0 0 14px}.pscore svg{width:64px;height:64px;transform:rotate(-90deg);grid-row:1;grid-column:1}.pscore .bg{fill:none;stroke:var(--line);stroke-width:3.5}.pscore .fg{fill:none;stroke-width:3.5;stroke-linecap:round}
 .pscore>span{grid-row:1;grid-column:1;text-align:center;line-height:1}.pscore>span b{font:900 1.35rem/1 var(--display)}.pscore>span small{display:block;font-size:.62rem;color:var(--sub)}.pscore>div{grid-column:2/4}.pscore strong{font-size:1.05rem}.pscore p{margin:2px 0 0;font-size:.85rem;color:var(--sub)}
 .pscore.good .fg{stroke:#2e7d4f}.pscore.fair .fg{stroke:#c98a12}.pscore.weak .fg{stroke:#d9622b}.pscore.poor .fg{stroke:#C1272D}.pscore.good strong{color:#2e7d4f}.pscore.poor strong{color:#C1272D}
+.vline{margin:0 0 2px;font-size:.95rem;color:var(--sub)}.verdict .vline b{display:inline;font-size:inherit;font-weight:700;letter-spacing:0}.verdict .pscore b{color:inherit!important}
 .howlink{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--sub)}
 
 .note{font-size:.8125rem;color:var(--sub);margin-top:10px}
 /* segmented control (iOS) */
 .segc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;margin-top:18px}
-.segc button{border:0;background:none;border-radius:8px;min-height:36px;font-size:.9375rem;font-weight:500;padding:0 6px;white-space:nowrap}
+.segc button{border:0;background:none;border-radius:8px;min-height:36px;font-size:.9rem;font-weight:500;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .segc button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
 /* one-line chip row that scrolls sideways */
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 18px 4px;margin:0 -18px;scrollbar-width:none}
@@ -220,7 +221,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 .crow code{display:block;font-size:.75rem;word-break:break-all;margin-top:6px;background:var(--fill);border-radius:8px;padding:6px 8px}
 .cp{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:.8125rem;cursor:pointer}
 #bmode{margin-bottom:4px}
-.gd{margin-left:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.gd{position:relative;z-index:2;margin-left:14px;font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:none}
 .zmark{display:inline-flex;margin-left:10px;vertical-align:middle}.zmark img{width:28px;height:28px;border-radius:7px;display:block}
 </style>
 </head>
@@ -258,7 +259,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <h1 id="t-check">My brand</h1>
   <p class="lede">A free core team for a small brand: research, search, design, honest marketing and fact-checking.</p>
   <div class="segc" id="bmode" role="group" aria-label="What to do">
-    <button type="button" data-bm="ask" aria-pressed="true">Ask a question</button><button type="button" data-bm="fix" aria-pressed="false">Fix my product page</button><button type="button" data-bm="full" aria-pressed="false">Check my site</button>
+    <button type="button" data-bm="ask" aria-pressed="true">Ask</button><button type="button" data-bm="fix" aria-pressed="false">Fix my page</button><button type="button" data-bm="full" aria-pressed="false">My site</button>
   </div>
   <div class="card ask" id="bm-ask">
     <p class="note" style="margin-top:0">Ask in your own words. Boot picks the right expert.</p>
@@ -318,8 +319,8 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 <!-- ============ PRODUCT (anyone) ============ -->
 <section class="view" id="v-product" aria-labelledby="t-product">
   <h1 id="t-product">Before you pay, see what the page really says.</h1>
-  <p class="lede">Paste a product link from any Indian shop. In seconds Boot shows what the page promises, what the law says it must show, what it leaves out, and who made it. Free. No brand can pay to change it.</p>
-  <ol class="steps3" id="hint" aria-label="How it works"><li>Copy a product link</li><li>Paste it here</li><li>See the facts and what to ask</li></ol>
+  <p class="lede">Paste a link from any Indian shop. Boot shows what the page promises, what it leaves out and who made it. Free, and no brand can pay to change it.</p>
+  <ol class="steps3 hidden" id="hint" aria-hidden="true"></ol>
   <form id="pform" novalidate>
     <div class="group urlrow"><div class="field"><label for="purl">Product link</label><input id="purl" name="purl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></div><button class="paste hidden" type="button" id="ppaste">Paste</button></div>
     <button class="btn" id="pgo" type="submit">Check this product</button>
@@ -388,6 +389,8 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
     <p class="fix" style="margin-top:10px">Photos for Lens are shrunk on your phone, sent once to Boot's engine on Cloudflare to be read, and not stored anywhere.</p>
     <p class="fix" style="margin-top:10px">Reviews, tips and complaints you post are public, with the name you choose or none. Phone numbers, emails and links in them are removed, and we keep only a daily scrambled code of your connection to stop spam. The four first-visit questions are saved as anonymous totals.</p>
     <p class="fix" style="margin-top:10px">Brand suggestions and appeals are read by a person. An appeal keeps the email or phone you choose to give, only so we can reply, and we delete it once the appeal is closed. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
+    <p class="fix" style="margin-top:10px">Remember this device: only if you choose it, Boot keeps an anonymous ID in a cookie and this browser's storage, so we can see whether people come back and which features they return to. It never holds your name, email or anything you type, and it isn't used for ads. Turn it off any time below.</p>
+    <div class="btns"><button class="btn line" type="button" id="remember">Remember this device</button></div>
     <div class="btns"><button class="btn line" type="button" id="nocount">Don't count my visits</button></div>
     <div class="btns"><button class="btn line hidden" type="button" id="forget">Delete my shared entry</button></div><p class="note" id="forgot"></p></div>
   <footer>Boot by <a href="https://zeroingnow.com">Zeroing</a> · Free and open source (MIT) · <a href="https://github.com/zeroingindia-png/zeroingnow.com/tree/main/boot-src">Code</a></footer>
@@ -422,6 +425,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 <script src="reviews.js"></script>
 <script src="intake.js"></script>
 <script src="i18n.js"></script>
+<script src="consent.js" defer></script>
 <script src="topcat.js"></script>
 <script src="lens.js"></script>
 <script src="app.js"></script>

@@ -6,7 +6,7 @@
   const css = `.lens-in{display:flex;align-items:center}.lens-in .field{flex:1}
 .lens-cam{flex:none;width:52px;align-self:stretch;display:grid;place-items:center;gap:0;border:0;border-left:1px solid var(--line,#e3ddd2);background:none;color:var(--red,#C1272D);cursor:pointer;font:600 .6875rem/1 var(--sans,inherit);padding:6px 0}
 .lens-cam svg{width:24px;height:24px}.lens-cam span{color:var(--sub,#6b655c);margin-top:2px}.lens-cam:hover{background:var(--tint,#f6f2ea)}.lens-cam:focus-visible{outline:2px solid var(--red,#C1272D);outline-offset:-3px}
-.lens-tile{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border:1px dashed var(--line,#d8d1c4);border-radius:var(--r,16px);background:var(--card,#fff);cursor:pointer;text-align:left;font:inherit;color:var(--ink,#24211D)}
+.lens-tile{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border:1px solid var(--line,#d8d1c4);border-radius:var(--r,16px);background:var(--card,#fff);cursor:pointer;text-align:left;font:inherit;color:var(--ink,#24211D)}
 .lens-tile:hover{border-style:solid;border-color:var(--ink,#24211D)}.lens-tile:focus-visible{outline:2px solid var(--red,#C1272D);outline-offset:2px}
 .lens-tile i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red,#C1272D);color:#fff}.lens-tile i svg{width:22px;height:22px}
 .lens-tile b{display:block;font-size:1rem}.lens-tile small{display:block;color:var(--sub,#6b655c);font-size:.8125rem;margin-top:2px}.lens-tile em{margin-left:auto;font-style:normal;color:var(--sub,#6b655c);font-size:1.2rem}

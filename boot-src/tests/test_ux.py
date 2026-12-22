@@ -15,10 +15,10 @@ with sync_playwright() as p:
     pg = ctx.new_page(); errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
 
-    # 1. first visit: opens on Check, the three-step hint shows, no modal sheet in the way
+    # 1. first visit: opens on Check, a real example is offered, no modal sheet in the way
     pg.goto(BASE); pg.wait_for_timeout(500)
     assert pg.locator("#v-product.on").count() == 1, "first screen should be Check"
-    assert pg.is_visible("#hint") and pg.is_visible("#purl") and pg.is_visible("#pgo")
+    assert pg.is_visible("#ptry") and pg.is_visible("#purl") and pg.is_visible("#pgo"), "first visit: link box, check button and a real example"
     assert pg.locator("#sheet-hello").count() == 0
     ev = events(pg)
     assert ev[0] == {"event": "app_open", "props": {"source": "web"}}, ev[:2]

@@ -160,6 +160,7 @@
     "privacy notice": "गोपनीयता सूचना",
     "Send": "भेजें",
     "What the labels mean": "लेबलों का मतलब",
+    "Can we remember this device?": "क्या हम यह डिवाइस याद रखें?",
     // get boot
     "Before you pay, see what the page really says.": "पैसे देने से पहले देखिए, पेज असल में क्या कहता है।",
     "Paste any product link from any Indian shop. Boot shows what the page promises, what the law says it must show, what it leaves out, and who made it, with the page's own words as proof. Free, and no brand can pay to change it (": "किसी भी भारतीय दुकान का कोई भी प्रोडक्ट लिंक पेस्ट करें। Boot दिखाता है कि पेज क्या वादा करता है, क़ानून के हिसाब से उसे क्या दिखाना चाहिए, क्या छूट गया है, और इसे किसने बनाया, पेज के अपने शब्दों के सबूत के साथ। मुफ़्त, और कोई ब्रांड पैसे देकर इसे नहीं बदल सकता (",
