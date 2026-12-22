@@ -58,7 +58,9 @@
     const res = wrap.querySelector(".lens-res"); if (!photo) return;
     res.innerHTML = "<p>Reading your photo…</p>";
     let r;
-    try { r = await (await fetch(API() + "/api/lens", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: photo, mode }) })).json(); }
+    try { r = await (await fetch(API() + "/api/lens", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: photo, mode, ...(window.BootAccount ? window.BootAccount.ids() : {}) }) })).json();
+      if (r.need && window.BootAccount && await window.BootAccount.need(r.need, r.error)) r = await (await fetch(API() + "/api/lens", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: photo, mode, ...window.BootAccount.ids() }) })).json();
+      window.BootAccount?.refresh(); }
     catch { res.innerHTML = "<p>Couldn't reach Boot. Check your connection and try again.</p>"; return; }
     if (r.error) { res.innerHTML = `<p>${esc(r.error)}</p>`; return; }
     if (window.posthog?.capture) window.posthog.capture("lens_used", { mode, confidence: r.seen.confidence });
