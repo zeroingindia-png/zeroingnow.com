@@ -35,3 +35,6 @@ CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, br
 CREATE TABLE IF NOT EXISTS appeals (id INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT, what TEXT, contact TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', outcome TEXT, created TEXT);
 -- Daily per-connection limit for brand-pages lookups (scrambled, changes daily)
 CREATE TABLE IF NOT EXISTS ratelimit (day TEXT, ip TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (day, ip));
+-- Brand site verification for replies: one row per (site, device key); only the key's hash is stored
+CREATE TABLE IF NOT EXISTS verify (code TEXT PRIMARY KEY, host TEXT NOT NULL, owner TEXT NOT NULL, verified INTEGER DEFAULT 0, created TEXT, checked TEXT);
+CREATE INDEX IF NOT EXISTS verify_host ON verify(host, owner);

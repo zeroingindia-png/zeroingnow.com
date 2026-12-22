@@ -223,6 +223,19 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 #bmode{margin-bottom:4px}
 .gd{position:relative;z-index:2;margin-left:14px;font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:none}
 .zmark{display:inline-flex;margin-left:10px;vertical-align:middle}.zmark img{width:28px;height:28px;border-radius:7px;display:block}
+
+/* desktop: the four sections move into the top bar, the column widens, no phone tab bar at the bottom */
+@media (min-width:960px){
+  body{padding-bottom:40px}
+  .wrap{max-width:760px}
+  .tabs{top:0;bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;pointer-events:none;z-index:7}
+  .tabs .wrap{display:flex;justify-content:center;gap:6px;height:52px;max-width:760px}
+  .tabs button{pointer-events:auto;flex-direction:row;gap:8px;font-size:.9375rem;padding:0 14px;min-height:36px;margin:8px 0;border-radius:999px}
+  .tabs button svg{width:18px;height:18px}
+  .tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .top .wrap{max-width:1040px}
+  h1{font-size:2.6rem}
+}
 </style>
 </head>
 <body>
