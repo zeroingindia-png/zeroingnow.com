@@ -1,0 +1,17 @@
+import { moderate, trustScore } from "../worker/src/reviews.js";
+const a = (c, m) => { if (!c) throw new Error(m); };
+for (let i = 0; i < 3; i++) a(moderate("Wrong size sent, call 9876543210 please").flags.includes("personal_details_removed"), "phone masked every time");
+a(moderate("Total chutiya product, never replied").text.includes("c******"), "abuse starred");
+a(moderate("I will kill you owner").status === "held", "threat held");
+a(moderate("Bad stitching after one wash, seams opened").status === "shown", "hard criticism stays");
+a(trustScore([{ kind: "review", scores: { quality: 5 } }]).score === null, "no score below 3 ratings");
+const five = Array(10).fill({ kind: "review", scores: { matches_page: 5, quality: 5, value: 5, label_info: 5, service: 5, maker: 5 } });
+const sk = Array(4).fill(0).map((_, i) => ({ kind: "review", scores: { results: 4, gentle: 5, matches_page: 4, feel: 4 }, ctx: { type: i < 3 ? "Oily" : "Dry", used_for: "3 months", again: "yes" } }));
+const t = trustScore(sk, "Skincare");
+a(t.criteria[0].key === "results", "skincare criteria");
+a(t.by_type.length === 1 && t.by_type[0].group === "Oily", "groups need 3 voices");
+a(t.would_again === 100, "would buy again");
+const s1 = trustScore(five).score, s2 = trustScore([...five, { kind: "complaint" }, { kind: "complaint" }]).score;
+a(s1 < 5 && s1 > 4, "shrunk below a perfect 5: " + s1);
+a(s2 < s1, "complaints lower the score");
+console.log("reviews and moderation: ok");

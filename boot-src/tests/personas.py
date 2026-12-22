@@ -10,7 +10,7 @@ REGIONS = ["Srinagar, J&K","Leh, Ladakh","Amritsar, Punjab","Shimla, Himachal","
 ABROAD = ["Dubai, UAE (retail buyer)","London, UK (diaspora gift)","New Jersey, USA (wholesale buyer)","Singapore (concept store)","Berlin, Germany (sustainable store)","Toronto, Canada (diaspora)",
  "Sydney, Australia (boutique)","Tokyo, Japan (craft importer)","Nairobi, Kenya (distributor)","Kathmandu, Nepal (stockist)","Dhaka, Bangladesh (supplier of jute)","Colombo, Sri Lanka (spa chain)",
  "Paris, France (designer sourcing handloom)","Riyadh, Saudi Arabia (gifting company)","Los Angeles, USA (influencer)"]
-CATS=["","Skincare","Clothing","Accessories","Food","Home"]
+CATS=["","Skincare","Hair and body","Clothing","Accessories","Food","Home","Stationery"]
 TAGS=["made-in-india","handloom","ingredients-listed","indian-weather","unisex","upcycled"]
 FOR=["","for-me","gift"]
 BUD=["","600","2000","4000"]

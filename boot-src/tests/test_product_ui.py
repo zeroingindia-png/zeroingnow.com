@@ -20,6 +20,7 @@ with sync_playwright() as p:
         assert pg.locator("#gl-origin").get_attribute("open") is not None
         assert pg.locator("#pfacts div").count() == 3
         pg.click('[data-pv="label"]'); assert pg.locator("#pv-label").is_visible() and pg.locator("#plabel .chk").count() == 7
+        assert "Kanchipuram Silk" in pg.inner_text("#plic") and pg.locator("#plic .chk.gi a").count() == 1, "GI names shown with a registry link"
         pg.click('[data-pv="price"]'); assert "₹2,000" in pg.inner_text("#pprice")
         pg.click('[data-pv="ai"]'); assert "Net quantity" in pg.inner_text("#pai") and "dropped" in pg.inner_text("#pai")
         pg.click('[data-pv="std"]')

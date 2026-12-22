@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16",
- "note": "Zeroing brands are marked. Others are homegrown Indian brands we think are worth knowing; we are not partners and earn nothing from them. Prices as shown on each brand's own website on the date given.",
+ "updated": "2026-12-22",
+ "note": "Homegrown Indian brands, shown side by side. Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale.",
  "items": [
   {
    "brand": "INDSO",
@@ -18,7 +18,8 @@
     "for-me"
    ],
    "why": "Starts from haldi doodh, the turmeric milk made at home.",
-   "url": "https://indso.in/products/turmeric-milk-gel-with-saffron-honey?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/turmeric-milk-gel-with-saffron-honey?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799
   },
   {
    "brand": "INDSO",
@@ -36,7 +37,9 @@
     "for-me"
    ],
    "why": "Coffee and cocoa with niacinamide, for daily use.",
-   "url": "https://indso.in/products/coffee-cocoa-gel-with-niacinamide-chamomile-extract?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/coffee-cocoa-gel-with-niacinamide-chamomile-extract?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -54,7 +57,9 @@
     "for-me"
    ],
    "why": "Vitamin C with niacinamide, the brightening pair.",
-   "url": "https://indso.in/products/orange-gel-with-advanced-vitamin-c?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/orange-gel-with-advanced-vitamin-c?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -72,7 +77,9 @@
     "for-me"
    ],
    "why": "A night gel with retinol and black lotus.",
-   "url": "https://indso.in/products/black-lotus-night-gel-with-retinol?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/black-lotus-night-gel-with-retinol?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -90,7 +97,9 @@
     "for-me"
    ],
    "why": "A gel cream for city days.",
-   "url": "https://indso.in/products/anti-pollution-gel-cream-with-hydration-boosters?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/anti-pollution-gel-cream-with-hydration-boosters?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -108,7 +117,9 @@
     "for-me"
    ],
    "why": "Fruit extracts with salicylic acid and jojoba oil.",
-   "url": "https://indso.in/products/tropical-mix-fruit-gel-with-jojoba-oil-salicylic-acid?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/tropical-mix-fruit-gel-with-jojoba-oil-salicylic-acid?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 799,
+   "seen": "2026-12-22"
   },
   {
    "brand": "INDSO",
@@ -126,7 +137,8 @@
     "for-me"
    ],
    "why": "White tea and goji berry, made for oily skin.",
-   "url": "https://indso.in/products/white-tea-gel-with-goji-berry-extract-for-acne-oily-skin?utm_source=boot&utm_medium=app&utm_campaign=find"
+   "url": "https://indso.in/products/white-tea-gel-with-goji-berry-extract-for-acne-oily-skin?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899
   },
   {
    "brand": "INDSO",
@@ -144,168 +156,9 @@
     "for-me"
    ],
    "why": "Ashwagandha with niacinamide and hyaluronic acid.",
-   "url": "https://indso.in/products/ashwagandha-gel-with-niacinamide-hyaluronic-acid?utm_source=boot&utm_medium=app&utm_campaign=find"
-  },
-  {
-   "brand": "Ampor",
-   "zeroing": true,
-   "name": "Sunglasses, Enso / Oleo / Levo / Noma",
-   "category": "Accessories",
-   "price": 2796,
-   "price_note": "₹2,796 to ₹3,790 on 16 Dec 2026",
-   "price_max": 3790,
-   "tags": [
-    "made-in-india",
-    "plant-based",
-    "unisex",
-    "gift",
-    "for-me",
-    "indian-sun"
-   ],
-   "why": "Plant-based acetate sunglasses, designed and made in India for Indian sun and dust.",
-   "url": "https://ampor.in/?utm_source=boot&utm_medium=app&utm_campaign=find"
-  },
-  {
-   "brand": "Vedi Kade",
-   "zeroing": true,
-   "name": "Tops, skirts, dresses and co-ord sets",
-   "category": "Clothing",
-   "price": 1550,
-   "price_note": "₹1,550 to ₹3,299 on 16 Dec 2026",
-   "price_max": 3299,
-   "tags": [
-    "made-in-india",
-    "madras-check",
-    "playful",
-    "gift",
-    "for-me"
-   ],
-   "why": "Madras checks made playful, like a skirt called Traffic Jam.",
-   "url": "https://vedikade.com/?utm_source=boot&utm_medium=app&utm_campaign=find"
-  },
-  {
-   "brand": "Vedi Kade",
-   "zeroing": true,
-   "name": "Tribute Looms handloom sarees",
-   "category": "Clothing",
-   "price": null,
-   "price_note": "See the shop for prices",
-   "tags": [
-    "made-in-india",
-    "handloom",
-    "craft",
-    "gift",
-    "for-me"
-   ],
-   "why": "Tamil handloom, worn every day rather than kept for a festival.",
-   "url": "https://vedikade.com/?utm_source=boot&utm_medium=app&utm_campaign=find"
-  },
-  {
-   "brand": "Phool",
-   "zeroing": false,
-   "name": "Phool",
-   "category": "Home",
-   "price": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "upcycled",
-    "gift"
-   ],
-   "why": "Incense from temple flowers, made in Kanpur.",
-   "url": "https://phool.co/"
-  },
-  {
-   "brand": "Malai",
-   "zeroing": false,
-   "name": "Malai",
-   "category": "Materials",
-   "price": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "plant-based-material"
-   ],
-   "why": "Leather-like sheets grown from coconut water, Kerala.",
-   "url": "https://malai.eco/"
-  },
-  {
-   "brand": "11.11 / eleven eleven",
-   "zeroing": false,
-   "name": "11.11 / eleven eleven",
-   "category": "Clothing",
-   "price": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "handmade",
-    "craft",
-    "gift",
-    "for-me"
-   ],
-   "why": "Hand-spun kala cotton and natural dyes, traced seed to stitch.",
-   "url": "https://11-11.in/"
-  },
-  {
-   "brand": "Raw Mango",
-   "zeroing": false,
-   "name": "Raw Mango",
-   "category": "Clothing",
-   "price": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "handloom",
-    "craft",
-    "gift",
-    "for-me"
-   ],
-   "why": "Handloom saris that began with weavers in Chanderi.",
-   "url": "https://rawmango.com/"
-  },
-  {
-   "brand": "The Whole Truth",
-   "zeroing": false,
-   "name": "The Whole Truth",
-   "category": "Food",
-   "price": null,
-   "price_note": "",
-   "tags": [
-    "ingredients-listed",
-    "for-me",
-    "gift"
-   ],
-   "why": "Every ingredient printed on the front of the pack.",
-   "url": "https://thewholetruthfoods.com/"
-  },
-  {
-   "brand": "Blue Tokai",
-   "zeroing": false,
-   "name": "Blue Tokai",
-   "category": "Food",
-   "price": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "gift",
-    "for-me"
-   ],
-   "why": "Coffee from Indian estates, the farm named on the pouch.",
-   "url": "https://bluetokaicoffee.com/"
-  },
-  {
-   "brand": "Paper Boat",
-   "zeroing": false,
-   "name": "Paper Boat",
-   "category": "Food",
-   "price": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me"
-   ],
-   "why": "Aam panna, jaljeera, kokum: regional drinks in a shop fridge.",
-   "url": "https://www.paperboatdrinks.com/"
+   "url": "https://indso.in/products/ashwagandha-gel-with-niacinamide-hyaluronic-acid?utm_source=boot&utm_medium=app&utm_campaign=find",
+   "mrp": 899,
+   "seen": "2026-12-22"
   },
   {
    "brand": "Suta",
@@ -321,7 +174,7 @@
    ],
    "why": "Indian saree and clothing label working with over 17,000 artisans and weavers across India.",
    "url": "https://suta.in/products/tan-and-freckles",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://suta.in/pages/about-us"
   },
   {
@@ -448,7 +301,7 @@
    "zeroing": false,
    "name": "FloMotif Sling Bag",
    "category": "Accessories",
-   "price": 1399,
+   "price": 1499,
    "mrp": null,
    "price_note": "",
    "tags": [
@@ -458,7 +311,7 @@
    ],
    "why": "Vegan bags and wallets in Indian craft prints, described by the brand as handcrafted and proudly Indian.",
    "url": "https://zouk.co.in/products/flomotif-sling-bag",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://zouk.co.in/pages/about-us"
   },
   {
@@ -546,9 +399,9 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/enso-vintage-blush",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://ampor.in/pages/about-us"
   },
   {
@@ -564,7 +417,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/enso-havana-honey",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -582,7 +435,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/enso-mystic-merlot",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -600,7 +453,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/enso-french-blue",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -618,7 +471,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/levo-twilight-indigo",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -636,7 +489,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/levo-dusky-olive",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -654,7 +507,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/levo-black-sapphire",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -672,7 +525,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/oleo-misty-rose",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -690,7 +543,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/oleo-espresso-brown",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -708,7 +561,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian sunglass brand whose acetate frames are designed and crafted in India.",
+   "why": "Plant-based acetate sunglasses, designed and made in India.",
    "url": "https://ampor.in/products/oleo-violet-veil",
    "seen": "2026-12-16",
    "brand_source": "https://ampor.in/pages/about-us"
@@ -726,9 +579,9 @@
     "for-me",
     "handloom"
    ],
-   "why": "Indian label rooted in Tamil Nadu, selling handloom sarees and clothing.",
+   "why": "Tamil Nadu label selling handloom sarees and playful Madras-check clothing.",
    "url": "https://vedikade.com/products/stormy-dusk-chedi-butta-handloom-saree",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://vedikade.com/pages/about-us"
   },
   {
@@ -744,7 +597,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Indian label rooted in Tamil Nadu, selling handloom sarees and clothing.",
+   "why": "Tamil Nadu label selling handloom sarees and playful Madras-check clothing.",
    "url": "https://vedikade.com/products/saturated-sunset",
    "seen": "2026-12-16",
    "brand_source": "https://vedikade.com/pages/about-us"
@@ -762,7 +615,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Indian label rooted in Tamil Nadu, selling handloom sarees and clothing.",
+   "why": "Tamil Nadu label selling handloom sarees and playful Madras-check clothing.",
    "url": "https://vedikade.com/products/coastal-marigold-stripe-handloom-saree",
    "seen": "2026-12-16",
    "brand_source": "https://vedikade.com/pages/about-us"
@@ -780,7 +633,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Indian label rooted in Tamil Nadu, selling handloom sarees and clothing.",
+   "why": "Tamil Nadu label selling handloom sarees and playful Madras-check clothing.",
    "url": "https://vedikade.com/products/sakura-canopy-check-handloom-saree",
    "seen": "2026-12-16",
    "brand_source": "https://vedikade.com/pages/about-us"
@@ -788,7 +641,7 @@
   {
    "brand": "Doodlage",
    "zeroing": false,
-   "name": "ABBY BEIGE SKIRT",
+   "name": "Abby Beige Skirt",
    "category": "Clothing",
    "price": 5850,
    "mrp": 6500,
@@ -799,7 +652,7 @@
    ],
    "why": "Delhi eco-fashion label making upcycled, recycled and zero-waste clothing from fabric waste.",
    "url": "https://doodlage.in/products/dl26-sk-018-abby-beige-skirt",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://doodlage.in/"
   },
   {
@@ -856,7 +709,7 @@
   {
    "brand": "Doodlage",
    "zeroing": false,
-   "name": "AMI PATCHWORK SKIRT",
+   "name": "Ami Patchwork Skirt",
    "category": "Clothing",
    "price": 6750,
    "mrp": 7500,
@@ -873,7 +726,7 @@
   {
    "brand": "Doodlage",
    "zeroing": false,
-   "name": "AURORA WHITE PANTS",
+   "name": "Aurora White Pants",
    "category": "Clothing",
    "price": 6750,
    "mrp": 7500,
@@ -890,7 +743,7 @@
   {
    "brand": "Doodlage",
    "zeroing": false,
-   "name": "AVEN WOOLLEN JACKET",
+   "name": "Aven Woollen Jacket",
    "category": "Clothing",
    "price": 4900,
    "mrp": 7000,
@@ -941,7 +794,7 @@
   {
    "brand": "Doodlage",
    "zeroing": false,
-   "name": "BLACK EARO SHIRT",
+   "name": "Black Earo Shirt",
    "category": "Clothing",
    "price": 1900,
    "mrp": 3800,
@@ -958,7 +811,7 @@
   {
    "brand": "Doodlage",
    "zeroing": false,
-   "name": "BLUSH THREAD BANDANA",
+   "name": "Blush Thread Bandana",
    "category": "Accessories",
    "price": 1960,
    "mrp": 2800,
@@ -976,7 +829,7 @@
   {
    "brand": "Doodlage",
    "zeroing": false,
-   "name": "BELLIS STYLING BELT BLACK",
+   "name": "Bellis Styling Belt Black",
    "category": "Accessories",
    "price": 4550,
    "mrp": 6500,
@@ -1005,7 +858,7 @@
    ],
    "why": "Bombay-born label built on relationships with Indian artisans and textile crafts.",
    "url": "https://norblacknorwhite.in/products/empress-dress-lime",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.burntroti.com/blog/norblack-norwhite-design-and-discovery"
   },
   {
@@ -1174,9 +1027,9 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandana-in-space-blue-women",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://11-11.in/pages/about-us"
   },
   {
@@ -1192,7 +1045,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandhani-patchwork-bandana-unisex",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1210,7 +1063,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandana-in-bottle-green-women",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1228,7 +1081,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandhani-bandana-in-silk-unisex",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1246,7 +1099,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandhani-scarf-in-space-blue-women",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1264,7 +1117,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandhani-silk-stole-in-natural-indigo-men",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1281,7 +1134,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/adjustable-relaxed-pants-in-ecru-women",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1298,7 +1151,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/band-collar-shirt-in-ecru-women",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1315,7 +1168,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/ash-grey-relaxed-trousers-with-drawstring-men",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1332,7 +1185,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/band-collar-classic-shirt-women",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
@@ -1349,13 +1202,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Indian label of CellDSGN making khadi and natural-dye clothing with artisan groups across India.",
+   "why": "Khadi and natural-dye clothing made with artisan groups across India, from hand-spun kala cotton.",
    "url": "https://11-11.in/products/bandhani-kolz-sweatshirt-in-black-women",
    "seen": "2026-12-16",
    "brand_source": "https://11-11.in/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Abigail Adorn Co-ord Set",
    "category": "Clothing",
@@ -1366,15 +1219,15 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/abigail-adorn-white-printed-designer-cotton-co-ord-set-for-women-online",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
-   "name": "Anvika Printed A-Line Kurta",
+   "name": "Anvika Printed a-Line Kurta",
    "category": "Clothing",
    "price": 1795,
    "mrp": null,
@@ -1383,13 +1236,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/anvika-printed-a-line-kurta",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Ayra Smocked-Buttoned Kurta",
    "category": "Clothing",
@@ -1400,13 +1253,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/ayra-smocked-buttoned-kurta",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Bright Yellow Men Long Kurta",
    "category": "Clothing",
@@ -1417,13 +1270,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/bright-yellow-men-long-kurta",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Ahila Kota Doria Block Printed Maxi Dress",
    "category": "Clothing",
@@ -1434,13 +1287,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/ahila-kota-doria-block-printed-maxi-dress",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Amelia Affinity Co-ord Set",
    "category": "Clothing",
@@ -1451,13 +1304,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/amelia-affinity-white-designer-tusser-silk-co-ord-set-for-women-online",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Aarohi Terracotta Cotton Suit Set",
    "category": "Clothing",
@@ -1468,13 +1321,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/aarohi-terracotta-cotton-suit-set",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Blue Floral Fusion Saree",
    "category": "Clothing",
@@ -1485,13 +1338,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/royal-blue-floral-fusion-georgette-saree-online",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Blush Pink Sequin Embroidered Co-Ord Set",
    "category": "Clothing",
@@ -1502,13 +1355,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/blush-pink-sequin-embroidered-co-ord-set",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Baleine Blue Printed Cotton Dress",
    "category": "Clothing",
@@ -1519,13 +1372,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/baleine-blue-printed-cotton-maxi-dress-for-women-online",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Avani Embroidered Co-Ord Set",
    "category": "Clothing",
@@ -1536,13 +1389,13 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/avani-embroidered-co-ord-set",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
   },
   {
-   "brand": "Bunaai",
+   "brand": "Bunai",
    "zeroing": false,
    "name": "Biscotti Beige Cotton Dress",
    "category": "Clothing",
@@ -1553,7 +1406,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Jaipur ethnic-wear label (now shown as Bunai on bunai.com) started in 2016, known for hand block prints.",
+   "why": "Jaipur ethnic-wear label (formerly Bunaai) started in 2016, known for hand block prints.",
    "url": "https://www.bunai.com/products/biscotti-beige-cotton-dress",
    "seen": "2026-12-16",
    "brand_source": "https://www.bunai.com/pages/about-us"
@@ -1573,7 +1426,7 @@
    ],
    "why": "Goa-based organic cotton label whose clothes are made in India in Fairtrade and GOTS-certified factories.",
    "url": "https://www.nonasties.in/products/opal-blue-knitted-beanie-cap-for-men-online",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.nonasties.in/pages/about-us"
   },
   {
@@ -1777,7 +1630,7 @@
    ],
    "why": "Conscious Indian fashion label making handcrafted, hand block-printed clothing and sarees.",
    "url": "https://chidiyaa.com/products/blue-blockprinted-jal-dress",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://chidiyaa.com/pages/about-us"
   },
   {
@@ -1834,7 +1687,7 @@
   {
    "brand": "Chidiyaa",
    "zeroing": false,
-   "name": "Blue Line Blockprinted Cotton Kurta Set Of 2",
+   "name": "Blue Line Blockprinted Cotton Kurta Set of 2",
    "category": "Clothing",
    "price": 4200,
    "mrp": null,
@@ -1902,7 +1755,7 @@
   {
    "brand": "Chidiyaa",
    "zeroing": false,
-   "name": "Red Block Printed Blouse In Mashru Silk",
+   "name": "Red Block Printed Blouse in Mashru Silk",
    "category": "Clothing",
    "price": 2490,
    "mrp": null,
@@ -1979,9 +1832,9 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/yava-top-satin-blend-loose-fit",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
   },
   {
@@ -1996,7 +1849,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/tavira-top-cotton-seersucker-regular-fit",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2013,7 +1866,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/hera-pants-100-cotton-flared-fit",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2030,7 +1883,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/nova-pants-cotton-french-terry-regular-fit",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2047,7 +1900,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/basic-pyjamas-indigo",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2064,7 +1917,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/basic-mid-length-kurta-indigo-1",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2081,7 +1934,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/high-slit-top-indigo",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2098,7 +1951,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/drop-armhole-shirt-white-1",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2115,7 +1968,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/mandarin-collar-top-indigo",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2132,7 +1985,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Delhi-based brand creating a modern Indian way of living and dressing, made in India.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/hera-shirt-blue-checks",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/blogs/press-story/nicobars-contemporary-aesthetic-finds-its-place-in-the-art-district-in-lodhi"
@@ -2140,7 +1993,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Bloom\" Hand Block Printed Pure Cotton Kurta",
+   "name": "Bloom Hand Block Printed Pure Cotton Kurta",
    "category": "Clothing",
    "price": 1900,
    "mrp": 3500,
@@ -2149,15 +2002,15 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-bloom-hand-block-printed-pure-cotton-kurta",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://okhai.org/pages/about-us"
   },
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Knotline\" Cotton Ajrakh Kurta Pant Set",
+   "name": "Knotline Cotton Ajrakh Kurta Pant Set",
    "category": "Clothing",
    "price": 7500,
    "mrp": null,
@@ -2166,7 +2019,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-knotline-cotton-ajrakh-kurta-pant-set",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2174,7 +2027,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Waves' Hand Block Printed Pure Cotton Kurta Pant Set",
+   "name": "Waves Hand Block Printed Pure Cotton Kurta Pant Set",
    "category": "Clothing",
    "price": 4230,
    "mrp": 4700,
@@ -2183,7 +2036,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-waves-hand-block-printed-pure-cotton-kurta-pant-set",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2191,7 +2044,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Dabu\" Cotton Ajrakh Kurta Pant Set",
+   "name": "Dabu Cotton Ajrakh Kurta Pant Set",
    "category": "Clothing",
    "price": 7200,
    "mrp": null,
@@ -2200,7 +2053,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-dabu-cotton-ajrakh-kurta-pant-set",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2208,7 +2061,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Queen’s Gambit\" Handblock Printed Pure Cotton Kurta Set",
+   "name": "Queen’s Gambit Handblock Printed Pure Cotton Kurta Set",
    "category": "Clothing",
    "price": 4500,
    "mrp": null,
@@ -2217,7 +2070,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-queen-s-gambit-handblock-printed-pure-cotton-kurta-set",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2225,7 +2078,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Inkline\" Handblock Printed Pure Cotton Kurta",
+   "name": "Inkline Handblock Printed Pure Cotton Kurta",
    "category": "Clothing",
    "price": 3200,
    "mrp": null,
@@ -2234,7 +2087,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-inkline-handblock-printed-pure-cotton-kurta",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2242,7 +2095,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Paisley\" Handblock Printed Pure Cotton Kurta",
+   "name": "Paisley Handblock Printed Pure Cotton Kurta",
    "category": "Clothing",
    "price": 3500,
    "mrp": null,
@@ -2251,7 +2104,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-paisley-handblock-printed-pure-cotton-kurta",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2259,7 +2112,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Indigo Hush\" Cotton Ajrakh Kurta Pant Set",
+   "name": "Indigo Hush Cotton Ajrakh Kurta Pant Set",
    "category": "Clothing",
    "price": 7200,
    "mrp": null,
@@ -2268,7 +2121,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-indigo-hush-cotton-ajrakh-kurta-pant-set",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2276,7 +2129,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Solitaire\" Handblock Printed Pure Cotton Kurta Set",
+   "name": "Solitaire Handblock Printed Pure Cotton Kurta Set",
    "category": "Clothing",
    "price": 4500,
    "mrp": null,
@@ -2285,7 +2138,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-solitaire-handblock-printed-pure-cotton-kurta-set",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2293,7 +2146,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Reconnect' Mul Cotton Hand Block Printed Kurta Pant Set",
+   "name": "Reconnect Mul Cotton Hand Block Printed Kurta Pant Set",
    "category": "Clothing",
    "price": 2600,
    "mrp": 2800,
@@ -2302,7 +2155,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/reconnect-cotton-printed-kurta-pant-set-for-women-online",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2310,7 +2163,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Sindhu\" Cotton Ajrakh Kurta Salwar Set",
+   "name": "Sindhu Cotton Ajrakh Kurta Salwar Set",
    "category": "Clothing",
    "price": 5900,
    "mrp": null,
@@ -2319,7 +2172,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/okhai-sindhu-cotton-ajrakh-kurta-salwar-set",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2327,7 +2180,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Frosted Rose' Hand Block Printed Kurta Pant Dupatta Set",
+   "name": "Frosted Rose Hand Block Printed Kurta Pant Dupatta Set",
    "category": "Clothing",
    "price": 3500,
    "mrp": 5950,
@@ -2336,7 +2189,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/frosted-rose-block-printed-cotton-kurta-pant-set-for-women-online",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2344,7 +2197,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Warm Breeze' Mul Cotton Hand Block Printed Kurta Pant Dupatta Set",
+   "name": "Warm Breeze Mul Cotton Hand Block Printed Kurta Pant Dupatta Set",
    "category": "Clothing",
    "price": 2600,
    "mrp": 4600,
@@ -2353,7 +2206,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/warm-breeze-mul-cotton-hand-block-printed-kurta-pant-dupatta-set-for-women-online",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2361,7 +2214,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Ruby Armour\" Hand Embroidered Beadwork Handblock Printed Chanderi Silk Ajrakh Kurta Pant Set with Dupatta",
+   "name": "Ruby Armour Hand Embroidered Beadwork Handblock Printed Chanderi Silk Ajrakh Kurta Pant Set with Dupatta",
    "category": "Clothing",
    "price": 10250,
    "mrp": null,
@@ -2370,7 +2223,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/ruby-armour-embroidered-ajrakh-kurta-pant-set-with-dupatta-online",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2378,7 +2231,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai \"Carnelian\" Handblock Printed Chanderi Silk Ajrakh Kurta Pant Set",
+   "name": "Carnelian Handblock Printed Chanderi Silk Ajrakh Kurta Pant Set",
    "category": "Clothing",
    "price": 10250,
    "mrp": null,
@@ -2387,7 +2240,7 @@
     "made-in-india",
     "for-me"
    ],
-   "why": "Handmade apparel by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/carnelian-printed-chanderi-silk-ajrakh-kurta-pant-set-for-women-online",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/pages/about-us"
@@ -2523,7 +2376,7 @@
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "BELA",
+   "name": "Bela",
    "category": "Clothing",
    "price": 3800,
    "mrp": null,
@@ -2533,15 +2386,15 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/bela-rani",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://rawmango.com/pages/raw-mango"
   },
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "BHAYLI",
+   "name": "Bhayli",
    "category": "Clothing",
    "price": 18500,
    "mrp": null,
@@ -2551,7 +2404,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/bhayli-3",
    "seen": "2026-12-16",
    "brand_source": "https://rawmango.com/pages/raw-mango"
@@ -2559,7 +2412,7 @@
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "MEHR",
+   "name": "Mehr",
    "category": "Clothing",
    "price": 19800,
    "mrp": null,
@@ -2569,7 +2422,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/mehr-2",
    "seen": "2026-12-16",
    "brand_source": "https://rawmango.com/pages/raw-mango"
@@ -2577,7 +2430,7 @@
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "REHTI",
+   "name": "Rehti",
    "category": "Clothing",
    "price": 22800,
    "mrp": null,
@@ -2587,7 +2440,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/rehti-rani",
    "seen": "2026-12-16",
    "brand_source": "https://rawmango.com/pages/raw-mango"
@@ -2595,7 +2448,7 @@
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "SAKURA",
+   "name": "Sakura",
    "category": "Clothing",
    "price": 22800,
    "mrp": null,
@@ -2605,7 +2458,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/sakura",
    "seen": "2026-12-16",
    "brand_source": "https://rawmango.com/pages/raw-mango"
@@ -2613,7 +2466,7 @@
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "RIKKA",
+   "name": "Rikka",
    "category": "Clothing",
    "price": 29800,
    "mrp": null,
@@ -2623,7 +2476,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/rikka",
    "seen": "2026-12-16",
    "brand_source": "https://rawmango.com/pages/raw-mango"
@@ -2631,7 +2484,7 @@
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "EKAL",
+   "name": "Ekal",
    "category": "Clothing",
    "price": 29800,
    "mrp": null,
@@ -2641,7 +2494,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/ekal-odhani-blushpink",
    "seen": "2026-12-16",
    "brand_source": "https://rawmango.com/pages/raw-mango"
@@ -2649,7 +2502,7 @@
   {
    "brand": "Raw Mango",
    "zeroing": false,
-   "name": "KEDLI",
+   "name": "Kedli",
    "category": "Clothing",
    "price": 39800,
    "mrp": null,
@@ -2659,7 +2512,7 @@
     "for-me",
     "handloom"
    ],
-   "why": "Sanjay Garg's label (founded 2008) with textiles handwoven by weavers across Rajasthan, MP, Bengal, Andhra and Varanasi.",
+   "why": "Sanjay Garg's label (founded 2008), with saris handwoven by weavers across India.",
    "url": "https://rawmango.com/products/kedli-rani",
    "seen": "2026-12-16",
    "brand_source": "https://rawmango.com/pages/raw-mango"
@@ -2747,7 +2600,7 @@
    ],
    "why": "Leather goods brand started by Dilip Kapur near Pondicherry in 1978, using vegetable-tanned leather.",
    "url": "https://hidesign.com/products/sunrise-w1-womens-red-bi-fold-wallet",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://hidesign.com/pages/the-icon-book"
   },
   {
@@ -3045,9 +2898,9 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/attikan-estate",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
   },
   {
@@ -3063,7 +2916,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/vienna-roast",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3081,7 +2934,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/french-roast",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3099,7 +2952,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/dhak-blend",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3107,7 +2960,7 @@
   {
    "brand": "Blue Tokai",
    "zeroing": false,
-   "name": "Monsoon Malabar AA- Hoysala Estate",
+   "name": "Monsoon Malabar AA, Hoysala Estate",
    "category": "Food",
    "price": 700,
    "mrp": null,
@@ -3117,7 +2970,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/monsoon-malabar",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3135,7 +2988,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/st-joseph-estate",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3153,7 +3006,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/kalledevarapura-pulp-sun-dried",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3171,7 +3024,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/elkhill-estate",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3189,7 +3042,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/krishnagiri-estate-dark",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3207,7 +3060,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/m-s-estate",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3225,7 +3078,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/unakki-estate-washed",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3244,7 +3097,7 @@
     "under-600",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/half-caff",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3262,7 +3115,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/kolli-berri-estate",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3280,7 +3133,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/dhoop-blend",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3298,7 +3151,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Roasts specialty coffee from Indian farms, working with producers across India since 2013.",
+   "why": "Roasts specialty coffee from Indian farms, naming the estate on each pouch.",
    "url": "https://bluetokaicoffee.com/products/winter-favourites-1",
    "seen": "2026-12-16",
    "brand_source": "https://bluetokaicoffee.com/pages/who-we-are"
@@ -3308,7 +3161,7 @@
    "zeroing": false,
    "name": "Almond Cocoa Snackbar | Pack of 15",
    "category": "Food",
-   "price": 1079,
+   "price": 1085,
    "mrp": 1275,
    "price_note": "15 x 35 g; price shown with auto-applied",
    "tags": [
@@ -3316,9 +3169,9 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/almond-cocoa-snackbar",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
   },
   {
@@ -3334,7 +3187,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/mango-snackbar",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3353,7 +3206,7 @@
     "under-600",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/lemon-cranberry-box-of-6",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3372,7 +3225,7 @@
     "under-600",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/coffee-cocoa",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3391,7 +3244,7 @@
     "under-600",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/peanut-butter",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3409,7 +3262,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/coconut-cocoa",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3427,7 +3280,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/double-cocoa-mini-bars",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3435,7 +3288,7 @@
   {
    "brand": "The Whole Truth",
    "zeroing": false,
-   "name": "CREAMY- Hazelnut Spread 200 G - Pack of 1",
+   "name": "CREAMY, Hazelnut Spread 200 G - Pack of 1",
    "category": "Food",
    "price": 415,
    "mrp": 445,
@@ -3446,7 +3299,7 @@
     "under-600",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/hazelnut-almond-butter",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3464,7 +3317,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/crunchy-dark-chocolate-peanut-butter-925-single",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3472,7 +3325,7 @@
   {
    "brand": "The Whole Truth",
    "zeroing": false,
-   "name": "CRUNCHY- Unsweetened Peanut Butter - Pack of 325g",
+   "name": "CRUNCHY, Unsweetened Peanut Butter - Pack of 325g",
    "category": "Food",
    "price": 155,
    "mrp": 210,
@@ -3482,7 +3335,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/creamy-unsweetened-peanut-butter-7",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3501,7 +3354,7 @@
     "under-600",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/nuts-fruits-seeds-muesli-350g-2",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3519,7 +3372,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/choco-fruit-crunch-muesli-350g-3",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3537,7 +3390,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/71-dark-cocoa-box-of-3",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3555,7 +3408,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/badaam-cocoa-bar",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3573,7 +3426,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Indian food brand founded by Shashank Mehta that makes protein bars, nut spreads, muesli and dark cocoa bars with clean labels.",
+   "why": "Indian food brand making protein bars, nut spreads, muesli and cocoa bars, with every ingredient printed on the front of the pack.",
    "url": "https://thewholetruthfoods.com/products/chocolate-peanut-fudge-box-of-10",
    "seen": "2026-12-16",
    "brand_source": "https://thewholetruthfoods.com/pages/lovewall"
@@ -3593,13 +3446,13 @@
    ],
    "why": "Family-run, ECOCERT-certified organic farm in Bhodani village, Maharashtra, making ghee, flours and pantry foods since 2012.",
    "url": "https://twobrothersindiashop.com/products/chettinad-masala-20gm-10-packs",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://twobrothersindiashop.com/pages/about-us"
   },
   {
    "brand": "Two Brothers Organic Farms",
    "zeroing": false,
-   "name": "Two Brothers Tamarind Sauce",
+   "name": "Tamarind Sauce",
    "category": "Food",
    "price": 225,
    "mrp": null,
@@ -3617,7 +3470,7 @@
   {
    "brand": "Two Brothers Organic Farms",
    "zeroing": false,
-   "name": "Two Brothers Coriander Mint Sauce",
+   "name": "Coriander Mint Sauce",
    "category": "Food",
    "price": 225,
    "mrp": null,
@@ -3635,7 +3488,7 @@
   {
    "brand": "Two Brothers Organic Farms",
    "zeroing": false,
-   "name": "Two Brothers Mango Sauce",
+   "name": "Mango Sauce",
    "category": "Food",
    "price": 225,
    "mrp": null,
@@ -3835,24 +3688,6 @@
    "brand_source": "https://twobrothersindiashop.com/pages/about-us"
   },
   {
-   "brand": "Two Brothers Organic Farms",
-   "zeroing": false,
-   "name": "Filter Coffee - Native Araku Valley Coffee 250g",
-   "category": "Food",
-   "price": 1280,
-   "mrp": null,
-   "price_note": "Members price Rs 1,088",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Family-run, ECOCERT-certified organic farm in Bhodani village, Maharashtra, making ghee, flours and pantry foods since 2012.",
-   "url": "https://twobrothersindiashop.com/products/native-araku-valley-instant-coffee-250gm",
-   "seen": "2026-12-16",
-   "brand_source": "https://twobrothersindiashop.com/pages/about-us"
-  },
-  {
    "brand": "Sleepy Owl",
    "zeroing": false,
    "name": "Dark Roast",
@@ -3867,7 +3702,7 @@
    ],
    "why": "Indian coffee brand started in 2016 by three friends to make real good coffee easy to brew at home.",
    "url": "https://sleepyowl.co/products/cold-brew-coffee-packs-dark-roast",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://sleepyowl.co/pages/about-us"
   },
   {
@@ -4030,7 +3865,7 @@
    ],
    "why": "Farm-to-bar chocolate maker headquartered in Kochi, Kerala, that grows and ferments cocoa on its own farms.",
    "url": "https://www.paulandmike.co/products/fine-milk-chocolate",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.paulandmike.co/pages/about-us"
   },
   {
@@ -4271,7 +4106,7 @@
   {
    "brand": "Paul and Mike",
    "zeroing": false,
-   "name": "Christmas Special Chocolate Gift Box - Pack Of Six 27g Bars",
+   "name": "Christmas Special Chocolate Gift Box - Pack of Six 27g Bars",
    "category": "Food",
    "price": 750,
    "mrp": null,
@@ -4301,7 +4136,7 @@
    ],
    "why": "Mumbai specialty coffee roaster, craft bakehouse and cacao mill working with Indian coffee estates and cacao farms.",
    "url": "https://www.subko.coffee/products/spinstant-15-ml-pack-of-10",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.subko.coffee/pages/locations"
   },
   {
@@ -4488,7 +4323,7 @@
   {
    "brand": "Subko",
    "zeroing": false,
-   "name": "Pourtable Pourover [ Box of 6 ] (84g): The Project Pearl, Ratnagiri Estate, Karnataka",
+   "name": "Pourtable Pourover [ Box of 6 ] (84g): the Project Pearl, Ratnagiri Estate, Karnataka",
    "category": "Food",
    "price": 645,
    "mrp": null,
@@ -4524,7 +4359,7 @@
   {
    "brand": "Subko",
    "zeroing": false,
-   "name": "Dark/Milk/White Series: The Classic One (45% Milk)",
+   "name": "Dark/Milk/White Series: the Classic One (45% Milk)",
    "category": "Food",
    "price": 130,
    "mrp": null,
@@ -4573,7 +4408,7 @@
    ],
    "why": "Chennai (Kilpauk) roastery selling traceable coffee sourced directly from Indian farms that grow under forest-like canopy.",
    "url": "https://kapikottai.coffee/products/hamirkalyani",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://kapikottai.coffee/pages/our-roastery"
   },
   {
@@ -4735,7 +4570,7 @@
    ],
    "why": "Indian hot sauce brand founded in 2019 by three friends, built around Indian chillies.",
    "url": "https://www.naaginsauce.com/products/pizza-and-pasta-sauce",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.naaginsauce.com/pages/our-story"
   },
   {
@@ -4916,7 +4751,7 @@
    ],
    "why": "Specialty coffee grown by smallholder farmers in Araku Valley, Andhra Pradesh, using regenerative practices.",
    "url": "https://www.arakucoffee.in/products/selection",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.arakucoffee.in/pages/about"
   },
   {
@@ -5079,7 +4914,7 @@
    ],
    "why": "Mumbai mithai and snack shop by Hunger Inc. Hospitality, the company behind The Bombay Canteen.",
    "url": "https://bombaysweetshop.com/products/best-kaju-katli-chocolate-barfi",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://bombaysweetshop.com/pages/about-us"
   },
   {
@@ -5352,7 +5187,7 @@
    ],
    "why": "Noida-based tea company founded in 2015 that sources teas directly from Indian growers and packs them at origin.",
    "url": "https://www.vahdam.in/products/turmeric-ashwagandha-herbal-tea-tisane-15-tea-bags",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.vahdam.in/pages/our-story"
   },
   {
@@ -5441,9 +5276,9 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/81-dark-kerala-75g",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://pascati.com/pages/our-story"
   },
   {
@@ -5459,7 +5294,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/90-dark-kerala-75g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5477,7 +5312,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/blueberry-walnut-75g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5495,7 +5330,7 @@
     "for-me",
     "gift"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/cacao-powder-250g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5513,7 +5348,7 @@
     "for-me",
     "gift"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/festive-gift-hamper",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5531,7 +5366,7 @@
     "for-me",
     "gift"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/organic-vegan-festive-gift-hamper",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5549,7 +5384,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/guava-chili-sea-salt-75g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5568,7 +5403,7 @@
     "under-600",
     "gift"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/hazelnut-boysenberry-dragees",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5586,7 +5421,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/organic-vegan-chocolate-mango-dark-75g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5604,7 +5439,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/mint-75g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5622,7 +5457,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/organic-vegan-chocolate-orange-cinnamon-hazelnut-30g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5640,7 +5475,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/organic-vegan-chocolate-passionfruit-almond-75g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5658,7 +5493,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "India's first certified organic and Fairtrade bean-to-bar chocolate maker, using single-origin Kerala cacao.",
+   "why": "Bean-to-bar chocolate from single-origin Kerala cacao; the brand says it is certified organic and Fairtrade.",
    "url": "https://pascati.com/products/organic-vegan-chocolate-raspberry-hibiscus-30g",
    "seen": "2026-12-16",
    "brand_source": "https://pascati.com/pages/our-story"
@@ -5678,7 +5513,7 @@
    ],
    "why": "Sells handmade home decor, kitchenware, tableware, furniture and lighting.",
    "url": "https://www.ellementry.com/products/glass-water-dispenser-gstea1905",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://yourstory.com/smbstory/indian-handicrafts-products-kitchenware-online-ellementry"
   },
   {
@@ -5738,7 +5573,7 @@
   {
    "brand": "Ellementry",
    "zeroing": false,
-   "name": "Egg Shell Metal Garlic Storage Bin With Wooden Lid",
+   "name": "Egg Shell Metal Garlic Storage Bin with Wooden Lid",
    "category": "Home",
    "price": 790,
    "mrp": null,
@@ -5774,7 +5609,7 @@
   {
    "brand": "Ellementry",
    "zeroing": false,
-   "name": "terracotta bottle with wooden lid",
+   "name": "Terracotta Bottle with Wooden Lid",
    "category": "Home",
    "price": 990,
    "mrp": null,
@@ -5810,7 +5645,7 @@
   {
    "brand": "Ellementry",
    "zeroing": false,
-   "name": "Arra Brass Tadka Pan With Wooden Handle",
+   "name": "Arra Brass Tadka Pan with Wooden Handle",
    "category": "Home",
    "price": 1592,
    "mrp": 1990,
@@ -5828,7 +5663,7 @@
   {
    "brand": "Ellementry",
    "zeroing": false,
-   "name": "In Teak Wooden Chakla Belan With Stand- Large",
+   "name": "In Teak Wooden Chakla Belan with Stand, Large",
    "category": "Home",
    "price": 3390,
    "mrp": null,
@@ -5846,7 +5681,7 @@
   {
    "brand": "Ellementry",
    "zeroing": false,
-   "name": "teak wood scooper small- set of 2",
+   "name": "Teak Wood Scooper Small, Set of 2",
    "category": "Home",
    "price": 550,
    "mrp": null,
@@ -5948,7 +5783,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/brass-ananas",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -5966,7 +5801,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/leopard-bookends",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -5984,7 +5819,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/ravenala-placemat-set-of-2",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6002,7 +5837,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/waterlily-mug",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6020,7 +5855,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/chakra-gelato-cups",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6028,7 +5863,7 @@
   {
    "brand": "Nicobar",
    "zeroing": false,
-   "name": "Akshar Coaster- E",
+   "name": "Akshar Coaster, E",
    "category": "Home",
    "price": 450,
    "mrp": null,
@@ -6039,7 +5874,7 @@
     "under-600",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/akshar-coaster-e",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6057,7 +5892,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/ele-cushion-1",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6075,7 +5910,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/alphabet-glass-u",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6093,7 +5928,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/tranquil-parchment-paper-set-of-4",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6111,7 +5946,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/sahara-cookie-tray-with-tong",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6129,7 +5964,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/lotus-mirror",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6147,7 +5982,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/mandovi-rug-yellow",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6165,7 +6000,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/mosaic-oasis-quarter-plate-red",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6183,7 +6018,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/elephant-origami",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6201,7 +6036,7 @@
     "for-me",
     "gift"
    ],
-   "why": "A modern, mindful design studio from India making clothing, jewellery and homeware.",
+   "why": "Delhi design studio making clothing and homeware, made in India.",
    "url": "https://www.nicobar.com/products/toucan-katori",
    "seen": "2026-12-16",
    "brand_source": "https://www.nicobar.com/pages/about-us"
@@ -6221,7 +6056,7 @@
    ],
    "why": "Indian design house from Mumbai, set up in 2010, making handcrafted, original-print home decor.",
    "url": "https://freedomtree.in/collections/all/products/riverfront-toile-digitally-printed-pearl-white-dinner-napkin",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://freedomtree.in/pages/our-story"
   },
   {
@@ -6480,7 +6315,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Arcana Red Silk Journal",
-   "category": "Home",
+   "category": "Stationery",
    "price": 2990,
    "mrp": null,
    "price_note": "",
@@ -6491,14 +6326,14 @@
    ],
    "why": "For two decades has made handcrafted objects rooted in Indian craft, in brass, paper and textile.",
    "url": "https://anandprakash.com/products/arcana-red-silk-journal",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://anandprakash.com/pages/our-journey"
   },
   {
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Ajrakh Journal",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1990,
    "mrp": null,
    "price_note": "",
@@ -6516,7 +6351,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "AUREA Genuine Leather Journal - Antique Gold",
-   "category": "Home",
+   "category": "Stationery",
    "price": 2590,
    "mrp": null,
    "price_note": "",
@@ -6534,7 +6369,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "ETERNĀ Leather Journal – Hardbound",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1990,
    "mrp": null,
    "price_note": "",
@@ -6552,7 +6387,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Travel Journal - Yoga Soft Bound - Blank Pages",
-   "category": "Home",
+   "category": "Stationery",
    "price": 650,
    "mrp": null,
    "price_note": "",
@@ -6570,7 +6405,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "The Philately Gift Set - Nataraja - Journal & Bookmark",
-   "category": "Home",
+   "category": "Stationery",
    "price": 3490,
    "mrp": null,
    "price_note": "",
@@ -6588,7 +6423,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Me Journal - Hardbound with Magnetic Closure & Pencil",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1590,
    "mrp": null,
    "price_note": "",
@@ -6606,7 +6441,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Journal Tree & Bookmark - Red Banana Fibre Cover | Sustainable",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1390,
    "mrp": null,
    "price_note": "",
@@ -6624,7 +6459,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "A Garden for the Kitchen — Handcrafted Recipe Book Gift Set",
-   "category": "Home",
+   "category": "Stationery",
    "price": 3290,
    "mrp": null,
    "price_note": "",
@@ -6642,7 +6477,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Meri Kitab Journal - Burgundy",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1490,
    "mrp": null,
    "price_note": "",
@@ -6660,7 +6495,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Vintage Daak Journal",
-   "category": "Home",
+   "category": "Stationery",
    "price": 2490,
    "mrp": null,
    "price_note": "",
@@ -6678,7 +6513,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Art Journal - Vintage DB Kapoor Co Label",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1890,
    "mrp": null,
    "price_note": "",
@@ -6696,7 +6531,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Shibori Indigo Journal - Gift Box",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1990,
    "mrp": null,
    "price_note": "",
@@ -6714,7 +6549,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Journal Indigo",
-   "category": "Home",
+   "category": "Stationery",
    "price": 890,
    "mrp": null,
    "price_note": "",
@@ -6732,7 +6567,7 @@
    "brand": "Anand Prakash",
    "zeroing": false,
    "name": "Kantha Journals",
-   "category": "Home",
+   "category": "Stationery",
    "price": 1690,
    "mrp": null,
    "price_note": "",
@@ -6761,7 +6596,7 @@
    ],
    "why": "Set up in 2014 to revive the traditional copper craft of Maharashtra with its artisans.",
    "url": "https://www.studiocoppre.com/collections/all/products/amritsar-kansa-thali",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.studiocoppre.com/pages/our-story"
   },
   {
@@ -6875,7 +6710,7 @@
   {
    "brand": "Studio Coppre",
    "zeroing": false,
-   "name": "Beej And Beeja Brass Tealight",
+   "name": "Beej and Beeja Brass Tealight",
    "category": "Home",
    "price": 2250,
    "mrp": null,
@@ -6959,7 +6794,7 @@
    ],
    "why": "Handmade clay collectables and lights by artist Aman Khanna, who runs a design studio in New Delhi.",
    "url": "https://claymen.in/collections/all/products/clayhead",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://claymen.in/pages/about"
   },
   {
@@ -7019,7 +6854,7 @@
   {
    "brand": "Claymen",
    "zeroing": false,
-   "name": "Breathe In Breathe Out",
+   "name": "Breathe in Breathe Out",
    "category": "Home",
    "price": 4500,
    "mrp": null,
@@ -7163,7 +6998,7 @@
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHIONS ALIN IVORY 36X51 CM",
+   "name": "Cushions Alin Ivory 36 x 51 cm",
    "category": "Home",
    "price": 3590,
    "mrp": null,
@@ -7174,14 +7009,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushions-alin-ivory-36x51-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHIONS ALIN IVORY 46X46 CM",
+   "name": "Cushions Alin Ivory 46 x 46 cm",
    "category": "Home",
    "price": 4250,
    "mrp": null,
@@ -7192,14 +7027,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushions-alin-ivory-46x46-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHIONS ALIN GREEN 46X46 CM",
+   "name": "Cushions Alin Green 46 x 46 cm",
    "category": "Home",
    "price": 4250,
    "mrp": null,
@@ -7210,14 +7045,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushions-alin-green-46x46-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHIONS ALIN RUST 36X51 CM",
+   "name": "Cushions Alin Rust 36 x 51 cm",
    "category": "Home",
    "price": 3590,
    "mrp": null,
@@ -7228,14 +7063,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushions-alin-rust-36x51-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHIONS ALIN RUST 46X46 CM",
+   "name": "Cushions Alin Rust 46 x 46 cm",
    "category": "Home",
    "price": 4250,
    "mrp": null,
@@ -7246,14 +7081,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushions-alin-rust-46x46-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHIONS ASTER CREST IVORY 36X51 CM",
+   "name": "Cushions Aster Crest Ivory 36 x 51 cm",
    "category": "Home",
    "price": 2270,
    "mrp": null,
@@ -7264,14 +7099,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushions-aster-crest-ivory-36x51-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHIONS ASTER CREST IVORY 46X46 CM",
+   "name": "Cushions Aster Crest Ivory 46 x 46 cm",
    "category": "Home",
    "price": 2600,
    "mrp": null,
@@ -7282,14 +7117,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushions-aster-crest-ivory-46x46-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHION BELMOND 4 NATURAL 51X51 CM",
+   "name": "Cushion Belmond 4 Natural 51 x 51 cm",
    "category": "Home",
    "price": 4490,
    "mrp": null,
@@ -7300,14 +7135,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushion-belmond-4-natural-51x51-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "CUSHION BELMOND 2 NATURAL 51X51 CM",
+   "name": "Cushion Belmond 2 Natural 51 x 51 cm",
    "category": "Home",
    "price": 6120,
    "mrp": null,
@@ -7318,14 +7153,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/cushion-belmond-2-natural-51x51-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "LUMBAR BELMOND 3 NATURAL 36X61 CM",
+   "name": "Lumbar Belmond 3 Natural 36 x 61 cm",
    "category": "Home",
    "price": 5040,
    "mrp": null,
@@ -7336,14 +7171,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/lumbar-belmond-3-natural-36x61-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "LUMBAR BELMOND 1 NATURAL 36X61 CM",
+   "name": "Lumbar Belmond 1 Natural 36 x 61 cm",
    "category": "Home",
    "price": 4860,
    "mrp": null,
@@ -7354,14 +7189,14 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/lumbar-belmond-1-natural-36x61-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
    "brand": "Sarita Handa",
    "zeroing": false,
-   "name": "LUMBAR BELTON IVORY 36X61 CM",
+   "name": "Lumbar Belton Ivory 36 x 61 cm",
    "category": "Home",
    "price": 4050,
    "mrp": null,
@@ -7372,8 +7207,8 @@
     "gift"
    ],
    "why": "Indian luxury home brand built on Indian textiles and artisans' heirloom embroidery.",
-   "url": "https://saritahanda.com/cushions.html",
-   "seen": "2026-12-16",
+   "url": "https://saritahanda.com/lumbar-belton-ivory-36x61-cm.html",
+   "seen": "2026-12-17",
    "brand_source": "https://saritahanda.com/about-us"
   },
   {
@@ -7381,7 +7216,7 @@
    "zeroing": false,
    "name": "American Bittern Moonj Trunk",
    "category": "Home",
-   "price": 7599.05,
+   "price": 7599,
    "mrp": 7999,
    "price_note": "",
    "tags": [
@@ -7390,8 +7225,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/american-bittern-jute-trunk",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7408,8 +7243,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/afternoon-natural-jute-charpai",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7426,8 +7261,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/amaltas-jute-textile-charpai",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7435,7 +7270,7 @@
    "zeroing": false,
    "name": "Apparel Organiser - White & Brown",
    "category": "Home",
-   "price": 2184.05,
+   "price": 2184,
    "mrp": 2299,
    "price_note": "",
    "tags": [
@@ -7444,8 +7279,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/apparel-organiser-white-brown",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7453,7 +7288,7 @@
    "zeroing": false,
    "name": "Apparel Organiser | Black & Brown",
    "category": "Home",
-   "price": 2184.05,
+   "price": 2184,
    "mrp": 2299,
    "price_note": "",
    "tags": [
@@ -7462,8 +7297,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/apparel-organiser-black-brown",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7480,8 +7315,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/aarons-toy-storage-cart",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7498,8 +7333,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/anjuri-charm-stool",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7507,7 +7342,7 @@
    "zeroing": false,
    "name": "Amara - Festive Gifting Tray",
    "category": "Home",
-   "price": 1804.05,
+   "price": 1804,
    "mrp": 1899,
    "price_note": "",
    "tags": [
@@ -7516,14 +7351,14 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/amara-upcycled-gold-round-tray",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
    "brand": "Sirohi",
    "zeroing": false,
-   "name": "Alay - The Gifting Tray",
+   "name": "Alay - the Gifting Tray",
    "category": "Home",
    "price": 1249,
    "mrp": null,
@@ -7534,8 +7369,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/alay-gifting-tray",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7552,8 +7387,8 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/aura-wine-box",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
   },
   {
@@ -7570,104 +7405,14 @@
     "gift"
    ],
    "why": "Sells handcrafted gifts and decor made in India by artisans.",
-   "url": "https://sirohi.org/collections/all",
-   "seen": "2026-12-16",
+   "url": "https://sirohi.org/products/a-wine-affair-set-of-2",
+   "seen": "2026-12-17",
    "brand_source": "https://sirohi.org/collections/all"
-  },
-  {
-   "brand": "Jaypore",
-   "zeroing": false,
-   "name": "Golden Brass Pooja Thali",
-   "category": "Home",
-   "price": 2490,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Aditya Birla Fashion and Retail's brand of artisanal products made by Indian artisans.",
-   "url": "https://www.jaypore.com/c/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.adityabirla.com/media/press-releases/abfrl-e-commerce-brand-jaypore-forays-into-menswear/"
-  },
-  {
-   "brand": "Jaypore",
-   "zeroing": false,
-   "name": "Multicolor Mangowood Abstract Decal Printed Platter",
-   "category": "Home",
-   "price": 1790,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Aditya Birla Fashion and Retail's brand of artisanal products made by Indian artisans.",
-   "url": "https://www.jaypore.com/c/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.adityabirla.com/media/press-releases/abfrl-e-commerce-brand-jaypore-forays-into-menswear/"
-  },
-  {
-   "brand": "Jaypore",
-   "zeroing": false,
-   "name": "Multicolor Mashru Cushion Cover",
-   "category": "Home",
-   "price": 990,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Aditya Birla Fashion and Retail's brand of artisanal products made by Indian artisans.",
-   "url": "https://www.jaypore.com/c/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.adityabirla.com/media/press-releases/abfrl-e-commerce-brand-jaypore-forays-into-menswear/"
-  },
-  {
-   "brand": "Jaypore",
-   "zeroing": false,
-   "name": "Golden Brass Diya Diya",
-   "category": "Home",
-   "price": 1490,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Aditya Birla Fashion and Retail's brand of artisanal products made by Indian artisans.",
-   "url": "https://www.jaypore.com/c/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.adityabirla.com/media/press-releases/abfrl-e-commerce-brand-jaypore-forays-into-menswear/"
-  },
-  {
-   "brand": "Jaypore",
-   "zeroing": false,
-   "name": "Multicolor Stainless Steel Decal Printed 3 Tier Tiffin Box",
-   "category": "Home",
-   "price": 2290,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Aditya Birla Fashion and Retail's brand of artisanal products made by Indian artisans.",
-   "url": "https://www.jaypore.com/c/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.adityabirla.com/media/press-releases/abfrl-e-commerce-brand-jaypore-forays-into-menswear/"
   },
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Nightfall' Cotton Scratch Tie and Dye Cushion Cover",
+   "name": "Nightfall Cotton Scratch Tie and Dye Cushion Cover",
    "category": "Home",
    "price": 700,
    "mrp": null,
@@ -7677,7 +7422,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Handmade apparel and home products by rural Indian artisans; set up in 2015 by Tata Chemicals Society for Rural Development.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/copy-of-okhai-forest-fresh-cotton-scratch-tie-and-dye-cushion-cover",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/"
@@ -7685,7 +7430,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Blue Poppy' Hand Embroidery Cushion Cover",
+   "name": "Blue Poppy Hand Embroidery Cushion Cover",
    "category": "Home",
    "price": 750,
    "mrp": null,
@@ -7695,7 +7440,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Handmade apparel and home products by rural Indian artisans; set up in 2015 by Tata Chemicals Society for Rural Development.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/copy-of-okhai-clamshell-hand-embroidered-cushion-cover",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/"
@@ -7703,7 +7448,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Sweet Home' Pure Cotton Mirror Work Cushion Cover",
+   "name": "Sweet Home Pure Cotton Mirror Work Cushion Cover",
    "category": "Home",
    "price": 1200,
    "mrp": null,
@@ -7713,7 +7458,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Handmade apparel and home products by rural Indian artisans; set up in 2015 by Tata Chemicals Society for Rural Development.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/copy-of-okhai-sparkle-pure-cotton-mirror-work-cushion-cover",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/"
@@ -7721,7 +7466,7 @@
   {
    "brand": "Okhai",
    "zeroing": false,
-   "name": "Okhai 'Forest Fresh' Cotton Scratch Tie and Dye Cushion Cover",
+   "name": "Forest Fresh Cotton Scratch Tie and Dye Cushion Cover",
    "category": "Home",
    "price": 700,
    "mrp": null,
@@ -7731,7 +7476,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Handmade apparel and home products by rural Indian artisans; set up in 2015 by Tata Chemicals Society for Rural Development.",
+   "why": "Handmade clothing and home goods by rural artisans, begun in Gujarat's Okhamandal region by Tata Chemicals' rural development society.",
    "url": "https://okhai.org/products/copy-of-copy-of-okhai-glitz-mirror-work-pure-cotton-cushion-cover",
    "seen": "2026-12-16",
    "brand_source": "https://okhai.org/"
@@ -7739,7 +7484,7 @@
   {
    "brand": "Chumbak",
    "zeroing": false,
-   "name": "Guldasta & Gossip Table Runner | Haveli Socials",
+   "name": "Guldasta & Gossip Table Runner",
    "category": "Home",
    "price": 1999,
    "mrp": null,
@@ -7749,15 +7494,15 @@
     "for-me",
     "gift"
    ],
-   "why": "Bangalore lifestyle brand founded in 2010; this product's page lists India as country of origin.",
+   "why": "Bengaluru lifestyle brand founded in 2010; these product pages list India as the country of origin.",
    "url": "https://www.chumbak.com/products/guldasta-gossip-table-runner-haveli-socials",
-   "seen": "2026-12-16",
+   "seen": "2026-12-22",
    "brand_source": "https://www.chumbak.com/products/guldasta-gossip-table-runner-haveli-socials"
   },
   {
    "brand": "Chumbak",
    "zeroing": false,
-   "name": "Tusker Tamasha Rattan Basket | Haveli Socials",
+   "name": "Tusker Tamasha Rattan Basket",
    "category": "Home",
    "price": 1999,
    "mrp": null,
@@ -7767,269 +7512,10 @@
     "for-me",
     "gift"
    ],
-   "why": "Bangalore lifestyle brand founded in 2010; this product's page lists India as country of origin.",
+   "why": "Bengaluru lifestyle brand founded in 2010; these product pages list India as the country of origin.",
    "url": "https://www.chumbak.com/products/tusker-tamasha-rattan-basket-haveli-socials",
    "seen": "2026-12-16",
    "brand_source": "https://www.chumbak.com/products/tusker-tamasha-rattan-basket-haveli-socials"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Blue Soha Cotton Gamcha Towel",
-   "category": "Home",
-   "price": 499,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Zeeya Cotton Woven Table Runner",
-   "category": "Home",
-   "price": 499,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Brass Mivaan Oval Diya Gift Set",
-   "category": "Home",
-   "price": 1299,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Green Soha Cotton Gamcha Towel",
-   "category": "Home",
-   "price": 499,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Yellow Stone Bud Vase",
-   "category": "Home",
-   "price": 400,
-   "mrp": 799,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Maroon Sukriti Cotton Hand Block Printed Table Runner",
-   "category": "Home",
-   "price": 790,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Blue Jia Cotton Honeycomb Towel",
-   "category": "Home",
-   "price": 899,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Niyama Loban Fragrance Incense Cones With Holder- Pack Of 40 Cones",
-   "category": "Home",
-   "price": 290,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "White Wabi Sabi Ceramic Mug",
-   "category": "Home",
-   "price": 499,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Yellow Jaira Cotton Hand Woven Bed Cover",
-   "category": "Home",
-   "price": 1890,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift",
-    "handloom"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Green Wax Pillar Embossed Candle",
-   "category": "Home",
-   "price": 350,
-   "mrp": 699,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Cotton Woven Pillow Covers | Set of 2",
-   "category": "Home",
-   "price": 590,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "under-600",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Red Gulzar Printed Cotton Bed Cover",
-   "category": "Home",
-   "price": 1899,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
-  },
-  {
-   "brand": "Fabindia",
-   "zeroing": false,
-   "name": "Blue Khus Cotton Printed Table Cover",
-   "category": "Home",
-   "price": 1499,
-   "mrp": null,
-   "price_note": "",
-   "tags": [
-    "made-in-india",
-    "for-me",
-    "gift"
-   ],
-   "why": "Founded in 1960; a platform for products made with traditional, hand-based Indian techniques and skills.",
-   "url": "https://www.fabindia.com/collections/home",
-   "seen": "2026-12-16",
-   "brand_source": "https://www.fabindia.com/"
   },
   {
    "brand": "INDSO",
@@ -8044,7 +7530,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Makes lightweight gel skincare rooted in Indian botanicals and refined by clinical science.",
+   "why": "Two INDSO gels in one pack.",
    "url": "https://indso.in/products/control-by-night-calm-by-day",
    "seen": "2026-12-16",
    "brand_source": "https://indso.in/blogs/news/indian-botanical-skincare-with-clinical-actives-what-indso-is-and-what-it-does-for-your-skin"
@@ -8062,7 +7548,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Makes lightweight gel skincare rooted in Indian botanicals and refined by clinical science.",
+   "why": "Two INDSO gels in one pack.",
    "url": "https://indso.in/products/repair-by-night-defend-by-day",
    "seen": "2026-12-16",
    "brand_source": "https://indso.in/blogs/news/indian-botanical-skincare-with-clinical-actives-what-indso-is-and-what-it-does-for-your-skin"
@@ -8080,7 +7566,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Makes lightweight gel skincare rooted in Indian botanicals and refined by clinical science.",
+   "why": "Two INDSO gels in one pack.",
    "url": "https://indso.in/products/nourish-by-night-brighten-by-day",
    "seen": "2026-12-16",
    "brand_source": "https://indso.in/blogs/news/indian-botanical-skincare-with-clinical-actives-what-indso-is-and-what-it-does-for-your-skin"
@@ -8107,7 +7593,7 @@
    "brand": "Juicy Chemistry",
    "zeroing": false,
    "name": "Organic Gentle Head-to-Toe Baby Wash Fortified with Aloe Vera",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 599,
    "mrp": 699,
    "price_note": "",
@@ -8126,7 +7612,7 @@
    "brand": "Juicy Chemistry",
    "zeroing": false,
    "name": "Organic Baby Massage Oil Fortified with Almond + Calendula",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 799,
    "mrp": 850,
    "price_note": "",
@@ -8237,7 +7723,7 @@
    "brand": "Juicy Chemistry",
    "zeroing": false,
    "name": "Organic Deodorant Fortified with Blood Orange + Geranium",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 549,
    "mrp": 599,
    "price_note": "",
@@ -8367,7 +7853,7 @@
    "brand": "Earth Rhythm",
    "zeroing": false,
    "name": "SHAMPOO BAR WITH SHIKAKAI, REETA, AMLA & CURRY LEAF - 80g",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 302,
    "mrp": 335,
    "price_note": "80 g",
@@ -8385,7 +7871,7 @@
    "brand": "Earth Rhythm",
    "zeroing": false,
    "name": "MURUMURU BUTTER SHAMPOO BAR - 80g",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 302,
    "mrp": 335,
    "price_note": "80 g",
@@ -8402,7 +7888,7 @@
   {
    "brand": "Earth Rhythm",
    "zeroing": false,
-   "name": "REUSABLE MAKEUP REMOVER/CLEANSING PADS",
+   "name": "Reusable Makeup Remover/cleansing Pads",
    "category": "Skincare",
    "price": 139,
    "mrp": 199,
@@ -8439,7 +7925,7 @@
    "brand": "Earth Rhythm",
    "zeroing": false,
    "name": "SOLID CONDITIONER BAR – ARGAN & BLACK CASTOR OIL - 80g",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 350,
    "mrp": 389,
    "price_note": "80 g",
@@ -8456,7 +7942,7 @@
   {
    "brand": "Earth Rhythm",
    "zeroing": false,
-   "name": "LIP BUTTER - SHEA/OLIVE",
+   "name": "Lip Butter - Shea/olive",
    "category": "Skincare",
    "price": 169,
    "mrp": 249,
@@ -8764,7 +8250,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Annatto's Anecdote - Natural Exfoliating & Antioxidant Handmade Soap Bar",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 225,
    "mrp": null,
    "price_note": "",
@@ -8800,7 +8286,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Crans N' Roses Shampoo Bar - Hydrating Natural Shampoo for Dry & Damaged Hair",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 499,
    "mrp": null,
    "price_note": "",
@@ -8819,7 +8305,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Down to Earth - Sulphate-Free Natural Shampoo Bar for Stronger & Voluminous Hair",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 499,
    "mrp": null,
    "price_note": "",
@@ -8838,7 +8324,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Garden of Eden - Natural Floral Solid Deodorant",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 289,
    "mrp": null,
    "price_note": "",
@@ -8874,7 +8360,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Lavender Levitate - Natural Epsom & Lavender Bath Salts for Relaxation",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 325,
    "mrp": null,
    "price_note": "",
@@ -8892,7 +8378,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Love is in the (h)air - Natural Conditioner Bar for Dry & Frizzy Hair",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 580,
    "mrp": null,
    "price_note": "",
@@ -8911,7 +8397,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Refillable Natural Deodorant Stick",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 769,
    "mrp": null,
    "price_note": "",
@@ -8947,7 +8433,7 @@
    "brand": "Bare Necessities",
    "zeroing": false,
    "name": "Bare Hair Care Kit - Sulphate-Free Natural Shampoo & Conditioner Bar Duo",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 1020,
    "mrp": 1079,
    "price_note": "Shampoo + conditioner bar",
@@ -8983,7 +8469,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Aloe Clary Sage Shampoo 210g",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 400,
    "mrp": null,
    "price_note": "210 g",
@@ -9038,7 +8524,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Aloe Vera Rosemary Organic Hand Wash (250 ml)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 225,
    "mrp": null,
    "price_note": "250 ml",
@@ -9056,7 +8542,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Amla Methi Hair Conditioning Bar 60gm",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 450,
    "mrp": null,
    "price_note": "60 g",
@@ -9075,7 +8561,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Amla Shikakai Shampoo Bar | All Hair Types (75g)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 380,
    "mrp": null,
    "price_note": "75 g",
@@ -9093,7 +8579,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Ashwagandha Soap (100gm)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 225,
    "mrp": null,
    "price_note": "100 g",
@@ -9111,7 +8597,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Blueberry Hand & Body Lotion (200ml)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 500,
    "mrp": null,
    "price_note": "200 ml",
@@ -9130,7 +8616,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Coffee Soap (100gm)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 200,
    "mrp": null,
    "price_note": "100 g",
@@ -9148,7 +8634,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Deep Conditioning Hair Oil (100ML)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 400,
    "mrp": null,
    "price_note": "100 ml",
@@ -9167,7 +8653,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Floral Shower Body Wash (300ml)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 350,
    "mrp": null,
    "price_note": "300 ml",
@@ -9185,7 +8671,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Gingerange Organic Deodorant Balm with Vitamin E (12g)",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 400,
    "mrp": null,
    "price_note": "12 g",
@@ -9204,7 +8690,7 @@
    "brand": "Rustic Art",
    "zeroing": false,
    "name": "Hair Detangling Fluid Serum with Amla, Methi & Vitamin E",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 700,
    "mrp": null,
    "price_note": "",
@@ -9406,7 +8892,7 @@
    "brand": "Vilvah",
    "zeroing": false,
    "name": "Goat Milk Body Wash",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 550,
    "mrp": null,
    "price_note": "",
@@ -9462,8 +8948,8 @@
   {
    "brand": "Kimirica",
    "zeroing": false,
-   "name": "Around The World Body Mist – Apple & Peach Blossom",
-   "category": "Skincare",
+   "name": "Around the World Body Mist – Apple & Peach Blossom",
+   "category": "Hair and body",
    "price": 449,
    "mrp": null,
    "price_note": "",
@@ -9481,8 +8967,8 @@
   {
    "brand": "Kimirica",
    "zeroing": false,
-   "name": "Around The World Moisturizing Body Lotion – Vanilla & Coconut",
-   "category": "Skincare",
+   "name": "Around the World Moisturizing Body Lotion – Vanilla & Coconut",
+   "category": "Hair and body",
    "price": 499,
    "mrp": null,
    "price_note": "",
@@ -9500,8 +8986,8 @@
   {
    "brand": "Kimirica",
    "zeroing": false,
-   "name": "Around The World Renewing Body Wash – Apple & Peach Blossom",
-   "category": "Skincare",
+   "name": "Around the World Renewing Body Wash – Apple & Peach Blossom",
+   "category": "Hair and body",
    "price": 449,
    "mrp": null,
    "price_note": "",
@@ -9520,7 +9006,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Bella Amalfi Body & Hand Lotion",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 799,
    "mrp": null,
    "price_note": "Sea Water & Vetiver",
@@ -9538,7 +9024,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Bella Amalfi Body & Hand Wash",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 699,
    "mrp": null,
    "price_note": "Sea Water & Vetiver",
@@ -9556,7 +9042,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Bella Amalfi EDP 50ml",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 3290,
    "mrp": null,
    "price_note": "50 ml",
@@ -9574,7 +9060,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Bella Amalfi EDP 10ml",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 690,
    "mrp": null,
    "price_note": "10 ml",
@@ -9592,7 +9078,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Blind Tiger EDP 10ml",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 690,
    "mrp": null,
    "price_note": "10 ml; Amaretto & Leather",
@@ -9610,7 +9096,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Blooming Garden Hand Lotion",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 399,
    "mrp": null,
    "price_note": "Cherry Blossom",
@@ -9628,7 +9114,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Blooming Garden Hand Wash",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 349,
    "mrp": null,
    "price_note": "Cherry Blossom",
@@ -9664,7 +9150,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Bouquet Hand Lotion 270 ML",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 520,
    "mrp": null,
    "price_note": "270 ml; Frangipani & Rose",
@@ -9683,7 +9169,7 @@
    "brand": "Kimirica",
    "zeroing": false,
    "name": "Bouquet Hand Soap 270 ML",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 460,
    "mrp": null,
    "price_note": "270 ml; Frangipani & Rose",
@@ -9719,8 +9205,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool Vrinda Incense Sticks",
-   "category": "Skincare",
+   "name": "Vrinda Incense Sticks",
+   "category": "Home",
    "price": 95,
    "mrp": 125,
    "price_note": "20 sticks",
@@ -9729,7 +9215,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/phool-vrinda-incense-sticks",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9737,8 +9223,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool Madhuvan Incense Sticks",
-   "category": "Skincare",
+   "name": "Madhuvan Incense Sticks",
+   "category": "Home",
    "price": 95,
    "mrp": 125,
    "price_note": "20 sticks",
@@ -9747,7 +9233,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/phool-madhuvan-incense-sticks",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9755,8 +9241,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool Natural Incense Sticks - Indian Rose",
-   "category": "Skincare",
+   "name": "Natural Incense Sticks - Indian Rose",
+   "category": "Home",
    "price": 165,
    "mrp": null,
    "price_note": "40 sticks",
@@ -9765,7 +9251,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/indian-rose-incense-sticks",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9773,8 +9259,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool Natural Incense Sticks - Lavender",
-   "category": "Skincare",
+   "name": "Natural Incense Sticks - Lavender",
+   "category": "Home",
    "price": 165,
    "mrp": null,
    "price_note": "40 sticks",
@@ -9783,7 +9269,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/lavender-incense-sticks",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9791,8 +9277,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool KVT Sandalwood Incense Sticks",
-   "category": "Skincare",
+   "name": "KVT Sandalwood Incense Sticks",
+   "category": "Home",
    "price": 245,
    "mrp": null,
    "price_note": "40 sticks",
@@ -9801,7 +9287,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/phool-kvt-incense-sticks",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9809,8 +9295,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool Bambooless Incense Sticks - Sandalwood",
-   "category": "Skincare",
+   "name": "Bambooless Incense Sticks - Sandalwood",
+   "category": "Home",
    "price": 265,
    "mrp": null,
    "price_note": "27 sticks",
@@ -9819,7 +9305,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/phool-bambooless-incense-sticks-sandalwood",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9827,8 +9313,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool 3-in-1 Mango, Pineapple & Muskmelon Dhoop Cones",
-   "category": "Skincare",
+   "name": "3-in-1 Mango, Pineapple & Muskmelon Dhoop Cones",
+   "category": "Home",
    "price": 95,
    "mrp": 130,
    "price_note": "30 cones",
@@ -9837,7 +9323,7 @@
     "for-me",
     "under-600"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/phool-3-in-1-mango-pineapple-muskmelon-dhoop-cones",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9845,8 +9331,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool Verde - Refreshing Candle & Reed Diffuser Set",
-   "category": "Skincare",
+   "name": "Verde - Refreshing Candle & Reed Diffuser Set",
+   "category": "Home",
    "price": 685,
    "mrp": null,
    "price_note": "Candle + reed diffuser",
@@ -9855,7 +9341,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/phool-verde-refreshing-candle-diffuser-set",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9863,8 +9349,8 @@
   {
    "brand": "Phool",
    "zeroing": false,
-   "name": "Phool Modern Dusk - Musky Floral Candle & Reed Diffuser Set",
-   "category": "Skincare",
+   "name": "Modern Dusk - Musky Floral Candle & Reed Diffuser Set",
+   "category": "Home",
    "price": 685,
    "mrp": null,
    "price_note": "Candle + reed diffuser",
@@ -9873,7 +9359,7 @@
     "for-me",
     "gift"
    ],
-   "why": "Kanpur brand that recycles temple flowers into charcoal-free incense and fragrances.",
+   "why": "Kanpur brand that turns temple flowers into charcoal-free incense and fragrance.",
    "url": "https://phool.co/products/phool-modern-dusk-musky-floral-candle-diffuser-set",
    "seen": "2026-12-16",
    "brand_source": "https://phool.co/products/indian-rose-incense-sticks"
@@ -9882,7 +9368,7 @@
    "brand": "Forest Essentials",
    "zeroing": false,
    "name": "Hair Cleanser Bhringraj & Shikakai",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 1795,
    "mrp": null,
    "price_note": "2 sizes available; price as shown on lis",
@@ -9900,7 +9386,7 @@
    "brand": "Forest Essentials",
    "zeroing": false,
    "name": "Hair Cleanser Amla, Honey & Mulethi",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 1795,
    "mrp": null,
    "price_note": "2 sizes available; price as shown on lis",
@@ -9918,7 +9404,7 @@
    "brand": "Forest Essentials",
    "zeroing": false,
    "name": "Hair Cleanser Japapatti & Brahmi",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 1795,
    "mrp": null,
    "price_note": "2 sizes available; price as shown on lis",
@@ -9990,7 +9476,7 @@
    "brand": "Forest Essentials",
    "zeroing": false,
    "name": "Hair Conditioner Bhringraj & Shikakai",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 2150,
    "mrp": null,
    "price_note": "2 sizes available; price as shown on lis",
@@ -10044,7 +9530,7 @@
    "brand": "Forest Essentials",
    "zeroing": false,
    "name": "Bhringraj Ayurvedic Head Massage Oil",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 1645,
    "mrp": null,
    "price_note": "2 sizes available; price as shown on lis",
@@ -10098,7 +9584,7 @@
    "brand": "Forest Essentials",
    "zeroing": false,
    "name": "Soundarya Body Milk 24K Gold & SPF25",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 2850,
    "mrp": null,
    "price_note": "2 sizes available; price as shown on lis",
@@ -10299,7 +9785,7 @@
    "brand": "Pilgrim",
    "zeroing": false,
    "name": "Patuá & Keratin Smoothening Hair Mask",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 550,
    "mrp": null,
    "price_note": "200 g",
@@ -10337,7 +9823,7 @@
    "brand": "Pilgrim",
    "zeroing": false,
    "name": "Squalane & Niacinamide Glow Body Lotion",
-   "category": "Skincare",
+   "category": "Hair and body",
    "price": 545,
    "mrp": null,
    "price_note": "400 ml",

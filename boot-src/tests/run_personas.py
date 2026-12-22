@@ -19,7 +19,7 @@ with sync_playwright() as p:
             items=pg.eval_on_selector_all('.item',"e=>e.map(x=>({brand:x.querySelector('.b').textContent,z:!!x.querySelector('.lab.z'),best:x.classList.contains('best')}))")
             res.append({**u,"results":len(items),"zeroing":sum(i['z'] for i in items),"best":[i['brand'] for i in items if i['best']]})
         else:
-            pg.click('.tabs [data-tab=check]')
+            pg.click('.tabs [data-tab=check]'); pg.click('#bmode [data-bm=full]')
             pg.fill('#site', f"brand{u['id']}.in" if u['has_site'] else "")
             pg.select_option('#category',u['category']); pg.select_option('#city_tier',u['tier']); pg.select_option('#goal',u['goal'])
             pg.click('#go'); pg.wait_for_timeout(250)

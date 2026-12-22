@@ -1,0 +1,1711 @@
+[
+ {
+  "id": 1,
+  "type": "shopper",
+  "from": "Srinagar, J&K",
+  "for": "for-me",
+  "cat": "Home",
+  "tags": [
+   "handloom",
+   "upcycled"
+  ],
+  "budget": "",
+  "wants": [
+   "save a wishlist",
+   "see it in a store near me"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 2,
+  "type": "shopper",
+  "from": "Leh, Ladakh",
+  "for": "gift",
+  "cat": "Home",
+  "tags": [
+   "handloom"
+  ],
+  "budget": "600",
+  "wants": [
+   "men's grooming",
+   "Bengali interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 3,
+  "type": "shopper",
+  "from": "Amritsar, Punjab",
+  "for": "for-me",
+  "cat": "Accessories",
+  "tags": [
+   "indian-weather"
+  ],
+  "budget": "2000",
+  "wants": [
+   "save a wishlist",
+   "wedding return gifts in bulk"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 4,
+  "type": "shopper",
+  "from": "Shimla, Himachal",
+  "for": "",
+  "cat": "Food",
+  "tags": [
+   "handloom"
+  ],
+  "budget": "2000",
+  "wants": [
+   "Bengali interface",
+   "Hindi interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 5,
+  "type": "shopper",
+  "from": "Dehradun, Uttarakhand",
+  "for": "gift",
+  "cat": "Home",
+  "tags": [
+   "indian-weather",
+   "handloom"
+  ],
+  "budget": "",
+  "wants": [
+   "festival gifting (Diwali, Eid, Christmas, Onam)",
+   "fragrance-free for sensitive skin"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 6,
+  "type": "shopper",
+  "from": "New Delhi",
+  "for": "gift",
+  "cat": "Clothing",
+  "tags": [
+   "handloom",
+   "ingredients-listed"
+  ],
+  "budget": "",
+  "wants": [
+   "Hindi interface",
+   "under ₹300"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 7,
+  "type": "shopper",
+  "from": "Gurugram, Haryana",
+  "for": "gift",
+  "cat": "Accessories",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "Hindi interface",
+   "Tamil interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 8,
+  "type": "shopper",
+  "from": "Jaipur, Rajasthan",
+  "for": "for-me",
+  "cat": "Home",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "vegan only",
+   "save a wishlist"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 9,
+  "type": "shopper",
+  "from": "Jodhpur, Rajasthan",
+  "for": "for-me",
+  "cat": "Accessories",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "men's grooming",
+   "under ₹300"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 10,
+  "type": "shopper",
+  "from": "Lucknow, UP",
+  "for": "for-me",
+  "cat": "",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "under ₹300",
+   "compare two products"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 11,
+  "type": "shopper",
+  "from": "Varanasi, UP",
+  "for": "for-me",
+  "cat": "Food",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "ships to my pincode",
+   "under ₹300"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 12,
+  "type": "shopper",
+  "from": "Patna, Bihar",
+  "for": "gift",
+  "cat": "Accessories",
+  "tags": [
+   "made-in-india"
+  ],
+  "budget": "",
+  "wants": [
+   "Hindi interface",
+   "men's grooming"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 13,
+  "type": "shopper",
+  "from": "Ranchi, Jharkhand",
+  "for": "gift",
+  "cat": "Food",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "fragrance-free for sensitive skin",
+   "kids"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 14,
+  "type": "shopper",
+  "from": "Kolkata, West Bengal",
+  "for": "",
+  "cat": "Clothing",
+  "tags": [
+   "unisex",
+   "indian-weather"
+  ],
+  "budget": "",
+  "wants": [
+   "men's grooming",
+   "ships to my pincode"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 15,
+  "type": "shopper",
+  "from": "Siliguri, West Bengal",
+  "for": "for-me",
+  "cat": "Accessories",
+  "tags": [
+   "ingredients-listed"
+  ],
+  "budget": "",
+  "wants": [
+   "compare two products",
+   "ships to my pincode"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 16,
+  "type": "shopper",
+  "from": "Guwahati, Assam",
+  "for": "for-me",
+  "cat": "Home",
+  "tags": [
+   "unisex"
+  ],
+  "budget": "600",
+  "wants": [
+   "reviews from real buyers",
+   "festival gifting (Diwali, Eid, Christmas, Onam)"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 17,
+  "type": "shopper",
+  "from": "Shillong, Meghalaya",
+  "for": "for-me",
+  "cat": "",
+  "tags": [
+   "upcycled"
+  ],
+  "budget": "4000",
+  "wants": [
+   "Tamil interface",
+   "compare two products"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 18,
+  "type": "shopper",
+  "from": "Imphal, Manipur",
+  "for": "gift",
+  "cat": "",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "pay cash on delivery",
+   "plus sizes"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 19,
+  "type": "shopper",
+  "from": "Aizawl, Mizoram",
+  "for": "gift",
+  "cat": "Accessories",
+  "tags": [
+   "made-in-india"
+  ],
+  "budget": "2000",
+  "wants": [
+   "plus sizes",
+   "Bengali interface"
+  ],
+  "results": 12,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 20,
+  "type": "shopper",
+  "from": "Gangtok, Sikkim",
+  "for": "gift",
+  "cat": "Food",
+  "tags": [],
+  "budget": "2000",
+  "wants": [
+   "plus sizes",
+   "fragrance-free for sensitive skin"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 21,
+  "type": "shopper",
+  "from": "Bhubaneswar, Odisha",
+  "for": "for-me",
+  "cat": "Home",
+  "tags": [
+   "indian-weather"
+  ],
+  "budget": "600",
+  "wants": [
+   "plus sizes",
+   "Tamil interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 22,
+  "type": "shopper",
+  "from": "Raipur, Chhattisgarh",
+  "for": "",
+  "cat": "Food",
+  "tags": [
+   "indian-weather",
+   "unisex"
+  ],
+  "budget": "",
+  "wants": [
+   "compare two products",
+   "plus sizes"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 23,
+  "type": "shopper",
+  "from": "Bhopal, MP",
+  "for": "gift",
+  "cat": "",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "kids",
+   "pay cash on delivery"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 24,
+  "type": "shopper",
+  "from": "Indore, MP",
+  "for": "gift",
+  "cat": "Food",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "compare two products",
+   "Tamil interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 25,
+  "type": "shopper",
+  "from": "Ahmedabad, Gujarat",
+  "for": "gift",
+  "cat": "",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "see it in a store near me",
+   "under ₹300"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 26,
+  "type": "shopper",
+  "from": "Surat, Gujarat",
+  "for": "",
+  "cat": "Skincare",
+  "tags": [],
+  "budget": "2000",
+  "wants": [
+   "fragrance-free for sensitive skin",
+   "festival gifting (Diwali, Eid, Christmas, Onam)"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 27,
+  "type": "shopper",
+  "from": "Kutch, Gujarat",
+  "for": "",
+  "cat": "Home",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "wedding return gifts in bulk",
+   "under ₹300"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 28,
+  "type": "shopper",
+  "from": "Mumbai, Maharashtra",
+  "for": "",
+  "cat": "",
+  "tags": [
+   "handloom",
+   "upcycled"
+  ],
+  "budget": "600",
+  "wants": [
+   "compare two products",
+   "vegan only"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 29,
+  "type": "shopper",
+  "from": "Pune, Maharashtra",
+  "for": "",
+  "cat": "Clothing",
+  "tags": [
+   "handloom"
+  ],
+  "budget": "4000",
+  "wants": [
+   "Tamil interface",
+   "festival gifting (Diwali, Eid, Christmas, Onam)"
+  ],
+  "results": 5,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 30,
+  "type": "shopper",
+  "from": "Nagpur, Maharashtra",
+  "for": "for-me",
+  "cat": "Skincare",
+  "tags": [
+   "made-in-india"
+  ],
+  "budget": "600",
+  "wants": [
+   "men's grooming",
+   "plus sizes"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 31,
+  "type": "shopper",
+  "from": "Panaji, Goa",
+  "for": "for-me",
+  "cat": "",
+  "tags": [
+   "upcycled",
+   "ingredients-listed"
+  ],
+  "budget": "2000",
+  "wants": [
+   "save a wishlist",
+   "vegan only"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 32,
+  "type": "shopper",
+  "from": "Bengaluru, Karnataka",
+  "for": "gift",
+  "cat": "Skincare",
+  "tags": [
+   "made-in-india"
+  ],
+  "budget": "4000",
+  "wants": [
+   "vegan only",
+   "compare two products"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 33,
+  "type": "shopper",
+  "from": "Mysuru, Karnataka",
+  "for": "",
+  "cat": "Skincare",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "plus sizes",
+   "wedding return gifts in bulk"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 34,
+  "type": "shopper",
+  "from": "Hyderabad, Telangana",
+  "for": "gift",
+  "cat": "Accessories",
+  "tags": [
+   "made-in-india",
+   "ingredients-listed"
+  ],
+  "budget": "2000",
+  "wants": [
+   "reviews from real buyers",
+   "fragrance-free for sensitive skin"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 35,
+  "type": "shopper",
+  "from": "Vijayawada, AP",
+  "for": "for-me",
+  "cat": "Accessories",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "wedding return gifts in bulk",
+   "pay cash on delivery"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 36,
+  "type": "shopper",
+  "from": "Chennai, Tamil Nadu",
+  "for": "for-me",
+  "cat": "Skincare",
+  "tags": [
+   "indian-weather"
+  ],
+  "budget": "600",
+  "wants": [
+   "plus sizes",
+   "festival gifting (Diwali, Eid, Christmas, Onam)"
+  ],
+  "results": 8,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 37,
+  "type": "shopper",
+  "from": "Madurai, Tamil Nadu",
+  "for": "for-me",
+  "cat": "Accessories",
+  "tags": [
+   "upcycled"
+  ],
+  "budget": "600",
+  "wants": [
+   "men's grooming",
+   "festival gifting (Diwali, Eid, Christmas, Onam)"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 38,
+  "type": "shopper",
+  "from": "Coimbatore, Tamil Nadu",
+  "for": "",
+  "cat": "",
+  "tags": [
+   "ingredients-listed",
+   "unisex"
+  ],
+  "budget": "600",
+  "wants": [
+   "plus sizes",
+   "save a wishlist"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 39,
+  "type": "shopper",
+  "from": "Kochi, Kerala",
+  "for": "gift",
+  "cat": "Home",
+  "tags": [
+   "upcycled"
+  ],
+  "budget": "2000",
+  "wants": [
+   "compare two products",
+   "ships to my pincode"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 40,
+  "type": "shopper",
+  "from": "Thiruvananthapuram, Kerala",
+  "for": "for-me",
+  "cat": "Food",
+  "tags": [
+   "handloom"
+  ],
+  "budget": "4000",
+  "wants": [
+   "ships to my pincode",
+   "compare two products"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 41,
+  "type": "shopper",
+  "from": "Puducherry",
+  "for": "for-me",
+  "cat": "Home",
+  "tags": [],
+  "budget": "2000",
+  "wants": [
+   "Tamil interface",
+   "plus sizes"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 42,
+  "type": "shopper",
+  "from": "Port Blair, Andaman",
+  "for": "gift",
+  "cat": "Skincare",
+  "tags": [
+   "indian-weather"
+  ],
+  "budget": "2000",
+  "wants": [
+   "wedding return gifts in bulk",
+   "fragrance-free for sensitive skin"
+  ],
+  "results": 8,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 43,
+  "type": "shopper",
+  "from": "Srinagar, J&K",
+  "for": "",
+  "cat": "Accessories",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "Bengali interface",
+   "Tamil interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 44,
+  "type": "shopper",
+  "from": "Leh, Ladakh",
+  "for": "",
+  "cat": "Skincare",
+  "tags": [],
+  "budget": "600",
+  "wants": [
+   "pay cash on delivery",
+   "kids"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 45,
+  "type": "shopper",
+  "from": "Amritsar, Punjab",
+  "for": "for-me",
+  "cat": "Skincare",
+  "tags": [
+   "handloom"
+  ],
+  "budget": "4000",
+  "wants": [
+   "Tamil interface",
+   "fragrance-free for sensitive skin"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 46,
+  "type": "shopper",
+  "from": "Shimla, Himachal",
+  "for": "for-me",
+  "cat": "Skincare",
+  "tags": [
+   "upcycled"
+  ],
+  "budget": "2000",
+  "wants": [
+   "festival gifting (Diwali, Eid, Christmas, Onam)",
+   "Bengali interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 47,
+  "type": "shopper",
+  "from": "Dehradun, Uttarakhand",
+  "for": "",
+  "cat": "Food",
+  "tags": [],
+  "budget": "600",
+  "wants": [
+   "reviews from real buyers",
+   "Bengali interface"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 48,
+  "type": "shopper",
+  "from": "New Delhi",
+  "for": "for-me",
+  "cat": "Clothing",
+  "tags": [
+   "indian-weather"
+  ],
+  "budget": "600",
+  "wants": [
+   "see it in a store near me",
+   "wedding return gifts in bulk"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 49,
+  "type": "shopper",
+  "from": "Gurugram, Haryana",
+  "for": "gift",
+  "cat": "Home",
+  "tags": [
+   "unisex"
+  ],
+  "budget": "600",
+  "wants": [
+   "save a wishlist",
+   "plus sizes"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 50,
+  "type": "shopper",
+  "from": "Jaipur, Rajasthan",
+  "for": "for-me",
+  "cat": "Clothing",
+  "tags": [
+   "ingredients-listed"
+  ],
+  "budget": "2000",
+  "wants": [
+   "Bengali interface",
+   "festival gifting (Diwali, Eid, Christmas, Onam)"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 51,
+  "type": "shopper",
+  "from": "Jodhpur, Rajasthan",
+  "for": "for-me",
+  "cat": "Clothing",
+  "tags": [],
+  "budget": "600",
+  "wants": [
+   "pay cash on delivery",
+   "kids"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 52,
+  "type": "shopper",
+  "from": "Lucknow, UP",
+  "for": "for-me",
+  "cat": "",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "reviews from real buyers",
+   "compare two products"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 53,
+  "type": "shopper",
+  "from": "Varanasi, UP",
+  "for": "for-me",
+  "cat": "Home",
+  "tags": [],
+  "budget": "4000",
+  "wants": [
+   "pay cash on delivery",
+   "wedding return gifts in bulk"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 54,
+  "type": "shopper",
+  "from": "Patna, Bihar",
+  "for": "",
+  "cat": "Food",
+  "tags": [],
+  "budget": "600",
+  "wants": [
+   "under ₹300",
+   "kids"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 55,
+  "type": "shopper",
+  "from": "Ranchi, Jharkhand",
+  "for": "gift",
+  "cat": "Home",
+  "tags": [
+   "made-in-india",
+   "indian-weather"
+  ],
+  "budget": "600",
+  "wants": [
+   "reviews from real buyers",
+   "wedding return gifts in bulk"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 56,
+  "type": "overseas",
+  "from": "Dubai, UAE (retail buyer)",
+  "for": "",
+  "cat": "Accessories",
+  "tags": [
+   "indian-weather"
+  ],
+  "budget": "",
+  "wants": [
+   "pricing in USD/AED/GBP",
+   "lead time and capacity",
+   "product certificates for import"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 57,
+  "type": "overseas",
+  "from": "London, UK (diaspora gift)",
+  "for": "",
+  "cat": "Accessories",
+  "tags": [
+   "unisex"
+  ],
+  "budget": "",
+  "wants": [
+   "wholesale price and minimum order",
+   "lead time and capacity",
+   "private label"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 58,
+  "type": "overseas",
+  "from": "New Jersey, USA (wholesale buyer)",
+  "for": "",
+  "cat": "Accessories",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "sample order",
+   "GST invoice and export papers",
+   "private label"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 59,
+  "type": "overseas",
+  "from": "Singapore (concept store)",
+  "for": "",
+  "cat": "Accessories",
+  "tags": [
+   "upcycled"
+  ],
+  "budget": "",
+  "wants": [
+   "wholesale price and minimum order",
+   "sample order",
+   "lead time and capacity"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 60,
+  "type": "overseas",
+  "from": "Berlin, Germany (sustainable store)",
+  "for": "",
+  "cat": "Food",
+  "tags": [
+   "made-in-india"
+  ],
+  "budget": "",
+  "wants": [
+   "sample order",
+   "product certificates for import",
+   "catalogue PDF"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 61,
+  "type": "overseas",
+  "from": "Toronto, Canada (diaspora)",
+  "for": "",
+  "cat": "Clothing",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "wholesale price and minimum order",
+   "product certificates for import",
+   "private label"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 62,
+  "type": "overseas",
+  "from": "Sydney, Australia (boutique)",
+  "for": "",
+  "cat": "Clothing",
+  "tags": [
+   "ingredients-listed"
+  ],
+  "budget": "",
+  "wants": [
+   "pricing in USD/AED/GBP",
+   "lead time and capacity",
+   "GST invoice and export papers"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 63,
+  "type": "overseas",
+  "from": "Tokyo, Japan (craft importer)",
+  "for": "",
+  "cat": "Clothing",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "sample order",
+   "private label",
+   "lead time and capacity"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 64,
+  "type": "overseas",
+  "from": "Nairobi, Kenya (distributor)",
+  "for": "",
+  "cat": "Home",
+  "tags": [
+   "unisex"
+  ],
+  "budget": "",
+  "wants": [
+   "lead time and capacity",
+   "pricing in USD/AED/GBP",
+   "product certificates for import"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 65,
+  "type": "overseas",
+  "from": "Kathmandu, Nepal (stockist)",
+  "for": "",
+  "cat": "Skincare",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "sample order",
+   "wholesale price and minimum order",
+   "pricing in USD/AED/GBP"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 66,
+  "type": "overseas",
+  "from": "Dhaka, Bangladesh (supplier of jute)",
+  "for": "",
+  "cat": "Clothing",
+  "tags": [
+   "unisex"
+  ],
+  "budget": "",
+  "wants": [
+   "GST invoice and export papers",
+   "pricing in USD/AED/GBP",
+   "wholesale price and minimum order"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 67,
+  "type": "overseas",
+  "from": "Colombo, Sri Lanka (spa chain)",
+  "for": "",
+  "cat": "Skincare",
+  "tags": [],
+  "budget": "",
+  "wants": [
+   "GST invoice and export papers",
+   "sample order",
+   "product certificates for import"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 68,
+  "type": "overseas",
+  "from": "Paris, France (designer sourcing handloom)",
+  "for": "",
+  "cat": "Clothing",
+  "tags": [
+   "ingredients-listed"
+  ],
+  "budget": "",
+  "wants": [
+   "wholesale price and minimum order",
+   "product certificates for import",
+   "ships internationally"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 69,
+  "type": "overseas",
+  "from": "Riyadh, Saudi Arabia (gifting company)",
+  "for": "",
+  "cat": "",
+  "tags": [
+   "made-in-india"
+  ],
+  "budget": "",
+  "wants": [
+   "sample order",
+   "wholesale price and minimum order",
+   "pricing in USD/AED/GBP"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 70,
+  "type": "overseas",
+  "from": "Los Angeles, USA (influencer)",
+  "for": "",
+  "cat": "Skincare",
+  "tags": [
+   "unisex"
+  ],
+  "budget": "",
+  "wants": [
+   "wholesale price and minimum order",
+   "ships internationally",
+   "sample order"
+  ],
+  "results": 24,
+  "zeroing": 0,
+  "best": []
+ },
+ {
+  "id": 71,
+  "type": "founder",
+  "from": "Srinagar, J&K",
+  "category": "Food and drinks",
+  "tier": "Tier 3 and smaller",
+  "goal": "Lower ad costs",
+  "has_site": false,
+  "wants": [
+   "find creators to gift",
+   "GST and compliance"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 72,
+  "type": "founder",
+  "from": "Jaipur, Rajasthan",
+  "category": "Home and decor",
+  "tier": "Tier 2",
+  "goal": "More repeat orders",
+  "has_site": true,
+  "wants": [
+   "pricing my product",
+   "find suppliers and manufacturers"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 73,
+  "type": "founder",
+  "from": "Siliguri, West Bengal",
+  "category": "Crafts and art",
+  "tier": "Metro",
+  "goal": "Press and credibility",
+  "has_site": false,
+  "wants": [
+   "WhatsApp-only, no website",
+   "Amazon/Flipkart listing instead of own site"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 74,
+  "type": "founder",
+  "from": "Raipur, Chhattisgarh",
+  "category": "Eyewear",
+  "tier": "Tier 2",
+  "goal": "First 100 customers",
+  "has_site": true,
+  "wants": [
+   "GST and compliance",
+   "WhatsApp-only, no website"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 75,
+  "type": "founder",
+  "from": "Pune, Maharashtra",
+  "category": "Wellness",
+  "tier": "Metro",
+  "goal": "Lower ad costs",
+  "has_site": false,
+  "wants": [
+   "funding and schemes",
+   "Instagram shop only"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 76,
+  "type": "founder",
+  "from": "Chennai, Tamil Nadu",
+  "category": "Crafts and art",
+  "tier": "Tier 3 and smaller",
+  "goal": "Press and credibility",
+  "has_site": false,
+  "wants": [
+   "find suppliers and manufacturers",
+   "Instagram shop only"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 77,
+  "type": "founder",
+  "from": "Srinagar, J&K",
+  "category": "Home and decor",
+  "tier": "Metro",
+  "goal": "A launch",
+  "has_site": true,
+  "wants": [
+   "export to the Gulf/UK",
+   "Hindi/regional language"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 78,
+  "type": "founder",
+  "from": "Jaipur, Rajasthan",
+  "category": "Jewellery and accessories",
+  "tier": "Tier 2",
+  "goal": "First 100 customers",
+  "has_site": false,
+  "wants": [
+   "find suppliers and manufacturers",
+   "list my brand on Boot"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 79,
+  "type": "founder",
+  "from": "Siliguri, West Bengal",
+  "category": "Wellness",
+  "tier": "Tier 3 and smaller",
+  "goal": "More repeat orders",
+  "has_site": false,
+  "wants": [
+   "Hindi/regional language",
+   "help with packaging design"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 80,
+  "type": "founder",
+  "from": "Raipur, Chhattisgarh",
+  "category": "Food and drinks",
+  "tier": "Tier 3 and smaller",
+  "goal": "Press and credibility",
+  "has_site": false,
+  "wants": [
+   "export to the Gulf/UK",
+   "find suppliers and manufacturers"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 81,
+  "type": "founder",
+  "from": "Pune, Maharashtra",
+  "category": "Clothing and textiles",
+  "tier": "Tier 2",
+  "goal": "More repeat orders",
+  "has_site": false,
+  "wants": [
+   "Hindi/regional language",
+   "export to the Gulf/UK"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 82,
+  "type": "founder",
+  "from": "Chennai, Tamil Nadu",
+  "category": "Wellness",
+  "tier": "All over India",
+  "goal": "Lower ad costs",
+  "has_site": true,
+  "wants": [
+   "export to the Gulf/UK",
+   "GST and compliance"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 83,
+  "type": "founder",
+  "from": "Srinagar, J&K",
+  "category": "Skincare and personal care",
+  "tier": "Tier 2",
+  "goal": "Get on a marketplace",
+  "has_site": true,
+  "wants": [
+   "GST and compliance",
+   "export to the Gulf/UK"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 84,
+  "type": "founder",
+  "from": "Jaipur, Rajasthan",
+  "category": "Clothing and textiles",
+  "tier": "All over India",
+  "goal": "First 100 customers",
+  "has_site": false,
+  "wants": [
+   "Instagram shop only",
+   "Amazon/Flipkart listing instead of own site"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 85,
+  "type": "founder",
+  "from": "Siliguri, West Bengal",
+  "category": "Other",
+  "tier": "Tier 3 and smaller",
+  "goal": "Get on a marketplace",
+  "has_site": false,
+  "wants": [
+   "GST and compliance",
+   "Hindi/regional language"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 86,
+  "type": "founder",
+  "from": "Raipur, Chhattisgarh",
+  "category": "Wellness",
+  "tier": "Metro",
+  "goal": "More repeat orders",
+  "has_site": true,
+  "wants": [
+   "export to the Gulf/UK",
+   "list my brand on Boot"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 87,
+  "type": "founder",
+  "from": "Pune, Maharashtra",
+  "category": "Wellness",
+  "tier": "All over India",
+  "goal": "Lower ad costs",
+  "has_site": true,
+  "wants": [
+   "pricing my product",
+   "help with packaging design"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 88,
+  "type": "founder",
+  "from": "Chennai, Tamil Nadu",
+  "category": "Kids",
+  "tier": "All over India",
+  "goal": "A launch",
+  "has_site": false,
+  "wants": [
+   "find suppliers and manufacturers",
+   "funding and schemes"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 89,
+  "type": "founder",
+  "from": "Srinagar, J&K",
+  "category": "Kids",
+  "tier": "Metro",
+  "goal": "Press and credibility",
+  "has_site": false,
+  "wants": [
+   "pricing my product",
+   "export to the Gulf/UK"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 90,
+  "type": "founder",
+  "from": "Jaipur, Rajasthan",
+  "category": "Home and decor",
+  "tier": "Tier 2",
+  "goal": "A launch",
+  "has_site": false,
+  "wants": [
+   "list my brand on Boot",
+   "pricing my product"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 91,
+  "type": "founder",
+  "from": "Siliguri, West Bengal",
+  "category": "Food and drinks",
+  "tier": "Tier 2",
+  "goal": "First 100 customers",
+  "has_site": true,
+  "wants": [
+   "list my brand on Boot",
+   "find suppliers and manufacturers"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 92,
+  "type": "founder",
+  "from": "Raipur, Chhattisgarh",
+  "category": "Food and drinks",
+  "tier": "Outside India",
+  "goal": "First 100 customers",
+  "has_site": false,
+  "wants": [
+   "GST and compliance",
+   "find creators to gift"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 93,
+  "type": "founder",
+  "from": "Pune, Maharashtra",
+  "category": "Crafts and art",
+  "tier": "All over India",
+  "goal": "A launch",
+  "has_site": true,
+  "wants": [
+   "list my brand on Boot",
+   "Hindi/regional language"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 94,
+  "type": "founder",
+  "from": "Chennai, Tamil Nadu",
+  "category": "Kids",
+  "tier": "Outside India",
+  "goal": "A launch",
+  "has_site": true,
+  "wants": [
+   "list my brand on Boot",
+   "Hindi/regional language"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 95,
+  "type": "founder",
+  "from": "Srinagar, J&K",
+  "category": "Clothing and textiles",
+  "tier": "Outside India",
+  "goal": "Lower ad costs",
+  "has_site": false,
+  "wants": [
+   "export to the Gulf/UK",
+   "Instagram shop only"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 96,
+  "type": "founder",
+  "from": "Jaipur, Rajasthan",
+  "category": "Home and decor",
+  "tier": "All over India",
+  "goal": "More repeat orders",
+  "has_site": false,
+  "wants": [
+   "Hindi/regional language",
+   "list my brand on Boot"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 97,
+  "type": "founder",
+  "from": "Siliguri, West Bengal",
+  "category": "Other",
+  "tier": "Outside India",
+  "goal": "Get on a marketplace",
+  "has_site": false,
+  "wants": [
+   "Hindi/regional language",
+   "funding and schemes"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 98,
+  "type": "founder",
+  "from": "Raipur, Chhattisgarh",
+  "category": "Skincare and personal care",
+  "tier": "Tier 2",
+  "goal": "Get on a marketplace",
+  "has_site": true,
+  "wants": [
+   "Instagram shop only",
+   "Amazon/Flipkart listing instead of own site"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 99,
+  "type": "founder",
+  "from": "Pune, Maharashtra",
+  "category": "Eyewear",
+  "tier": "Tier 3 and smaller",
+  "goal": "First 100 customers",
+  "has_site": false,
+  "wants": [
+   "export to the Gulf/UK",
+   "Instagram shop only"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ },
+ {
+  "id": 100,
+  "type": "founder",
+  "from": "Chennai, Tamil Nadu",
+  "category": "Crafts and art",
+  "tier": "Outside India",
+  "goal": "Get on a marketplace",
+  "has_site": false,
+  "wants": [
+   "pricing my product",
+   "find creators to gift"
+  ],
+  "ran": true,
+  "error": "",
+  "brief_has_goal": true
+ }
+]
