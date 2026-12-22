@@ -419,7 +419,7 @@ def brand_main(b, P="../"):
     <div class="actions" style="margin-top:28px"><a class="pill solid" href="../join.html">Making something in India? Apply to join</a><a class="pill line" href="../community.html">Meet the community</a></div>
   </section>
 """
-    chapters = ([("lane", "For the others")] if lane else []) + [("about", about_title)] + ([("craft", b["craft_title"])] if b.get("craft") else []) + ([("films", "Films")] if b.get("films") else []) + [("more", "More from the community")]
+    chapters = ([("craft", b["craft_title"])] if b.get("craft") else []) + ([("films", "Films")] if b.get("films") else []) + [("about", about_title)] + ([("lane", "For the others")] if lane else []) + [("more", "Meet the others")]
     LN = localnav(b["name"], chapters).replace('</span></nav>', (f'<a class="ln-buy" href="{shop_url}" target="_blank" rel="noopener">{nav_label}</a>' if shop_url else '') + '</span></nav>')
     facts = "".join(x for x in [
         f"<div><dt>Makes</dt><dd>{E(b['makes'])}</dd></div>" if b['makes'] else '',
@@ -452,17 +452,17 @@ def brand_main(b, P="../"):
     {photo}
   </section>
 {LN}
-{lane}
+{craft}
+{films}
   <section class="field f-chuna auto" id="about">
     <div class="about">
 {about}
     </div>
   </section>
-{craft}
-{films}
+{lane}
   <section class="field f-neel auto" id="more">
     <div class="case-head">
-      <h2 class="display">More from the community</h2>
+      <h2 class="display">Meet the others</h2>
       <p>Every brand here keeps its own shop. We make the introduction. You buy from them.</p>
     </div>
     <ul class="next-brands">

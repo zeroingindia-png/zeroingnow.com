@@ -1,0 +1,11 @@
+// Brings the daily price record into the catalogue: today's price, the date it was read, and the picture each shop publishes.
+// Run before build-guides: node scripts/refresh-catalog.mjs <prices.json>
+import { readFileSync, writeFileSync } from "node:fs";
+const f = new URL("../app/catalog.json", import.meta.url), cat = JSON.parse(readFileSync(f, "utf8")), R = JSON.parse(readFileSync(process.argv[2], "utf8")).items;
+const key = (u) => { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); }; let n = 0, gone = 0;
+for (const it of cat.items) { const r = R[key(it.url)]; if (!r) continue; if (r.gone) { it.gone = r.gone; gone++; continue; } delete it.gone; const p = r.p?.at(-1); if (r.i && /^https:/.test(r.i)) it.image = r.i;
+  if (r.q) it.gold = r.q; else delete it.gold;
+  if (p) { if (p[1] !== it.price && /(₹|\brs\.?\s?\d)/i.test(it.price_note || "")) it.price_note = ""; it.price = p[1]; it.mrp = p[2] || null; it.seen = r.c; if (r.m) it.from = true; else delete it.from; n++; } }
+// filters come from the words in each listing, the same way for every brand
+const WORDS = { handloom: /hand ?loom|hand[- ]?woven|hand[- ]?spun|khadi/i, upcycled: /upcycl|recycl|deadstock|\bwaste\b|repurpos|discarded/i }; for (const it of cat.items) for (const [t, re] of Object.entries(WORDS)) { it.tags = it.tags.filter((x) => x !== t); if (re.test(it.name + " " + (it.why || ""))) it.tags.push(t); }
+writeFileSync(f, JSON.stringify(cat, null, 1)); console.log(`catalogue: ${n} prices refreshed, ${gone} no longer on the shop, ${cat.items.filter((i) => i.image).length} pictures`);

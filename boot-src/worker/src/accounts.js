@@ -1,9 +1,9 @@
 // Boot accounts. A person gives an email and a phone number and signs in with a passkey (the phone's own fingerprint,
 // face or screen lock) or a one-time-shown recovery code. There is no password: only public keys and hashes are kept.
 // Email and phone are never shown to anyone but their owner, never logged, and not yet proven by a code (verified = 0).
-// Two product checks are free without an account; brand tools need a brand account.
+// Four product checks are free without an account; brand tools need a brand account.
 
-export const FREE_CHECKS = 2;
+export const FREE_CHECKS = 4;
 const DAY_LIMIT = 60; // AI reads per account per day
 const GUEST_LIMIT = 120; // checks a day without an account, per connection
 const SESSION_DAYS = 180;
@@ -38,6 +38,7 @@ export async function challenge(env, req) {
   const c = random(32);
   await env.DB.prepare("DELETE FROM challenges WHERE created < ?").bind(Date.now() - 600000).run();
   await env.DB.prepare("DELETE FROM ratelimit WHERE day < ?").bind(new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)).run(); // connection counts are kept two days at most
+  await env.DB.prepare("DELETE FROM freeuse WHERE day < ?").bind(new Date(Date.now() - 180 * 864e5).toISOString().slice(0, 10)).run(); // and free-check counts six months
   await env.DB.prepare("INSERT INTO challenges (c, created) VALUES (?, ?)").bind(c, Date.now()).run();
   return { challenge: c, rp: site(env).rp };
 }
@@ -68,6 +69,12 @@ async function open(env, account) {
   await env.DB.prepare("UPDATE accounts SET seen = ? WHERE id = ?").bind(today(), account).run();
   return token;
 }
+// Email and phone are encrypted before they are written, when the engine has its key (secret PII_KEY, kept outside the database).
+// A copy of the database alone then shows no contact details. Rows written before the key existed are still read as they are.
+const piiKey = async (env) => crypto.subtle.importKey("raw", await sha("pii|" + env.PII_KEY), "AES-GCM", false, ["encrypt", "decrypt"]);
+export async function seal(env, v) { if (!env.PII_KEY || !v) return v || ""; const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await piiKey(env), enc.encode(v))); return "e1." + b64u(iv) + "." + b64u(c); }
+export async function unseal(env, v) { if (!String(v || "").startsWith("e1.")) return v || ""; try { const [, iv, c] = v.split("."); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(iv) }, await piiKey(env), unb64u(c))); } catch { return ""; } }
+const opened = async (env, a) => (a ? { ...a, email: await unseal(env, a.email), phone: await unseal(env, a.phone) } : a);
 const view = (a) => ({ kind: a.kind, name: a.name || "", site: a.site || "", since: a.created.slice(0, 10), email: a.email || "", phone: a.phone || "", news: !!a.news, ...(a.staff ? { staff: true } : {}) });
 const KINDS = new Set(["shopper", "brand", "creator"]);
 
@@ -96,7 +103,7 @@ export async function create(env, req, b) {
     if (await env.DB.prepare("SELECT cred FROM passkeys WHERE cred = ?").bind(b.cred.id).first()) return { error: "This passkey already has an account. Sign in instead." };
     key = [String(b.cred.id), b.cred.publicKey, alg];
   }
-  await env.DB.prepare("INSERT INTO accounts (id, kind, name, site, code_hash, created, seen, email, phone, news) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(id, kind, tidy(b.name, 60), kind === "brand" ? web : "", await hash("c", cleanCode(code)), now(), today(), c.email, c.phone, b.news === true ? 1 : 0).run();
+  await env.DB.prepare("INSERT INTO accounts (id, kind, name, site, code_hash, created, seen, email, phone, news) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(id, kind, tidy(b.name, 60), kind === "brand" ? web : "", await hash("c", cleanCode(code)), now(), today(), await seal(env, c.email), await seal(env, c.phone), b.news === true ? 1 : 0).run();
   if (key) await env.DB.prepare("INSERT INTO passkeys (cred, account, pub, alg, created) VALUES (?,?,?,?,?)").bind(key[0], id, key[1], key[2], now()).run();
   return { token: await open(env, id), code, account: view({ kind, name: tidy(b.name, 60), site: kind === "brand" ? web : "", created: now(), ...c, news: b.news === true }) };
 }
@@ -117,13 +124,13 @@ export async function login(env, req, b) {
     if (!ok) return { error: "That sign-in didn't check out. Try again." };
     id = row.account;
   }
-  const a = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(id).first();
+  const a = await opened(env, await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(id).first());
   return a ? { token: await open(env, id), account: view(a) } : { error: "That account was deleted." };
 }
 
 export async function who(env, token) {
   if (!env.DB || !token || String(token).length < 20) return null;
-  return env.DB.prepare("SELECT a.* FROM sessions s JOIN accounts a ON a.id = s.account WHERE s.hash = ? AND s.expires > ?").bind(await hash("s", token), Date.now()).first();
+  return opened(env, await env.DB.prepare("SELECT a.* FROM sessions s JOIN accounts a ON a.id = s.account WHERE s.hash = ? AND s.expires > ?").bind(await hash("s", token), Date.now()).first());
 }
 
 export async function me(env, b) {
@@ -139,11 +146,12 @@ export async function update(env, b) {
   if (kind === "brand" && (!name || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
   let c = { email: a.email, phone: a.phone }; if (b.email !== undefined || b.phone !== undefined) { c = contact({ email: b.email ?? a.email, phone: b.phone ?? a.phone }); if (c.error) return c; }
   const news = b.news === undefined ? a.news || 0 : b.news === true ? 1 : 0;
-  await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=?, email=?, phone=?, news=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", c.email, c.phone, news, a.id).run();
+  await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=?, email=?, phone=?, news=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", await seal(env, c.email), await seal(env, c.phone), news, a.id).run();
   return { account: view({ ...a, kind, name, site: kind === "brand" ? web : "", ...c, news }) };
 }
 
 export async function logout(env, b) {
+  if (b.all === true) { const a = await who(env, b.token); if (a) await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(a.id).run(); return { ok: true, all: true }; } // a lost phone: every device signs in again
   await env.DB.prepare("DELETE FROM sessions WHERE hash = ?").bind(await hash("s", String(b.token || ""))).run();
   return { ok: true };
 }

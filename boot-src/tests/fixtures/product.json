@@ -1,1 +1,449 @@
-{"url": "https://glowco.example.in/products/glow-cream", "product": {"name": "Glow cream", "brand": "Glowco", "price": 499, "currency": "INR", "country_of_origin": "", "material": "", "marketplace": false, "structured": true}, "verdict": {"key": "not_yet", "label": "Not yet", "line": "Fix first: honesty, sustainability, price."}, "score": {"points": -5, "out_of": 14}, "label": {"items": [{"key": "maker", "name": "Maker or marketer, with address", "found": true, "quote": "…y 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco Pvt Ltd, Pune 411001. 7-day returns. Cash on delivery available.…"}, {"key": "origin", "name": "Country of origin", "found": false, "quote": ""}, {"key": "quantity", "name": "Net quantity", "found": true, "quote": "…in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco Pvt Ltd, Pune 411001. 7-day returns. Ca…"}, {"key": "mrp", "name": "MRP (inclusive of all taxes)", "found": true, "quote": "…friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco P…"}, {"key": "best_before", "name": "Best before or expiry", "found": false, "quote": ""}, {"key": "care", "name": "Customer care contact", "found": false, "quote": ""}, {"key": "ingredients", "name": "Full ingredient or material list", "found": false, "quote": ""}], "shown": 3, "of": 7, "licences": [], "note": "Marketplace listings must show the seller, maker or importer, country of origin, MRP and a grievance contact (Consumer Protection (E-Commerce) Rules, 2020, and the Legal Metrology packaging rules).", "gi": [{"name": "Kanchipuram Silk", "phrase": "Kanchipuram", "quote": "…woven in Kanchipuram by our weavers…", "check_at": "https://search.ipindia.gov.in/GIRPublicSearch/"}]}, "pricing": {"price": 499, "currency": "INR", "mrp": 2000, "discount_pct": 75, "taxes_included": true, "prior_price_shown": false, "shipping_note": "", "cod": true, "returns": "7-day returns"}, "guidelines": [{"key": "origin", "name": "Origin", "rule": "Made in India, by people we can name.", "status": "partly", "evidence": [{"phrase": "Marketed by", "quote": "…y 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco Pvt Ltd, Pune 411001. 7-day returns. Cash on deliver…"}], "why": "Names a maker or marketer but not where it is made.", "ask": "Where is this made? What does the label give as country of origin?"}, {"key": "honesty", "name": "Honesty", "rule": "Claim only what you can show.", "status": "fails", "evidence": [{"phrase": "100% natural", "quote": "…Glow cream 100% natural, chemical-free and eco-friendly. Clinically proven results…"}, {"phrase": "chemical-free", "quote": ""}, {"phrase": "Clinically proven", "quote": ""}], "why": "Makes claims that need proof (100% natural, chemical-free, clinically proven, results in 7 days) with no proof on the page. Under the standard, a claim that cannot be backed is taken down.", "ask": "What is the proof behind \"100% natural\"? A test report, certificate or licence number?"}, {"key": "craft", "name": "Craft", "rule": "Skill you can see: the material and how it is made.", "status": "missing", "evidence": [], "why": "No material, ingredient list or making process on the page.", "ask": "What is it made of, in full, and how is it made?"}, {"key": "design", "name": "Design", "rule": "Designed here, not copied.", "status": "cant_tell", "evidence": [{"phrase": "Glowco", "quote": "Sold under the brand name Glowco."}], "why": "A single page cannot prove a design is original.", "ask": "Is this your own design? Who designed it, and can you show the sampling or sketches?"}, {"key": "culture", "name": "Culture", "rule": "Rooted in a real tradition, credited.", "status": "missing", "evidence": [], "why": "No named tradition or craft. Not every product needs one, but Zeroing looks for brands rooted in a real one.", "ask": "Is there a tradition or place this product comes from?"}, {"key": "sustainability", "name": "Sustainability", "rule": "Show the practice, not the word.", "status": "fails", "evidence": [{"phrase": "eco-friendly", "quote": "…Glow cream 100% natural, chemical-free and eco-friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,0…"}], "why": "Uses words like “sustainable” or “eco-friendly” without a single specific practice. The standard asks for the practice, not the word.", "ask": "What exactly makes it \"eco-friendly\": which material, packaging or process, and who checked it?"}, {"key": "price", "name": "Price", "rule": "One honest price.", "status": "fails", "evidence": [{"phrase": "Only 3 left", "quote": "…free and eco-friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed…", "note": "Urgency must be true at that moment; false urgency is a dark pattern under India's 2023 CCPA guidelines."}, {"phrase": "MRP ₹2,000", "quote": "…friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco P…", "note": "A 75% cut from the MRP. Check the MRP is a real price the product sold at, not inflated to make the discount look bigger."}], "why": "Urgency must be true at that moment; false urgency is a dark pattern under India's 2023 CCPA guidelines. A 75% cut from the MRP. Check the MRP is a real price the product sold at, not inflated to make the discount look bigger.", "ask": "Is the MRP a price this actually sold at, and is the offer the same everywhere you show it?"}], "questions": [{"guideline": "Origin", "ask": "Where is this made? What does the label give as country of origin?"}, {"guideline": "Honesty", "ask": "What is the proof behind \"100% natural\"? A test report, certificate or licence number?"}, {"guideline": "Craft", "ask": "What is it made of, in full, and how is it made?"}, {"guideline": "Design", "ask": "Is this your own design? Who designed it, and can you show the sampling or sketches?"}, {"guideline": "Culture", "ask": "Is there a tradition or place this product comes from?"}, {"guideline": "Sustainability", "ask": "What exactly makes it \"eco-friendly\": which material, packaging or process, and who checked it?"}, {"guideline": "Price", "ask": "Is the MRP a price this actually sold at, and is the offer the same everywhere you show it?"}], "limits": ["This reads only what the page says about itself. It cannot see the factory, the maker or the documents.", "The Community guideline (one door opened for another brand) cannot be read from a product page.", "Very little text came back; the shop may load its page with scripts or block automatic reading. Try the brand's own product page.", "From 1 January 2027, India's e-commerce rules ask shops to show the lowest price of the last 30 days next to any discount. This page does not show it."], "standard": "https://zeroingnow.com/standards.html", "ai": {"model": "test", "summary": "A face cream sold by Glowco for ₹499.", "facts": [{"label": "Net quantity", "value": "50 g", "quote": "Net Qty: 50 g"}], "dropped": 1}}
+{
+ "url": "https://glowco.example.in/products/glow-cream",
+ "product": {
+  "name": "Glow cream",
+  "brand": "Glowco",
+  "price": 499,
+  "currency": "INR",
+  "country_of_origin": "",
+  "material": "",
+  "marketplace": false,
+  "structured": true
+ },
+ "verdict": {
+  "key": "not_yet",
+  "label": "Not yet",
+  "line": "Fix first: honesty, sustainability, price."
+ },
+ "score": {
+  "points": -5,
+  "out_of": 14
+ },
+ "label": {
+  "items": [
+   {
+    "key": "maker",
+    "name": "Maker or marketer, with address",
+    "found": true,
+    "quote": "…y 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco Pvt Ltd, Pune 411001. 7-day returns. Cash on delivery available.…"
+   },
+   {
+    "key": "origin",
+    "name": "Country of origin",
+    "found": false,
+    "quote": ""
+   },
+   {
+    "key": "quantity",
+    "name": "Net quantity",
+    "found": true,
+    "quote": "…in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco Pvt Ltd, Pune 411001. 7-day returns. Ca…"
+   },
+   {
+    "key": "mrp",
+    "name": "MRP (inclusive of all taxes)",
+    "found": true,
+    "quote": "…friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco P…"
+   },
+   {
+    "key": "best_before",
+    "name": "Best before or expiry",
+    "found": false,
+    "quote": ""
+   },
+   {
+    "key": "care",
+    "name": "Customer care contact",
+    "found": false,
+    "quote": ""
+   },
+   {
+    "key": "ingredients",
+    "name": "Full ingredient or material list",
+    "found": false,
+    "quote": ""
+   }
+  ],
+  "shown": 3,
+  "of": 7,
+  "licences": [],
+  "note": "Marketplace listings must show the seller, maker or importer, country of origin, MRP and a grievance contact (Consumer Protection (E-Commerce) Rules, 2020, and the Legal Metrology packaging rules).",
+  "gi": [
+   {
+    "name": "Kanchipuram Silk",
+    "phrase": "Kanchipuram",
+    "quote": "…woven in Kanchipuram by our weavers…",
+    "check_at": "https://search.ipindia.gov.in/GIRPublicSearch/"
+   }
+  ]
+ },
+ "pricing": {
+  "price": 499,
+  "currency": "INR",
+  "mrp": 2000,
+  "discount_pct": 75,
+  "taxes_included": true,
+  "prior_price_shown": false,
+  "shipping_note": "",
+  "cod": true,
+  "returns": "7-day returns"
+ },
+ "guidelines": [
+  {
+   "key": "origin",
+   "name": "Origin",
+   "rule": "Made in India, by people we can name.",
+   "status": "partly",
+   "evidence": [
+    {
+     "phrase": "Marketed by",
+     "quote": "…y 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco Pvt Ltd, Pune 411001. 7-day returns. Cash on deliver…"
+    }
+   ],
+   "why": "Names a maker or marketer but not where it is made.",
+   "ask": "Where is this made? What does the label give as country of origin?"
+  },
+  {
+   "key": "honesty",
+   "name": "Honesty",
+   "rule": "Claim only what you can show.",
+   "status": "fails",
+   "evidence": [
+    {
+     "phrase": "100% natural",
+     "quote": "…Glow cream 100% natural, chemical-free and eco-friendly. Clinically proven results…"
+    },
+    {
+     "phrase": "chemical-free",
+     "quote": ""
+    },
+    {
+     "phrase": "Clinically proven",
+     "quote": ""
+    }
+   ],
+   "why": "Makes claims that need proof (100% natural, chemical-free, clinically proven, results in 7 days) with no proof on the page. Under the standard, a claim that cannot be backed is taken down.",
+   "ask": "What is the proof behind \"100% natural\"? A test report, certificate or licence number?"
+  },
+  {
+   "key": "craft",
+   "name": "Craft",
+   "rule": "Skill you can see: the material and how it is made.",
+   "status": "missing",
+   "evidence": [],
+   "why": "No material, ingredient list or making process on the page.",
+   "ask": "What is it made of, in full, and how is it made?"
+  },
+  {
+   "key": "design",
+   "name": "Design",
+   "rule": "Designed here, not copied.",
+   "status": "cant_tell",
+   "evidence": [
+    {
+     "phrase": "Glowco",
+     "quote": "Sold under the brand name Glowco."
+    }
+   ],
+   "why": "A single page cannot prove a design is original.",
+   "ask": "Is this your own design? Who designed it, and can you show the sampling or sketches?"
+  },
+  {
+   "key": "culture",
+   "name": "Culture",
+   "rule": "Rooted in a real tradition, credited.",
+   "status": "missing",
+   "evidence": [],
+   "why": "No named tradition or craft. Not every product needs one, but Zeroing looks for brands rooted in a real one.",
+   "ask": "Is there a tradition or place this product comes from?"
+  },
+  {
+   "key": "sustainability",
+   "name": "Sustainability",
+   "rule": "Show the practice, not the word.",
+   "status": "fails",
+   "evidence": [
+    {
+     "phrase": "eco-friendly",
+     "quote": "…Glow cream 100% natural, chemical-free and eco-friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,0…"
+    }
+   ],
+   "why": "Uses words like “sustainable” or “eco-friendly” without a single specific practice. The standard asks for the practice, not the word.",
+   "ask": "What exactly makes it \"eco-friendly\": which material, packaging or process, and who checked it?"
+  },
+  {
+   "key": "price",
+   "name": "Price",
+   "rule": "One honest price.",
+   "status": "fails",
+   "evidence": [
+    {
+     "phrase": "Only 3 left",
+     "quote": "…free and eco-friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed…",
+     "note": "Urgency must be true at that moment; false urgency is a dark pattern under India's 2023 CCPA guidelines."
+    },
+    {
+     "phrase": "MRP ₹2,000",
+     "quote": "…friendly. Clinically proven results in 7 days! Only 3 left! MRP ₹2,000 inclusive of all taxes. Net Qty: 50 g. Marketed by Glowco P…",
+     "note": "A 75% cut from the MRP. Check the MRP is a real price the product sold at, not inflated to make the discount look bigger."
+    }
+   ],
+   "why": "Urgency must be true at that moment; false urgency is a dark pattern under India's 2023 CCPA guidelines. A 75% cut from the MRP. Check the MRP is a real price the product sold at, not inflated to make the discount look bigger.",
+   "ask": "Is the MRP a price this actually sold at, and is the offer the same everywhere you show it?"
+  }
+ ],
+ "questions": [
+  {
+   "guideline": "Origin",
+   "ask": "Where is this made? What does the label give as country of origin?"
+  },
+  {
+   "guideline": "Honesty",
+   "ask": "What is the proof behind \"100% natural\"? A test report, certificate or licence number?"
+  },
+  {
+   "guideline": "Craft",
+   "ask": "What is it made of, in full, and how is it made?"
+  },
+  {
+   "guideline": "Design",
+   "ask": "Is this your own design? Who designed it, and can you show the sampling or sketches?"
+  },
+  {
+   "guideline": "Culture",
+   "ask": "Is there a tradition or place this product comes from?"
+  },
+  {
+   "guideline": "Sustainability",
+   "ask": "What exactly makes it \"eco-friendly\": which material, packaging or process, and who checked it?"
+  },
+  {
+   "guideline": "Price",
+   "ask": "Is the MRP a price this actually sold at, and is the offer the same everywhere you show it?"
+  }
+ ],
+ "limits": [
+  "This reads only what the page says about itself. It cannot see the factory, the maker or the documents.",
+  "The Community guideline (one door opened for another brand) cannot be read from a product page.",
+  "Very little text came back; the shop may load its page with scripts or block automatic reading. Try the brand's own product page.",
+  "From 1 January 2027, India's e-commerce rules ask shops to show the lowest price of the last 30 days next to any discount. This page does not show it."
+ ],
+ "standard": "https://zeroingnow.com/standards.html",
+ "ai": {
+  "model": "test",
+  "summary": "A face cream sold by Glowco for ₹499.",
+  "facts": [
+   {
+    "label": "Net quantity",
+    "value": "50 g",
+    "quote": "Net Qty: 50 g"
+   }
+  ],
+  "dropped": 1
+ },
+ "gold": {
+  "met": 2,
+  "of": 23,
+  "tier": "None",
+  "must": [
+   "maker",
+   "origin",
+   "bold",
+   "full_list"
+  ],
+  "checks": [
+   {
+    "group": "Who made it",
+    "key": "maker",
+    "name": "Maker or marketer, with an address",
+    "met": false,
+    "quote": "",
+    "fix": "Add “Manufactured by” with the full name and postal address."
+   },
+   {
+    "group": "Who made it",
+    "key": "origin",
+    "name": "Country of origin",
+    "met": false,
+    "quote": "",
+    "fix": "Add “Country of origin: India”."
+   },
+   {
+    "group": "Who made it",
+    "key": "town",
+    "name": "The town, workshop or people behind it",
+    "met": false,
+    "quote": "",
+    "fix": "Name the town, the unit or the people who make it."
+   },
+   {
+    "group": "Who made it",
+    "key": "contact",
+    "name": "A customer care contact",
+    "met": false,
+    "quote": "",
+    "fix": "Add a phone or email, and the grievance officer's name."
+   },
+   {
+    "group": "What it is",
+    "key": "full_list",
+    "name": "The full ingredient list",
+    "met": false,
+    "quote": "",
+    "fix": "Print the whole list from the pack, in order, not only the key ingredients."
+   },
+   {
+    "group": "What it is",
+    "key": "amounts",
+    "name": "How much of the main ingredients",
+    "met": false,
+    "quote": "",
+    "fix": "Say how much of each main ingredient is inside."
+   },
+   {
+    "group": "What it is",
+    "key": "quantity",
+    "name": "Net quantity",
+    "met": false,
+    "quote": "",
+    "fix": "Add the net weight, volume or number of pieces."
+   },
+   {
+    "group": "What it is",
+    "key": "making",
+    "name": "How it is made",
+    "met": false,
+    "quote": "",
+    "fix": "Say how it is made, step by step or in one line."
+   },
+   {
+    "group": "Using it",
+    "key": "how",
+    "name": "How to use it",
+    "met": false,
+    "quote": "",
+    "fix": "Add how to use it."
+   },
+   {
+    "group": "Using it",
+    "key": "suits",
+    "name": "Who or what it suits",
+    "met": false,
+    "quote": "",
+    "fix": "Say who it suits and who it doesn't."
+   },
+   {
+    "group": "Using it",
+    "key": "caution",
+    "name": "Allergens or cautions",
+    "met": false,
+    "quote": "",
+    "fix": "Name allergens, and say to patch test or who should avoid it."
+   },
+   {
+    "group": "Using it",
+    "key": "date",
+    "name": "Best before, shelf life or time after opening",
+    "met": false,
+    "quote": "",
+    "fix": "Add the shelf life or best-before."
+   },
+   {
+    "group": "Honest claims",
+    "key": "bold",
+    "name": "Every bold claim has proof beside it",
+    "met": false,
+    "quote": "",
+    "fix": "Show the certificate or test report, or take the words down: “Clinically proven”."
+   },
+   {
+    "group": "Honest claims",
+    "key": "green",
+    "name": "Green claims name the actual practice",
+    "met": false,
+    "quote": "",
+    "fix": "Say what exactly makes it Eco-friendly."
+   },
+   {
+    "group": "Honest claims",
+    "key": "licence",
+    "name": "A licence or registration number",
+    "met": false,
+    "quote": "",
+    "fix": "Add the licence number from the pack."
+   },
+   {
+    "group": "Honest claims",
+    "key": "checked",
+    "name": "Who tested or certified it, by name",
+    "met": false,
+    "quote": "",
+    "fix": "Name the lab or the certifying body, with the number."
+   },
+   {
+    "group": "The price",
+    "key": "price",
+    "name": "One clear price",
+    "met": true,
+    "quote": "₹499",
+    "fix": ""
+   },
+   {
+    "group": "The price",
+    "key": "mrp",
+    "name": "MRP, with taxes included",
+    "met": false,
+    "quote": "",
+    "fix": "Label it “MRP (inclusive of all taxes)”."
+   },
+   {
+    "group": "The price",
+    "key": "pressure",
+    "name": "No countdowns or pressure",
+    "met": true,
+    "quote": "None found.",
+    "fix": ""
+   },
+   {
+    "group": "The price",
+    "key": "lowest30",
+    "name": "Lowest price of the last 30 days, beside a discount",
+    "met": null,
+    "quote": "",
+    "fix": ""
+   },
+   {
+    "group": "After you pay",
+    "key": "delivery",
+    "name": "Delivery time or cost",
+    "met": false,
+    "quote": "",
+    "fix": "Say how long delivery takes and what it costs."
+   },
+   {
+    "group": "After you pay",
+    "key": "returns",
+    "name": "Returns or replacement, in days",
+    "met": false,
+    "quote": "",
+    "fix": "Say what can be returned, and within how many days."
+   },
+   {
+    "group": "After you pay",
+    "key": "pay",
+    "name": "How you can pay",
+    "met": false,
+    "quote": "",
+    "fix": "Name the ways to pay, and any cash-on-delivery fee."
+   },
+   {
+    "group": "After you pay",
+    "key": "voices",
+    "name": "What buyers say",
+    "met": false,
+    "quote": "",
+    "fix": "Show real buyer reviews, good and bad."
+   }
+  ]
+ }
+}

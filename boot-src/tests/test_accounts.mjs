@@ -14,17 +14,17 @@ const post = async (path, body, ip = "1.1.1.1") => { const r = await worker.fetc
 const u8 = (x) => new Uint8Array(x), b64 = (x) => Buffer.from(x).toString("base64url"), sha = async (x) => u8(await wc.subtle.digest("SHA-256", x));
 const device = "device-" + "x".repeat(20), url = "https://haldi.example.in/p/gel";
 
-// two free checks, a blocked shop doesn't cost one, the third asks for an account
-assert.equal((await post("/api/account/me", { device })).free_left, 2);
+// four free checks, a blocked shop doesn't cost one, the third asks for an account
+assert.equal((await post("/api/account/me", { device })).free_left, 4);
 assert.equal((await post("/api/product", { url, device, ai: false })).status, 200);
 assert.equal((await post("/api/product", { url: "https://blocked.example.in/x", device, ai: false })).fallback, "screenshot");
-assert.equal((await post("/api/account/me", { device })).free_left, 1);
-assert.equal((await post("/api/product", { url, device, ai: false })).status, 200);
+assert.equal((await post("/api/account/me", { device })).free_left, 3);
+for (let i = 0; i < 3; i++) assert.equal((await post("/api/product", { url, device, ai: false })).status, 200);
 let r = await post("/api/product", { url, device, ai: false }); assert.equal(r.status, 401); assert.equal(r.need, "account");
-// another person on the same shared connection still has their own two
+// another person on the same shared connection still has their own four
 assert.equal((await post("/api/product", { url, device: "other-" + "y".repeat(20), ai: false })).status, 200);
-// no device id: two per connection
-for (const want of [200, 200, 401]) assert.equal((await post("/api/product", { url, ai: false }, "9.9.9.9")).status, want);
+// no device id: four per connection
+for (const want of [200, 200, 200, 200, 401]) assert.equal((await post("/api/product", { url, ai: false }, "9.9.9.9")).status, want);
 // inventing device ids doesn't give unlimited checks
 { let stopped = 0; for (let i = 0; i < 125; i++) if ((await post("/api/product", { url, device: "fake-" + i + "z".repeat(20), ai: false }, "7.7.7.7")).status === 401) stopped++; assert.ok(stopped >= 5 && stopped <= 6, "guest ceiling " + stopped); }
 // brand tools need a brand account
@@ -72,3 +72,9 @@ assert.equal((await post("/api/account/delete", { token: made.token })).deleted,
 assert.equal((await post("/api/account/me", { token: made.token })).account, null);
 for (const t of ["accounts", "sessions", "passkeys"]) assert.equal(db.prepare("SELECT COUNT(*) n FROM " + t).get().n, 0);
 console.log("accounts: ok");
+
+{ // contact details are unreadable in the database when the engine has its key, and old plain rows still open
+  const { seal, unseal } = await import("../worker/src/accounts.js"), e = { PII_KEY: "test-key" }, s = await seal(e, "asha@example.in"); assert.ok(s.startsWith("e1.") && !s.includes("asha")); assert.equal(await unseal(e, s), "asha@example.in"); assert.notEqual(await seal(e, "asha@example.in"), s); assert.equal(await unseal({ PII_KEY: "wrong" }, s), ""); assert.equal(await unseal(e, "old@example.in"), "old@example.in"); assert.equal(await seal({}, "a@b.in"), "a@b.in"); console.log("contact details sealed: ok"); }
+{ // signing out everywhere ends every session of that account, and nobody else's
+  const mk = async (n) => (await post("/api/account/create", { kind: "shopper", agree: true, email: `${n}@example.in`, phone: "9876543210" }, "5.5.5." + n.length)).token, a = await mk("all"), o = await mk("other"); assert.ok(a && o, "accounts made");
+  await post("/api/account/logout", { token: a, all: true }); assert.equal((await post("/api/account/me", { token: a })).account, null); assert.ok((await post("/api/account/me", { token: o })).account); console.log("sign out everywhere: ok"); }

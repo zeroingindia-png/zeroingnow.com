@@ -42,5 +42,24 @@ ${done ? `<p class="gr" role="status"><b>${S.said === Q.a ? "You knew." : "It's 
   let drawn = false; const start = () => { if (!drawn && items().length > 40) { drawn = true; game(); } };
   addEventListener("boot:prices", start); addEventListener("boot:catalog", start); start();
 })();
+// ---- check and brand screens: three real things to open, and what the seven checks mean ----
+(() => {
+  const $ = (i) => document.getElementById(i), P = window.BootPrices, C = window.BootCore; if (!P || !C) return; const { esc, inr } = P;
+  const samples = () => { const box = $("samp"); if (!box || box.children.length) return; const day = Math.floor((Date.now() + 5.5 * 3600e3) / 864e5), seen = new Set(), a = (window.BootCatalog?.() || []).filter((i) => i.gid && P.picture(i.url) && !P.get(i.url)?.gone).map((i) => [C.mix(i.url, day + 7), i]).sort((x, y) => x[0] - y[0]).map((x) => x[1]).filter((i) => !seen.has(i.category) && seen.add(i.category)).slice(0, 6); if (a.length < 3) return;
+    box.innerHTML = a.map((i) => `<a class="pt" href="guides/${esc(i.gid)}.html"><img src="${esc(P.picture(i.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><b>${esc(i.name)}</b><span>${esc(i.brand)}${i.price ? " · " + inr(i.price) : ""}</span></a>`).join(""); $("samples").hidden = false; };
+  addEventListener("boot:prices", samples); addEventListener("boot:catalog", samples); samples();
+  const S = { Origin: "Who made it, and in which town?", Honesty: "Is each big claim backed by something?", Craft: "How is it made, and by whose hands?", Design: "Does it say why it is shaped this way?", Culture: "Is the tradition it borrows from named?", Sustainability: "What is it made of, and what happens after?", Price: "MRP, size and delivery, all in plain sight?" };
+  const sv = $("sv"); if (sv) { const show = (k) => { sv.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s7 === k)); $("svt").textContent = S[k]; };
+    sv.innerHTML = Object.keys(S).map((k) => `<button type="button" data-s7="${k}" aria-pressed="false">${k}</button>`).join(""); sv.addEventListener("click", (e) => { const b = e.target.closest("[data-s7]"); if (b) show(b.dataset.s7); }); show("Origin"); }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-bm2]"); if (!b) return; document.querySelector(`#bmode [data-bm="${b.dataset.bm2}"]`)?.click(); $("bmode").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }); });
+})();
+// ---- search by speaking, in Hindi or English (the browser's own speech service; Boot gets only the words) ----
+(() => {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition, b = document.getElementById("mic"), q = document.getElementById("q"); if (!R || !b || !q) return; b.hidden = false; let r = null; const ph = q.placeholder, stop = () => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); q.placeholder = ph; r = null; };
+  b.addEventListener("click", () => { if (r) { r.stop(); return; } r = new R(); r.lang = window.BootI18n?.lang() === "hi" ? "hi-IN" : "en-IN"; r.interimResults = true; r.maxAlternatives = 1;
+    r.onresult = (e) => { q.value = [...e.results].map((x) => x[0].transcript).join(" ").replace(/[.।?]+$/, ""); q.dispatchEvent(new Event("input", { bubbles: true })); };
+    r.onerror = (e) => { stop(); q.placeholder = e.error === "not-allowed" ? "Allow the microphone, or type here" : "Didn't catch that. Try again, or type here"; }; r.onend = () => { if (r) stop(); };
+    b.classList.add("on"); b.setAttribute("aria-pressed", "true"); q.placeholder = "Listening…"; try { r.start(); } catch { stop(); } });
+})();
 // a picture that won't load never leaves a broken square
 document.addEventListener("error", (e) => { const i = e.target; if (i.tagName === "IMG" && i.closest(".ph,.vs,.pt")) { i.style.visibility = "hidden"; } }, true);

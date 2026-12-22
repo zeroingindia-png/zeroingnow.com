@@ -2,6 +2,8 @@
 // (https://zeroingnow.com/standards.html). The page can only show what the brand says about itself,
 // so every result quotes its evidence and says what to ask the brand when the page cannot answer.
 
+import { goldStandard } from "./gold.js";
+
 const MARKETPLACES = /(^|\.)(amazon|flipkart|meesho|myntra|ajio|nykaa|snapdeal|tatacliq|jiomart|aliexpress|alibaba|temu|shein|etsy|indiamart)\./i;
 
 const STATUS_POINTS = { meets: 2, partly: 1, cant_tell: 0, missing: 0, fails: -2 };
@@ -224,9 +226,11 @@ export function productCheck(url, p) {
   const thin = text.length < 600;
   const gi = giNames(body);
   const label = { ...labelDetails(text, f), gi };
+  const pricing = priceDetails(body, f), durable = DURABLE.test(f.name || "") && !PERISHABLE.test(f.name || "");
   return {
+    gold: goldStandard({ text, body, f, label, pricing, g: guidelines, durable }),
     url, product: f, verdict, score: { points: score, out_of: GUIDES.length * 2 },
-    label, pricing: priceDetails(body, f),
+    label, pricing,
     guidelines,
     questions: [...guidelines.filter((g) => g.ask).map((g) => ({ guideline: g.name, ask: g.ask })), ...craftQuestions(body, gi)],
     limits: [

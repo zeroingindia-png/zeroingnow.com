@@ -3,9 +3,9 @@
     "name": "Indso",
     "slug": "indso",
     "colour": "peepal",
-    "line": "Botanical skincare, made in India.",
+    "line": "Skincare gels that start in the kitchen.",
     "makes": "Botanical skincare",
-    "about": "Anshul Kumar, who runs Zeroing and hosts Independent Society, is also involved with Indso. So Indso's first job in Zeroing is to open doors for the brands beside it.\n\nIts gels start from what already sits in an Indian kitchen, and every ingredient is written on the label.",
+    "about": "Indso makes skincare gels from things already found in an Indian kitchen, and writes every ingredient on the label.\n\nAnshul Kumar, who runs Zeroing, is also involved with Indso.",
     "nature": "Turmeric, saffron, honey, ashwagandha, coffee, orange, white tea and black lotus.",
     "culture": "It starts from haldi doodh, the glass of turmeric milk made at home.",
     "role": "Presents Independent Society",
@@ -19,7 +19,7 @@
     "card_image": "/media/indso-spread-card.jpg",
     "tape_image": "",
     "craft_title": "What goes in",
-    "craft_text": "Each gel beside what goes into it. Photographs from Indso.",
+    "craft_text": "Each gel beside what goes into it.",
     "craft": [
       {
         "image": "https://indso.in/cdn/shop/files/turmeric_indso.png?width=900",
@@ -67,30 +67,13 @@
     ],
     "logo": "/media/logo-indso.png",
     "show_on_home": true,
-    "community_title": "What Indso does for the others",
-    "community": [
-      {
-        "title": "Presents the conversations",
-        "text": "Indso and Ampor Eyewear present Independent Society, so long conversations about working life in India reach people who may never have shopped for skincare."
-      },
-      {
-        "title": "Shares the credits",
-        "text": "The end of every episode credits the Zeroing community with its brands’ logos, not Indso alone."
-      },
-      {
-        "title": "Sends people on",
-        "text": "Its page and its place on the Shop page point visitors to Ampor Eyewear, Vedi Kade and Syzygy Living, each with its own shop."
-      },
-      {
-        "title": "Shows how it makes things",
-        "text": "Indso’s ingredients are on show below, so other brands can see what sharing how you make things looks like."
-      }
-    ],
+    "community_title": "",
+    "community": [],
     "hero_video": "/media/indso-loop-tall.mp4",
     "hero_video_wide": "/media/indso-loop-wide.mp4",
     "hero_video_poster": "/media/indso-loop-poster.jpg",
     "films_title": "Indso in motion",
-    "films_text": "Short films Indso made for its own channels, from ingredient to jar. Tap to play with sound.",
+    "films_text": "Short films from ingredient to jar. Tap to play with sound.",
     "films": [
       {
         "video": "/media/indso-film-hands.mp4",
@@ -158,17 +141,8 @@
     "practices": [],
     "logo": "/media/logo-ampor-eyewear.png",
     "show_on_home": true,
-    "community_title": "What Ampor does for the others",
-    "community": [
-      {
-        "title": "Presents the conversations",
-        "text": "Ampor Eyewear and Indso present Independent Society, the podcast of Zeroing."
-      },
-      {
-        "title": "Shares the credits",
-        "text": "Every episode ends by crediting the whole Zeroing community, not a single sponsor."
-      }
-    ]
+    "community_title": "",
+    "community": []
   },
   {
     "name": "Vedi Kade",

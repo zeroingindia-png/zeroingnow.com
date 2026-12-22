@@ -37,7 +37,7 @@
   "for": "for-me",
   "cat": "Accessories",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "2000",
   "wants": [
@@ -67,7 +67,6 @@
   "for": "gift",
   "cat": "Home",
   "tags": [
-   "indian-weather",
    "handloom"
   ],
   "budget": "",
@@ -84,7 +83,7 @@
   "cat": "Clothing",
   "tags": [
    "handloom",
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -192,8 +191,8 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "unisex",
-   "indian-weather"
+   "upcycled",
+   "handloom"
   ],
   "budget": "",
   "wants": [
@@ -208,7 +207,7 @@
   "for": "for-me",
   "cat": "Accessories",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -223,7 +222,7 @@
   "for": "for-me",
   "cat": "Home",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "600",
   "wants": [
@@ -294,7 +293,7 @@
   "for": "for-me",
   "cat": "Home",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
@@ -309,8 +308,8 @@
   "for": "",
   "cat": "Food",
   "tags": [
-   "indian-weather",
-   "unisex"
+   "handloom",
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -437,7 +436,7 @@
   "cat": "",
   "tags": [
    "upcycled",
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "2000",
   "wants": [
@@ -480,8 +479,7 @@
   "for": "gift",
   "cat": "Accessories",
   "tags": [
-   "made-in-india",
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "2000",
   "wants": [
@@ -509,7 +507,7 @@
   "for": "for-me",
   "cat": "Skincare",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
@@ -539,8 +537,8 @@
   "for": "",
   "cat": "",
   "tags": [
-   "ingredients-listed",
-   "unisex"
+   "made-in-india",
+   "upcycled"
   ],
   "budget": "600",
   "wants": [
@@ -598,7 +596,7 @@
   "for": "gift",
   "cat": "Skincare",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "2000",
   "wants": [
@@ -682,7 +680,7 @@
   "for": "for-me",
   "cat": "Clothing",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
@@ -697,7 +695,7 @@
   "for": "gift",
   "cat": "Home",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "600",
   "wants": [
@@ -712,7 +710,7 @@
   "for": "for-me",
   "cat": "Clothing",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "2000",
   "wants": [
@@ -780,7 +778,7 @@
   "cat": "Home",
   "tags": [
    "made-in-india",
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
@@ -795,7 +793,7 @@
   "for": "",
   "cat": "Accessories",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "",
   "wants": [
@@ -811,7 +809,7 @@
   "for": "",
   "cat": "Accessories",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -887,7 +885,7 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -917,7 +915,7 @@
   "for": "",
   "cat": "Home",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -947,7 +945,7 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -977,7 +975,7 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -1009,7 +1007,7 @@
   "for": "",
   "cat": "Skincare",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [
