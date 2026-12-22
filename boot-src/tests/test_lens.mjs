@@ -16,3 +16,11 @@ if (o.item !== "gel jar" || o.category !== "Skincare") throw new Error("already-
 console.log("lens object output: ok");
 if (parseLens({ item: "jar", material: "empty", brand_seen: "none" }).material !== "") throw new Error("'empty' is blank");
 console.log("lens blanks: ok");
+// a long label cuts the JSON off half way: keep every field that can be read
+const cut = parseLens('{"image_kind":"screenshot","item":"cream tubes","category":"Skincare","colours":["pink","gold"],"brand_seen":"","label_text":"Holiday Gift Guide \\"new\\" and more words that never en');
+a(cut.item === "cream tubes" && cut.category === "Skincare" && cut.colours.length === 2 && cut.label_text.startsWith("Holiday"), "half-written JSON");
+let n = 0; const env2 = { AI: { run: async () => (n++ ? { response: "The face cream tubes." } : { response: "I see a festive picture." }) } };
+const r2 = await lens(env2, { image: "data:image/jpeg;base64," + Buffer.from("x").toString("base64") });
+a(r2.seen.item === "face cream tubes" && r2.seen.category === "Skincare", "a second, simpler question names it: " + JSON.stringify(r2.seen));
+const env3 = { AI: { run: async () => ({ response: "" }) } }; const r3 = await lens(env3, { image: "data:image/jpeg;base64," + Buffer.from("x").toString("base64") }); a(!r3.error && r3.seen.item === "", "nothing seen is still a safe answer");
+console.log("lens never leaves a blank: ok");

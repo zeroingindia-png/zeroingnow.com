@@ -1064,9 +1064,10 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 
 .brand-wall { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 32px; max-width: var(--wrap); }
 .brand-wall li { border-top: 1px solid var(--line); }
-.bw { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; min-height: 44px; text-decoration: none; }
+.bw { display: block; padding: 13px 0 15px; min-height: 44px; text-decoration: none; }
+.bw-name, .bw-n { display: block; line-height: 1.35; }
 .bw-name { font-family: var(--font-display); font-variation-settings: "opsz" 32, "wdth" 96; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em; }
-.bw-n { flex: none; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-2); }
+.bw-n { font-size: 0.86rem; color: var(--ink-2); }
 .bw:hover .bw-name { color: var(--sindoor); }
 
 .next-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); max-width: var(--wrap); }

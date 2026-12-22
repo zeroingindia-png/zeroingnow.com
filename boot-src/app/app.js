@@ -194,6 +194,8 @@ function showPicks() {
   const by = { best: (a, b) => score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
+  $("today")?.classList.toggle("off", !!(q || F.cat || brand || F.only || F.tags.size || budget)); // once someone is looking for something, show results first
+  if (/^(https?:\/\/|www\.)\S+$/i.test(q) || /^[a-z0-9-]+\.(in|com|co\.in|shop|store|org)\/\S+$/i.test(q)) { $("count").textContent = ""; $("picks").innerHTML = `<div class="card"><p><b>That's a link.</b> Boot can read the page for you.</p><button class="btn" type="button" data-check="${esc(/^https?:/i.test(q) ? q : "https://" + q)}">Check this product</button></div>`; return; }
   let relaxed = ""; const MK = window.BootMakers?.around({ cat: F.cat, q, brand, only: F.only }) || {};
   if (!list.length) {   // never a dead end: drop the strictest filter first and say so
     const base = (useTags, useFor, useBudget) => pool.filter((it) => (!F.cat || it.category === F.cat) && (!useFor || !F.for || it.tags.includes(F.for)) &&
@@ -202,10 +204,15 @@ function showPicks() {
     for (const [t, f, bu, label] of steps) { const l = base(t, f, bu); if (l.length) { list = l; relaxed = label; break; } }
     if (!list.length && F.cat && !q && !MK.any) { list = pool.slice(); relaxed = "everything, since we have nothing in " + F.cat.toLowerCase() + " yet"; }
   }
+  let near = "";
+  if (!list.length && q && !MK.any) { // nothing for all the words: try any one of them, then good things to look at. Never a dead end.
+    const w = q.split(/\s+/).filter((x) => x.length > 2), any = CAT.filter((it) => w.some((x) => matches(it, x)) && (!F.cat || it.category === F.cat));
+    list = any.length ? any : CAT.filter((it) => !F.cat || it.category === F.cat); near = any.length ? "close" : "none";
+  }
   list.sort(by);
   // one mixed list: brands interleaved so no shop dominates; price sorts keep strict price order
   if (sort === "best") list = interleave(list);
-  let h = "";
+  let h = near ? `<p class="note near">${near === "close" ? `Nothing for all of "${esc(q)}", so here is what's closest.` : `We don't have "${esc(q)}" yet. Meanwhile, some good things from Indian brands.`}</p>` : "";
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
   if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i, n) => card(i) + (n === 7 && MK.middle ? `</div>${MK.middle}<div class="grp">` : "")).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
@@ -214,7 +221,7 @@ function showPicks() {
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
   if (F.cat && !q && list.length && window.BootTop) window.BootTop(F.cat, $("catTop"), CAT);
   const brands = new Set(CAT.map((i) => i.brand)).size;
-  $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${CAT.length}</b> picks from <b>${brands}</b> brands` : `<b>${list.length}</b> of ${CAT.length} picks`;
+  $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${window.BootMakers?.total() || brands}</b> brands · <b>${CAT.length}</b> products` : `<b>${list.length}</b> of ${CAT.length} picks`;
   drawUsual();
   const nf = F.tags.size + (F.for ? 1 : 0) + (budget ? 1 : 0) + (sort !== "best" ? 1 : 0) + (brand ? 1 : 0);
   $("fn").textContent = nf; $("fn").classList.toggle("hidden", !nf);
@@ -270,7 +277,8 @@ $("picks").addEventListener("click", (e) => {
 });
 fetch("catalog.json").then((r) => r.json()).then((d) => {
   CAT = d.items;
-  if (window.BootCore) window.BootCore.assignIds(CAT);
+  if (window.BootCore) { window.BootCore.assignIds(CAT); // then a fresh, even order each day: ties never favour whoever is first in the file
+    const d0 = Math.floor(Date.now() / 864e5), at = new Map(CAT.map((i) => [i, window.BootCore.mix(i.brand + i.name, d0)])); CAT.sort((a, b) => at.get(a) - at.get(b)); }
   const names = [...new Set(CAT.map((i) => i.brand))].sort((a, b) => a.localeCompare(b));
   $("brand").insertAdjacentHTML("beforeend", names.map((n) => `<option>${esc(n)}</option>`).join(""));
   livePrices(); drawOnly(); setTimeout(() => window.dispatchEvent(new Event("boot:catalog")), 0);

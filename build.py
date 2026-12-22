@@ -582,12 +582,17 @@ def explore_main(P):
         f'<span class="shelf-name">{E(name)}</span><span class="shelf-what">{E(what)}</span>'
         f'<span class="shelf-n" data-cat="{E(name)}">{picks(cats.get(name, 0))}</span></a></li>'
         for name, what, d in SHELVES)
+    try:
+        with open(os.path.join(OUT, "boot", "brands", "brands.json"), encoding="utf-8") as f:
+            directory = json.load(f).get("brands", [])
+    except (OSError, ValueError):
+        directory = []
     wall = "\n".join(
-        f'      <li><a class="bw" href="{boot_link(P, brand=name)}"><span class="bw-name">{E(name)}</span>'
-        f'<span class="bw-n" data-brand="{E(name)}">{picks(n)}</span></a></li>'
-        for name, n in sorted(brands.items(), key=lambda x: x[0].lower()) if name)
+        f'      <li><a class="bw" href="{P}boot/brands/{E(b["id"])}.html"><span class="bw-name">{E(b["name"])}</span>'
+        f'<span class="bw-n">{E(b.get("place") or b["category"])}</span></a></li>'
+        for b in sorted(directory, key=lambda b: b["name"].lower()))
     totals = f"{len(items)} picks from {len(brands)} brands" if items else "Homegrown picks, read from each brand's own site"
-    return read("pages", "explore.html").replace("{CAT_TILES}", tiles).replace("{BRAND_WALL}", wall).replace("{TOTALS}", totals)
+    return read("pages", "explore.html").replace("{CAT_TILES}", tiles).replace("{BRAND_WALL}", wall).replace("{BRAND_COUNT}", str(len(directory))).replace("{TOTALS}", totals)
 
 
 # ---- Journal: short, sourced notes for Zeroing and Boot. Bodies live in src/journal/<slug>.html ----
@@ -762,7 +767,7 @@ def build():
         ("brands-we-admire.html", "Homegrown brands worth knowing", "Seven homegrown Indian brands we admire but don't partner with, what makes each one different, and why it matters.", read("pages", "brands-we-admire.html"), "community"),
         ("get-boot.html", "Get Boot", "Use Boot, the free open-source core team for small Indian brands: in your browser, on your phone, on your own computer, or inside Claude and ChatGPT.", read("pages", "get-boot.html"), "community"),
         ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), "community"),
-        ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from INDSO's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
+        ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from Indso's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
         ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
         ("contact.html", "Contact Zeroing", "Write to Zeroing.", read("pages", "contact.html"), ""),
         ("legal.html", "Zeroing Legal", "Disclaimer, privacy notice, terms of use and grievances for Zeroing.", read("pages", "legal.html"), ""),
@@ -849,7 +854,7 @@ SEO = {
     "community.html": ("The Zeroing community · Homegrown brands from India",
                        "Meet the homegrown Indian brands in Zeroing, what we learned from Dastkar, Fashion Revolution and others, and how brands here open doors for each other."),
     "shop.html": ("Shop homegrown Indian brands · Zeroing",
-                  "Buy straight from INDSO, Ampor Eyewear and other homegrown Indian brands in Zeroing, on their own shops, and see how each one makes its products."),
+                  "Buy straight from Indso, Ampor Eyewear and other homegrown Indian brands in Zeroing, on their own shops, and see how each one makes its products."),
     "independent-society.html": ("Independent Society · A podcast on working life in India",
                                  "Independent Society by Zeroing: one person at a time, a long honest conversation about working life in India, seen from the inside. Listen on Spotify."),
     "episodes/akanksha-sood-singh.html": ("Akanksha Sood Singh, wildlife filmmaker · Independent Society",
@@ -867,7 +872,7 @@ SEO = {
     "take-part.html": ("Take part · Vote, nominate a guest, translate · Zeroing",
                        "Vote on what The Other Details researches next, nominate a guest for the Independent Society podcast, or help subtitle our films in Indian languages."),
     "playbooks.html": ("Open notebook · Lessons for small Indian brands · Zeroing",
-                       "What running INDSO taught us about ads, offers, honest claims, tracking and returns. Eight lessons for small Indian brands, each with one thing to try."),
+                       "What running Indso taught us about ads, offers, honest claims, tracking and returns. Eight lessons for small Indian brands, each with one thing to try."),
     "funding-guide.html": ("Startup money in India: real paths and traps · Zeroing",
                            "Seed Fund, Fund of Funds, credit guarantees and angel networks explained, how fake IPO and funding-fee scams work, and official sites to check or complain."),
     "contact.html": ("Contact Zeroing · Brands, guests, press and creators",
@@ -1072,7 +1077,7 @@ def share_tags():
             faq = {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
                     ("What is Zeroing?", "Zeroing is a community of homegrown, made-in-India brands based in New Delhi. The brands open doors for each other and each sells from its own shop."),
-                    ("Which brands are in Zeroing?", "INDSO (botanical skincare), Ampor Eyewear, Vedi Kade (modern clothing with Tamil history in it) and Syzygy Living (design homeware), with three more brands that joined in 2026."),
+                    ("Which brands are in Zeroing?", "Indso (botanical skincare), Ampor Eyewear, Vedi Kade (modern clothing with Tamil history in it) and Syzygy Living (design homeware), with three more brands that joined in 2026."),
                     ("What is Independent Society?", "Independent Society is Zeroing's podcast: one person at a time, a long honest conversation about working life in India. It is hosted by Anshul Kumar and is on Spotify and YouTube."),
                     ("What is The Other Details?", "The Other Details is the research lab of Zeroing. It traces every number it publishes to the page it was first printed on."),
                     ("How can a brand join Zeroing?", "A brand applies on the Join page, says what it makes and names one door it could open for another brand. Zeroing replies within 14 days.")]]}
@@ -1118,7 +1123,7 @@ def share_tags():
               f"- Studies: [Roads]({SITE}the-other-details/roads), [Medicine]({SITE}the-other-details/medicine), [Ethanol]({SITE}the-other-details/ethanol), [Data centres]({SITE}the-other-details/data-centres), [Gold]({SITE}the-other-details/gold), [Groundwater: the 10-metre straw]({SITE}the-other-details/straw), [How we check data]({SITE}the-other-details/method)",
               f"- [The Other Details]({SITE}the-other-details/): research lab studies on data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow",
               f"- [Take part]({SITE}take-part): vote on the next research topic, nominate a podcast guest, volunteer to translate",
-              f"- [Open notebook]({SITE}playbooks): lessons for small brands from INDSO's own store and ads",
+              f"- [Open notebook]({SITE}playbooks): lessons for small brands from Indso's own store and ads",
               f"- [Startup money guide]({SITE}funding-guide): government and angel funding routes in India, common scams, and official places to check or complain",
               f"- [The Zeroing standard]({SITE}standards): eight guidelines for brands, how Zeroing finds brands, and how it markets them",
               f"- [Explore]({SITE}explore): shelves and brands from Boot's list of homegrown Indian picks, each read from the brand's own site",

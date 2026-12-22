@@ -496,7 +496,7 @@ const worker = {
           if (req.method !== "POST") return json({ error: "Send a photo with POST." }, 405);
           const r = await lens(env, body);
           tally(r.error ? "error" : r.seen.confidence);
-          if (!r.error) await spend();
+          if (!r.error && r.seen.item) await spend(); // a photo Boot couldn't name never costs a free check
           return json(r, r.error ? 400 : 200);
         }
         case "/api/reviews":

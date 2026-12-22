@@ -20,8 +20,8 @@
 
   <section class="field f-chuna auto" id="brands">
     <div class="case-head">
-      <h2 class="display">Every brand on Boot's list</h2>
-      <p>In alphabetical order, with how many of its things Boot lists. Each one opens that brand's picks; buying always happens on the brand's own shop.</p>
+      <h2 class="display">Every brand in the directory</h2>
+      <p>{BRAND_COUNT} brands in alphabetical order, ours written like everyone else's. Each one opens its own page: who makes it, where, and where we read it. You buy on the brand's own shop.</p>
     </div>
     <ul class="brand-wall">
 {BRAND_WALL}
@@ -51,7 +51,6 @@
     var cat={},brand={},items=d.items;
     items.forEach(function(it){cat[it.category]=(cat[it.category]||0)+1;brand[it.brand]=(brand[it.brand]||0)+1});
     document.querySelectorAll('[data-cat]').forEach(function(el){var n=cat[el.getAttribute('data-cat')];if(n!=null)el.textContent=n+(n===1?' pick':' picks')});
-    document.querySelectorAll('[data-brand]').forEach(function(el){var n=brand[el.getAttribute('data-brand')];if(n!=null)el.textContent=n+(n===1?' pick':' picks')});
     var t=document.querySelector('[data-live="totals"]');if(t)t.textContent=items.length+' picks from '+Object.keys(brand).length+' brands';
   }).catch(function(){});
 })();
