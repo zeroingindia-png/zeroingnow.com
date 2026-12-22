@@ -11,7 +11,11 @@ Never guess a brand, a link or a number you cannot read.`;
 export function parseLens(raw) {
   let o = {};
   if (raw && typeof raw === "object") o = raw; // some models return the JSON already parsed
-  else { const m = String(raw || "").match(/\{[\s\S]*\}/); try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; } }
+  else { const m = String(raw || "").match(/\{[\s\S]*\}/); try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+    if (!o.item) { // cut off or badly written JSON (long label text does this): take each field that is readable
+      const t = String(raw || ""); for (const k of ["image_kind", "item", "product_name", "category", "material", "pattern_or_craft", "brand_seen", "web_address", "price_seen", "label_text", "confidence"]) { const f = t.match(new RegExp(`"${k}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)`)); if (f && !o[k]) o[k] = f[1].replace(/\\[nrt]/g, " ").replace(/\\(.)/g, "$1"); }
+      const c = t.match(/"colours"\s*:\s*\[([^\]]*)/); if (c && !o.colours) o.colours = [...c[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+    } }
   const str = (v, n) => { const t = String(v ?? "").replace(/[<>]/g, "").trim(); return /^(empty|none|n\/?a|null|unknown|-)$/i.test(t) ? "" : t.slice(0, n); };
   const cats = ["Skincare", "Hair and body", "Clothing", "Accessories", "Food", "Home", "Stationery", "Other"];
   return {
@@ -23,6 +27,9 @@ export function parseLens(raw) {
     label_text: str(o.label_text, 1500), confidence: ["high", "medium", "low"].includes(o.confidence) ? o.confidence : "low",
   };
 }
+
+const WORDS = [["Hair and body", /shampoo|conditioner|hair|soap|body (wash|lotion|butter|scrub)|deodorant|perfume|attar|bath/i], ["Skincare", /cream|serum|gel|face|skin|sunscreen|lotion|lip|moisturi|toner|cleanser|cosmetic|make-?up|kajal|spf/i], ["Clothing", /kurta|saree|sari|shirt|dress|trouser|pant|jacket|dupatta|stole|scarf|shawl|top|skirt|lehenga|cloth|jean/i], ["Accessories", /bag|wallet|shoe|sandal|jutti|chappal|sunglass|glasses|belt|watch|jewel|earring|necklace|ring|bangle/i], ["Food", /tea|coffee|chocolate|spice|masala|honey|ghee|snack|cookie|pickle|sauce|flour|millet|oil|food|drink|juice|bar\b/i], ["Stationery", /notebook|journal|diary|pen|paper|card|calendar|planner/i], ["Home", /cup|mug|bowl|plate|vase|lamp|cushion|bedsheet|towel|rug|curtain|candle|incense|pot|bottle|furniture|chair|basket|decor/i]];
+const kindOf = (t) => (WORDS.find(([, re]) => re.test(t)) || ["Other"])[0];
 
 export async function lens(env, body) {
   const img = String(body.image || "").replace(/^data:image\/\w+;base64,/, "");
@@ -39,6 +46,11 @@ export async function lens(env, body) {
   }
   const rawText = typeof out === "string" ? out : out?.response ?? out?.result?.response ?? out;
   const seen = parseLens(rawText);
+  if (!seen.item) { // never leave someone with nothing: ask one very simple question instead
+    try { const o2 = await env.AI.run(LENS_MODEL, { image: [...bytes], prompt: "What product is the main thing in this photo? Answer with only its plain name in 1 to 4 words, for example: face cream tube, cotton kurta, wooden toy. If there are several, name the kind they share.", max_tokens: 20 });
+      const t = String(typeof o2 === "string" ? o2 : o2?.response ?? "").replace(/^(the|a|an|this is|it is|it's)\s+/i, "").replace(/[^\p{L}\p{N} '-]/gu, " ").replace(/\s+/g, " ").trim(); if (t && t.split(" ").length <= 8 && !/sorry|cannot|can't|unable/i.test(t)) seen.item = t.toLowerCase().slice(0, 60); } catch { /* the app offers choices instead */ }
+  }
+  if (seen.category === "Other" && seen.item) seen.category = kindOf(seen.item + " " + seen.name + " " + seen.label_text.slice(0, 200));
   const words = [seen.name || seen.item, seen.material, seen.craft, ...seen.colours].filter(Boolean).join(" ");
   // a link seen on a screenshot or ad: hand it back so the app can run a full page check
   let link = ""; const m = (seen.link + " " + seen.label_text).match(/\b((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:in|com|co\.in|org|shop|store)(?:\/[^\s"']*)?)/i);

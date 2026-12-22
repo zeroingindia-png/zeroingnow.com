@@ -8,6 +8,7 @@ echo "== product check"; node tests/test_product.mjs
 echo "== reviews"; node tests/test_reviews.mjs
 echo "== lens"; node tests/test_lens.mjs
 echo "== accounts"; node --no-warnings tests/test_accounts.mjs
+echo "== fair"; python3 tests/test_fair.py
 echo "== creators"; node --no-warnings tests/test_creators.mjs
 echo "== 100 simulated users"
 python3 tests/mock_engine.py & ME=$!; (cd app && python3 -m http.server 8798 >/dev/null 2>&1) & HS=$!; sleep 2

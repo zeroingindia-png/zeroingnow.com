@@ -3,7 +3,7 @@
  "note": "Homegrown Indian brands, shown side by side. Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale.",
  "items": [
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Turmeric Milk Gel with Saffron & Honey",
    "category": "Skincare",
@@ -22,7 +22,7 @@
    "mrp": 799
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Coffee & Cocoa Gel with Niacinamide & Chamomile",
    "category": "Skincare",
@@ -42,7 +42,7 @@
    "seen": "2026-12-22"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Orange Gel with advanced Vitamin C",
    "category": "Skincare",
@@ -62,7 +62,7 @@
    "seen": "2026-12-22"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Black Lotus Night Gel with Retinol",
    "category": "Skincare",
@@ -82,7 +82,7 @@
    "seen": "2026-12-22"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Anti-Pollution Gel Cream with Hydration Boosters",
    "category": "Skincare",
@@ -102,7 +102,7 @@
    "seen": "2026-12-22"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Tropical Mix Fruit Gel with Jojoba Oil & Salicylic Acid",
    "category": "Skincare",
@@ -122,7 +122,7 @@
    "seen": "2026-12-22"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "White Tea Gel with Goji Berry Extract",
    "category": "Skincare",
@@ -141,7 +141,7 @@
    "mrp": 899
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Ashwagandha Gel with Niacinamide & Hyaluronic Acid",
    "category": "Skincare",
@@ -7518,55 +7518,55 @@
    "brand_source": "https://www.chumbak.com/products/tusker-tamasha-rattan-basket-haveli-socials"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Calm Skin Duo: White Tea Gel + Ashwagandha Gel",
    "category": "Skincare",
    "price": 899,
    "mrp": 1798,
-   "price_note": "Pack of 2 INDSO gels",
+   "price_note": "Pack of 2 Indso gels",
    "tags": [
     "made-in-india",
     "for-me",
     "gift"
    ],
-   "why": "Two INDSO gels in one pack.",
+   "why": "Two Indso gels in one pack.",
    "url": "https://indso.in/products/control-by-night-calm-by-day",
    "seen": "2026-12-16",
    "brand_source": "https://indso.in/blogs/news/indian-botanical-skincare-with-clinical-actives-what-indso-is-and-what-it-does-for-your-skin"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Dark Spot Duo: Black Lotus Night Gel + Anti-Pollution Gel Cream",
    "category": "Skincare",
    "price": 899,
    "mrp": 1798,
-   "price_note": "Pack of 2 INDSO gels",
+   "price_note": "Pack of 2 Indso gels",
    "tags": [
     "made-in-india",
     "for-me",
     "gift"
    ],
-   "why": "Two INDSO gels in one pack.",
+   "why": "Two Indso gels in one pack.",
    "url": "https://indso.in/products/repair-by-night-defend-by-day",
    "seen": "2026-12-16",
    "brand_source": "https://indso.in/blogs/news/indian-botanical-skincare-with-clinical-actives-what-indso-is-and-what-it-does-for-your-skin"
   },
   {
-   "brand": "INDSO",
+   "brand": "Indso",
    "zeroing": true,
    "name": "Radiance Duo: Turmeric Milk Gel + Orange Vitamin C Gel",
    "category": "Skincare",
    "price": 799,
    "mrp": 1598,
-   "price_note": "Pack of 2 INDSO gels",
+   "price_note": "Pack of 2 Indso gels",
    "tags": [
     "made-in-india",
     "for-me",
     "gift"
    ],
-   "why": "Two INDSO gels in one pack.",
+   "why": "Two Indso gels in one pack.",
    "url": "https://indso.in/products/nourish-by-night-brighten-by-day",
    "seen": "2026-12-16",
    "brand_source": "https://indso.in/blogs/news/indian-botanical-skincare-with-clinical-actives-what-indso-is-and-what-it-does-for-your-skin"

@@ -28,6 +28,8 @@ def main():
                 say("url")
             if r.get("category") not in CATS:
                 say("category")
+            if re.fullmatch(r"[A-Z]{4,}", n):
+                say("name in capitals: write it like every other brand")
             facts = {s.get("fact") for s in r.get("sources", [])}
             for k in ("founded", "founders", "city", "story"):
                 if r.get(k) and not any(k in str(x) for x in facts):

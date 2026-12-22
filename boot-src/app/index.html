@@ -287,7 +287,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 .tabs button[aria-selected=true] svg{stroke:var(--ink)}
 .btn{font-weight:600}
 .item .own{display:block;font-weight:400;font-size:.78rem;color:var(--sub);margin-top:1px}
-.dirlink{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}.dirlink b{font-family:var(--display);font-weight:600}.dirlink span{color:var(--sub);font-size:.9rem;white-space:nowrap}
+.dirlink{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline;margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}.dirlink b{font-family:var(--display);font-weight:600}.dirlink span{color:var(--sub);font-size:.9rem;white-space:nowrap}
 .frow button,.frow a{white-space:nowrap;overflow-wrap:normal;flex:none}
 .stdl{display:flex;flex-wrap:wrap;gap:2px 14px;margin:10px 0 2px;text-decoration:none;color:var(--sub);font-size:.86rem}.stdl span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#2e7d4f;margin-right:6px;vertical-align:.18em}
 .b2r{display:flex;gap:8px;flex:none}.pill[aria-pressed=true]{background:var(--card);border-color:var(--ink)}
@@ -300,7 +300,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 .beads i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beads .meets i{background:#2e7d4f;border-color:#2e7d4f;color:#fff}.beads .partly i{background:linear-gradient(90deg,#2e7d4f 50%,var(--card) 50%);border-color:#2e7d4f;color:transparent}.beads .fails i{background:var(--card);border-color:#a9392f;color:#a9392f}
 .beads span{font-size:.69rem;line-height:1.2;color:var(--sub);overflow-wrap:normal}.verdict .what{font-family:var(--display);font-weight:600;font-size:1.12rem;line-height:1.3;color:var(--ink);margin-bottom:14px}.verdict .what small{display:block;font:400 .9rem var(--sans);color:var(--sub);margin-top:3px}
 .rv-none{margin:4px 0 12px;color:var(--sub)}
-.mk{margin:26px 0}.mk h2{font-family:var(--display);font-size:1.3rem;font-weight:600;margin:0 0 4px}.mk p{color:var(--sub);margin:0 0 8px}.mk ul{list-style:none;padding:0;margin:0}.mk li{border-top:1px solid var(--line)}.mk li:last-child{border-bottom:1px solid var(--line)}
+#today.off{display:none}.near{margin-top:14px;font-size:1rem}.mk{margin:26px 0}.mk h2{font-family:var(--display);font-size:1.3rem;font-weight:600;margin:0 0 4px}.mk p{color:var(--sub);margin:0 0 8px}.mk ul{list-style:none;padding:0;margin:0}.mk li{border-top:1px solid var(--line)}.mk li:last-child{border-bottom:1px solid var(--line)}
 .mk li a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 2px;color:inherit;text-decoration:none}.mk b{font-size:1.04rem}.mk span{grid-column:1/-1;grid-row:2;color:var(--sub);font-size:.93rem;line-height:1.4}.mk small{color:var(--sub);font-size:.84rem;text-align:right;align-self:center}.mka{display:inline-block;padding:14px 0 4px;color:inherit;font-weight:600;text-decoration-color:var(--line);text-underline-offset:4px}
 /* wide screens: fill the width with a calm two-column shop instead of empty margins */
 @media (min-width:1100px){
@@ -336,7 +336,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <button class="btn line hidden" type="button" id="sharel">Share my list</button>
   <div id="picks"></div>
   <div id="sr-rail-box"></div>
-  <a class="dirlink" href="brands/"><b>Meet the brands</b><span id="dirn">Indian brands, A to Z ›</span></a>
+  <a class="dirlink" href="brands/"><b>Meet the brands</b><span id="dirn">121 Indian brands. Buy one, or in bulk ›</span></a>
   <form class="card sugg" id="sugg" novalidate><h3>Know an honest Indian brand we're missing?</h3><p class="note">Suggest it. A person checks every suggestion against the Zeroing standard before it's added.</p>
     <div class="field"><label for="sbrand">Brand name</label><input id="sbrand" maxlength="80" autocomplete="off"></div>
     <div class="field"><label for="surl">Their website (optional)</label><input id="surl" type="url" inputmode="url" maxlength="300" placeholder="https://" autocomplete="off"></div>

@@ -27,7 +27,7 @@ PROBE = """() => { const out=[]; const vis=e=>{const r=e.getBoundingClientRect()
  for(const e of document.querySelectorAll('button,a,label,b,span,p,h1,h2,h3,dd,dt')){ if(!vis(e)||e.children.length) continue; const t=e.textContent.trim(); if(t.length<4) continue; const r=e.getBoundingClientRect(), fs=parseFloat(getComputedStyle(e).fontSize);
    if(r.width<fs*1.6&&r.height>fs*3) out.push(['letters stacked',t.slice(0,30)]);
    if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow==='hidden'&&getComputedStyle(e).textOverflow!=='ellipsis'&&e.clientWidth>4) out.push(['text cut off',t.slice(0,40)]); }
- for(const e of document.querySelectorAll('button,a.btn,select,summary,input:not([type=hidden])')){ if(!vis(e)||e.closest('.rv-hp')||e.classList.contains('rv-hp')) continue; const r=e.getBoundingClientRect(); if(r.height<32||r.width<24) out.push(['small tap target',(e.id||e.className||e.textContent).toString().slice(0,30)+' '+Math.round(r.width)+'x'+Math.round(r.height)]); }
+ for(const e of document.querySelectorAll('button,a.btn,select,summary,input:not([type=hidden])')){ if(!vis(e)||e.closest('.rv-hp')||e.classList.contains('rv-hp')) continue; const r=((/checkbox|radio/.test(e.type)&&e.closest('label'))||e).getBoundingClientRect(); if(r.height<32||r.width<24) out.push(['small tap target',(e.id||e.className||e.textContent).toString().slice(0,30)+' '+Math.round(r.width)+'x'+Math.round(r.height)]); }
  return out; }"""
 
 
@@ -76,7 +76,7 @@ def main():
                     for n in nodes:
                         note("axe " + vid, n[:90], " ".join(ctx))
                 if lang == "hi" and act:
-                    left = pg.evaluate("""() => [...document.querySelectorAll('.view.on *, dialog[open] *, .tabs *')].filter(e=>!e.children.length&&e.offsetParent&&!e.closest('[data-noi18n],.item .n,.item .w,.item .b,.sr-c,.sr-d,.q,blockquote,code,.pr,#presult,option,.dr,.frow')).map(e=>e.textContent.trim()).filter(t=>/^[A-Za-z][A-Za-z ,.'’&-]{11,}$/.test(t)&&!/Boot|Zeroing|INDSO/.test(t))""")
+                    left = pg.evaluate("""() => [...document.querySelectorAll('.view.on *, dialog[open] *, .tabs *')].filter(e=>!e.children.length&&e.offsetParent&&!e.closest('[data-noi18n],[lang=en],.item .n,.item .w,.item .b,.sr-c,.sr-d,.q,blockquote,code,.pr,#presult,option,.dr,.frow')).map(e=>e.textContent.trim()).filter(t=>/^[A-Za-z][A-Za-z ,.'’&-]{11,}$/.test(t)&&!/Boot|Zeroing|Indso/.test(t))""")
                     for t in set(left):
                         note("English on Hindi screen", t[:80], " ".join(ctx))
             c.close()
