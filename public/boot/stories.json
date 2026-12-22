@@ -1,0 +1,137 @@
+{
+  "updated": "2026-12-22",
+  "note": "Each story pairs a live Boot reading of the brand's own product page (checked date shown) with highlights from published articles, paraphrased and linked. Page score = how much the page tells you, not how good the product is. No brand pays to be here.",
+  "stories": [
+    {
+      "id": "okhai-bloom-kurta",
+      "brand": "Okhai",
+      "product": "Bloom hand block printed cotton kurta",
+      "cat": "Clothing",
+      "url": "https://okhai.org/products/okhai-bloom-hand-block-printed-pure-cotton-kurta",
+      "price": 1900, "mrp": 3500,
+      "score": 83, "label": "6 of 6",
+      "checked": "2026-12-22",
+      "heart": "Bought from a women's collective that began in the villages around Mithapur, Gujarat.",
+      "shows": ["Maker named with full address", "Made in India", "Material and how it is made", "Net quantity and MRP", "Customer care"],
+      "leaves": ["What it is packed in and how to care for it", "Who designed the print"],
+      "quote": "Marketed By - Okhai Center for Empowerment, Hostel Complex, Tata Chemicals Township, Mithapur, Jamnagar",
+      "ask": "What is it packed in, and how should it be cared for?",
+      "door": "ngo",
+      "highlights": [
+        {"text": "Okhai grew out of the Tata Chemicals Society for Rural Development, the company's community arm, to give rural women artisans in Okhamandal a livelihood from their own crafts.", "src": "Tata Chemicals", "href": "https://www.tatachemicals.com/media/newsroom/press-releases/okhai-launches-helpline-for-rural-artisans-across-india-on-the-occasion-of-international-day-of-rural-women"},
+        {"text": "Tata Chemicals' 2021-22 integrated report counts 27,830 rural women artisans reached through the Okhai marketplace.", "src": "Tata Chemicals annual report 2021-22", "href": "https://ir.tatachemicals.com/2021-22/promoting-inclusive-development.php"},
+        {"text": "In 2020 Okhai opened a helpline for rural artisans anywhere in India to raise problems and find work.", "src": "Tata Chemicals", "href": "https://www.tatachemicals.com/media/newsroom/press-releases/okhai-launches-helpline-for-rural-artisans-across-india-on-the-occasion-of-international-day-of-rural-women"}
+      ]
+    },
+    {
+      "id": "chidiyaa-jal-dress",
+      "brand": "Chidiyaa",
+      "product": "Blue blockprinted Jal cotton dress",
+      "cat": "Clothing",
+      "url": "https://chidiyaa.com/products/blue-blockprinted-jal-dress",
+      "price": 3690, "mrp": null,
+      "score": 67, "label": "3 of 6",
+      "checked": "2026-12-22",
+      "heart": "Named after the sparrows its founder grew up listening to.",
+      "shows": ["Made in India", "100% cotton, hand block printed", "One clear price", "A customer care number"],
+      "leaves": ["Maker's name and address", "Net quantity and MRP", "Which artisans and which place the print comes from"],
+      "quote": "Material: 100% Cotton Craft: Hand Block Printed",
+      "ask": "The page says 'sustainably made'. Which material, packaging or process does that mean?",
+      "highlights": [
+        {"text": "Pooja Rajput started Chidiyaa in 2015 out of a love for sarees, and still designs, works with the weavers and block printers, and shoots the campaigns herself.", "src": "YourStory", "href": "https://yourstory.com/herstory/2021/06/entrepreneur-pooja-rajput-ethnic-wear-chidiyaa-ecommerce"},
+        {"text": "The brand has worked with weavers in West Bengal and block printers in Bhuj, Gujarat, and was built on her own savings.", "src": "YourStory", "href": "https://yourstory.com/herstory/2020/10/woman-entrepreneur-artisans-apparel-brand"}
+      ]
+    },
+    {
+      "id": "studio-coppre-kansa-thali",
+      "brand": "Studio Coppre",
+      "product": "Amritsar kansa thali",
+      "cat": "Home",
+      "url": "https://www.studiocoppre.com/collections/all/products/amritsar-kansa-thali",
+      "price": 17000, "mrp": 17000,
+      "score": 66, "label": "4 of 7",
+      "checked": "2026-12-22",
+      "heart": "Work for the coppersmiths of Pune's Tambat Ali, a craft that was close to dying out.",
+      "shows": ["Maker named with full address", "Made in India", "Handmade, with the craft named", "MRP and a care number"],
+      "leaves": ["Full material details", "Weight or net quantity"],
+      "quote": "Manufactured By Studio Coppre Pvt. Ltd. … Pune",
+      "ask": "The page says 'Selling fast'. Is that true right now? And what exactly is 'sustainable' about it?",
+      "door": "craft",
+      "highlights": [
+        {"text": "Studio Coppre was set up to bring new work to the tambats, Pune's hereditary coppersmiths, whose trade had shrunk to a few dozen workshops.", "src": "Forbes Marshall / Hindustan Times", "href": "https://forbesmarshall.com/?p=7953"},
+        {"text": "Its first two years had start-up support from the Forbes Marshall Foundation and INTACH's Pune chapter.", "src": "YourStory", "href": "https://yourstory.com/2014/03/coppre-tambat-craft"},
+        {"text": "Craftspeople working with the studio have shown their copper work in the USA and Europe.", "src": "Google Arts & Culture, Dastkari Haat Samiti", "href": "https://artsandculture.google.com/story/OAUxESAABI1gJg"}
+      ]
+    },
+    {
+      "id": "bunai-abigail-coord",
+      "brand": "Bunai",
+      "product": "Abigail Adorn cotton co-ord set",
+      "cat": "Clothing",
+      "url": "https://www.bunai.com/products/abigail-adorn-white-printed-designer-cotton-co-ord-set-for-women-online",
+      "price": null, "mrp": 3000,
+      "score": 59, "label": "5 of 7",
+      "checked": "2026-12-22",
+      "heart": "Made in Jaipur, where hand block printing is still a living trade.",
+      "shows": ["Maker named with full address in Jaipur", "Made in India", "Fabric named, handcrafted", "MRP and customer care"],
+      "leaves": ["What it is packed in", "Which printers and which tradition, by name"],
+      "quote": "Manufactured by: BUNAI PRIVATE LIMITED … SITAPURA, Jaipur, Rajasthan",
+      "ask": "Which place and which makers does the print come from, by name?",
+      "highlights": [
+        {"text": "Pari Choudhary founded the Jaipur label in 2016; most of its pieces are hand-dyed, hand block printed or hand-painted cotton.", "src": "YourStory", "href": "https://yourstory.com/herstory/2021/08/self-taught-designer-women-apparel-entrepreneur/amp"},
+        {"text": "By 2021 nearly a thousand people worked for the brand, including women artisans hired project by project.", "src": "YourStory", "href": "https://yourstory.com/herstory/2021/08/self-taught-designer-women-apparel-entrepreneur/amp"}
+      ]
+    },
+    {
+      "id": "juicy-chemistry-castor-oil",
+      "brand": "Juicy Chemistry",
+      "product": "Organic castor oil",
+      "cat": "Hair and body",
+      "url": "https://juicychemistry.com/products/cold-pressed-castor-carrier-oil",
+      "price": 199, "mrp": null,
+      "score": 59, "label": "5 of 7",
+      "checked": "2026-12-22",
+      "heart": "Started in a 10 by 10 foot kitchen in Coimbatore with five thousand rupees.",
+      "shows": ["Maker named with full address", "Country of origin", "Shelf life", "Who certified the organic claim"],
+      "leaves": ["Net quantity on the page", "How it is made"],
+      "quote": "Cosmos Organic is certified by Ecocert Greenlife according to the COSMOS standard",
+      "ask": "Can you share the certificate behind 'certified organic' for this product?",
+      "highlights": [
+        {"text": "Megha and Pritesh Asher began the brand in August 2014 from a small home kitchen in Coimbatore with a seed fund of ₹5,000.", "src": "YourStory", "href": "https://yourstory.com/2021/07/startup-bharat-d2c-beauty-startup-juicy-chemistry"},
+        {"text": "Megha has spoken about years of hypersensitive, acne-prone skin and not finding products that were honest about what was in them.", "src": "India Today", "href": "https://www.pressreader.com/india/india-today/20180702/283914523598002"},
+        {"text": "Its range is certified by Ecocert to the COSMOS organic standard.", "src": "YourStory", "href": "https://yourstory.com/weekender/beauty-juicy-chemistry-organic-natural-products"}
+      ]
+    },
+    {
+      "id": "eleven-eleven-bandana",
+      "brand": "11.11 / eleven eleven",
+      "product": "Bandana in Space Blue",
+      "cat": "Accessories",
+      "url": "https://11-11.in/products/bandana-in-space-blue-women",
+      "price": 3900, "mrp": null,
+      "score": 56, "label": "3 of 7",
+      "checked": "2026-12-22",
+      "heart": "Yarn spun on a charkha, woven on a pit loom in Bengal, dyed with plants.",
+      "shows": ["Made in India", "Handspun, handwoven, 100% cotton", "The place and the craft: khadi from Bengal", "A specific practice: natural dyes"],
+      "leaves": ["Maker's name and address", "Net quantity and MRP", "A price the page can be read by machines"],
+      "quote": "The fabric is handwoven on a pit loom in Bengal.",
+      "ask": "Who checked the natural dyes, and is the price the same everywhere you sell it?",
+      "door": "craft",
+      "highlights": [
+        {"text": "Shani Himanshu launched the label in 2009 and Mia Morikawa joined soon after; they chose to work only with handspun yarn and natural dyes.", "src": "Femina", "href": "https://www.magzter.com/ja/stories/entertainment/Femina/THE-GREEN-THREAD"},
+        {"text": "Much of its cotton is kala cotton from Kutch, a rain-fed crop grown without irrigation.", "src": "The Week", "href": "https://www.theweek.in/theweek/cover/2025/08/02/zohran-mamdani-indian-fashion-himanshu-shani-11-11-gondal-adesar-gujarat.html"},
+        {"text": "On its khadi denim, the person who stitches the garment signs and dates it.", "src": "DNA", "href": "https://www.dnaindia.com/just-before-monday/report-the-handmade-khadi-denim-2585725/amp"}
+      ]
+    }
+  ],
+  "doors": [
+    {"kind": "ngo", "title": "Okhai", "line": "A social enterprise of rural women artisans, begun by Tata Chemicals' community arm in Gujarat.", "href": "https://okhai.org", "cta": "Visit Okhai"},
+    {"kind": "craft", "title": "Pune's coppersmiths", "line": "Studio Coppre brings new work to the tambats of Tambat Ali.", "href": "https://www.studiocoppre.com", "cta": "Visit Studio Coppre"},
+    {"kind": "craft", "title": "Kala cotton growers of Kutch", "line": "11.11 buys rain-fed kala cotton and hand-spun khadi from artisan groups.", "href": "https://11-11.in", "cta": "Visit 11.11"}
+  ],
+  "services": [
+    {"title": "Run a small brand?", "line": "Boot's free core team reads your page, fixes your label and writes honest copy. No fee, no catch.", "tab": "check", "cta": "Open My brand"},
+    {"title": "Have a story worth an hour?", "line": "Independent Society records long conversations with people building India quietly.", "href": "https://zeroingnow.com/independent-society", "cta": "Listen or take part"},
+    {"title": "Need the numbers checked?", "line": "The Other Details traces every figure to where it was first printed.", "href": "https://zeroingnow.com/explore", "cta": "See the lab"}
+  ]
+}
