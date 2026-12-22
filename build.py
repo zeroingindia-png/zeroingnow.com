@@ -125,6 +125,8 @@ def fill(text, P, H, current=""):
                 .replace("{CUR_IS}", cur("podcast"))
                 .replace("{CUR_JOIN}", cur("join"))
                 .replace("{CUR_SHOP}", cur("shop"))
+                .replace("{CUR_EXPLORE}", cur("explore"))
+                .replace("{CUR_JOURNAL}", cur("journal"))
                 .replace("LOGO", LOGO))
 
 
@@ -532,6 +534,150 @@ def icon(key):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{d}</svg>') if d else ""
 
 
+# ---- Explore: shelves and brands from Boot's list (public/boot/catalog.json); counts refresh live in the browser ----
+SHELVES = [
+    ("Skincare", "Gels, creams, oils and cleansers",
+     '<path d="M7 9h10v10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5z"/><path d="M6 5.5h12V9H6z"/><path d="M10 13.5h4"/>'),
+    ("Hair and body", "Shampoos, soaps, washes and lotions",
+     '<path d="M9 10h6l1 2.5v7a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 19.5v-7z"/><path d="M11 10V7h2v3"/><path d="M12 7V4.5h4.5"/><path d="M16.5 4.5v1.5"/>'),
+    ("Clothing", "Kurtas, saris, shirts and dresses",
+     '<path d="M9 3.5 12 6l3-2.5 4.5 3-1.8 3.5-1.7-.8V20.5H8V9.2l-1.7.8L4.5 6.5z"/><path d="M12 6v4"/>'),
+    ("Accessories", "Bags, eyewear, belts and stoles",
+     '<path d="M5 9h14l-1 11.5H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M5.5 13h13"/>'),
+    ("Food", "Coffee, tea, chocolate and pantry",
+     '<path d="M4.5 11h15a7.5 7.5 0 0 1-15 0z"/><path d="M8 20.5h8"/><path d="M10 8c-1-1.2-1-2.4 0-3.5M14 8c-1-1.2-1-2.4 0-3.5"/>'),
+    ("Home", "Linen, brass, ceramics and lamps",
+     '<path d="M9 3.5h6"/><path d="M10 3.5v3.2c-2.6 1.3-4 3.7-4 6.8 0 3.8 2.7 7 6 7s6-3.2 6-7c0-3.1-1.4-5.5-4-6.8V3.5"/><path d="M7 13.5c3.3 1.2 6.7 1.2 10 0"/>'),
+    ("Stationery", "Journals and notebooks",
+     '<path d="M6 3.5h10.5A1.5 1.5 0 0 1 18 5v14.5a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M9 3.5v17.5"/><path d="M12 8h3.5M12 11h3.5"/>'),
+]
+
+
+def catalog():
+    try:
+        with open(os.path.join(OUT, "boot", "catalog.json"), encoding="utf-8") as f:
+            return json.load(f).get("items", [])
+    except (OSError, ValueError):
+        return []
+
+
+def boot_link(P, **q):
+    from urllib.parse import urlencode
+    return f'{P}boot/?{E(urlencode(q))}#find'
+
+
+def explore_main(P):
+    items = catalog()
+    cats, brands = {}, {}
+    for it in items:
+        cats[it.get("category", "")] = cats.get(it.get("category", ""), 0) + 1
+        brands[it.get("brand", "")] = brands.get(it.get("brand", ""), 0) + 1
+    picks = lambda n: f"{n} pick" + ("" if n == 1 else "s")
+    tiles = "\n".join(
+        f'      <li><a class="shelf" href="{boot_link(P, cat=name)}">'
+        f'<svg class="shelf-ico" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{d}</svg>'
+        f'<span class="shelf-name">{E(name)}</span><span class="shelf-what">{E(what)}</span>'
+        f'<span class="shelf-n" data-cat="{E(name)}">{picks(cats.get(name, 0))}</span></a></li>'
+        for name, what, d in SHELVES)
+    wall = "\n".join(
+        f'      <li><a class="bw" href="{boot_link(P, brand=name)}"><span class="bw-name">{E(name)}</span>'
+        f'<span class="bw-n" data-brand="{E(name)}">{picks(n)}</span></a></li>'
+        for name, n in sorted(brands.items(), key=lambda x: x[0].lower()) if name)
+    totals = f"{len(items)} picks from {len(brands)} brands" if items else "Homegrown picks, read from each brand's own site"
+    return read("pages", "explore.html").replace("{CAT_TILES}", tiles).replace("{BRAND_WALL}", wall).replace("{TOTALS}", totals)
+
+
+# ---- Journal: short, sourced notes for Zeroing and Boot. Bodies live in src/journal/<slug>.html ----
+JOURNAL = [
+    {"slug": "thirty-day-price-rule", "title": "Sale or not? The 30-day lowest price rule",
+     "dek": "From 1 January 2027, an online discount in India has to sit next to the lowest price of the last 30 days. What the rule says and how to check a sale.",
+     "date": "2026-12-17", "kicker": "Buying online", "image": ("field-market.jpg", "A vegetable seller at his stall with a weighing scale"),
+     "sources": [("Press Information Bureau release on the Consumer Protection (E-Commerce) (Amendment) Rules, 2026 (via LiveLaw)", "https://www.livelaw.in/pdf_upload/2026/09/15/press-release-press-information-bureau-700276.pdf"),
+                 ("India Briefing: India's e-commerce amendment rules 2026, key changes", "https://www.india-briefing.com/news/india-ecommerce-amendment-rules-2026-key-changes-47308.html/"),
+                 ("LiveLaw: Government amends e-commerce rules to strengthen consumer protection", "https://www.livelaw.in/consumer-cases/government-amends-e-commerce-rules-to-strengthen-consumer-protection-550184")]},
+    {"slug": "read-an-indian-label", "title": "How to read an Indian product label",
+     "dek": "Seven things every package sold in India must tell you, where the rules say so, and how to find them on a shopping page in ten seconds.",
+     "date": "2026-12-17", "kicker": "Buying well", "image": ("hero-loop-poster.jpg", "A hand grinding fresh turmeric on a stone"),
+     "sources": [("Legal Metrology (Packaged Commodities) Rules, 2011, as amended (consolidated text, Khaitan & Co)", "https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf"),
+                 ("Legal Metrology (Packaged Commodities) Rules, 2011 (Legal Metrology Department, Government of Nagaland)", "https://legalmetrology.nagaland.gov.in/documents/11/9_The_Legal_Metrology_Package_Commodities_Rules_2011.pdf"),
+                 ("Consumer Protection (E-Commerce) Rules, 2020 (text via TaxGuru)", "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf")]},
+    {"slug": "meet-boot", "title": "Meet Boot: check before you buy",
+     "dek": "A free tool that reads any product page for you: where it is made, who makes it, what the label shows, what the price really is, and what to ask the seller.",
+     "date": "2026-12-17", "kicker": "Boot", "image": ("boot", "Boot"), "sources": []},
+    {"slug": "why-zeroing", "title": "Why Zeroing exists",
+     "dek": "One stall is easy to miss. A whole lane is not. Homegrown Indian brands side by side, a standard instead of a directory, and a tool for every shopper.",
+     "date": "2026-12-17", "kicker": "Zeroing", "image": ("community-film-poster.jpg", "Stalls of homegrown brands drawn over a busy Indian market lane"),
+     "sources": []},
+]
+
+
+def nice_date(iso):
+    y, m, d = iso.split("-")
+    return f'{int(d)} {["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(m) - 1]} {y}'
+
+
+def read_minutes(body):
+    words = len(re.sub(r"<[^>]+>", " ", body).split())
+    return max(1, round(words / 200))
+
+
+def journal_figure(p, P, eager=False):
+    src, alt = p["image"]
+    if src == "boot":
+        return (f'<div class="jfig jfig-boot"><img src="{P}boot/icon-512.png" alt="" width="160" height="160" {"fetchpriority=" + chr(34) + "high" + chr(34) if eager else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async">'
+                f'<span class="jfig-word" aria-hidden="true">Check before you buy.</span></div>')
+    return f'<div class="jfig">{img(src, alt, P, eager=eager)}</div>'
+
+
+def journal_post(p, P="../"):
+    body = read("journal", p["slug"] + ".html").replace("{P}", P)
+    srcs = ""
+    if p["sources"]:
+        li = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in p["sources"])
+        srcs = f'\n      <aside class="post-sources" aria-label="Sources"><h2>Sources</h2><ol>{li}</ol></aside>'
+    others = "".join(
+        f'<li><a href="{o["slug"]}.html"><span class="jk narrow">{E(o["kicker"])}</span><span class="jt">{E(o["title"])}</span></a></li>'
+        for o in JOURNAL if o["slug"] != p["slug"])
+    return f"""  <article class="post" id="top">
+    <header class="post-head field f-chuna">
+      <p class="kicker"><a href="{P}journal/">Journal</a> · {E(p["kicker"])}</p>
+      <h1 class="display">{E(p["title"])}</h1>
+      <p class="lede">{E(p["dek"])}</p>
+      <p class="post-meta narrow"><time datetime="{p["date"]}">{nice_date(p["date"])}</time><span>{read_minutes(body)} min read</span></p>
+    </header>
+    <figure class="post-fig">{journal_figure(p, P, eager=True)}</figure>
+    <div class="post-body">
+{body}{srcs}
+    </div>
+  </article>
+  <section class="field f-chuna auto" id="more">
+    <div class="case-head"><h2 class="display">More from the Journal</h2></div>
+    <ul class="jmore">{others}</ul>
+  </section>
+"""
+
+
+def journal_index(P="../"):
+    cards = "\n".join(
+        f'      <li><a class="jcard" href="{p["slug"]}.html">{journal_figure(p, P)}'
+        f'<span class="jk narrow">{E(p["kicker"])} · <time datetime="{p["date"]}">{nice_date(p["date"])}</time></span>'
+        f'<span class="jt">{E(p["title"])}</span><span class="jd">{E(p["dek"])}</span></a></li>'
+        for p in JOURNAL)
+    return f"""  <section class="field f-chuna hero" id="top">
+    <div class="hero-body">
+      <p class="kicker">Journal · Zeroing and Boot</p>
+      <h1 class="display">Notes on buying <em>with your eyes open.</em></h1>
+      <p class="lede">Short, sourced pieces on reading labels and prices, the rules that protect shoppers in India, and the thinking behind Zeroing and Boot.</p>
+    </div>
+  </section>
+  <section class="field f-chuna auto" id="posts">
+    <ul class="jlist">
+{cards}
+    </ul>
+  </section>
+"""
+
+
 def take_part_html():
     opts = "\n".join(f'          <label class="choice" for="v-{n}"><input type="radio" id="v-{n}" name="topic" value="{E(t)}" required> <span>{E(t)}</span></label>'
                      for n, t in enumerate(COMMUNITY.get("vote_topics", [])))
@@ -621,6 +767,17 @@ def build():
     for out, title, desc, main, current in simple:
         head, body = page(title, desc, main, P="", H="index.html", current=current)
         write(out, full_doc(head, body))
+
+    # Explore and the Journal
+    head, body = page("Explore homegrown Indian brands", "Shelves and brands from Boot's list of homegrown Indian picks.",
+                      explore_main(""), P="", H="index.html", current="explore")
+    write("explore.html", full_doc(head, body))
+    head, body = page("Journal · Zeroing", "Short, sourced notes on buying well in India, from Zeroing and Boot.",
+                      journal_index("../"), P="../", H="../index.html", current="journal")
+    write("journal/index.html", full_doc(head, body))
+    for p in JOURNAL:
+        head, body = page(p["title"] + " · Zeroing Journal", p["dek"], journal_post(p, "../"), P="../", H="../index.html", current="journal")
+        write(f"journal/{p['slug']}.html", full_doc(head, body))
 
     # the episode
     parts = "\n".join(
@@ -714,7 +871,13 @@ SEO = {
                      "Write to Zeroing to join as a brand, suggest a podcast guest, ask as press or collaborate as a creator. Based in New Delhi."),
     "legal.html": ("Disclaimer, privacy and terms · Zeroing",
                    "How Zeroing handles your data, what we publish and why, our terms of use, and how to raise a grievance with us."),
+    "explore.html": ("Explore homegrown Indian brands by shelf · Zeroing",
+                     "Skincare, clothing, food, home and more from homegrown Indian brands, read from each brand's own site. Pick a shelf or a brand, or check any product in Boot."),
+    "journal/index.html": ("Journal · Buying well in India · Zeroing",
+                           "Short, sourced notes from Zeroing and Boot: how to read an Indian product label, the 30-day lowest price rule, and why Zeroing exists."),
 }
+for _p in JOURNAL:
+    SEO[f"journal/{_p['slug']}.html"] = (_p["title"] + " · Zeroing Journal", _p["dek"])
 
 
 def _clean_path(rel):
@@ -793,6 +956,21 @@ def extra_ld(rel, html, url, title, desc):
         out.append({"@type": "ItemList", "name": "Homegrown Indian brands worth knowing", "itemListElement": [
             {"@type": "ListItem", "position": i, "item": {"@type": "Brand", "name": _re.sub(r"&amp;", "&", n), "url": u}}
             for i, (n, u) in enumerate(items, 1)]})
+    elif rel.startswith("journal/") and rel != "journal/index.html":
+        p = next((x for x in JOURNAL if x["slug"] == rel[8:-5]), None)
+        if p:
+            crumbs += [("Journal", SITE + "journal/"), (p["title"], url)]
+            pic = SITE + ("boot/icon-512.png" if p["image"][0] == "boot" else "media/" + p["image"][0])
+            out.append({"@type": "Article", "headline": p["title"][:110], "description": p["dek"], "url": url, "image": pic,
+                        "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "en-IN",
+                        "author": org, "publisher": {**org, "logo": {"@type": "ImageObject", "url": SITE + "icon-512.png"}},
+                        "isAccessibleForFree": True, "mainEntityOfPage": url,
+                        **({"citation": [u for _, u in p["sources"]]} if p["sources"] else {})})
+    elif rel in ("journal/index.html", "explore.html"):
+        crumbs += [(title.split(" · ")[0], url)]
+        if rel == "journal/index.html":
+            out.append({"@type": "Blog", "name": "Zeroing Journal", "url": url, "publisher": org, "inLanguage": "en-IN",
+                        "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": SITE + "journal/" + x["slug"], "datePublished": x["date"]} for x in JOURNAL]})
     elif rel in ("playbooks.html", "funding-guide.html"):
         crumbs += [(title.split(" · ")[0], url)]
         out.append({"@type": "Article", "headline": title.split(" · ")[0][:110], "description": desc, "url": url,
@@ -940,6 +1118,9 @@ def share_tags():
               f"- [Open notebook]({SITE}playbooks): lessons for small brands from INDSO's own store and ads",
               f"- [Startup money guide]({SITE}funding-guide): government and angel funding routes in India, common scams, and official places to check or complain",
               f"- [The Zeroing standard]({SITE}standards): eight guidelines for brands, how Zeroing finds brands, and how it markets them",
+              f"- [Explore]({SITE}explore): shelves and brands from Boot's list of homegrown Indian picks, each read from the brand's own site",
+              f"- [Journal]({SITE}journal/): short, sourced notes from Zeroing and Boot",
+              *[f"- [{p['title']}]({SITE}journal/{p['slug']}): {p['dek']}" for p in JOURNAL],
               f"- [Homegrown brands worth knowing]({SITE}brands-we-admire): seven Indian brands Zeroing admires but does not partner with (Phool, Malai, 11.11, Raw Mango, The Whole Truth, Blue Tokai, Paper Boat), each with sources",
               f"- [Join]({SITE}join): how a brand applies",
               f"- [Contact]({SITE}contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow",
