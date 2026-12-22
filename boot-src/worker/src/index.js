@@ -9,6 +9,7 @@ import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
 import * as accounts from "./accounts.js";
 import * as creators from "./creators.js";
+import { RUN as SHOP } from "./shop.js";
 
 const INTERNAL = new WeakSet(); // requests the MCP endpoint makes to itself, already counted there
 const NEEDS = { "/api/product": "any", "/api/lens": "any", "/api/check": "brand", "/api/ask": "brand", "/api/keywords": "brand", "/api/compare": "brand", "/api/read": "brand" };
@@ -488,10 +489,14 @@ const worker = {
         if (!run) return json({ error: "Not found" }, 404);
         const r = await run(env, body); return json(r, r.error ? 400 : 200);
       }
+      if (SHOP[pathname]) { // Boot's own public lists: free to ask, with the same daily ceiling per connection as other apps
+        if (!INTERNAL.has(req) && !(await accounts.mcpAllowed(env, req).catch(() => true))) return json({ error: "Boot has reached today's limit for this app. Try again tomorrow." }, 429);
+        const r = await SHOP[pathname]({ ...Object.fromEntries(searchParams), ...body }); return json(r, r.error ? 400 : 200);
+      }
       switch (pathname) {
         case "/":
         case "/api":
-          return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/ask", "/api/skills", "/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+          return json({ name: "Boot by Zeroing", version: "0.3", endpoints: ["/api/find", "/api/makers", "/api/price-history", "/api/standard","/api/ask", "/api/skills", "/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
         case "/api/lens": {
           if (req.method !== "POST") return json({ error: "Send a photo with POST." }, 405);
           const r = await lens(env, body);
