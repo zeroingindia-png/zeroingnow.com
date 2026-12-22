@@ -22,6 +22,8 @@
     return { price: last[1], mrp: last[2] || null, seen: r.c, since: p[0][0], reads: r.n || 1, gone: r.gone || "", many: Boolean(r.m), low, points: p,
       drop: prev && changed && last[1] < prev[1] ? { from: prev[1], on: changed[0] } : null, rise: prev && changed && last[1] > prev[1] ? { from: prev[1], on: changed[0] } : null };
   }
+  // the picture the shop publishes for link previews, asked for at a small size where the shop's server allows it
+  const picture = (url) => { const u = R?.items?.[keyOf(url)]?.i || ""; if (!/^https:\/\//.test(u)) return ""; return /\/cdn\/shop\/|cdn\.shopify\.com/.test(u) ? u.replace(/([?&])(width|height)=\d+&?/g, "$1").replace(/[?&]$/, "") + (/\?./.test(u.replace(/([?&])(width|height)=\d+&?/g, "$1").replace(/[?&]$/, "")) ? "&" : "?") + "width=500" : u; };
   const recent = (x, n = 14) => x && x.on >= ago(n);
   const line = (g) => (g?.drop && recent(g.drop, 30) ? `${inr(g.drop.from)} → ${inr(g.price)}, down since ${day(g.drop.on)}` : "");
 
@@ -52,5 +54,5 @@
   }
   document.addEventListener("click", (e) => { const f = e.target.closest("[data-follow]"); if (f) { follows.toggle(f.dataset.follow); decorate(); } });
   addEventListener("boot:prices", decorate); document.readyState === "loading" ? addEventListener("DOMContentLoaded", decorate) : decorate();
-  window.BootPrices = { ready, get, line, record, saves, follows, saveBtn, keyOf, recent, inr, day, esc, base, get loaded() { return !!R; } };
+  window.BootPrices = { picture, ready, get, line, record, saves, follows, saveBtn, keyOf, recent, inr, day, esc, base, get loaded() { return !!R; } };
 })();
