@@ -198,7 +198,34 @@ export async function transparency(env) {
   const all = await q("SELECT status, kind, COUNT(*) n FROM reviews GROUP BY status, kind");
   const month = await q("SELECT status, kind, COUNT(*) n FROM reviews WHERE created >= ? GROUP BY status, kind", since);
   const sug = await q("SELECT status, COUNT(*) n FROM suggestions GROUP BY status");
+  const app = await q("SELECT status, COUNT(*) n FROM appeals GROUP BY status");
   const sum = (rows) => rows.reduce((o, r) => { o[r.status] = (o[r.status] || 0) + r.n; o[r.kind] = (o[r.kind] || 0) + r.n; o.total = (o.total || 0) + r.n; return o; }, {});
-  return { all_time: sum(all), last_30_days: sum(month), suggestions: Object.fromEntries(sug.map((r) => [r.status, r.n])),
+  return { all_time: sum(all), last_30_days: sum(month), suggestions: Object.fromEntries(sug.map((r) => [r.status, r.n])), appeals: Object.fromEntries(app.map((r) => [r.status, r.n])),
     paid_removals: 0, note: "Shown = live. Held = threats, slurs or personal details, kept back. No brand can pay to remove or hide anything, so paid removals is always 0." };
+}
+
+// Brands can appeal a reading. A person reviews each one within 7 days; outcomes are counted publicly.
+export async function appealAdd(env, b, req) {
+  if (!env.DB) return { saved: false, note: "No database is connected." };
+  if (b.website) return { saved: true };
+  const url = clean(b.url, 300), what = clean(b.what, 1500), contact = clean(b.contact, 120);
+  if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) return { saved: false, error: "Add the page link Boot read." };
+  if (what.length < 20) return { saved: false, error: "Say what Boot got wrong, and where it is on the page." };
+  const ip = await hashIp(req);
+  const n = await env.DB.prepare("SELECT COUNT(*) n FROM appeals WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
+  if ((n?.n || 0) >= 5) return { saved: false, error: "That's five appeals today. Please come back tomorrow." };
+  await env.DB.prepare("INSERT INTO appeals (url, what, contact, ip_hash, created) VALUES (?,?,?,?,?)").bind(url, what, contact, ip, new Date().toISOString()).run();
+  return { saved: true, note: "Received. A person reviews every appeal within 7 days. If Boot misread the page, the reading is corrected for everyone." };
+}
+
+// Good On You-style stamp, earned not bought: shows the live shopper score only with 3+ ratings, otherwise invites a check.
+export async function badgeSvg(env, item, cat) {
+  let line = "Check this page with Boot";
+  if (env.DB && item) {
+    const r = await env.DB.prepare("SELECT kind, scores, ctx FROM reviews WHERE item=? AND status='shown' LIMIT 500").bind(clean(item, 200)).all();
+    const t = trustScore(r.results || [], cat);
+    if (t.score != null) line = `Shoppers rate it ${t.score}/5 · ${t.ratings} ratings`;
+  }
+  const w = Math.max(220, 48 + line.length * 7.2);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="40" viewBox="0 0 ${w} 40" role="img" aria-label="Boot: ${line}"><rect width="${w}" height="40" rx="20" fill="#1f1d19"/><circle cx="20" cy="20" r="9" fill="#C1272D"/><text x="38" y="25" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#fff">boot · ${line.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text></svg>`;
 }

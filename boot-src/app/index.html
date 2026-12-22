@@ -51,6 +51,10 @@ h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
 .three{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.three li{display:grid;grid-template-columns:7.5em 1fr;gap:8px;font-size:.95rem;line-height:1.4}.three li span{color:var(--sub);font-weight:600}
 .help summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.help summary span{color:var(--sub);font-size:.9rem}.helpsteps{margin:12px 0 0;padding-left:1.2em;display:grid;gap:10px;font-size:.95rem}.helprow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.helprow select{flex:1;min-width:150px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .sugg{margin-top:24px}.sugg .field{margin:8px 0}.sugg input{width:100%}
+.fx{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}.fx li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}.fx li b{display:block}.fx li p{margin:4px 0 0;color:var(--sub);font-size:.93rem}.fx .ok{border-left:4px solid #2e7d4f}.fx .add{border-left:4px solid #C1272D}.fxsum{font-weight:600;margin:12px 0 0}.appeal{margin-top:16px}.appeal summary{cursor:pointer;font-weight:600}
+.pscore{display:grid;grid-template-columns:64px auto 1fr;align-items:center;gap:12px;margin:0 0 14px}.pscore svg{width:64px;height:64px;transform:rotate(-90deg);grid-row:1;grid-column:1}.pscore .bg{fill:none;stroke:var(--line);stroke-width:3.5}.pscore .fg{fill:none;stroke-width:3.5;stroke-linecap:round}
+.pscore>span{grid-row:1;grid-column:1;text-align:center;line-height:1}.pscore>span b{font:900 1.35rem/1 var(--display)}.pscore>span small{display:block;font-size:.62rem;color:var(--sub)}.pscore>div{grid-column:2/4}.pscore strong{font-size:1.05rem}.pscore p{margin:2px 0 0;font-size:.85rem;color:var(--sub)}
+.pscore.good .fg{stroke:#2e7d4f}.pscore.fair .fg{stroke:#c98a12}.pscore.weak .fg{stroke:#d9622b}.pscore.poor .fg{stroke:#C1272D}.pscore.good strong{color:#2e7d4f}.pscore.poor strong{color:#C1272D}
 .howlink{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--sub)}
 
 .note{font-size:.8125rem;color:var(--sub);margin-top:10px}
@@ -254,7 +258,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
   <h1 id="t-check">My brand</h1>
   <p class="lede">A free core team for a small brand: research, search, design, honest marketing and fact-checking.</p>
   <div class="segc" id="bmode" role="group" aria-label="What to do">
-    <button type="button" data-bm="ask" aria-pressed="true">Ask a question</button><button type="button" data-bm="full" aria-pressed="false">Check my site</button>
+    <button type="button" data-bm="ask" aria-pressed="true">Ask a question</button><button type="button" data-bm="fix" aria-pressed="false">Fix my product page</button><button type="button" data-bm="full" aria-pressed="false">Check my site</button>
   </div>
   <div class="card ask" id="bm-ask">
     <p class="note" style="margin-top:0">Ask in your own words. Boot picks the right expert.</p>
@@ -266,6 +270,21 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
       <p class="err hidden" id="aerr" role="alert"></p>
     </form>
     <div id="aout" class="hidden"><p class="tag" id="askill"></p><div id="atext" class="answer"></div><p class="note">Saved to My files on this phone.</p></div>
+  </div>
+  <div class="card hidden" id="bm-fix">
+    <h3 style="margin-top:0">Your private fix list</h3>
+    <p class="note">Paste one of your own product pages. Boot shows what a shopper would miss and exactly what to add. Nothing is posted or shared.</p>
+    <form id="fxform" novalidate><div class="group urlrow"><div class="field"><label for="fxurl">Product link</label><input id="fxurl" type="url" inputmode="url" autocomplete="off" placeholder="https://"></div></div>
+      <button class="btn" type="submit" id="fxgo">Check my page</button><p class="loading hidden" id="fxload" role="status"><i aria-hidden="true"></i><span>Reading the page…</span></p><p class="err hidden" id="fxerr" role="alert"></p></form>
+    <div id="fxout" class="hidden"></div>
+    <details class="appeal"><summary>Think Boot read your page wrongly?</summary>
+      <form id="apform" novalidate><div class="field"><label for="apwhat">What Boot got wrong, and where it is on the page</label><textarea id="apwhat" rows="3" maxlength="1500"></textarea></div>
+      <div class="field"><label for="apcontact">Email or phone for our reply (optional)</label><input id="apcontact" maxlength="120" autocomplete="email"></div>
+      <input id="apweb" tabindex="-1" autocomplete="off" class="rv-hp" aria-hidden="true">
+      <button class="btn line" type="submit">Send an appeal</button><p class="note" id="apmsg" role="status"></p></form></details>
+    <details class="appeal"><summary>Put a Boot badge on your page</summary>
+      <p class="note">Shows "Check this page with Boot", and your live shopper score once three people have rated. It can't be bought or edited. Paste this where you want it:</p>
+      <textarea id="badgecode" rows="3" readonly data-noi18n></textarea><button class="btn line" type="button" id="badgecopy">Copy</button></details>
   </div>
   <form id="form" class="hidden" novalidate>
     <p class="note">Boot reads your page for the basics, claims that need proof and what shoppers search, then hands a brief to your own Claude or ChatGPT for the full plan.</p>
@@ -354,6 +373,8 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
     <li><a href="https://github.com/zeroingindia-png/zeroingnow.com/blob/main/boot-src/README.md#the-connector">The connector, for your computer</a></li>
     <li><a href="https://zeroingnow.com/get-boot">Get Boot: phone, computer, Claude, ChatGPT</a></li>
     <li><a href="https://zeroingnow.com/brands-we-admire">Homegrown brands worth knowing</a></li>
+    <li><a href="#" id="opendata">Download all picks as a spreadsheet (open data)</a></li>
+    <li><a href="how.html">How Boot works and earns</a></li>
     <li><a href="https://zeroingnow.com/standards">The standard brands are read against</a></li>
     <li><a href="https://zeroingnow.com/join">List your brand on Boot</a></li>
   </ul>
@@ -398,6 +419,7 @@ footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
 <script src="guides-core.js"></script>
 <script src="reviews.js"></script>
 <script src="intake.js"></script>
+<script src="i18n.js"></script>
 <script src="topcat.js"></script>
 <script src="lens.js"></script>
 <script src="app.js"></script>

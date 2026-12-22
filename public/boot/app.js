@@ -349,7 +349,12 @@ function renderProduct(r) {
   const nm = (k) => r.guidelines.filter((g) => k.includes(g.status)).map((g) => g.name.toLowerCase());
   const says = nm(["meets", "partly"]), gaps = nm(["missing", "fails", "cant_tell"]);
   const three = `<ul class="three"><li><span>The page shows</span>${says.length ? esc(says.slice(0, 4).join(", ")) : "very little Boot could confirm"}</li><li><span>It leaves out</span>${gaps.length ? esc(gaps.slice(0, 4).join(", ")) : "nothing Boot checks for"}</li><li><span>Ask the brand</span>${r.questions[0] ? esc(r.questions[0].ask) : "nothing left to ask"}</li></ul>`;
-  $("pverdict").innerHTML = `<p class="what">${what}</p><b>${esc(r.verdict.label)}</b><p class="fix">${esc(r.verdict.line)}</p>${three}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>
+  // One easy number, like Yuka's: how much the page tells you (not how good the product is). 60% the seven checks, 40% the legal label.
+  const lb = r.label || {}, gp = r.score ? Math.max(0, r.score.points / (r.score.out_of || 14)) : 0, lp = lb.of ? (lb.shown || 0) / lb.of : 0;
+  const ps = Math.round(100 * (0.6 * gp + 0.4 * lp));
+  const band = ps >= 75 ? ["good", "Shows a lot"] : ps >= 50 ? ["fair", "Shows some"] : ps >= 25 ? ["weak", "Leaves a lot out"] : ["poor", "Shows very little"];
+  const ring = `<div class="pscore ${band[0]}" role="img" aria-label="Page score ${ps} out of 100: ${band[1]}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" stroke-dasharray="${ps} 100"/></svg><span><b>${ps}</b><small>/100</small></span><div><strong>${esc(band[1])}</strong><p>Page score: how much this page tells you, not how good the product is.</p></div></div>`;
+  $("pverdict").innerHTML = ring + `<p class="what">${what}</p><b>${esc(r.verdict.label)}</b><p class="fix">${esc(r.verdict.line)}</p>${three}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>
     <div class="meter" role="list" aria-label="The seven checks">${r.guidelines.map((g) => `<button type="button" role="listitem" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}" title="${esc(g.name)}: ${ST[g.status]}"></button>`).join("")}</div>
     <p class="legend">${["meets", "partly", "fails"].filter((k) => counts[k]).map((k) => `<span class="${k}">${counts[k]} ${ST[k].toLowerCase()}</span>`).join("")}${(counts.missing || 0) + (counts.cant_tell || 0) ? `<span>${(counts.missing || 0) + (counts.cant_tell || 0)} not on the page</span>` : ""}</p>`;
   $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
@@ -367,6 +372,8 @@ function renderProduct(r) {
   const tipFor = (k) => k === "best_before" ? tip("best_before") : k === "mrp" ? tip("mrp") : "";
   const tipIn = (k) => k === "best_before" || k === "mrp" ? tipBody(k) : "";
   $("plabel").innerHTML = lab.items.map((i) => i.na ? `<div class="chk na"><span class="na-dot" aria-hidden="true">–</span><b>${esc(i.name)}${tipFor(i.key)}<span class="sr"> not needed</span></b><p>${esc(i.quote)}</p>${tipIn(i.key)}</div>` : `<div class="chk">${i.found ? ok : no}<b>${esc(i.name)}${tipFor(i.key)}<span class="sr"> ${i.found ? "shown" : "not shown on the page"}</span></b>${i.found ? `<p>${esc(i.quote)}</p>` : "<p>Not shown on the page.</p>"}${tipIn(i.key)}</div>`).join("");
+  if ((lab.elsewhere || []).length) $("plabel").innerHTML += `<h3 class="gi-h">Found on the brand's other pages</h3><p class="note">Not on the product page itself, where the rules want it, but the brand does publish it.</p>` +
+    lab.elsewhere.map((x) => `<div class="chk">${ok}<b>${esc(x.name)}</b><p>“${esc(x.quote)}”</p><p><a href="${esc(x.from)}" target="_blank" rel="noopener">Read it on the brand's site</a></p></div>`).join("");
   $("plic").innerHTML = `<h3>Licence and registration numbers${tip("licence")}</h3>${tipBody("licence")}` + (lab.licences.length ? lab.licences.map((l) => `<div class="chk">${ok}<b>${esc(l.name)}: ${esc(l.value)}</b><p><a href="${esc(l.check_at)}" target="_blank" rel="noopener">Check it on the official site</a></p></div>`).join("") : '<p class="fix">No licence or registration number found on the page. Food needs an FSSAI number; cosmetics a manufacturing licence; Ayurvedic products an AYUSH licence.</p>');
   if ((lab.gi || []).length) $("plic").innerHTML += `<h3 class="gi-h">Protected place names (GI)</h3><p class="note">Only registered makers may use these names. Seeing one is a reason to ask, not proof either way.</p>` +
     lab.gi.map((g) => `<div class="chk gi">${ok}<b>${esc(g.name)}</b><p>${esc(g.quote)}</p><p><a href="${esc(g.check_at)}" target="_blank" rel="noopener">Look it up in the GI registry</a></p></div>`).join("");
@@ -424,6 +431,62 @@ $("sugg").addEventListener("submit", async (e) => {
   try {
     const r = await (await fetch((window.BOOT_ENGINE || "") + "/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ brand: $("sbrand").value, url: $("surl").value, why: $("swhy").value, website: $("sweb").value }) })).json();
     m.textContent = r.error || r.note || "Thank you."; if (r.saved) { $("sugg").reset(); track("brand_suggested", {}); }
+  } catch { m.textContent = "Couldn't send right now. Try again in a minute."; }
+});
+// Brands: a private fix list from their own page (EWG and Open Food Facts give makers a free tool to improve before shoppers judge).
+const FIX = {
+  maker: ["Name who made or marketed it, with the full address", "Add a line such as \"Manufactured by: [unit name], [full address]\". Marketplaces and the Legal Metrology rules require it."],
+  origin: ["Say the country of origin", "Add \"Country of origin: India\" near the price or in product details."],
+  quantity: ["Give the net quantity", "Add \"Net quantity: 100 g\" (or ml, or number of pieces) as printed on the pack."],
+  mrp: ["Show the MRP as inclusive of all taxes", "Write \"MRP ₹1,200 (inclusive of all taxes)\" next to the selling price."],
+  best_before: ["Show best before or expiry", "For food and skincare, add \"Best before 12 months from manufacture\" or the expiry date format used on the pack."],
+  care: ["Give a customer-care contact", "Add a phone or email and your grievance officer's name, as the E-Commerce Rules require."],
+  ingredients: ["List every ingredient or material", "Give the full list in order, as on the pack, not just the hero ingredients."],
+  origin_g: ["Name who makes it and where", "Say the workshop, unit or artisan group and the town. Shoppers trust a name."],
+  honesty: ["Back up or soften bold claims", "For words like \"organic\", \"clinically tested\" or \"chemical-free\", link the certificate or report, or remove the word."],
+  craft: ["Say what it's made of and how", "Name the material in full and the process: handloom, hand block print, cold process, small batch."],
+  design: ["Say who designed it", "Credit the designer or studio, and say if it's an original design."],
+  culture: ["Credit the tradition", "Name the craft and region it comes from, and the community behind it."],
+  sustainability: ["Show the practice, not the word", "Replace \"eco-friendly\" with the specific thing: plastic-free pack, natural dye, take-back scheme."],
+  price: ["Make the price honest", "Show the MRP only if it really sold at that price. From 1 January 2027, show the lowest price of the last 30 days beside any discount."],
+};
+const T = (s) => (window.BootI18n ? window.BootI18n.t(s) : s);
+$("fxform").addEventListener("submit", async (e) => {
+  e.preventDefault(); const url = linkFrom($("fxurl").value);
+  if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) { $("fxerr").textContent = "Paste the full link to one of your product pages."; show("fxerr", true); return; }
+  show("fxerr", false); show("fxload", true); show("fxout", false);
+  try {
+    const r = await api("/api/product", { url }); const items = [];
+    for (const i of (r.label?.items || [])) if (!i.na) items.push({ ok: i.found ?? i.shown ?? !!i.quote, k: i.key, name: i.name, quote: i.quote });
+    for (const g of r.guidelines || []) items.push({ ok: g.status === "meets", k: g.key === "origin" ? "origin_g" : g.key, name: g.name, quote: (g.evidence || [])[0] });
+    const add = items.filter((i) => !i.ok && FIX[i.k]), good = items.filter((i) => i.ok);
+    $("fxout").innerHTML = `<p class="fxsum">${add.length ? `${add.length} things to add, ${good.length} already good` : "Your page covers everything Boot checks."}</p>
+      <ul class="fx">${add.map((i) => `<li class="add"><b>${esc(T(FIX[i.k][0]))}</b><p>${esc(T(FIX[i.k][1]))}</p></li>`).join("")}
+      ${good.map((i) => `<li class="ok"><b>${esc(T("Already good"))}: ${esc(T(i.name))}</b>${i.quote ? `<p>“${esc(String(i.quote).slice(0, 140))}”</p>` : ""}</li>`).join("")}</ul>
+      <p class="note">Fix the page, then check it again. Boot reads the live page, so the public reading updates on its own.</p>`;
+    show("fxout", true); track("fix_list", { to_add: add.length });
+  } catch (err) { $("fxerr").textContent = "Couldn't read that page: " + (err.message || "try again"); show("fxerr", true); }
+  show("fxload", false);
+});
+const badgeFor = (url) => { let key = "url:"; try { const u = new URL(url); key += u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); } catch { key += "your-page"; }
+  const E = window.BOOT_ENGINE || "https://zeroing-boot.zeroingindia.workers.dev";
+  return `<a href="https://zeroingnow.com/boot/?url=${encodeURIComponent(url || "")}"><img src="${E}/api/badge?item=${encodeURIComponent(key)}" alt="Check this page with Boot" height="40"></a>`; };
+$("badgecode").value = badgeFor("");
+$("fxurl").addEventListener("input", () => { $("badgecode").value = badgeFor(linkFrom($("fxurl").value)); });
+$("badgecopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("badgecode").value); $("badgecopy").textContent = "Copied"; track("badge_copied", {}); } catch { $("badgecode").select(); } });
+// Open Food Facts-style open data: the whole catalogue, free to download and reuse.
+$("opendata").addEventListener("click", (e) => {
+  e.preventDefault(); if (!CAT.length) return;
+  const cols = ["brand", "name", "category", "price", "url", "tags", "why", "price_note"], q = (v) => `"${String(Array.isArray(v) ? v.join("; ") : v ?? "").replace(/"/g, '""')}"`;
+  const csv = [cols.join(","), ...CAT.map((it) => cols.map((c) => q(it[c])).join(","))].join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = "boot-picks.csv"; a.click();
+  track("open_data", {});
+});
+$("apform").addEventListener("submit", async (e) => {
+  e.preventDefault(); const m = $("apmsg"); m.textContent = "Sending…";
+  try {
+    const r = await (await fetch((window.BOOT_ENGINE || "") + "/api/appeal", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: linkFrom($("fxurl").value), what: $("apwhat").value, contact: $("apcontact").value, website: $("apweb").value }) })).json();
+    m.textContent = r.error || r.note || "Received."; if (r.saved) { $("apform").reset(); track("appeal_sent", {}); }
   } catch { m.textContent = "Couldn't send right now. Try again in a minute."; }
 });
 $("pagain").addEventListener("click", () => { show("presult", false); show("jump", true); $("purl").value = ""; drawRecent(); scrollTo({ top: 0, behavior: "smooth" }); $("purl").focus(); });
@@ -492,7 +555,7 @@ if (!ENGINE) $("consent").closest("label").classList.add("hidden");   // nothing
 // ---------- brand side: one task at a time ----------
 function bmode(m) {
   document.querySelectorAll("#bmode [data-bm]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.bm === m));
-  $("bm-ask").classList.toggle("hidden", m !== "ask"); $("form").classList.toggle("hidden", m !== "full");
+  $("bm-ask").classList.toggle("hidden", m !== "ask"); $("form").classList.toggle("hidden", m !== "full"); $("bm-fix").classList.toggle("hidden", m !== "fix");
   if (m !== "full") $("results").classList.add("hidden");
 }
 document.querySelectorAll("#bmode [data-bm]").forEach((b) => b.addEventListener("click", () => bmode(b.dataset.bm)));

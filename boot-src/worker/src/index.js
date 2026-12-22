@@ -3,8 +3,8 @@
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
 import { lens } from "./lens.js";
-import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency } from "./reviews.js";
-import { productCheck, keepQuoted } from "./product.js";
+import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency, appealAdd, badgeSvg } from "./reviews.js";
+import { productCheck, keepQuoted, labelDetails } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
 
@@ -31,6 +31,25 @@ export function checkUrl(raw) {
       /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || h.startsWith("[") || !h.includes("."))
     throw new Error("Private or local network addresses are blocked.");
   return u.toString();
+}
+
+
+// When the product page leaves out the maker, care contact or origin, read the same brand's own contact, about and policy pages.
+// Shown separately: the law wants these on the product page itself, so the page's own reading does not change.
+const BRAND_PATHS = ["/pages/contact", "/pages/contact-us", "/pages/about-us", "/pages/about", "/contact", "/about", "/policies/refund-policy", "/policies/terms-of-service"];
+async function brandPages(url, r, ctx) {
+  const missing = (r.label?.items || []).filter((i) => !i.na && !i.found && ["maker", "care", "origin"].includes(i.key));
+  if (!missing.length) return [];
+  let origin; try { origin = new URL(url).origin; } catch { return []; }
+  const found = [], need = new Set(missing.map((i) => i.key));
+  const pages = await Promise.allSettled(BRAND_PATHS.map((path) => fetchText(origin + path, ctx).then(({ url: u, html }) => ({ u, text: parse(html).text }))));
+  for (const pg of pages) {
+    if (pg.status !== "fulfilled" || !pg.value.text || pg.value.text.length < 200) continue;
+    const d = labelDetails(pg.value.text, r.product || {});
+    for (const i of d.items) if (need.has(i.key) && i.found) { found.push({ key: i.key, name: i.name, quote: i.quote, from: pg.value.u }); need.delete(i.key); }
+    if (!need.size) break;
+  }
+  return found;
 }
 
 export async function fetchText(raw, ctx) {
@@ -398,6 +417,11 @@ const worker = {
         case "/api/suggest":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
           return json(await suggestAdd(env, body, req));
+        case "/api/badge":
+          return new Response(await badgeSvg(env, String(q("item") || ""), String(q("cat") || "")), { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
+        case "/api/appeal":
+          if (req.method !== "POST") return json({ error: "POST only." }, 405);
+          return json(await appealAdd(env, body, req));
         case "/api/transparency":
           return json(await transparency(env));
         case "/api/needs":
@@ -418,7 +442,8 @@ const worker = {
           const p = parse(html);
           const r = productCheck(url, p);
           tally(r.verdict.key);
-          const ai = q("ai") === false || q("ai") === "false" ? null : await aiRead(env, p, r);
+          const [ai, elsewhere] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, r), Promise.race([brandPages(url, r, ctx), new Promise((res) => setTimeout(() => res([]), 6000))])]);
+          if (elsewhere.length) r.label.elsewhere = elsewhere;
           return json({ ...r, ai, checked: new Date().toISOString() });
         }
         case "/api/check": {
