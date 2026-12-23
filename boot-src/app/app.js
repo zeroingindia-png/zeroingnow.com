@@ -653,7 +653,7 @@ addEventListener("popstate", () => { if (history.state?.over) return; const d = 
   const t = location.hash.slice(1) || homeTab(); if (TABS.includes(t) && !$("v-" + t).classList.contains("on")) go(t, false); });
 // a picture that can't load is asked for once more, then a drawn material takes its place
 document.addEventListener("error", (e) => { const i = e.target; if (i.tagName !== "IMG") return; if (i.dataset.sw || !i.closest(".ph,.pt,.cv,.now,.trk,.vs")) { i.style.visibility = "hidden"; return; }
-  const u = i.getAttribute("src"); if (!i.dataset.again && navigator.onLine) { i.dataset.again = u; setTimeout(() => { i.src = u; }, 1500); return; }
+  const u = i.getAttribute("src"); if (!i.dataset.again && navigator.onLine) { i.dataset.again = u; i.style.visibility = "hidden"; i.onload = () => { i.style.visibility = ""; }; setTimeout(() => { i.src = u; }, 1500); return; }
   i.dataset.sw = "1"; const C = window.BootCore, it = (window.BootCatalog?.() || []).find((x) => window.BootPrices?.picture(x.url) === u || C?.small(x.image || "", 500) === u); i.src = C?.art(it?.category) || "art/g-loom.webp"; }, true);
 function sheet(id, on) {
   $(id).classList.toggle("on", on); $("scrim").classList.toggle("on", on);
