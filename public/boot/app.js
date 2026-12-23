@@ -46,7 +46,7 @@ const topOf = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1])[0] || [
 
 async function api(path, body, again = true) {
   const A = window.BootAccount;
-  const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(A ? A.ids() : {}) }) });
+  const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(A ? A.ids() : {}) }) }).catch(() => { throw new Error("Couldn't reach Boot. Check your connection and try again."); });
   const d = await r.json().catch(() => ({ error: "The engine did not answer. Try again in a minute." }));
   if (d.need && A && again && await A.need(d.need, d.error)) return api(path, body, false); // signed in: carry on with what they asked for
   if (A && path === "/api/product") A.refresh();
@@ -676,7 +676,7 @@ function homeTab() {
   const t = prefs().tabs || {}, total = Object.values(t).reduce((a, b) => a + b, 0), [best] = topOf(t);
   return total >= 5 && TABS.includes(best) ? best : "find"; // shop first: a new visitor lands on the shelves
 }
-const start = (location.hash || "").slice(1);
+const start = { product: "product", saved: "find", lens: "find" }[new URLSearchParams(location.search).get("go")] || (location.hash || "").slice(1);
 addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t) && !$("v-" + t).classList.contains("on")) go(t); });
 // Shared from another app (Android share sheet) or opened with ?url=: go straight to the product check.
 const shared = new URLSearchParams(location.search);

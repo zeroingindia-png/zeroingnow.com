@@ -35,6 +35,18 @@
     </div>
     <a class="ad-pic" href="{P}app/" tabindex="-1" aria-hidden="true"><img src="{P}media/app-door.webp" alt="" width="1100" height="800" loading="lazy" decoding="async"></a>
   </section><!--/noapp-->
+  <section class="sec home-sec closer" id="closer" aria-labelledby="closer-h">
+    <div class="closer-head"><h2 class="display" id="closer-h">Look closer.</h2><p>Every good thing has a small detail, and someone who put it there.</p></div>
+    <ul class="closer-wall">
+      <li class="cw-a"><a href="{P}app/#/m/11-11-eleven-eleven"><img src="{P}boot/art/pocket.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"><span><b>Someone signed these jeans.</b><i>Whoever stitches them signs and dates them.</i><small>11.11 / eleven eleven, New Delhi</small></span></a></li>
+      <li class="cw-b"><a href="{P}app/#/crafts"><img src="{P}media/closer-print.webp" alt="A hand pressing a carved wooden block onto cloth" width="900" height="1125" loading="lazy" decoding="async"><span><b>One small block, pressed a thousand times.</b><small>Block printing. Whose hands?</small></span></a></li>
+      <li class="cw-c"><a href="{P}app/#/m/kumbhi-kagaz"><img src="{P}boot/art/paper.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"><span><b>This paper began with a python.</b><small>Kumbhi Kagaz, Guwahati</small></span></a></li>
+      <li class="cw-d"><a href="{P}app/#/m/thenga"><img src="{P}boot/art/bowl.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"><span><b>This bowl was thrown away once.</b><small>Thenga, Palakkad</small></span></a></li>
+      <li class="cw-e"><a href="{P}app/#/crafts"><img src="{P}media/closer-clay.webp" alt="Hands opening wet clay on a potter's wheel" width="900" height="1125" loading="lazy" decoding="async"><span><b>Two fingers go in. The lines stay.</b><small>Clay on a wheel. Whose hands?</small></span></a></li>
+      <li class="cw-f"><a href="{P}app/#/m/porgai-artisans"><img src="{P}boot/art/stitch.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"><span><b>Grandmothers kept this stitch.</b><i>Senior women taught the younger ones.</i><small>Porgai Artisans, Sittilingi</small></span></a></li>
+    </ul>
+    <div class="closer-foot"><p>The hands are real. The materials we drew ourselves, so they are not the brands' products.</p><a class="pill line" href="{P}boot/look.html">Guess eight materials</a></div>
+  </section>
   <section class="hero3 lane-band" aria-label="The brands in the lane">
     <figure class="lane-gif"><img src="{P}media/lane.gif" width="1600" height="360" alt="The Zeroing mark, then Indso, Ampor and Vedi Kade appearing side by side on one line" loading="lazy"></figure>
   </section>
@@ -59,11 +71,6 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
       <li><span class="n">02</span><b>They meet several brands, not one.</b>Indso, Ampor Eyewear and Vedi Kade sit side by side, each with its own page.</li>
       <li><span class="n">03</span><b>They buy from the brand directly.</b>Every button opens the brand's own shop. Zeroing takes no cut and no payment.</li>
     </ol>
-    <div class="lane-strip" aria-label="Indian making, in pictures">
-      <figure class="ls ls-a"><img src="{P}media/stock-vases.jpg" alt="Hand-painted ceramic vases" loading="lazy" decoding="async"><figcaption>Made by hand</figcaption></figure>
-      <figure class="ls ls-b"><img src="{P}media/stock-textile.jpg" alt="Handmade textiles hung along a stone wall" loading="lazy" decoding="async"><figcaption>Stall by stall</figcaption></figure>
-      <figure class="ls ls-c"><img src="{P}media/stock-lane.jpg" alt="A covered market lane lined with vegetable stalls" loading="lazy" decoding="async"><figcaption>Many stalls</figcaption></figure>
-    </div>
   </section>
 
   <section class="sec home-sec" id="brands">
@@ -92,13 +99,19 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
     </ol>
   </section>
 
-  <section class="sec home-sec" id="boot" aria-labelledby="boot-h">
+  <section class="sec home-sec boot-door" id="boot" aria-labelledby="boot-h">
     <div class="how-head">
       <p class="kicker">Boot · Free and open source</p>
-      <h2 class="display" id="boot-h">Check any product before you buy it.</h2>
-      <p>Paste a product link from any shop. Boot reads the page and checks it against the Zeroing standard: where it is made, the claims, the materials, the price. It quotes what it found and tells you what to ask the brand. For small brands, Boot also gives market research, keyword ideas, a claim check against Indian advertising rules and a design check. Shoppers use it to find a few good homegrown picks. Free, no ads.</p>
-      <div class="actions"><a class="pill solid" href="{P}boot/#product">Check a product</a><a class="pill line" href="{P}get-boot.html">Other ways to use it</a></div>
+      <h2 class="display" id="boot-h">You read the price. Boot reads the rest.</h2>
+      <p>Paste a product link from any shop. Boot reads the page and the shop's own policy pages, then shows you what it found, in the shop's own words, and what to ask before you pay.</p>
+      <div class="actions"><a class="pill solid" href="{P}boot/?go=product">Check a product</a><a class="pill line" href="{P}get-boot.html">Get the app</a></div>
+      <p class="bd-small">For small brands, Boot also gives a private check of your own pages, market research and a claim check.</p>
     </div>
+    <figure class="bd-count">
+      <figcaption>We read 1,031 product pages from Indian brands.</figcaption>
+      <ul><li><b>984</b><span>give a phone number or an email</span><i style="--w:95%"></i></li><li><b>501</b><span>name the country it was made in</span><i style="--w:49%"></i></li><li><b>473</b><span>say when your money comes back</span><i style="--w:46%"></i></li><li><b>204</b><span>say where a complaint goes</span><i style="--w:20%"></i></li></ul>
+      <p>Read by Boot on 23 December 2026, the shops' own policy pages included.</p>
+    </figure>
   </section>
 
   <section class="sec home-sec" id="why">

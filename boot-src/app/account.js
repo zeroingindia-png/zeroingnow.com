@@ -68,7 +68,7 @@
     const brand = kind === "brand";
     sheet(`<h2 id="ac-t">${brand ? "Your brand" : "About you"}</h2><p>${esc(proof ? "One last step." : why || intro(kind))}</p>
 ${brand ? brandFields() : '<label class="f" for="ac-n">What should we call you? (optional)</label><input id="ac-n" type="text" maxlength="40" autocomplete="nickname">'}
-${proof ? "" : mailField(email)}${phoneField()}<p class="hint">Only to reach you about your account. We never show or sell your email or phone.</p>
+${proof ? "" : mailField(email)}${phoneField()}<p class="hint">Only to reach you about your account. We never show or sell your email or phone.</p>${proof ? "" : '<p class="hint">Emailed codes aren\'t switched on yet, so this account works only on this phone.</p>'}
 <label class="ck"><input type="checkbox" id="ac-w"><span>Send me news from Zeroing now and then. (optional)</span></label>
 <label class="ck"><input type="checkbox" id="ac-a"><span>I'm 18 or older, and I've read <a href="#privacy" id="ac-p">what Boot keeps</a>.</span></label>
 <button class="btn" type="button" id="ac-go">Create my account</button>${brand || proof ? "" : '<button class="alt" type="button" id="ac-br">I run a brand</button>'}`);
