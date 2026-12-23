@@ -21,7 +21,7 @@
     ["facewash", "cleanser"], ["serum", "essence"], ["kajal", "काजल", "kohl"], ["lip", "lipbalm"], ["shampoo", "शैंपू", "शैम्पू"], ["deodorant", "deo"],
     ["diya", "lamp", "दीया", "दीपक"], ["agarbatti", "अगरबत्ती", "incense", "dhoop"], ["candle", "मोमबत्ती"], ["mug", "cup", "कप", "कुल्हड़", "kulhad"], ["thali", "plate", "थाली"], ["katori", "कटोरी", "bowl"],
     ["dhurrie", "durrie", "rug", "carpet"], ["chadar", "चादर", "bedsheet", "bedcover"], ["cushion", "pillow"], ["towel", "तौलिया", "gamcha"],
-    ["notebook", "कॉपी", "डायरी", "journal", "diary"], ["gift", "तोहफ़ा", "उपहार", "गिफ्ट", "present", "tohfa"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block"],
+    ["notebook", "कॉपी", "डायरी", "journal", "diary"], ["gift", "तोहफ़ा", "उपहार", "गिफ्ट", "present", "tohfa"], ["cotton", "सूती", "sooti", "suti", "mul", "mulmul"], ["silk", "रेशम", "रेशमी", "सिल्क", "resham"], ["wool", "ऊनी", "ऊन", "woollen", "woolen"], ["brass", "पीतल", "pital"], ["copper", "तांबा", "tamba"], ["shirt", "शर्ट", "कमीज़"], ["perfume", "इत्र", "attar", "ittar"], ["leather", "चमड़ा"], ["toy", "खिलौना", "khilona"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block"],
   ].map((g) => g.map(stem));
   const SYN_OF = new Map();
   for (const g of SYN) for (const w of g) SYN_OF.set(w, g);
@@ -43,6 +43,20 @@
     return prev[b.length] <= max;
   }
   const typoBudget = (w) => (w.length >= 8 ? 2 : w.length >= 4 ? 1 : 0);
+
+  // People type the way they talk: "gift for mother under 1000", "1000 से कम साड़ी", "I want a good soap below ₹300".
+  // Take out the budget and the filler, and keep the thing they are looking for.
+  const PEOPLE = /(^|\s)(mother|mom|mum|mummy|maa|dad|father|papa|parents?|sister|brother|wife|husband|girlfriend|boyfriend|gf|bf|friends?|boss|teacher|him|her|them|मां|माँ|मम्मी|पापा|पिता|बहन|भाई|पत्नी|पति|दोस्त)(?=\s|$)/gi;
+  const FILLER = /(^|\s)(i|me|my|want|need|looking|find|show|buy|get|best|good|nice|cheap|affordable|some|something|anything|things?|products?|online|please|budget|price|rs|rupees?|under|below|within|upto|up|than|less|max|maximum|के|लिए|का|की|को|में|कुछ|अच्छा|अच्छी|अच्छे|सस्ता|सस्ती|चाहिए|मुझे|रुपये|रुपए|रुपयों)(?=\s|$)/gi;
+  function ask(raw) {
+    let t = String(raw || "").trim(), max = 0; const num = (n, k) => Math.round(Number(String(n).replace(/,/g, "")) * (k ? 1000 : 1));
+    t = t.replace(/(?:under|below|less than|within|upto|up to|max(?:imum)?|budget(?: of)?)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?)\s*(k\b)?(?:\s*(?:rs|rupees?|\/-))?/i, (m, n, k) => { max = num(n, k); return " "; });
+    if (!max) t = t.replace(/(?:₹|rs\.?\s*)?([\d,]+)\s*(k\b)?\s*(?:रुपये|रुपए|रु\.?|rs|rupees?)?\s*(?:से कम|के अंदर|के अन्दर|के नीचे|तक|se kam|ke andar|tak)/i, (m, n, k) => { max = num(n, k); return " "; });
+    if (!max) t = t.replace(/(?:₹|\brs\.?)\s*([\d,]{2,})/i, (m, n) => { max = num(n); return " "; });
+    const who = PEOPLE.test(t); PEOPLE.lastIndex = 0; const gift = who || /(^|\s)(gifts?|gifting|presents?|birthday|anniversary|tohfa|तोहफ़ा|तोहफा|उपहार|गिफ्ट|जन्मदिन)(?=\s|$)/i.test(t);
+    if (max || gift) { t = ` ${t} `; for (let i = 0; i < 2; i++) t = t.replace(PEOPLE, " ").replace(FILLER, " ").replace(/(^|\s)(gifts?|gifting|presents?|tohfa|तोहफ़ा|तोहफा|उपहार|गिफ्ट|birthday|anniversary|जन्मदिन|for|a|an|the|to)(?=\s|$)/gi, " "); }
+    return { text: t.replace(/\s+/g, " ").trim(), max, gift };
+  }
 
   // A query becomes groups of alternatives; every group must match somewhere in the item.
   function expandQuery(q) {
@@ -266,7 +280,7 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
   // a number that looks random but is the same all day: used only to order equal matches fairly
   const mix = (t, day = 0) => { let h = (2166136261 ^ day) >>> 0; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 13)) >>> 0; };
   const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : LINKED[brand] || "");
-  const api = { OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, small, pic, TIER, LACK, medal };
+  const api = { ask, OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, small, pic, TIER, LACK, medal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BootCore = api;
 })(typeof self !== "undefined" ? self : this);

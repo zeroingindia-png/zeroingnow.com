@@ -159,6 +159,7 @@ function score(it) {
   if (F.cat && it.category === F.cat) s += 3;
   if (F.for && it.tags.includes(F.for)) s += 2;
   for (const t of F.tags) if (it.tags.includes(t)) s += 2;
+  if (GIVING) s += (/\b(gift|hamper|set|box|combo)\b/i.test(it.name) ? 1.5 : 0) + (/^(Home|Accessories|Stationery|Art and culture|Toys and kids|Clothing)$/.test(it.category) ? 1 : 0) - (/\b(refill|protein|scrub|face ?wash|deodorant|pads?|toothpaste|shampoo)\b/i.test(it.name) ? 2 : 0); // things people wrap
   if (it.price != null) s += 0.5;           // a clear price helps a shopper decide
   return s;
 }
@@ -170,7 +171,7 @@ function card(it, best) {
     <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen && it.seen < NEWEST ? `<div class="note" style="margin-top:2px">Price from ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
-let SHOWN = 12, NEWEST = "";
+let SHOWN = 12, NEWEST = "", GIVING = false;
 // whole rows only: round up to the number of columns on this screen
 const rows = (n) => { const w = $("picks").clientWidth || 360, c = innerWidth < 600 ? 2 : Math.max(2, Math.floor((w + 14) / 192)); return Math.ceil(n / c) * c; };
 function interleave(items) {
@@ -189,20 +190,23 @@ function matches(it, q) {
   return norm(q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
 function showPicks() {
-  const budget = Number($("budget").value) || 0, sort = $("sort").value, q = $("q").value.trim(), brand = $("brand").value;
+  const typed = $("q").value.trim(), said = window.BootCore?.ask ? window.BootCore.ask(typed) : { text: typed, max: 0, gift: false }, q = said.text, who = F.for || (said.gift ? "gift" : "");
+  GIVING = who === "gift";
+  const budget = Number($("budget").value) || said.max || 0, sort = $("sort").value, brand = $("brand").value;
   const BP = window.BootPrices, moved = (it) => { const g = BP?.get(it.url); return g?.drop && BP.recent(g.drop) && !g.gone; };
   const pool = CAT.filter((it) => matches(it, q) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(BP?.get(it.url)?.gone && F.only !== "saved"));
-  let list = pool.filter((it) => (!F.cat || it.category === F.cat) && (!F.for || it.tags.includes(F.for)) &&
-    [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price < budget)));
-  const by = { best: (a, b) => score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
+  let list = pool.filter((it) => (!F.cat || it.category === F.cat) && (!who || it.tags.includes(who)) &&
+    [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price <= budget)));
+  const rel = new Map(q && window.BootCore ? pool.map((it) => [it, Math.round(window.BootCore.matchScore(it, q))]) : []); // the closest words first, then an even spread of brands
+  const by = { best: (a, b) => (rel.get(b) || 0) - (rel.get(a) || 0) || score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
-  for (const id of ["today", "z100", "mixes", "play", "guess", "hero"]) $(id)?.classList.toggle("off", !!(q || F.cat || brand || F.only || F.tags.size || budget)); // once someone is looking for something, show results first
-  if (/^(https?:\/\/|www\.)\S+$/i.test(q) || /^[a-z0-9-]+\.(in|com|co\.in|shop|store|org)\/\S+$/i.test(q)) { $("count").textContent = ""; $("picks").innerHTML = `<div class="card"><p><b>That's a link.</b> Boot can read the page for you.</p><button class="btn" type="button" data-check="${esc(/^https?:/i.test(q) ? q : "https://" + q)}">Check this product</button></div>`; return; }
+  for (const id of ["today", "z100", "mixes", "play", "guess", "hero"]) $(id)?.classList.toggle("off", !!(typed || F.cat || brand || F.only || F.tags.size || budget)); // once someone is looking for something, show results first
+  if (/^(https?:\/\/|www\.)\S+$/i.test(typed) || /^[a-z0-9-]+\.(in|com|co\.in|shop|store|org)\/\S+$/i.test(typed)) { $("count").textContent = ""; $("picks").innerHTML = `<div class="card"><p><b>That's a link.</b> Boot can read the page for you.</p><button class="btn" type="button" data-check="${esc(/^https?:/i.test(typed) ? typed : "https://" + typed)}">Check this product</button></div>`; return; }
   let relaxed = ""; const MK = window.BootMakers?.around({ cat: F.cat, q, brand, only: F.only }) || {};
   if (!list.length) {   // never a dead end: drop the strictest filter first and say so
-    const base = (useTags, useFor, useBudget) => pool.filter((it) => (!F.cat || it.category === F.cat) && (!useFor || !F.for || it.tags.includes(F.for)) &&
-      (!useTags || [...F.tags].every((t) => it.tags.includes(t))) && (!useBudget || !budget || (it.price != null && it.price < budget)));
+    const base = (useTags, useFor, useBudget) => pool.filter((it) => (!F.cat || it.category === F.cat) && (!useFor || !who || it.tags.includes(who)) &&
+      (!useTags || [...F.tags].every((t) => it.tags.includes(t))) && (!useBudget || !budget || (it.price != null && it.price <= budget)));
     const steps = [[true, true, false, "budget"], [false, true, false, "budget and values"], [false, false, false, "budget, values and who it's for"]];
     for (const [t, f, bu, label] of steps) { const l = base(t, f, bu); if (l.length) { list = l; relaxed = label; break; } }
     if (!list.length && F.cat && !q && !MK.any) { list = pool.slice(); relaxed = "everything, since we have nothing in " + F.cat.toLowerCase() + " yet"; }
@@ -214,9 +218,10 @@ function showPicks() {
   }
   list.sort(by);
   // one mixed list: brands interleaved so no shop dominates; price sorts keep strict price order
-  if (sort === "best") list = interleave(list);
+  if (sort === "best") { const g = new Map(); for (const it of list) { const k = rel.get(it) || 0; if (!g.has(k)) g.set(k, []); g.get(k).push(it); } list = [...g.values()].flatMap(interleave); }
   NEWEST = CAT.reduce((m, i) => (i.seen > m ? i.seen : m), "");
   let h = near ? `<p class="note near">${near === "close" ? `Nothing for all of "${esc(q)}", so here is what's closest.` : `We don't have "${esc(q)}" yet. Meanwhile, some good things from Indian brands.`}</p>` : "";
+  if (!near && !relaxed && (said.max || said.gift) && list.length) h = `<p class="note near">${[said.gift ? "<span>Good to give</span>" : "", said.max ? `<span>Up to ${rupees(said.max)}</span>` : ""].filter(Boolean).join(" · ")}</p>` + h;
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
   if (list.length) h += `<div class="grp">${list.slice(0, rows(SHOWN)).map((i) => card(i)).join("")}${list.length > rows(SHOWN) ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(rows(SHOWN + 24), list.length) - rows(SHOWN)} more of ${list.length - rows(SHOWN)}</button>` : ""}<p class="note">Prices as shown on each brand's own website${NEWEST ? ` on ${day(NEWEST)}` : ""}, unless a card gives another date. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
@@ -302,6 +307,7 @@ async function checkProduct(raw) {
   show("perr", false);
   const url = linkFrom(raw);
   if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) { $("perr").textContent = "That doesn't look like a link. Copy the product page's address and paste it here."; show("perr", true); $("purl").focus(); track("check_result", { verdict: "none", error: "not_a_link" }); return; }
+  if (/^https?:\/\/([a-z]+\.)?(instagram|facebook|fb|youtube|youtu|pinterest|twitter|x|t|wa|whatsapp|threads)\.(com|be|me|net|watch|in)\//i.test(url)) { $("perr").textContent = "That's a post, not a product page. Open the shop from it and paste that link, or use Search with a photo and add a screenshot."; show("perr", true); return; }
   $("purl").value = url;
   if (!ENGINE) { $("perr").textContent = "The checking engine is not connected on this copy of Boot."; show("perr", true); return; }
   show("presult", false); show("recent", false); show("pload", true); $("pgo").disabled = true;
@@ -627,22 +633,33 @@ function go(tab, push = true) {
   for (const t of TABS) $("v-" + t).classList.toggle("on", t === tab);
   document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
   store.set("boot:tab", tab); bump("tabs", tab);
-  if (push) history.replaceState(null, "", "#" + tab);
+  // each tab is a step, so the phone's Back button returns to the last one instead of closing Boot
+  if (push && location.hash !== "#" + tab) { if (history.state?.over) history.replaceState(null, "", "#" + tab); else history.pushState(null, "", "#" + tab); }
   if (tab === "product") drawRecent();
   if (tab === "find") drawUsual();
   track("tab_view", { tab });
   scrollTo({ top: 0 });
 }
 document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.addEventListener("click", () => go(b.dataset.tab)));
+// Back also closes whatever is open on top: the filters, a mix, the shorts, the account sheet
+const over = () => { if (!history.state?.over) history.pushState({ over: 1 }, ""); }, unover = () => { if (history.state?.over) history.back(); };
+if (window.HTMLDialogElement) { const open = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () { open.call(this); over(); this.addEventListener("close", unover, { once: true }); }; }
+addEventListener("popstate", () => { if (history.state?.over) return; const d = [...document.querySelectorAll("dialog[open]")].pop();
+  if (d) { d.close(); return; } if ($("sheet-filters").classList.contains("on")) { sheet("sheet-filters", false); return; }
+  const t = location.hash.slice(1) || homeTab(); if (TABS.includes(t) && !$("v-" + t).classList.contains("on")) go(t, false); });
+// a picture that can't load leaves a calm blank, not a broken icon
+document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.style.visibility = "hidden"; }, true);
 function sheet(id, on) {
   $(id).classList.toggle("on", on); $("scrim").classList.toggle("on", on);
   document.body.style.overflow = on ? "hidden" : "";
   if (on) $(id).querySelector("button")?.focus({ preventScroll: true });
+  if (on) over(); else unover();
 }
 $("openFilters").addEventListener("click", () => sheet("sheet-filters", true));
 document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => sheet("sheet-filters", false)));
 $("scrim").addEventListener("click", () => sheet("sheet-filters", false));
-addEventListener("keydown", (e) => { if (e.key === "Escape") { sheet("sheet-filters", false); } });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && $("sheet-filters").classList.contains("on")) { sheet("sheet-filters", false); } });
 $("clearFilters").addEventListener("click", () => {
   F.tags.clear(); document.querySelectorAll('[data-k="tags"] button').forEach((b) => b.setAttribute("aria-pressed", "false"));
   $("budget").value = ""; $("sort").value = "best"; $("brand").value = ""; SHOWN = 24; syncQs(); showPicks(); findSearch();
