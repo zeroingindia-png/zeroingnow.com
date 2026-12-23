@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 
 PIC = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000"><rect width="1600" height="2000" fill="#b9a78f"/></svg>'
-PAGES = {"?nointake=1": 8000, "?nointake=1#product": 3000, "?nointake=1#check": 4000, "?nointake=1#more": 7000, "brands/": 7000, "brands/100.html": 11000, "guides/": 6000, "guides/suta-payesh.html": 6000, "creators.html": 4000, "workshops.html": 4000}
+PAGES = {"?nointake=1": 8000, "?nointake=1#product": 3000, "?nointake=1#check": 4000, "?nointake=1#more": 7000, "brands/": 7000, "brands/100.html": 11000, "guides/": 6000, "guides/suta-payesh.html": 6000, "creators.html": 4000, "workshops.html": 4000, "look.html": 1600, "sale.html": 3000, "links.html": 3600}
 
 
 def answer(r):
@@ -22,7 +22,8 @@ with sync_playwright() as p:
             pg.goto("about:blank")
             pg.goto("http://localhost:8798/" + u)
             pg.wait_for_timeout(500)
-            r = pg.evaluate("({h:document.documentElement.scrollHeight,x:document.documentElement.scrollWidth-innerWidth,big:[...document.querySelectorAll('img,.hero,.ph')].filter(i=>i.offsetParent&&i.offsetHeight>330).length})")
+            r = pg.evaluate("({h:document.documentElement.scrollHeight,x:document.documentElement.scrollWidth-innerWidth,big:[...document.querySelectorAll('img,.hero,.ph')].filter(i=>i.offsetParent&&i.offsetHeight>(i.closest('.lk')?Math.max(330,innerHeight*.62):330)).length})")
+            # in the close-up game the picture is the question, so it may be larger, but never most of the screen
             assert r["h"] <= most and r["x"] <= 0 and not r["big"], (w, u, r)
     b.close()
 print("sizes: ok")

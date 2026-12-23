@@ -28,3 +28,4 @@ python3 tests/test_workshops_ui.py
 python3 tests/test_profile.py
 python3 tests/test_sizes.py
 python3 tests/test_human.py
+python3 tests/test_look.py
