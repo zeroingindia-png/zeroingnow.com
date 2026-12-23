@@ -80,10 +80,10 @@ body.wide main,body.wide .top,body.wide footer{max-width:1040px}
 
 /* app-like lists: a row to swipe, then the whole shelf when asked */
 .rs h2{display:flex;align-items:center;gap:8px}.rs h2 .all{margin-left:auto;font:600 .95rem/1 var(--body,inherit);background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);padding:14px 0 14px 14px;min-height:44px;cursor:pointer}
-.rs:not(.open) .minis{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 8px;scroll-padding-left:20px}.rs:not(.open) .minis::-webkit-scrollbar{display:none}
+.rs:not(.open) .minis{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-18px;padding:2px 18px 8px;scroll-padding-left:18px}.rs:not(.open) .minis::-webkit-scrollbar{display:none}
 .rs:not(.open) .minis>li{flex:0 0 160px;scroll-snap-align:start}.rs:not(.open) .minis>li:nth-child(n+13){display:none}
-@media (max-width:699px){.zsec .blist{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 8px;scroll-padding-left:20px}.zsec .blist::-webkit-scrollbar{display:none}.zsec .blist>li{flex:0 0 176px;scroll-snap-align:start}}
+@media (max-width:699px){.zsec .blist{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-18px;padding:2px 18px 8px;scroll-padding-left:18px}.zsec .blist::-webkit-scrollbar{display:none}.zsec .blist>li{flex:0 0 176px;scroll-snap-align:start}}
 .bhero{max-height:270px;width:100%}.bhero:not(:has(img)){max-height:112px}.bhero:not(:has(img)) .ic{width:44px;height:44px}
 .mini .noph{display:grid;place-items:center;aspect-ratio:1;background:var(--fill);color:var(--sub);margin-bottom:8px;padding:0!important}.mini .noph svg{width:52px;height:52px;opacity:.55}
-@media (min-width:700px){.gpic{float:right;width:240px;aspect-ratio:1;margin:4px 0 18px 28px}.guide>section,.guide>.card,.guide>details{clear:right}}
+@media (min-width:560px){.gpic{float:right;width:240px;aspect-ratio:1;margin:4px 0 18px 28px}.guide>section,.guide>.card,.guide>details{clear:right}}
 #mb{display:block;width:100%;margin:16px 0}
