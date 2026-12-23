@@ -1,4 +1,5 @@
-// The Zeroing gold standard for a product page: 24 plain yes-or-no checks, the same for every brand.
+// The Zeroing gold standard for a product page: 36 plain yes-or-no checks, the same for every brand.
+// 24 essentials decide the medal. 12 more ("goes further") show who tells a shopper what most pages leave out; Gold needs half of them.
 // It measures what a page tells a shopper before they pay. It says nothing about how good the product is.
 // A check that doesn't apply to this kind of product is left out of the count. Every yes carries the page's own words.
 const at = (text, re) => { const m = re.exec(text); if (!m) return ""; const s = Math.max(0, m.index - 30), e = Math.min(text.length, m.index + m[0].length + 70); return (s ? "…" : "") + text.slice(s, e).replace(/\s+/g, " ").trim() + (e < text.length ? "…" : ""); };
@@ -32,7 +33,22 @@ export function goldStandard({ text, body, f, label, pricing, g, durable }) {
   has(5, "returns", "Returns or replacement, in days", /(return|refund|exchange|replace)[a-z]*[^.]{0,90}\b\d{1,2}[- ]?(business |working )?(days?|hours?)|\b\d{1,2}[- ]days?[^.]{0,30}(return|refund|exchange|replace)|(no|not accept(ed)?|do not (offer|accept)) (returns?|exchanges?|refunds?)/i, "Say what can be returned, and within how many days.");
   has(5, "pay", "How you can pay", /cash on delivery|\bCOD\b|\bUPI\b|net ?banking|prepaid orders?|credit card/i, "Name the ways to pay, and any cash-on-delivery fee.");
   has(5, "voices", "What buyers say", /\b\d[\d,]*\+? (reviews?|ratings?)|from \d+ reviews|rated \d(\.\d)?|customer reviews|verified (buyer|purchase)?/i, "Show real buyer reviews, good and bad.");
-  const count = all.filter((x) => x.met !== null), met = count.filter((x) => x.met).length, pct = count.length ? met / count.length : 0, must = ["maker", "origin", "bold", "price", "full_list"].filter((k) => all.find((x) => x.key === k)?.met === false);
-  const tier = by("origin").status === "fails" ? "None" : pct >= 0.9 && !must.length ? "Gold" : pct >= 0.75 ? "Silver" : pct >= 0.55 ? "Bronze" : "None";
-  return { met, of: count.length, tier, must, checks: all };
+  // ---- goes further ----
+  const extra = all.length, far = (...a) => { has(...a); };
+  far(0, "credit", "A maker credited by name", /\b([Mm]ade|[Ww]oven|[Pp]rinted|[Ee]mbroidered|[Cc]rafted|[Cc]arved|[Pp]ainted|[Dd]esigned|[Gg]rown|[Rr]oasted|[Ff]ounded|[Ss]tarted|[Ll]ed) by (master |artisan |weaver |farmer )?[A-Z][a-z]+ [A-Z][a-z]+/, "Credit one person or group who makes it, with their consent.", body);
+  far(0, "grievance", "Where a complaint goes", /grievance|nodal officer|complaints? (to|at|officer|can be)|consumer complaints?/i, "Name the grievance officer and how to reach them.");
+  far(1, "source", "Where the main material comes from", /\b(sourced|procured|harvested|picked|grown|farmed|collected|foraged) (from|in|by|at|on)\b|single[- ](origin|estate)|\b(yarn|cotton|silk|wool|leather|clay|wood|beans?|leaves|cacao|cocoa|milk|oils?|herbs?|flowers?) (is |are )?(from|sourced)\b/i, "Say which farm, forest, mill or district the main material comes from.", body);
+  far(2, "last", durable ? "How to repair it or make it last" : "How to store it", durable ? /\b(repair(s|ed|able)?|mend(ed|ing)?|re-?polish|re-?tin(ning)?|re-?sole|spare parts?|warranty|guarantee|lasts? (for )?(years|a lifetime)|gets better with age|ages? beautifully)\b/i : /\bstore (it |them )?(in|at|away|below)|cool,? (and )?dry|refrigerat|keep (it |them )?(refrigerated|airtight|tightly|in a cool)|airtight/i, durable ? "Say how to repair it, and whether you will." : "Say how to store it.", body);
+  far(2, "pack", "What the packaging is", /\b(glass (jar|bottle)|aluminium|tin (box|can)|refill(s|able| pack)?|recycl(ed|able|e)[^.]{0,30}(box|pack|paper|bottle|jar|mailer)|(paper|cloth|cotton|jute) (bag|wrap|pouch|box)|plastic[- ]free pack|compostable|return (the|your) (empty|empties|jar|bottle))/i, "Say what the pack is made of and what to do with it after.");
+  far(3, "veg", "Vegetarian, vegan or animal-free, said plainly", /\b(100% )?(veg(etarian)?|vegan|non[- ]?veg|cruelty[- ]free|not tested on animals|no animal|eggless|beeswax)\b/i, "Say if it is vegetarian or vegan, and whether it is tested on animals.", text, durable);
+  far(4, "unit", "Price per 100 g, ml or piece", /(₹|\brs\.?)\s?[\d,.]+\s?(\/|per)\s?(100\s?)?(g|gm|gram|ml|kg|l|litre|piece|pc|unit|count|bag)s?\b/i, "Add the price per 100 g, 100 ml or piece, so sizes can be compared.", text, durable);
+  far(5, "cancel", "How to cancel", /\bcancel(l?ation|led|ling)?\b/i, "Say until when an order can be cancelled.");
+  far(5, "refund", "When the money comes back", /refund[^.]{0,110}(\b\d+\s*(-|–|to)?\s*\d*\s*(business |working )?days?|original (payment|mode|source)|bank account|store credit)/i, "Say how many days a refund takes and where it goes.");
+  far(5, "who_pays", "Who pays for a return", /(return|reverse)[- ](shipping|pick[- ]?up|courier)|free (returns?|exchanges?)|ship (it )?back|self[- ]ship|(shipping|delivery) (charges?|fees?) (are |is )?(not |non[- ])?refund/i, "Say who pays the courier when something comes back.");
+  far(5, "where", "Where it is delivered", /(across|pan|all over|anywhere in|throughout|within)[- ]india|(ship|deliver)[a-z]* (worldwide|internationally|abroad|globally|to \d+)|international (shipping|orders|delivery)|\bpin ?codes?\b|serviceable/i, "Say where you deliver, in India and abroad.");
+  far(5, "faq", "Questions answered before you buy", /\bfaqs?\b|frequently asked|chat with us|whatsapp us|ask (us )?a question|have a question/i, "Answer the three questions buyers ask most.");
+  all.forEach((x, i) => { if (i >= extra) x.more = true; });
+  const count = all.filter((x) => x.met !== null), met = count.filter((x) => x.met).length, core = count.filter((x) => !x.more), more = count.filter((x) => x.more), coreMet = core.filter((x) => x.met).length, moreMet = more.filter((x) => x.met).length, pct = core.length ? coreMet / core.length : 0, must = ["maker", "origin", "bold", "price", "full_list"].filter((k) => all.find((x) => x.key === k)?.met === false);
+  const tier = by("origin").status === "fails" ? "None" : pct >= 0.9 && !must.length && moreMet * 2 >= more.length ? "Gold" : pct >= 0.75 ? "Silver" : pct >= 0.55 ? "Bronze" : "None";
+  return { met, of: count.length, tier, must, core: [coreMet, core.length], more: [moreMet, more.length], checks: all };
 }

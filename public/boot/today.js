@@ -17,7 +17,7 @@ button.tc{cursor:pointer}.tc ul{list-style:none;margin:0;padding:0;display:grid;
     const mine = moves.filter((x) => P.saves.has(x.it.url) || P.follows.has(x.it.brand)), show = mine.length ? mine : moves;
     if (show.length) cards.push(`<button type="button" class="tc" data-drops><span class="k">${mine.length ? "Things you follow" : "Price drops"}</span><b>${show.length === 1 ? "1 price came down" : show.length + " prices came down"}</b><ul>${show.slice(0, 3).map((x) => `<li>${esc(name(x.it.name))}<span>${inr(x.g.price)}</span></li>`).join("")}</ul><em>See ${show.length === 1 ? "it" : "them all"}</em></button>`);
     const b = brands.length ? brands[(n * 7) % brands.length] : null;
-    if (b) cards.push(`<a class="tc" href="brands/${esc(b.id)}.html"><span class="k">Today's maker${b.place ? " · " + esc(b.place) : ""}</span><b>${esc(b.name)}</b><p>${esc(b.story || b.makes)}</p><em>Meet them</em></a>`);
+    if (b) cards.push(`<a class="tc" href="brands/${esc(b.id)}.html"><span class="k">Today's maker${b.place ? " · " + esc(b.place) : ""}</span>${b.only ? `<b class="only" lang="en">${esc(b.only)}</b><p><b data-noi18n>${esc(b.name)}.</b> ${esc(b.story || b.makes)}</p>` : `<b>${esc(b.name)}</b><p>${esc(b.story || b.makes)}</p>`}<em>Meet them</em></a>`);
     const f = window.BootShorts?.first();
     if (f) cards.unshift(`<button type="button" class="tc sc" data-shorts><span class="k">Seven shorts</span><b class="ser" lang="en">${esc(f.t)}</b><em>Swipe through today's</em></button>`);
     box.innerHTML = `<h2>Today</h2><div class="td">${cards.join("")}</div>`;

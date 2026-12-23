@@ -33,5 +33,5 @@
   const start = () => { if (box.isConnected) return; document.head.appendChild(css); document.body.appendChild(box); step(); };
   let seen = 0; try { seen = Number(localStorage.getItem("boot:visits")) || 0; if (!sessionStorage.getItem("boot:v")) { sessionStorage.setItem("boot:v", "1"); localStorage.setItem("boot:visits", ++seen); } } catch { /* storage off */ }
   if (seen > 1) setTimeout(start, 40000);
-  window.addEventListener("boot:checked", () => setTimeout(start, 1500), { once: true });
+  window.addEventListener("boot:checked", () => setTimeout(start, 30000), { once: true });
 })();

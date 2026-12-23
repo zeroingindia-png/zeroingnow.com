@@ -243,13 +243,21 @@
  },
  "gold": {
   "met": 2,
-  "of": 23,
+  "of": 35,
   "tier": "None",
   "must": [
    "maker",
    "origin",
    "bold",
    "full_list"
+  ],
+  "core": [
+   2,
+   23
+  ],
+  "more": [
+   0,
+   12
   ],
   "checks": [
    {
@@ -443,6 +451,114 @@
     "met": false,
     "quote": "",
     "fix": "Show real buyer reviews, good and bad."
+   },
+   {
+    "group": "Who made it",
+    "key": "credit",
+    "name": "A maker credited by name",
+    "met": false,
+    "quote": "",
+    "fix": "Credit one person or group who makes it, with their consent.",
+    "more": true
+   },
+   {
+    "group": "Who made it",
+    "key": "grievance",
+    "name": "Where a complaint goes",
+    "met": false,
+    "quote": "",
+    "fix": "Name the grievance officer and how to reach them.",
+    "more": true
+   },
+   {
+    "group": "What it is",
+    "key": "source",
+    "name": "Where the main material comes from",
+    "met": false,
+    "quote": "",
+    "fix": "Say which farm, forest, mill or district the main material comes from.",
+    "more": true
+   },
+   {
+    "group": "Using it",
+    "key": "last",
+    "name": "How to store it",
+    "met": false,
+    "quote": "",
+    "fix": "Say how to store it.",
+    "more": true
+   },
+   {
+    "group": "Using it",
+    "key": "pack",
+    "name": "What the packaging is",
+    "met": false,
+    "quote": "",
+    "fix": "Say what the pack is made of and what to do with it after.",
+    "more": true
+   },
+   {
+    "group": "Honest claims",
+    "key": "veg",
+    "name": "Vegetarian, vegan or animal-free, said plainly",
+    "met": false,
+    "quote": "",
+    "fix": "Say if it is vegetarian or vegan, and whether it is tested on animals.",
+    "more": true
+   },
+   {
+    "group": "The price",
+    "key": "unit",
+    "name": "Price per 100 g, ml or piece",
+    "met": false,
+    "quote": "",
+    "fix": "Add the price per 100 g, 100 ml or piece, so sizes can be compared.",
+    "more": true
+   },
+   {
+    "group": "After you pay",
+    "key": "cancel",
+    "name": "How to cancel",
+    "met": false,
+    "quote": "",
+    "fix": "Say until when an order can be cancelled.",
+    "more": true
+   },
+   {
+    "group": "After you pay",
+    "key": "refund",
+    "name": "When the money comes back",
+    "met": false,
+    "quote": "",
+    "fix": "Say how many days a refund takes and where it goes.",
+    "more": true
+   },
+   {
+    "group": "After you pay",
+    "key": "who_pays",
+    "name": "Who pays for a return",
+    "met": false,
+    "quote": "",
+    "fix": "Say who pays the courier when something comes back.",
+    "more": true
+   },
+   {
+    "group": "After you pay",
+    "key": "where",
+    "name": "Where it is delivered",
+    "met": false,
+    "quote": "",
+    "fix": "Say where you deliver, in India and abroad.",
+    "more": true
+   },
+   {
+    "group": "After you pay",
+    "key": "faq",
+    "name": "Questions answered before you buy",
+    "met": false,
+    "quote": "",
+    "fix": "Answer the three questions buyers ask most.",
+    "more": true
    }
   ]
  }
