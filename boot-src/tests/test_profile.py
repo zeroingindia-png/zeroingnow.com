@@ -1,7 +1,7 @@
 """A shopper's own page: name, a shopping plan with picks inside the budget, saved on this phone only."""
 import re, threading, http.server, functools, os
 from playwright.sync_api import sync_playwright
-os.chdir(os.path.join(os.path.dirname(__file__), "..")); H = functools.partial(http.server.SimpleHTTPRequestHandler, directory="app"); H.log_message = lambda *a: None
+os.chdir(os.path.join(os.path.dirname(__file__), "..")); import sys; sys.path.insert(0, "tests"); import serve; H = functools.partial(serve.H, directory="app")
 s = http.server.ThreadingHTTPServer(("127.0.0.1", 8811), H); threading.Thread(target=s.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     b = p.chromium.launch(); c = b.new_context(viewport={"width": 390, "height": 844}); sent = []

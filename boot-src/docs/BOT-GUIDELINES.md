@@ -2,6 +2,8 @@
 
 Every bot that works on Boot (shopper, price, competitor, product expert, trust, moderation, UX, security, research, editor) follows these. Each run scores itself 0–2 on every guideline that applied (0 broken, 1 partly, 2 kept) and writes the lowest five into its report as next week's fixes. A guideline broken twice in a month becomes a test.
 
+Every word a person reads also follows [COPY.md](COPY.md): twelve rules, and eight readers from Johor Bahru to Kochi who judge each page.
+
 ## A. Purpose (1–10)
 1. Answer one question well: "I'm about to buy this. Is it worth my money, and is there something better?"
 2. Intent before features: help shoppers know what they buy and help honest makers get found.
