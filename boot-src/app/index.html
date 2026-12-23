@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="reviews.css?v=53">
+<link rel="stylesheet" href="reviews.css?v=54">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -334,7 +334,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <div class="hero" id="hero"><h1 id="t-find">Made by someone.</h1><p class="lede">Find it, check it, buy it straight from them.</p></div>
   <div class="group search"><div class="field"><label for="q" class="sr">Search products and brands</label><input id="q" type="search" placeholder="Search: saree, coffee, sunscreen, gift…" autocomplete="off" enterkeyhint="search"><button type="button" id="mic" class="mic" aria-label="Search by speaking" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div></div>
   <div class="chips seg" data-k="cat" role="group" aria-label="What">
-    <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Hair and body" aria-pressed="false">Hair and body</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Bags and accessories</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button><button type="button" data-v="Stationery" aria-pressed="false">Stationery</button><button type="button" data-v="Art and culture" aria-pressed="false">Art and culture</button><button type="button" data-v="Experiences and services" aria-pressed="false">Experiences</button><button type="button" data-v="Toys and kids" aria-pressed="false">Toys</button>
+    <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Hair and body" aria-pressed="false">Hair and body</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Bags and accessories</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button><button type="button" data-v="Stationery" aria-pressed="false">Stationery</button><button type="button" data-v="Art and culture" aria-pressed="false">Art and culture</button><button type="button" data-v="Experiences and services" aria-pressed="false">Experiences</button><button type="button" data-v="Toys and kids" aria-pressed="false">Toys</button><button type="button" data-v="Wellness" aria-pressed="false">Period care</button>
   </div>
   <button type="button" class="usual hidden" id="usual"></button>
   <section class="sec" id="mixes"></section>
@@ -398,7 +398,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
       <textarea id="badgecode" rows="3" readonly data-noi18n></textarea><button class="btn line" type="button" id="badgecopy">Copy</button></details>
   </div>
   <form id="form" class="hidden" novalidate>
-    <p class="note">Boot reads your page for the basics, claims that need proof and what shoppers search, then hands a brief to your own Claude or ChatGPT for the full plan.</p>
+    <p class="note">Boot reads your page for the basics, for claims that need proof, and for the words shoppers search. Then it hands a brief to your own Claude or ChatGPT for the full plan.</p>
     <div class="group">
       <div class="field"><label for="site">Website, Instagram or shop link</label><input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="yourbrand.in, @yourbrand, or leave blank"></div>
       <div class="field"><label for="category">What you sell</label><select id="category" name="category"><option value="">Choose one</option><option>Skincare and personal care</option><option>Clothing and textiles</option><option>Food and drinks</option><option>Home and decor</option><option>Jewellery and accessories</option><option>Eyewear</option><option>Wellness</option><option>Kids</option><option>Crafts and art</option><option>Other</option></select></div>
@@ -495,14 +495,14 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   </details>
   <h2 id="privacy">What we keep, and why</h2>
   <div class="card"><p class="fix">Boot reads only the public page you point it to, as text. Your checks and answers stay on this phone, in My files. Boot also remembers here which tab you use most, your usual Find choices and your language, so it can open where you left off.</p>
-    <p class="fix" style="margin-top:10px">What we count, without cookies and without knowing who you are (PostHog, EU servers): that the app was opened and how, which tab was viewed, that a check ran and its overall result, Find choices (category and sort, and only whether you typed a search), and that a feature was used: Ask, Share, Try a real example, order help, Ask them publicly, the fix list, the badge, open data, Lens, a review or appeal being sent, a brand being suggested, and the language switch. Never the link you paste, product names, what you type, or anything that identifies you. The engine also keeps a daily count of which tool ran and its overall result.</p>
+    <p class="fix" style="margin-top:10px">What we count: how the app was opened, which tab was viewed, that a check ran and its overall result, and which features were used. In Find, we count the category and the sort order, and only whether you typed something. We count without cookies and without knowing who you are (PostHog, servers in the EU). We never count the link you paste, product names, your words, or anything that identifies you. The engine keeps a daily total for each tool.</p>
     <p class="fix" style="margin-top:10px">If you tick “Help Boot learn” in My brand, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged and your search word. We publish only totals for groups of five or more brands, and you get a delete code on this device.</p>
-    <p class="fix" style="margin-top:10px">Help: a report keeps what you write, the topic and a code, and no phone or email; numbers and addresses typed into it are masked first. Questions and answers in the support group are public, shown with the name you choose. You can take them back at any time, and they go when you delete your account. If a message suggests someone is in danger, Boot shows a helpline and keeps nothing.</p>
-    <p class="fix" style="margin-top:10px">Your account, if you make one: your email and phone number, so we can reach you about it; the name you choose (a nickname is fine), whether you are a shopper, a brand, a creator or a maker, a brand's website, the day you joined and the day you last signed in. Your email and phone are shown to nobody but you, and never sold. We write with news only if you tick that box. There is no password: your fingerprint or face never leaves your phone; it only unlocks a key kept there, and Boot stores the matching public key. Recovery codes and sign-ins are stored scrambled. If you list yourself as a creator, brands see what you fill in there and your public handle, never your email or phone. If you add a workshop, or post what you need made, what you fill in there is public, with your website or handle. A workshop's terms for one job are shown only to the brand that asked. To count the 4 free checks, this browser keeps a random ID and Boot stores a scrambled copy of it. Accounts are for people 18 or older. Change or delete yours any time under Your account; deleting removes it at once.</p>
+    <p class="fix" style="margin-top:10px">Help: a report keeps the topic, what you write and a code. It keeps no phone or email: any that you type are hidden before we save. Questions and answers in the support group are public, shown with the name you choose. You can take them back at any time, and they go when you delete your account. If a message suggests someone is in danger, Boot shows a helpline and keeps nothing.</p>
+    <p class="fix" style="margin-top:10px">Your account, if you make one: we keep your email and phone number, so we can reach you about it. We keep the name you choose (a nickname is fine) and whether you are a shopper, a brand, a creator or a maker. For a brand we keep its website. We also keep the day you joined and the day you last signed in. Your email and phone are shown to nobody but you, and never sold. We write with news only if you tick that box. There is no password. Your fingerprint or face never leaves your phone: it unlocks a key kept there, and Boot stores only the matching public key. Recovery codes and sign-ins are stored scrambled. If you list yourself as a creator, brands see what you fill in there and your public handle, never your email or phone. If you add a workshop, or post what you need made, that is public too, with your website or handle. A workshop's terms for one job are shown only to the brand that asked. To count the 4 free checks, this browser keeps a random ID and Boot stores a scrambled copy. Accounts are for people 18 or older. Change or delete yours any time under Your account. Deleting removes it at once.</p>
     <p class="fix" style="margin-top:10px">Your name, state, shopping plans and lists stay on this phone; a list leaves it only when you share it. Search by speaking uses your browser's own speech service, which may send the sound to its maker, such as Google or Apple. Boot receives only the words. Photos for Lens are shrunk on your phone, sent once to Boot's engine on Cloudflare to be read, and not stored anywhere. Product pictures load from each brand's own shop, as in a link preview. Your taste and guesses stay on this phone. If you tap Google Lens, the photo goes to Google and their rules apply.</p>
     <p class="fix" style="margin-top:10px">Reviews, tips and complaints you post are public, with the name you choose or none. Phone numbers, emails and links in them are removed, and we keep only a daily scrambled code of your connection to stop spam. The four first-visit questions are saved as anonymous totals.</p>
     <p class="fix" style="margin-top:10px">Brand suggestions and appeals are read by a person. An appeal keeps the email or phone you choose to give, only so we can reply, and we delete it once the appeal is closed. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
-    <p class="fix" style="margin-top:10px">Remember this device: only if you choose it, Boot keeps an anonymous ID in a cookie and this browser's storage, so we can see whether people come back and which features they return to. It never holds your name, email or anything you type, and it isn't used for ads. Turn it off any time below.</p>
+    <p class="fix" style="margin-top:10px">Remember this device: only if you choose it. Boot then keeps an anonymous ID in a cookie and in this browser. It shows us whether people come back, and to what. It never holds your name, email or anything you type, and it is never used for ads. Turn it off any time below.</p>
     <div class="btns"><button class="btn line" type="button" id="remember">Remember this device</button></div>
     <div class="btns"><button class="btn line" type="button" id="nocount">Don't count my visits</button></div>
     <div class="btns"><button class="btn line hidden" type="button" id="forget">Delete my shared entry</button></div><p class="note" id="forgot"></p></div>
@@ -538,23 +538,23 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <div class="btns"><button class="btn" type="button" data-close id="showN">Show picks</button></div>
 </div></div>
 
-<script src="config.js?v=53"></script>
-<script src="guides-core.js?v=53"></script>
-<script src="prices.js?v=53"></script>
-<script src="reviews.js?v=53"></script>
-<script src="intake.js?v=53"></script>
-<script src="i18n.js?v=53"></script>
-<script src="consent.js?v=53" defer></script>
-<script src="topcat.js?v=53"></script>
-<script src="stories.js?v=53" defer></script>
-<script src="account.js?v=53"></script>
-<script src="lens.js?v=53"></script>
-<script src="app.js?v=53"></script>
-<script src="makers.js?v=53"></script>
-<script src="play.js?v=53"></script>
-<script src="profile.js?v=53"></script>
-<script src="mixes.js?v=53"></script>
-<script src="shorts.js?v=53"></script>
-<script src="today.js?v=53"></script>
+<script src="config.js?v=54"></script>
+<script src="guides-core.js?v=54"></script>
+<script src="prices.js?v=54"></script>
+<script src="reviews.js?v=54"></script>
+<script src="intake.js?v=54"></script>
+<script src="i18n.js?v=54"></script>
+<script src="consent.js?v=54" defer></script>
+<script src="topcat.js?v=54"></script>
+<script src="stories.js?v=54" defer></script>
+<script src="account.js?v=54"></script>
+<script src="lens.js?v=54"></script>
+<script src="app.js?v=54"></script>
+<script src="makers.js?v=54"></script>
+<script src="play.js?v=54"></script>
+<script src="profile.js?v=54"></script>
+<script src="mixes.js?v=54"></script>
+<script src="shorts.js?v=54"></script>
+<script src="today.js?v=54"></script>
 </body>
 </html>

@@ -928,7 +928,6 @@ main { counter-reset: zsec; }
 .ls:hover img{transform:scale(1.05)}
 .ls::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,18,16,.5))}
 .ls figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font-weight:600;font-size:.95rem}
-.stock-credit{max-width:var(--wrap);margin:12px auto 0;font-size:.78rem;color:var(--ink-2)}
 @media (max-width:760px){.lane-strip{grid-template-columns:1fr 1fr;height:auto}.ls-a{grid-column:1/3;aspect-ratio:16/10}.ls-b,.ls-c{aspect-ratio:3/4}}
 
 /* brand showcase */
@@ -967,7 +966,6 @@ main { counter-reset: zsec; }
 .ls{border-radius:0}
 .ls img,.sc-img img,.hb img{filter:saturate(.82) sepia(.14) contrast(.96)}
 .ls::after{background:linear-gradient(180deg,rgba(245,240,231,.0) 55%,rgba(30,27,24,.55))}
-.stock-credit{max-width:var(--wrap);margin:14px auto 0}
 .sc-img{border-radius:6px;background:var(--paper-2)}
 .sc-word .sc-img img{background:var(--paper-2);filter:none;mix-blend-mode:multiply}
 .sc-more .sc-img img{filter:invert(1) brightness(2)}
@@ -1035,10 +1033,7 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 .community-film .cf-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0c10; }
 @media (max-width: 760px) {
   .community-film .cf-video { aspect-ratio: 9 / 16; width: min(100%, calc(92svh * 9 / 16)); height: auto; margin: 0 auto; }
-  .community-film .cf-credit { text-align: center; padding: 10px 20px 16px; }
 }
-.community-film .cf-credit { margin: 0; padding: 10px 24px 14px; color: #a8a297; font-size: .8rem; text-align: right; }
-.community-film .cf-credit a { color: inherit; }
 
 /* Comfortable tap targets on phones (about 44 px), without moving the layout */
 .sc-out { display: inline-block; padding-block: 11px; margin-block: -5px -11px; }
@@ -1057,6 +1052,7 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 .shelf-ico { color: var(--ink); margin-bottom: 18px; transition: color 200ms var(--ease), transform 300ms var(--ease); }
 .shelf-name { font-family: var(--font-display); font-variation-settings: "opsz" 64, "wdth" 96; font-weight: 700; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.1; }
 .shelf-what { color: var(--ink-2); font-size: var(--small); line-height: 1.45; }
+.shelf-n > span + span::before { content: " · "; }
 .shelf-n { margin-top: 14px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
 .shelf:hover { background: var(--paper-2); }
 .shelf:hover .shelf-ico { color: var(--sindoor); transform: translateY(-2px); }

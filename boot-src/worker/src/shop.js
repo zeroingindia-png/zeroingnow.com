@@ -9,9 +9,9 @@ const day = () => Math.floor((Date.now() + 5.5 * 3600e3) / 864e5), plain = (u) =
 const NOTE = "Prices are the brand's own, on the day read; open the page before you buy. Boot earns nothing from any sale. The page rating says how much a page tells you, not how good the product is.";
 
 export async function findProducts(a) {
-  const q = str(a.query), max = num(a.max_price), min = num(a.min_price), cat = str(a.category, 40).toLowerCase(), state = str(a.state, 40).toLowerCase(), n = Math.min(num(a.limit) || 8, 20);
+  const said = core.ask(str(a.query)), q = said.text, max = num(a.max_price) || said.max, min = num(a.min_price), cat = str(a.category, 40).toLowerCase(), state = str(a.state, 40).toLowerCase(), n = Math.min(num(a.limit) || 8, 20);
   const [c, b] = await Promise.all([get(SITE + "catalog.json"), get(SITE + "brands/brands.json")]), place = Object.fromEntries(b.brands.map((x) => [x.name, x.place || ""])), items = core.assignIds(c.items.map((i) => ({ ...i })));
-  let l = items.filter((i) => !i.gone && (!cat || i.category.toLowerCase().includes(cat)) && (!state || place[i.brand]?.toLowerCase().includes(state))).map((i) => [q ? core.matchScore(i, q) : 1, i]).filter((x) => x[0] > 0).sort((x, y) => y[0] - x[0] || core.mix(x[1].url, day()) - core.mix(y[1].url, day())).map((x) => x[1]);
+  let l = items.filter((i) => !i.gone && (!cat || i.category.toLowerCase().includes(cat)) && (!state || place[i.brand]?.toLowerCase().includes(state))).map((i) => { const w = said.whom && core.forWhom(i); return [w && w !== said.whom ? 0 : (q ? core.matchScore(i, q) : 1) + (w ? 1 : 0), i]; }).filter((x) => x[0] > 0).sort((x, y) => y[0] - x[0] || core.mix(x[1].url, day()) - core.mix(y[1].url, day())).map((x) => x[1]);
   const all = l.length; let note = ""; const fit = l.filter((i) => (!max || (i.price != null && i.price <= max)) && (!min || (i.price != null && i.price >= min)));
   if (!fit.length && l.length) { note = "Nothing inside that budget; these are the closest."; const aim = max || min; l = l.filter((i) => i.price != null).sort((x, y) => Math.abs(x.price - aim) - Math.abs(y.price - aim)); } else l = fit;
   const seen = {}; l = l.map((i, k) => [(seen[i.brand] = (seen[i.brand] || 0) + 1), k, i]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((x) => x[2]).slice(0, n); // one from each maker first
@@ -24,7 +24,7 @@ export async function findMakers(a) {
 }
 export async function priceHistory(a) {
   const u = str(a.url, 600); if (!u) return { error: "Give the product page's link." }; let k; try { k = key(u); } catch { return { error: "That doesn't look like a web address." }; }
-  const r = (await get(DATA)).items[k]; if (!r) return { recorded: false, note: "Boot doesn't record this page. It reads about 500 products from 40 Indian shops each day. Use check_product to read the page now." };
+  const r = (await get(DATA)).items[k]; if (!r) return { recorded: false, note: "Boot doesn't record this page. It reads the products on Boot's own shelves once a day. Use check_product to read the page now." };
   if (r.gone) return { recorded: true, gone: r.gone, note: "The page was no longer on the shop on that day." };
   const p = r.p || [], from = new Date(Date.parse(r.c) - 30 * 864e5).toISOString().slice(0, 10), before = p.filter((x) => x[0] <= from).at(-1), use = [...(before ? [before] : []), ...p.filter((x) => x[0] > from)], low = Math.min(...use.map((x) => x[1]));
   return { recorded: true, now_inr: p.at(-1)?.[1], mrp_inr: p.at(-1)?.[2] || undefined, last_read: r.c, first_read: p[0]?.[0], lowest_recorded_in_30_days_inr: low, covers_full_30_days: Boolean(before), changes: p.map((x) => ({ from: x[0], price_inr: x[1] })), ...(r.m ? { note: "This is the price of the smallest size." } : {}), please_say: "Listed prices only; coupon codes aren't seen." + (before ? "" : " Boot hasn't recorded this for a full 30 days yet, so say that.") };

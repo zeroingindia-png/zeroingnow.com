@@ -168,15 +168,15 @@
     "What the labels mean": "लेबलों का मतलब",
     "Can we remember this device?": "क्या हम यह डिवाइस याद रखें?",
     // explore, join, take part, journal, brand pages, contact
-    "Explore · Homegrown Indian brands": "देखें · भारतीय घरेलू ब्रांड",
+    "Explore · Indian makers and brands": "देखें · भारतीय कारीगर और ब्रांड",
     "Look closer at what India": "ध्यान से देखिए, भारत",
     "makes.": "क्या बनाता है।",
-    "Every pick here comes from a homegrown brand's own website, with the price it showed on the day we read it. Choose a shelf or a brand to see the picks in Boot. Or paste any product link into Boot and read what its page really says.": "यहाँ हर चीज़ किसी घरेलू ब्रांड की अपनी वेबसाइट से है, उस दिन की कीमत के साथ जब हमने उसे पढ़ा। Boot में चीज़ें देखने के लिए कोई शेल्फ़ या ब्रांड चुनें। या Boot में कोई भी प्रोडक्ट लिंक पेस्ट करें और पढ़ें कि उसका पेज असल में क्या कहता है।",
     "Browse the shelves": "शेल्फ़ देखें",
-    "549 picks from 45 brands": "45 ब्रांडों की 549 चीज़ें",
-    "Prices as each brand's site showed them": "कीमतें वैसी जैसी हर ब्रांड की साइट पर दिखीं",
-    "Seven shelves": "सात शेल्फ़",
-    "One door for each kind of thing. The count updates from Boot's list every time this page opens.": "हर तरह की चीज़ के लिए एक दरवाज़ा। यह पेज खुलते ही गिनती Boot की सूची से अपडेट होती है।",
+    "One door for each kind of thing. A brand that makes two kinds of thing stands on both shelves.": "हर तरह की चीज़ के लिए एक दरवाज़ा। जो ब्रांड दो तरह की चीज़ें बनाता है, वह दोनों शेल्फ़ पर है।",
+    "A to Z. Open one to see who makes it, where and how.": "A से Z तक। कोई भी खोलें और देखें कि कौन बनाता है, कहाँ और कैसे।",
+    "See the Zeroing 100": "Zeroing 100 देखें", "Suggest a brand": "ब्रांड सुझाएँ", "Bags and accessories": "बैग और एक्सेसरीज़", "Bags, shoes, eyewear and stoles": "बैग, जूते, चश्मे और स्टोल", "Food and drink": "खाना-पीना", "Shampoos, soaps, attar and lotions": "शैम्पू, साबुन, इत्र और लोशन",
+    "Art and culture": "कला और संस्कृति", "Painting, puppets, print and type": "चित्र, कठपुतली, छपाई और अक्षर", "Toys": "खिलौने", "Wooden toys, dolls and board games": "लकड़ी के खिलौने, गुड़िया और बोर्ड गेम", "Experiences": "अनुभव", "Walks, village stays and classes": "सैर, गाँव में ठहरना और कक्षाएँ", "Journals, handmade paper and cards": "जर्नल, हाथ का काग़ज़ और कार्ड", "Period care": "पीरियड केयर", "Cloth pads and period care": "कपड़े के पैड और पीरियड केयर",
+    "Help · Free": "मदद · मुफ़्त", "Something went wrong?": "कुछ ग़लत हो गया?", "Start here.": "यहाँ से शुरू करें।", "Free government helplines for shoppers and small brands, words you can send to a shop, and people who have been there.": "ख़रीदारों और छोटे ब्रांडों के लिए मुफ़्त सरकारी हेल्पलाइन, दुकान को भेजने के लिए तैयार शब्द, और ऐसे लोग जो इससे गुज़र चुके हैं।", "Get help →": "मदद लें →",
     "Skincare": "स्किनकेयर",
     "Gels, creams, oils and cleansers": "जेल, क्रीम, तेल और क्लींज़र",
     "Hair and body": "बाल और शरीर",
@@ -596,7 +596,9 @@
   const KEY = "z:lang"; let lang = "en";
   try { lang = localStorage.getItem(KEY) || ((navigator.language || "").startsWith("hi") ? "hi" : "en"); } catch { /* storage off */ }
   if (/[?&]lang=hi\b/.test(location.search)) lang = "hi"; if (/[?&]lang=en\b/.test(location.search)) lang = "en";
-  const RX = [[/^(\d+) picks?$/, "$1 चीज़ें"], [/^(\d+) picks from (\d+) brands$/, "$2 ब्रांडों की $1 चीज़ें"]];
+  const NUM = { One: "एक", Two: "दो", Three: "तीन", Four: "चार", Five: "पाँच", Six: "छह", Seven: "सात", Eight: "आठ", Nine: "नौ", Ten: "दस", Eleven: "ग्यारह", Twelve: "बारह" }, MON = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून", July: "जुलाई", August: "अगस्त", September: "सितंबर", October: "अक्टूबर", November: "नवंबर", December: "दिसंबर" };
+  const RX = [[/^([\d,]+) products?$/, "$1 प्रोडक्ट"], [/^([\d,]+) Indian brands?$/, "$1 भारतीय ब्रांड"], [/^([\d,]+) brands?$/, "$1 ब्रांड"], [/^All (\d+) brands$/, "सभी $1 ब्रांड"], [/^(\w+) shelves$/, (m, w) => (NUM[w] || w) + " शेल्फ़"], [/^Prices read from each maker's site on$/, "हर कारीगर की साइट से क़ीमतें पढ़ने की तारीख़:"], [/^(\d+) ([A-Z][a-z]+) (\d{4})$/, (m, d, w, y) => `${d} ${MON[w] || w} ${y}`],
+    [/^(\d+) Indian brands, from (\d+) states and territories\. Open a shelf.*$/, "$2 राज्यों और केंद्र शासित प्रदेशों के $1 भारतीय ब्रांड। शेल्फ़ खोलकर देखें वे क्या बनाते हैं, या किसी ब्रांड से मिलें और उसकी कहानी पढ़ें। आप हमेशा बनाने वाले की अपनी दुकान से ख़रीदते हैं।"]];
   const tr = (s) => { const k = s.replace(/\s+/g, " ").trim(); if (!k) return null; if (HI[k]) return s.replace(/\S[\s\S]*\S|\S/, HI[k]);
     for (const [re, to] of RX) if (re.test(k)) return s.replace(/\S[\s\S]*\S|\S/, k.replace(re, to)); return null; };
   const SKIP = "script,style,code,pre,blockquote,input,textarea,[data-noi18n]";

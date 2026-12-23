@@ -194,10 +194,11 @@ function showPicks() {
   GIVING = who === "gift";
   const budget = Number($("budget").value) || said.max || 0, sort = $("sort").value, brand = $("brand").value;
   const BP = window.BootPrices, moved = (it) => { const g = BP?.get(it.url); return g?.drop && BP.recent(g.drop) && !g.gone; };
-  const pool = CAT.filter((it) => matches(it, q) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(BP?.get(it.url)?.gone && F.only !== "saved"));
+  const C0 = window.BootCore, off = (it) => { const w = said.whom && C0?.forWhom(it); return w && w !== said.whom; }; // asked for men's: never show what says women's
+  const pool = CAT.filter((it) => matches(it, q) && !off(it) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(BP?.get(it.url)?.gone && F.only !== "saved"));
   let list = pool.filter((it) => (!F.cat || it.category === F.cat) && (!who || it.tags.includes(who)) &&
     [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price <= budget)));
-  const rel = new Map(q && window.BootCore ? pool.map((it) => [it, Math.round(window.BootCore.matchScore(it, q))]) : []); // the closest words first, then an even spread of brands
+  const rel = new Map(q && window.BootCore ? pool.map((it) => [it, Math.round(window.BootCore.matchScore(it, q)) + (said.whom && C0.forWhom(it) === said.whom ? 3 : 0)]) : said.whom ? pool.map((it) => [it, C0.forWhom(it) === said.whom ? 1 : 0]) : []); // the closest words first, then an even spread of brands
   const by = { best: (a, b) => (rel.get(b) || 0) - (rel.get(a) || 0) || score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
@@ -222,7 +223,8 @@ function showPicks() {
   NEWEST = CAT.reduce((m, i) => (i.seen > m ? i.seen : m), "");
   let h = near ? `<p class="note near">${near === "close" ? `Nothing for all of "${esc(q)}", so here is what's closest.` : `We don't have "${esc(q)}" yet. Meanwhile, some good things from Indian brands.`}</p>` : "";
   if (!near && !relaxed && (said.max || said.gift) && list.length) h = `<p class="note near">${[said.gift ? "<span>Good to give</span>" : "", said.max ? `<span>Up to ${rupees(said.max)}</span>` : ""].filter(Boolean).join(" · ")}</p>` + h;
-  if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
+  if (relaxed) { const low = relaxed === "budget" && budget ? Math.min(...list.filter((i) => i.price).map((i) => i.price)) : 0; // say what is true, then what is closest
+    h += low && low < Infinity ? `<p class="note near"><span>Nothing under ${rupees(budget)} here yet.</span> <span>The closest starts at ${rupees(low)}.</span></p>` : `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`; if (low && sort === "best") list.sort((x, y) => (x.price ?? 1e9) - (y.price ?? 1e9)); }
   if (list.length) h += `<div class="grp">${list.slice(0, rows(SHOWN)).map((i) => card(i)).join("")}${list.length > rows(SHOWN) ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(rows(SHOWN + 24), list.length) - rows(SHOWN)} more of ${list.length - rows(SHOWN)}</button>` : ""}<p class="note">Prices as shown on each brand's own website${NEWEST ? ` on ${day(NEWEST)}` : ""}, unless a card gives another date. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
   h = (MK.top || "") + h + (MK.end || ""); if (MK.middle && $("z100")) $("z100").innerHTML = MK.middle;
