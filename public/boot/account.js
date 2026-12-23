@@ -54,7 +54,7 @@
   const contactOk = () => { if (!/^\S+@\S+\.\S{2,}$/.test(val("#ac-e"))) { err("Check your email address, e.g. name@example.com"); return false; } if (val("#ac-t2").replace(/\D/g, "").length < 8) { err("Check your phone number. Indian numbers have 10 digits; for others, start with + and the country code."); return false; } return true; };
   function createSheet(kind, why) {
     const brand = kind === "brand";
-    sheet(`<h2 id="ac-t">${brand ? "Create a brand account" : "Create a free account"}</h2><p>${esc(why || (brand ? "Brand tools need a brand account. It's free." : kind === "creator" ? "It's free. Brands see your handle, never these details." : "It's free, and checks stay free."))}</p>
+    sheet(`<h2 id="ac-t">${brand ? "Create a brand account" : "Create a free account"}</h2><p>${esc(why || (brand ? "Brand tools need a brand account. It's free." : kind === "creator" || kind === "maker" ? "It's free. Brands see your public page, never these details." : "It's free, and checks stay free."))}</p>
 ${brand ? brandFields() : '<label class="f" for="ac-n">What should we call you? (optional)</label><input id="ac-n" type="text" maxlength="40" autocomplete="nickname">'}
 ${contactFields()}<p class="hint">Only to reach you about your account. We never show or sell them. You sign in with your phone's screen lock, so there is no password.</p>
 <label class="ck"><input type="checkbox" id="ac-w"><span>Send me news from Zeroing now and then. (optional)</span></label>
@@ -104,12 +104,12 @@ ${canPasskey() ? '<button class="alt" type="button" id="ac-nc">Use a recovery co
     dlg.querySelector("#ac-go").onclick = async (e) => { busy(e.target, true); const r = await post("/api/account/delete"); if (r.error) { err(r.error); return busy(e.target, false); } set("boot:session", ""); await refresh(); close(true); };
   }
   // need("account") or need("brand"): opens the right sheet, resolves true once the person can go on
-  const need = (what, why) => new Promise((res) => { done = res; track("account_wall", { need: what }); if (what === "brand" && state.account) upgradeSheet(); else createSheet(what === "brand" || what === "creator" ? what : "shopper", why); });
+  const need = (what, why) => new Promise((res) => { done = res; track("account_wall", { need: what }); if (what === "brand" && state.account) upgradeSheet(); else createSheet(["brand", "creator", "maker"].includes(what) ? what : "shopper", why); });
 
   function draw() {
     const box = document.getElementById("acct"), a = state.account;
     if (box) box.innerHTML = a
-      ? `<b data-noi18n>${esc(a.name || "Your account")}</b><p class="note">${a.kind === "brand" ? "Brand account" : a.kind === "creator" ? "Creator account" : "Shopper account"}${a.site ? ` · <span data-noi18n>${esc(a.site)}</span>` : ""}</p><div class="btns two">${a.kind === "brand" ? "" : '<button class="btn line" type="button" data-ac="brand">Add my brand</button>'}<button class="btn line" type="button" data-ac="details">My details</button><button class="btn line" type="button" data-ac="out">Sign out</button><button class="btn line" type="button" data-ac="outall">Sign out on every device</button><button class="btn line" type="button" data-ac="del">Delete my account</button></div>`
+      ? `<b data-noi18n>${esc(a.name || "Your account")}</b><p class="note">${a.kind === "brand" ? "Brand account" : a.kind === "creator" ? "Creator account" : a.kind === "maker" ? "Maker account" : "Shopper account"}${a.site ? ` · <span data-noi18n>${esc(a.site)}</span>` : ""}</p><div class="btns two">${a.kind === "brand" ? "" : '<button class="btn line" type="button" data-ac="brand">Add my brand</button>'}<button class="btn line" type="button" data-ac="details">My details</button><button class="btn line" type="button" data-ac="out">Sign out</button><button class="btn line" type="button" data-ac="outall">Sign out on every device</button><button class="btn line" type="button" data-ac="del">Delete my account</button></div>`
       : `<p class="fix">4 product checks are free. After that, a free account keeps checks going. Brand tools need a brand account.</p><div class="btns two"><button class="btn" type="button" data-ac="new">Create an account</button><button class="btn line" type="button" data-ac="in">Sign in</button></div>`;
     const left = document.getElementById("freeleft");
     if (left) { left.classList.toggle("hidden", !!a); left.textContent = state.free_left > 1 ? `${state.free_left} free checks, then a free account.` : state.free_left === 1 ? "1 free check left, then a free account." : "Create a free account to keep checking."; }

@@ -76,7 +76,7 @@ export async function seal(env, v) { if (!env.PII_KEY || !v) return v || ""; con
 export async function unseal(env, v) { if (!String(v || "").startsWith("e1.")) return v || ""; try { const [, iv, c] = v.split("."); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(iv) }, await piiKey(env), unb64u(c))); } catch { return ""; } }
 const opened = async (env, a) => (a ? { ...a, email: await unseal(env, a.email), phone: await unseal(env, a.phone) } : a);
 const view = (a) => ({ kind: a.kind, name: a.name || "", site: a.site || "", since: a.created.slice(0, 10), email: a.email || "", phone: a.phone || "", news: !!a.news, ...(a.staff ? { staff: true } : {}) });
-const KINDS = new Set(["shopper", "brand", "creator"]);
+const KINDS = new Set(["shopper", "brand", "creator", "maker"]);
 
 // An email and a phone number, tidied. Indian numbers can be typed as 10 digits; others need their country code.
 export function contact(b) {
@@ -158,7 +158,7 @@ export async function logout(env, b) {
 
 export async function remove(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
-  for (const q of ["DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM passkeys WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
+  for (const q of ["DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM passkeys WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
   return { deleted: true };
 }
 

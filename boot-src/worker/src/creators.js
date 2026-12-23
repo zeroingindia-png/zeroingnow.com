@@ -9,12 +9,12 @@ export const LANGS = ["Hindi", "English", "Bengali", "Marathi", "Telugu", "Tamil
 export const BANDS = ["Under 1,000", "1,000 to 10,000", "10,000 to 50,000", "50,000 to 2 lakh", "Over 2 lakh"];
 export const PAYS = ["paid", "product", "both"];
 
-const today = () => new Date().toISOString().slice(0, 10);
-const tidy = (s, n) => String(s || "").replace(/[<>\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
-const pick = (v, list, max) => [].concat(v || []).filter((x) => list.includes(x)).slice(0, max);
+export const today = () => new Date().toISOString().slice(0, 10);
+export const tidy = (s, n) => String(s || "").replace(/[<>\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+export const pick = (v, list, max) => [].concat(v || []).filter((x) => list.includes(x)).slice(0, max);
 // moderation for optional text: empty and short are fine, threats and slurs are not; numbers and links are taken out
-const say = (raw, n) => { const x = tidy(raw, n); if (!x) return { text: "" }; const m = moderate(x); return { text: m.text, status: m.status === "held" && !m.flags.includes("too_short") ? "held" : "shown" }; };
-const SIGN = { error: "Sign in first.", need: "account" };
+export const say = (raw, n) => { const x = tidy(raw, n); if (!x) return { text: "" }; const m = moderate(x); return { text: m.text, status: m.status === "held" && !m.flags.includes("too_short") ? "held" : "shown" }; };
+export const SIGN = { error: "Sign in first.", need: "account" };
 export function handleOf(raw) {
   const s = String(raw || "").trim(), m = s.match(/(?:instagram\.com|youtube\.com)\/(?:@)?([A-Za-z0-9._-]{2,40})/i), h = (m ? m[1] : s.replace(/^@/, "")).replace(/\/$/, "");
   return /^[A-Za-z0-9._-]{2,40}$/.test(h) && !/^(p|reel|reels|stories|explore|watch|channel|shorts)$/i.test(h) ? h.toLowerCase() : "";
