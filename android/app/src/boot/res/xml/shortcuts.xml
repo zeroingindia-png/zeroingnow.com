@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="check" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s1"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.zeroingnow.boot" android:targetClass="com.zeroingnow.MainActivity" android:data="https://zeroingnow.com/boot/?go=product" /></shortcut>
+  <shortcut android:shortcutId="lens" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s2"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.zeroingnow.boot" android:targetClass="com.zeroingnow.MainActivity" android:data="https://zeroingnow.com/boot/?go=lens" /></shortcut>
+</shortcuts>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="drops">Price drops</string><string name="drops_about">When something you saved costs less</string>
+  <string name="drop_one">%1$s now costs ₹%2$s</string><string name="drop_from">It was ₹%1$s when you saved it.</string><string name="drop_many">%1$d things you saved cost less now</string>
+  <string name="no_app">Nothing on this phone can open that.</string><string name="offline">You are offline. This page needs the internet.</string><string name="pick">Choose a picture</string>
+</resources>

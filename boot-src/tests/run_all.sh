@@ -8,6 +8,8 @@ echo "== product check"; node tests/test_product.mjs
 echo "== reviews"; node tests/test_reviews.mjs
 echo "== lens"; node tests/test_lens.mjs
 echo "== accounts"; node --no-warnings tests/test_accounts.mjs
+echo "== brand pages"; node --no-warnings tests/test_pages.mjs
+echo "== lists"; node --no-warnings tests/test_lists.mjs
 echo "== fair"; python3 tests/test_fair.py
 echo "== price tag"; node tests/test_tag.mjs
 echo "== gold standard"; node tests/test_gold.mjs

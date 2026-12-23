@@ -1,0 +1,24 @@
+plugins { id "com.android.application" }
+// One project, two apps: Zeroing (find and buy) and Boot (check before you buy). The pages are inside the app; bash ../fill.sh copies them in.
+android {
+  namespace "com.zeroingnow"
+  compileSdk 36
+  defaultConfig { minSdk 24; targetSdk 36; versionCode 1; versionName "1.0"; resourceConfigurations += ["en", "hi"] }
+  flavorDimensions "app"
+  productFlavors {
+    zeroing { dimension "app"; applicationId "com.zeroingnow.app"; buildConfigField "String", "START", "\"/app/\""; buildConfigField "String", "SAVED", "\"/app/#/saved\"" }
+    boot { dimension "app"; applicationId "com.zeroingnow.boot"; versionCode 10; versionName "2.0"; buildConfigField "String", "START", "\"/boot/\""; buildConfigField "String", "SAVED", "\"/boot/?go=saved\"" }
+  }
+  buildFeatures { buildConfig true }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "keep.pro" } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  androidResources { noCompress += ["woff2", "webp"] }
+  lint { abortOnError true; disable "SetJavaScriptEnabled", "GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi", "UnusedResources", "MonochromeLauncherIcon", "IconLauncherShape", "ObsoleteSdkInt" }
+}
+dependencies {
+  implementation "androidx.activity:activity:1.10.1"
+  implementation "androidx.webkit:webkit:1.14.0"
+  implementation "androidx.browser:browser:1.8.0"
+  implementation "androidx.core:core-splashscreen:1.0.1"
+  implementation "androidx.work:work-runtime:2.10.3"
+}

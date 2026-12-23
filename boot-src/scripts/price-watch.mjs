@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { parse } from "../worker/src/index.js";
 import { productCheck } from "../worker/src/product.js";
+import { readShop, shopFacts, listFor } from "../worker/src/pages.js";
 
 const [, , IN, OUT, LIMIT] = process.argv;
 const UA = "BootByZeroing/0.1 (+https://zeroingnow.com/boot/how.html; reads each listed page once a day)";
@@ -20,12 +21,18 @@ function offers(prod) {
   return out;
 }
 
-async function read(url) {
+const get = async (u) => { const r = await fetch(u, { headers: { "user-agent": UA, accept: "text/html", "accept-language": "en-IN", cookie: "localization=IN" }, redirect: "follow", signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(String(r.status)); return parse((await r.text()).slice(0, 4_000_000)); };
+// a brand's policy, contact and about pages are read once a week, each brand on its own day, and only the answers found are kept
+const weekday = (h) => [...h].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % 7 === Math.floor(Date.now() / 864e5) % 7;
+
+async function read(url, cat, shop) {
   const r = await fetch(url, { headers: { "user-agent": UA, accept: "text/html", "accept-language": "en-IN", cookie: "localization=IN" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
   if (r.status === 404 || r.status === 410) return { gone: true };
   if (!r.ok) throw new Error(String(r.status));
   if (keyOf(r.url) !== keyOf(url) && !/\/products?\//.test(r.url)) return { gone: true }; // sent to the home page: the product is off the shop
-  const html = (await r.text()).slice(0, 4_000_000), doc = parse(html), p = productCheck(r.url, doc);
+  const html = (await r.text()).slice(0, 4_000_000), doc = parse(html);
+  if (shop.due) { shop.due = false; shop.pages = await readShop(html, r.url, get, 1200); if (shop.pages.length) shop.known = { day: today, read: shop.pages.length, facts: shopFacts(shop.pages) }; }
+  const name = productCheck(r.url, doc).product?.name, list = shop.pages ? listFor(name, shop.pages) : shop.list, p = productCheck(r.url, doc, { category: cat, known: shop.known?.facts || null, list });
   // many shops charge visitors from abroad more: only a page that says it is serving India counts
   const land = (html.match(/Shopify\.country\s*=\s*"([A-Z]{2})"/) || [])[1];
   if (land && land !== "IN") throw new Error("served for " + land);
@@ -33,23 +40,24 @@ async function read(url) {
   if (all.some((o) => o.cur && o.cur !== "INR") || (p.pricing.currency && p.pricing.currency !== "INR")) throw new Error("not INR");
   const price = all.length ? Math.min(...all.map((o) => o.price)) : p.pricing.price;
   const G = p.gold, text = doc.text.length;
-  return { q: G && text > 600 ? [G.met, G.of, G.tier[0], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
+  return { list, q: G && text > 600 ? [G.met, G.of, G.tier[0], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
 }
 
-const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. q: the gold standard for the page (checks met, checks that apply, Gold/Silver/Bronze/None, missing). i: the picture the page publishes for link previews. gone: page no longer there.", items: { ...old.items } };
+const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. q: the gold standard for the page (checks met, checks that apply, Gold/Silver/Bronze/None, missing). i: the picture the page publishes for link previews. gone: page no longer there. l: the full ingredient list found beside this product on the brand's ingredients page.", items: { ...old.items } };
+const SHOPS = OUT.replace(/[^/]*$/, "shops.json"), shops = existsSync(SHOPS) ? { ...JSON.parse(readFileSync(SHOPS, "utf8")).shops } : {};
 const lanes = new Map(); // one shop at a time per host, with a pause, so no small brand's site feels it
 for (const it of items.slice(0, Number(LIMIT) || items.length)) { const h = new URL(it.url).hostname; if (!lanes.has(h)) lanes.set(h, []); lanes.get(h).push(it); }
 const tally = { read: 0, changed: 0, gone: 0, failed: 0 };
 const failedHosts = {};
 await Promise.all([...lanes].map(async ([h, list]) => {
-  let misses = 0;
+  let misses = 0; const was = shops[h], shop = { known: was || null, due: !was || weekday(h) || process.env.SHOPS === "all", pages: null, list: null };
   for (const it of list) {
     if (misses >= 3) { tally.failed++; continue; } // the shop is saying no: stop asking today
     const k = keyOf(it.url), rec = out.items[k] || { p: [], n: 0, c: "" }; // starts with this reader's own first reading, never an older figure
     try {
-      let r = await read(it.url);
+      shop.list = rec.l || null; let r = await read(it.url, it.category, shop);
       const last = rec.p.at(-1);
-      if (r.price && last && r.price !== last[1]) { await wait(4000); const again = await read(it.url); if (again.price !== r.price) throw new Error("unsteady"); } // a change is written only if two reads agree
+      if (r.price && last && r.price !== last[1]) { await wait(4000); const again = await read(it.url, it.category, shop); if (again.price !== r.price) throw new Error("unsteady"); } // a change is written only if two reads agree
       if (r.gone) { rec.gone = today; tally.gone++; }
       else if (r.price) {
         delete rec.gone; if (r.many) rec.m = 1; else delete rec.m; // m: other sizes cost more
@@ -57,6 +65,7 @@ await Promise.all([...lanes].map(async ([h, list]) => {
         if (!last || last[1] !== r.price || last[2] !== m) { rec.p.push([today, r.price, m]); if (last && last[1] !== r.price) tally.changed++; }
         if (r.img) rec.i = r.img; // the picture the shop itself publishes for link previews
         if (r.q) rec.q = r.q; // the gold standard: checks met, checks that apply, tier, and what the page leaves out
+        if (r.list) rec.l = r.list; else delete rec.l;
         rec.c = today; rec.n = (rec.n || 0) + 1; tally.read++;
       } else tally.failed++;
       misses = 0;
@@ -64,7 +73,9 @@ await Promise.all([...lanes].map(async ([h, list]) => {
     if (rec.p.length || rec.gone) out.items[k] = rec;
     await wait(1500);
   }
+  if (shop.known) shops[h] = shop.known;
 }));
 writeFileSync(OUT, "{" + `"updated":${JSON.stringify(out.updated)},"note":${JSON.stringify(out.note)},"items":{\n` + Object.keys(out.items).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(out.items[k])).join(",\n") + "\n}}\n");
+const S = { updated: today, note: "What each brand answers once for everything it sells, with the page of its own site that says it. Read once a week." }; writeFileSync(SHOPS, JSON.stringify(S).slice(0, -1) + ',"shops":{\n' + Object.keys(shops).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(shops[k])).join(",\n") + "\n}}\n");
 console.log(today, JSON.stringify(tally), JSON.stringify(failedHosts));
 if (tally.read < items.length * 0.2 && !LIMIT) process.exit(1); // something is badly wrong: fail loudly, keep yesterday's file

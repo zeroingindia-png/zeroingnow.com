@@ -1,6 +1,8 @@
 """The maker desk in a real browser: a workshop adds itself, a brand is asked to prove its site, Hindi, no sideways scroll."""
+import json
 import subprocess
 import time
+import urllib.request
 
 from playwright.sync_api import sync_playwright
 
@@ -17,14 +19,19 @@ try:
             pg.on("pageerror", lambda e: errs.append(str(e)))
             return pg
 
-        def sign_up(pg):
+        def sign_up(pg, email="a@example.com", brand=None):
             pg.wait_for_selector("dialog.ac[open]")
-            pg.fill("#ac-e", "a@example.com")
+            pg.fill("#ac-e", email)
+            pg.click("#ac-go")
+            pg.wait_for_selector("#ac-c")
+            pg.fill("#ac-c", json.load(urllib.request.urlopen("http://localhost:8795/test/box"))[email])
+            pg.wait_for_selector("#ac-t2")
+            if brand:
+                pg.fill("#ac-n", brand[0])
+                pg.fill("#ac-s", brand[1])
             pg.fill("#ac-t2", "9876543210")
             pg.check("#ac-a")
-            pg.click("#ac-nc" if pg.locator("#ac-nc").count() else "#ac-go")
-            pg.wait_for_selector("dialog.ac .code")
-            pg.locator("dialog.ac .btn").last.click()
+            pg.click("#ac-go")
 
         errs = []
         U = "http://localhost:8798/workshops.html"
@@ -61,10 +68,7 @@ try:
         br.select_option("#j-m", "yes")
         br.check("#j-ok")
         br.click("#jf button[type=submit]")
-        br.wait_for_selector("dialog.ac[open]")
-        br.fill("#ac-n", "Haldi Works")
-        br.fill("#ac-s", "haldi.example.in")
-        sign_up(br)
+        sign_up(br, "b@example.com", ("Haldi Works", "haldi.example.in"))
         br.wait_for_selector("#vfj pre")
         assert "boot-verify" in br.inner_text("#vfj")
         assert br.input_value("#j-t") == "Block-printed cotton", "what was typed is kept"

@@ -1,17 +1,15 @@
-// Accounts end to end against the real worker code and a real SQLite database, with a software passkey.
+// Accounts end to end against the real worker code and a real SQLite database, with one-time codes by email.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { webcrypto as wc } from "node:crypto";
 import worker from "../worker/src/index.js";
 
 const db = new DatabaseSync(":memory:"); db.exec(readFileSync(new URL("../worker/schema.sql", import.meta.url), "utf8"));
 const DB = { prepare(sql) { const s = db.prepare(sql); let a = []; const o = { bind: (...x) => { a = x; return o; }, first: async () => s.get(...a) ?? null, all: async () => ({ results: s.all(...a) }), run: async () => ({ meta: { changes: s.run(...a).changes } }) }; return o; } };
-const ORIGIN = "https://zeroingnow.com", env = { DB };
+const ORIGIN = "https://zeroingnow.com", box = {}, env = { DB, TEST_MAIL: (to, c) => { box[to] = c; } };
 const PAGE = '<html lang="en"><head><title>Haldi gel</title></head><body><h1>Haldi gel</h1><p>' + "Made in India by Haldi Works, 12 MG Road, Pune. Net quantity 50 g. ".repeat(6) + "</p></body></html>";
 globalThis.fetch = async (u) => (String(u).includes("blocked") ? new Response("no", { status: 403 }) : new Response(PAGE, { headers: { "content-type": "text/html" } }));
 const post = async (path, body, ip = "1.1.1.1") => { const r = await worker.fetch(new Request("https://e.dev" + path, { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": ip }, body: JSON.stringify(body) }), env, {}); return { status: r.status, ...(await r.json()) }; };
-const u8 = (x) => new Uint8Array(x), b64 = (x) => Buffer.from(x).toString("base64url"), sha = async (x) => u8(await wc.subtle.digest("SHA-256", x));
 const device = "device-" + "x".repeat(20), url = "https://haldi.example.in/p/gel";
 
 // four free checks, a blocked shop doesn't cost one, the third asks for an account
@@ -30,51 +28,58 @@ for (const want of [200, 200, 200, 200, 401]) assert.equal((await post("/api/pro
 // brand tools need a brand account
 r = await post("/api/check", { url, device }); assert.equal(r.status, 401); assert.equal(r.need, "brand");
 
-// a software passkey
-const kp = await wc.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]), cid = b64(wc.getRandomValues(new Uint8Array(32)));
-const parts = async (type, challenge, origin = ORIGIN, rp = "zeroingnow.com") => ({ cd: Buffer.from(JSON.stringify({ type, challenge, origin })), ad: Buffer.concat([await sha(Buffer.from(rp)), Buffer.from([5, 0, 0, 0, 0])]) });
-const der = (raw) => { const int = (x) => { let i = 0; while (i < 31 && x[i] === 0) i++; x = x.slice(i); if (x[0] & 0x80) x = Buffer.concat([Buffer.from([0]), x]); return Buffer.concat([Buffer.from([2, x.length]), x]); }; const b = Buffer.concat([int(Buffer.from(raw.slice(0, 32))), int(Buffer.from(raw.slice(32)))]); return Buffer.concat([Buffer.from([0x30, b.length]), b]); };
-const reg = async (ch, o) => { const { cd, ad } = await parts("webauthn.create", ch, o); return { id: cid, alg: -7, publicKey: b64(await wc.subtle.exportKey("spki", kp.publicKey)), clientDataJSON: b64(cd), authenticatorData: b64(ad) }; };
-const sign = async (ch, key = kp.privateKey, o, rp) => { const { cd, ad } = await parts("webauthn.get", ch, o, rp); const sig = u8(await wc.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, Buffer.concat([ad, await sha(cd)]))); return { id: cid, clientDataJSON: b64(cd), authenticatorData: b64(ad), signature: b64(der(sig)) }; };
-const C = { email: "Asha@Example.in ", phone: "098765 43210" };
-const ch = async () => (await post("/api/account/challenge", {})).challenge;
-
-assert.match((await post("/api/account/create", { kind: "shopper", cred: await reg(await ch()) })).error, /18 or older/);
-assert.match((await post("/api/account/create", { kind: "brand", agree: true, name: "X" })).error, /website/);
-assert.match((await post("/api/account/create", { ...C, kind: "shopper", agree: true, cred: await reg(await ch(), "https://evil.example") })).error, /didn't come from Boot/);
-assert.match((await post("/api/account/create", { ...C, kind: "shopper", agree: true, cred: await reg("made-up") })).error, /too long/);
-const made = await post("/api/account/create", { ...C, kind: "shopper", agree: true, name: "<b>Asha</b>", cred: await reg(await ch()) });
-assert.equal(made.account.email, "asha@example.in"); assert.equal(made.account.phone, "+919876543210");
-assert.match((await post("/api/account/create", { kind: "shopper", agree: true })).error, /email/); assert.match((await post("/api/account/create", { kind: "shopper", agree: true, email: "a@b.in", phone: "12345" })).error, /phone/);
-assert.match((await post("/api/account/create", { kind: "shopper", agree: true, email: "a@b", phone: "9876543210" })).error, /email/);
-assert.ok(made.token && /^([A-Z2-9]{5}-){3}[A-Z2-9]{5}$/.test(made.code)); assert.equal(made.account.name, "bAsha/b");
+// one-time codes
+const C = { email: "Asha@Example.in ", phone: "098765 43210" }, clear = () => db.exec("UPDATE otps SET created = created - 41000"), join = async (email, more = {}, ip = "2.2.2.2") => { assert.ok((await post("/api/account/code", { email }, ip)).sent); const p = (await post("/api/account/enter", { email, code: box[email.trim().toLowerCase()] }, ip)).proof; return post("/api/account/create", { email, phone: "9876543210", kind: "shopper", agree: true, proof: p, ...more }, ip); };
+assert.match((await post("/api/account/code", { email: "a@b" })).error, /email/);
+assert.deepEqual(await post("/api/account/code", C), { status: 200, sent: true, minutes: 10 }); assert.match(box["asha@example.in"], /^\d{6}$/);
+assert.ok((await post("/api/account/code", C)).wait, "no second code straight away");
+const wrong = box["asha@example.in"] === "000000" ? "000001" : "000000";
+for (let i = 0; i < 4; i++) assert.match((await post("/api/account/enter", { ...C, code: wrong })).error, /not the code/);
+assert.ok((await post("/api/account/enter", { ...C, code: wrong })).again); assert.ok((await post("/api/account/enter", { ...C, code: box["asha@example.in"] })).again, "five wrong tries close the code, even for the right one");
+clear(); await post("/api/account/code", C); db.exec("UPDATE otps SET created = created - 601000"); assert.ok((await post("/api/account/enter", { ...C, code: box["asha@example.in"] })).again, "ten minutes and it's over");
+await post("/api/account/code", C); r = await post("/api/account/enter", { ...C, code: box["asha@example.in"] }); assert.ok(r.isnew && r.proof && !r.token); const proof = r.proof;
+assert.ok((await post("/api/account/enter", { ...C, code: box["asha@example.in"] })).again, "a code works once"); assert.ok((await post("/api/account/enter", { ...C, code: "" })).error, "an empty code never matches a used one");
+assert.match((await post("/api/account/create", { ...C, kind: "shopper", proof })).error, /18 or older/);
+assert.match((await post("/api/account/create", { kind: "brand", agree: true, name: "X", proof })).error, /website/);
+assert.match((await post("/api/account/create", { kind: "shopper", agree: true, email: "a@b.in", phone: "12345" })).error, /phone/);
+assert.ok((await post("/api/account/create", { ...C, kind: "shopper", agree: true })).again, "no account without the code"); assert.ok((await post("/api/account/create", { ...C, email: "someone@else.in", kind: "shopper", agree: true, proof })).again, "a proof is for one email only");
+const made = await post("/api/account/create", { ...C, kind: "shopper", agree: true, name: "<b>Asha</b>", proof });
+assert.equal(made.account.email, "asha@example.in"); assert.equal(made.account.phone, "+919876543210"); assert.equal(made.account.proven, true); assert.ok(made.token && !("code" in made)); assert.equal(made.account.name, "bAsha/b");
+assert.ok((await post("/api/account/create", { ...C, kind: "shopper", agree: true, proof })).again, "a proof works once");
 assert.equal((await post("/api/product", { url, device, token: made.token, ai: false })).status, 200, "an account lifts the limit");
 r = await post("/api/check", { url, token: made.token }); assert.equal(r.need, "brand", "a shopper account can't run brand tools");
-
-// sign in: right key works once, replay and wrong keys fail
-const good = await sign(await ch()); assert.ok((await post("/api/account/login", { cred: good })).token);
-assert.match((await post("/api/account/login", { cred: good })).error, /too long/, "a used sign-in can't be replayed");
-const bad = await wc.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
-assert.match((await post("/api/account/login", { cred: await sign(await ch(), bad.privateKey) })).error, /didn't check out/);
-assert.match((await post("/api/account/login", { cred: await sign(await ch(), kp.privateKey, ORIGIN, "evil.example") })).error, /didn't come from Boot/);
-// recovery code
-assert.ok((await post("/api/account/login", { code: made.code.toLowerCase() })).token); assert.ok((await post("/api/account/login", { code: "AAAAA-AAAAA-AAAAA-AAAAA" })).error);
+// the same email on another phone: straight in, same account
+await post("/api/account/code", C); r = await post("/api/account/enter", { ...C, code: box["asha@example.in"] }); assert.ok(r.token && r.account.name === "bAsha/b"); const second = r.token, lastCode = box["asha@example.in"];
+assert.ok((await post("/api/account/me", { token: made.token })).account, "a proven account keeps its other phones signed in");
+// a new email is proven before it replaces the old one
+r = await post("/api/account/update", { token: second, email: "new@example.in" }); assert.equal(r.need, "code"); await post("/api/account/code", { email: "new@example.in" }); r = await post("/api/account/enter", { email: "new@example.in", code: box["new@example.in"], change: true }); r = await post("/api/account/update", { token: second, email: "new@example.in", proof: r.proof }); assert.equal(r.account.email, "new@example.in"); assert.ok(r.account.proven);
 // become a brand, then brand tools open
 r = await post("/api/account/update", { token: made.token, kind: "brand", name: "Haldi Works", site: "https://www.haldi.example.in/shop" }); assert.equal(r.account.site, "haldi.example.in");
 assert.equal((await post("/api/check", { url, token: made.token })).status, 200);
-// nothing readable is stored: no token, no code
-const dump = JSON.stringify(["accounts", "sessions", "passkeys", "freeuse"].map((t) => db.prepare("SELECT * FROM " + t).all()));
-for (const secret of [made.token, made.code, made.code.replace(/-/g, ""), device]) assert.ok(!dump.includes(secret));
+// nothing readable is stored: no token, no code, no proof
+const dump = JSON.stringify(["accounts", "sessions", "otps", "freeuse"].map((t) => db.prepare("SELECT * FROM " + t).all()));
+for (const secret of [made.token, second, proof, `"${lastCode}"`, device]) assert.ok(!dump.includes(secret));
 // AI apps connected over MCP keep working without a Boot account
 r = await post("/mcp", { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check_site", arguments: { url } } }, "5.5.5.5"); assert.equal(r.result.isError, false);
 // delete removes everything and signs out
 assert.equal((await post("/api/account/delete", { token: made.token })).deleted, true);
 assert.equal((await post("/api/account/me", { token: made.token })).account, null);
-for (const t of ["accounts", "sessions", "passkeys"]) assert.equal(db.prepare("SELECT COUNT(*) n FROM " + t).get().n, 0);
+for (const t of ["accounts", "sessions"]) assert.equal(db.prepare("SELECT COUNT(*) n FROM " + t).get().n, 0);
 console.log("accounts: ok");
 
 { // contact details are unreadable in the database when the engine has its key, and old plain rows still open
   const { seal, unseal } = await import("../worker/src/accounts.js"), e = { PII_KEY: "test-key" }, s = await seal(e, "asha@example.in"); assert.ok(s.startsWith("e1.") && !s.includes("asha")); assert.equal(await unseal(e, s), "asha@example.in"); assert.notEqual(await seal(e, "asha@example.in"), s); assert.equal(await unseal({ PII_KEY: "wrong" }, s), ""); assert.equal(await unseal(e, "old@example.in"), "old@example.in"); assert.equal(await seal({}, "a@b.in"), "a@b.in"); console.log("contact details sealed: ok"); }
 { // signing out everywhere ends every session of that account, and nobody else's
-  const mk = async (n) => (await post("/api/account/create", { kind: "shopper", agree: true, email: `${n}@example.in`, phone: "9876543210" }, "5.5.5." + n.length)).token, a = await mk("all"), o = await mk("other"); assert.ok(a && o, "accounts made");
+  const mk = async (n) => (await join(`${n}@example.in`, {}, "5.5.5." + n.length)).token, a = await mk("all"), o = await mk("other"); assert.ok(a && o, "accounts made");
   await post("/api/account/logout", { token: a, all: true }); assert.equal((await post("/api/account/me", { token: a })).account, null); assert.ok((await post("/api/account/me", { token: o })).account); console.log("sign out everywhere: ok"); }
+
+{ // before the sender is connected: an account can be made but not proven; once it is, proving the email ends every session opened before
+  const e0 = env.TEST_MAIL; env.TEST_MAIL = null; assert.equal((await post("/api/account/me", {})).codes, false); assert.ok((await post("/api/account/code", { email: "early@example.in" })).off);
+  const early = await post("/api/account/create", { email: "early@example.in", phone: "9876543210", kind: "shopper", agree: true, name: "Early" }, "6.6.6.6"); assert.ok(early.token && early.account.proven === false);
+  db.exec("UPDATE accounts SET eh = NULL WHERE name = 'Early'"); // made by an older version
+  env.TEST_MAIL = e0; await post("/api/account/code", { email: "early@example.in" }, "6.6.6.6"); const back = await post("/api/account/enter", { email: "early@example.in", code: box["early@example.in"] }, "6.6.6.6"); assert.equal(back.account.name, "Early"); assert.ok(back.account.proven);
+  assert.equal((await post("/api/account/me", { token: early.token })).account, null); assert.ok((await post("/api/account/me", { token: back.token })).account); console.log("codes off, then on: ok"); }
+{ let n = 0; for (let i = 0; i < 12; i++) { clear(); if ((await post("/api/account/code", { email: "flood@example.in" }, "8.8.8.8")).sent) n++; } assert.equal(n, 8, "eight codes a day for one email from one place"); console.log("code limits: ok"); }
+{ const e = { ...env, TEST_MAIL: null, RESEND_KEY: "k" }, real = globalThis.fetch; let sent; globalThis.fetch = async (u, o) => { sent = [String(u), JSON.parse(o.body)]; return new Response("{}"); };
+  const r2 = await (await worker.fetch(new Request("https://e.dev/api/account/code", { method: "POST", headers: { "cf-connecting-ip": "4.4.4.4" }, body: JSON.stringify({ email: "x@example.in" }) }), e, {})).json(); assert.ok(r2.sent); assert.equal(sent[0], "https://api.resend.com/emails"); assert.match(sent[1].subject, /^\d{6} is your sign-in code$/); assert.ok(!/https?:/.test(sent[1].text)); globalThis.fetch = async () => new Response("no", { status: 500 });
+  assert.match((await (await worker.fetch(new Request("https://e.dev/api/account/code", { method: "POST", headers: { "cf-connecting-ip": "4.4.4.4" }, body: JSON.stringify({ email: "y@example.in" }) }), e, {})).json()).error, /didn't go out/); globalThis.fetch = real; console.log("email sender: ok"); }

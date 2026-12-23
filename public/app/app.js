@@ -240,7 +240,7 @@ ${l.length ? `<section><h2>${T("From {b}", { b: h(m.name) })}</h2><ul class="gri
     },
 
     how() {
-      const ios = /iP(hone|ad|od)/.test(navigator.userAgent), here = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+      const ios = /iP(hone|ad|od)/.test(navigator.userAgent), here = matchMedia("(display-mode: standalone)").matches || navigator.standalone || !!window.ZNative;
       return { title: T("How it works"), html: `<section><h1 tabindex="-1">${T("How it works")}</h1><ol class="steps"><li><b>${T("Find a thing")}</b><p class="sub">${T("Ask the way you talk: a gift for my mother under 1000.")}</p></li><li><b>${T("Turn the tag round")}</b><p class="sub">${T("The back says who is behind it, where it comes from, and what the shop's page leaves out.")}</p></li><li><b>${T("Buy from the maker")}</b><p class="sub">${T("The button opens their own shop. You pay them, and they send it to you.")}</p></li></ol></section>
 <section class="stack"><details><summary>${T("Can I pay here?")}</summary><div><p>${T("Not yet. You pay in each maker's own shop. Paying here, for several makers in one go, comes later, once payments, delivery and returns are properly in place.")}</p><p>${T("Tap “I'd buy this here” on anything you want. It tells us which makers to start with.")}</p></div></details>
 <details><summary>${T("Who can be here?")}</summary><div><p>${T("Brands, workshops and guides whose things are made in India. No one pays to be listed, and the order is mixed every day.")}</p><p><a href="../join.html">${T("Make something? Ask to be listed")}</a></p></div></details>
@@ -253,6 +253,9 @@ ${here ? "" : `<section class="box"><h2>${T("Keep it on your phone")}</h2><p>${i
 
     lost: () => ({ title: T("Not here"), html: `<div class="empty"><h1 tabindex="-1">${T("It isn't here any more")}</h1><p>${T("The maker may have taken it down, or the link is broken.")}</p><a class="btn main" href="#/find">${T("See everything")}</a></div>` }),
   };
+
+  // the pages in lists.js: what matters to you, lists, things people check, big orders
+  window.ZMore?.({ PAGE, T, h, disk, L: () => L, hi: () => hi, ask, card, rail, oneEach, stir, reach, cost: (i) => cost(i), key, state, makerOf, nice, pic, rs, show: (n) => show(n), sheet: (x) => sheet(x), share: (...a) => share(...a), toast: (t) => toast(t), count, draw: (o) => draw(o), go: (u) => go(u), shop, ENGINE, HOME, BOOT, svg, I, sends, away, Shelves: Z });
 
   function bigPrice(it) {
     const r = rec(it), n = cost(it); if (r?.gone || it.gone) return `<p class="warnb">${T("No longer in their shop")}</p>`; if (n == null) return `<p class="price"><small>${T("Price on their page")}</small></p>`;
@@ -280,7 +283,7 @@ ${here ? "" : `<section class="box"><h2>${T("Keep it on your phone")}</h2><p>${i
   const parse = () => { const [path, qs] = location.hash.replace(/^#\/?/, "").split("?"), [name, ...rest] = path.split("/"); let id = ""; try { id = decodeURIComponent(rest.join("/")); } catch { id = ""; } return { name: name || "home", id, F: Object.fromEntries([...new URLSearchParams(qs || "")].map(([k, v]) => [k, v.slice(0, 200)]).filter(([k, v]) => v && ["q", "c", "d", "k", "m", "w", "u", "p", "g", "a", "s"].includes(k))) }; };
   const TABS = [["home", "#/", "Today", I.home], ["shop", "#/shop", "Shelves", I.look], ["makers", "#/makers", "Makers", I.hands], ["saved", "#/saved", "Saved", I.heart], ["", BOOT, "Boot", I.check]];
   function frame(name) {
-    const on = { t: "shop", find: "shop", craft: "shop", time: "shop", m: "makers", from: "makers", slow: "home", promise: "home" }[name] || name, n = saved().length;
+    const on = { t: "shop", find: "shop", craft: "shop", time: "shop", m: "makers", from: "makers", slow: "home", promise: "home", you: "home", lists: "saved", list: "saved", bulk: "makers", checked: "shop" }[name] || name, n = saved().length;
     $("tabs").innerHTML = TABS.map(([k, u, t, d]) => `<a href="${u}"${k && k === on ? ' aria-current="page"' : ""}>${svg(d)}<span>${T(t)}</span>${k === "saved" && n ? `<span class="cnt">${n}</span>` : ""}</a>`).join("");
     $("to").innerHTML = Object.entries(PLACES).map(([k, [t]]) => `<option value="${k}"${k === to ? " selected" : ""}>${T(t)}</option>`).join(""); $("to").previousElementSibling.textContent = T("Where are you?");
     $("q").placeholder = T("A sari, tea, a gift under {p}", { p: away() ? show(steps()[1]) : "1000" }); $("q").setAttribute("aria-label", T("Look for something")); $("clr").setAttribute("aria-label", T("Clear the search")); $("skip").textContent = T("Go to the page");
@@ -347,7 +350,7 @@ ${here ? "" : `<section class="box"><h2>${T("Keep it on your phone")}</h2><p>${i
   async function start() {
     try { await load(); broken = false; } catch (e) { broken = true; view.innerHTML = `<div class="empty"><h1 tabindex="-1">${T("The list didn't arrive")}</h1><p>${T("Your internet may have dropped. Try again.")}</p><button type="button" class="btn main" data-act="again">${T("Try again")}</button></div>`; frame("home"); console.warn("zeroing:", e.message); return; }
     draw(); const later = window.requestIdleCallback || ((f) => setTimeout(f, 600));
-    later(() => { if (!window.BootPrices) { const s = document.createElement("script"); s.src = BOOT + "prices.js"; document.head.append(s); } startCounting(); if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1")) navigator.serviceWorker.register("sw.js").catch(() => {}); });
+    later(() => { if (!window.BootPrices) { const s = document.createElement("script"); s.src = BOOT + "prices.js"; document.head.append(s); } startCounting(); if ("serviceWorker" in navigator && !window.ZNative && (location.protocol === "https:" || location.hostname === "127.0.0.1")) navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
   window.ZApp = { go, draw, hear, parse, get list() { return L; }, get to() { return to; }, set to(v) { to = v; }, get hi() { return hi; }, set hi(v) { hi = v; }, nice, near, shop, sends, makerOf, cost, key };
   start();

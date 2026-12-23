@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="drops">दाम घटे</string><string name="drops_about">जब आपकी सेव की हुई चीज़ सस्ती हो</string>
+  <string name="drop_one">%1$s अब ₹%2$s में है</string><string name="drop_from">जब आपने सेव किया था, तब ₹%1$s थी।</string><string name="drop_many">आपकी सेव की हुई %1$d चीज़ें अब सस्ती हैं</string>
+  <string name="no_app">इस फ़ोन में इसे खोलने वाला कोई ऐप नहीं है।</string><string name="offline">आप ऑफ़लाइन हैं। इस पेज के लिए इंटरनेट चाहिए।</string><string name="pick">तस्वीर चुनें</string>
+</resources>

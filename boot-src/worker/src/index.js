@@ -4,7 +4,8 @@
 
 import { lens } from "./lens.js";
 import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency, appealAdd, badgeSvg, moderate } from "./reviews.js";
-import { productCheck, keepQuoted, labelDetails } from "./product.js";
+import { productCheck, keepQuoted } from "./product.js";
+import { readShop, listFor } from "./pages.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
 import * as accounts from "./accounts.js";
@@ -12,6 +13,7 @@ import * as creators from "./creators.js";
 import * as workshops from "./workshops.js";
 import * as help from "./help.js";
 import { want, wants } from "./want.js";
+import * as lists from "./lists.js";
 import { RUN as SHOP } from "./shop.js";
 import { safeUrl, readBody, tooMany, pick, plainError, SAFE } from "./guard.js";
 
@@ -34,31 +36,11 @@ const json = (data, status = 200) =>
 export const checkUrl = safeUrl;
 
 
-// When the product page leaves out the maker, care contact or origin, read the same brand's own contact, about and policy pages.
-// Shown separately: the law wants these on the product page itself, so the page's own reading does not change.
-// Only the brand's own shop: a marketplace's contact page belongs to the marketplace, not the seller.
-// Origin is not looked up: a brand-wide "made in India" on an About page doesn't prove where this product was made.
-const BRAND_PATHS = ["/pages/contact", "/pages/contact-us", "/pages/about-us", "/policies/refund-policy"];
-async function brandPages(url, r, ctx, env, req) {
-  if (r.product?.marketplace) return [];
-  const missing = (r.label?.items || []).filter((i) => !i.na && !i.found && ["maker", "care"].includes(i.key));
-  if (!missing.length) return [];
+// The brand's own policy, contact and about pages, found from the links on the product page. Never a marketplace's: those belong to the marketplace.
+// The law wants the label details on the product page itself, so the label reading does not change; the gold standard counts them with their address.
+async function brandPages(html, url, ctx, env, req) {
   if (await tooMany(env, req, "bp", 60)) return []; // so Boot can't be used to flood a shop
-  let origin; try { origin = new URL(url).origin; } catch { return []; }
-  const found = [], need = new Set(missing.map((i) => i.key));
-  const pages = await Promise.allSettled(BRAND_PATHS.map((path) => fetchText(origin + path, ctx).then(({ url: u, html }) => ({ u, text: parse(html).text }))));
-  for (const pg of pages) {
-    if (pg.status !== "fulfilled" || !pg.value.text || pg.value.text.length < 200) continue;
-    const d = labelDetails(pg.value.text, r.product || {});
-    for (const i of d.items) if (need.has(i.key) && i.found) { found.push({ key: i.key, name: i.name, quote: i.quote, from: pg.value.u }); need.delete(i.key); }
-    // a contact page that gives an email or an Indian phone number is a customer-care contact, even without those words
-    if (need.has("care") && /contact/i.test(pg.value.u)) {
-      const m = pg.value.text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || pg.value.text.match(/(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/);
-      if (m) { found.push({ key: "care", name: "Customer care contact", quote: m[0], from: pg.value.u }); need.delete("care"); }
-    }
-    if (!need.size) break;
-  }
-  return found;
+  return readShop(html, url, async (u) => { const r = await fetchText(u, ctx); return parse(r.html); });
 }
 
 // Brand replies, earned like a Search Console check: a brand proves it owns its site by putting a code on its homepage,
@@ -468,7 +450,7 @@ const worker = {
       }
       if (pathname.startsWith("/api/account/")) {
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
-        const run = pick({ challenge: () => accounts.challenge(env, req), create: () => accounts.create(env, req, body), login: () => accounts.login(env, req, body),
+        const run = pick({ code: () => accounts.code(env, req, body), enter: () => accounts.enter(env, req, body), create: () => accounts.create(env, req, body),
           me: () => accounts.me(env, body), update: () => accounts.update(env, body), logout: () => accounts.logout(env, body), delete: () => accounts.remove(env, body) }, pathname.slice(13));
         if (!run) return json({ error: "Not found" }, 404);
         try { const r = await run(); return json(r, r.error ? 400 : 200); }
@@ -494,6 +476,13 @@ const worker = {
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
         const run = pick({ report: help.report, read: help.read, add: help.add, list: help.list, ask: help.ask, answer: help.answer, mark: help.mark, take: help.take, mine: help.mine, desk: help.desk }, pathname.slice(10));
         if (!run) return json({ error: "Not found" }, 404);
+        const r = await run(env, body, req); return json(r, r.error ? 400 : 200);
+      }
+      if (pathname.startsWith("/api/lists/")) { // lists people share by name
+        if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+        const run = pick({ add: lists.add, list: lists.list, one: lists.one, mine: lists.mine, remove: lists.remove, follow: lists.follow, report: lists.report }, pathname.slice(11));
+        if (!run) return json({ error: "Not found" }, 404);
+        if (await busy("lists", 400)) return json(SLOW, 429);
         const r = await run(env, body, req); return json(r, r.error ? 400 : 200);
       }
       if (SHOP[pathname]) { // Boot's own public lists: free to ask, with the same daily ceiling per connection as other apps
@@ -555,6 +544,8 @@ const worker = {
         }
         case "/api/wants":
           return json(env.DB ? await wants(env) : { wants: [] });
+        case "/api/checked": // things several people checked that aren't on the shelves yet
+          return json(env.DB ? await lists.checked(env) : { things: [] });
         case "/api/skills":
           return json({ skills: listSkills(), add: "Add a folder with a SKILL.md under skills/ in github.com/zeroingindia-png/zeroing-boot; the next push deploys it." });
         case "/api/ask": {
@@ -568,12 +559,14 @@ const worker = {
         }
         case "/api/product": {
           const { url, html } = await fetchText(q("url"), ctx);
-          const p = parse(html);
-          const r = productCheck(url, p);
+          const p = parse(html), first = productCheck(url, p);
+          const [ai, shop] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, first), first.product?.marketplace ? [] : Promise.race([brandPages(html, url, ctx, env, req), new Promise((res) => setTimeout(() => res([]), 9000))])]);
+          const r = shop.length ? productCheck(url, p, { shop, list: listFor(first.product?.name, shop) }) : first;
           tally(r.verdict.key);
-          const [ai, elsewhere] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, r), Promise.race([brandPages(url, r, ctx, env, req), new Promise((res) => setTimeout(() => res([]), 6000))])]);
+          const elsewhere = (r.gold?.checks || []).filter((c) => c.from && ["maker", "contact"].includes(c.key)).map((c) => ({ key: c.key, name: c.name, quote: c.quote, from: c.from }));
           if (elsewhere.length) r.label.elsewhere = elsewhere;
           await spend();
+          if (!INTERNAL.has(req)) { const kept = lists.noteChecked(env, req, r).catch(() => {}); if (ctx?.waitUntil) ctx.waitUntil(kept); else await kept; } // the product, never the person
           return json({ ...r, ai, checked: new Date().toISOString() });
         }
         case "/api/check": {
