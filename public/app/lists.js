@@ -2,7 +2,7 @@
 // Your choices and your own lists stay on this phone. A list goes to everyone only when you sign in and share it by name.
 window.ZMore = (Z) => {
   "use strict";
-  const { PAGE, T, h, disk, L, ask, card, rail, oneEach, stir, reach, cost, key, state, makerOf, nice, pic, rs, show, sheet, share, toast, count, draw, go, ENGINE, HOME, BOOT, svg, I, sends, away, Shelves } = Z;
+  const { PAGE, T, h, disk, L, ask, card, rail, oneEach, stir, reach, cost, key, state, makerOf, makerRow, nice, pic, rs, show, sheet, share, toast, count, draw, go, ENGINE, HOME, BOOT, svg, I, sends, away, Shelves } = Z;
   const words = (i) => [i.name, i.why, makerOf(i).craft, makerOf(i).makes].join(" ").toLowerCase(), made = (i) => Shelves.madeOf(i) || [];
   const post = (path, body = {}) => fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, token: (() => { try { return localStorage.getItem("boot:session") || undefined; } catch { return undefined; } })() }) }).then((r) => r.json()).catch(() => ({ error: T("Your internet may have dropped. Try again.") }));
   const signed = () => { try { return !!localStorage.getItem("boot:session"); } catch { return false; } };
@@ -72,7 +72,7 @@ ${a.length ? `<section><h2>${T("Yours")}</h2><ul class="lgrid">${a.map((l) => co
 
   // ---------- big orders ----------
   PAGE.bulk = () => { const l = L().makers.filter((m) => (m.trade || []).some((x) => x === "bulk" || x === "custom")).sort((a, b) => a.name.localeCompare(b.name));
-    return { title: T("Big orders"), html: `<section><h1 tabindex="-1" class="big">${T("Big orders")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("For an office, a wedding, a hotel or a shop. These makers say they take bulk or custom work. You write to them, and they give the price.")}</p><ul class="list">${l.map((m) => `<li><a class="mk" href="#/m/${m.id}"><b>${h(m.name)}</b><span class="sub">${h([m.place, m.trade.includes("bulk") ? T("Bulk") : "", m.trade.includes("custom") ? T("Made to order") : ""].filter(Boolean).join(" · "))}</span><i>${h(m.makes || "")}</i></a></li>`).join("")}</ul></section>` }; };
+    return { title: T("Big orders"), html: `<section><h1 tabindex="-1" class="big">${T("Big orders")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("For an office, a wedding, a hotel or a shop. These makers say they take bulk or custom work. You write to them, and they give the price.")}</p><ul class="list crafts">${l.map((m) => makerRow(m, [m.trade.includes("bulk") ? T("Bulk") : "", m.trade.includes("custom") ? T("Made to order") : ""], m.makes || "")).join("")}</ul></section>` }; };
 
   // ---------- small doors to these pages, on the pages people already use ----------
   const wrap = (name, fn) => { const was = PAGE[name]; PAGE[name] = (...a) => { const p = was(...a); try { p.html = fn(p.html, ...a) || p.html; } catch (e) { console.warn("zeroing:", e.message); } return p; }; };
