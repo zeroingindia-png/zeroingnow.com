@@ -16,10 +16,11 @@ echo "== connector for Claude and ChatGPT"; node --no-warnings tests/test_connec
 echo "== creators"; node --no-warnings tests/test_creators.mjs
 echo "== workshops"; node --no-warnings tests/test_workshops.mjs
 echo "== how people type"; node --no-warnings tests/test_words.mjs
+echo "== attacks"; node --no-warnings tests/test_security.mjs
 echo "== copy"; node tests/test_copy.mjs
 echo "== help desk"; node --no-warnings tests/test_help.mjs
 echo "== 100 simulated users"
-python3 tests/mock_engine.py & ME=$!; (cd app && python3 -m http.server 8798 >/dev/null 2>&1) & HS=$!; sleep 2
+python3 tests/mock_engine.py & ME=$!; python3 tests/serve.py 8798 & HS=$!; sleep 2
 trap 'kill $ME $HS 2>/dev/null || true' EXIT
 python3 tests/run_personas.py
 python3 tests/check_personas.py
@@ -33,3 +34,4 @@ python3 tests/test_sizes.py
 python3 tests/test_human.py
 python3 tests/test_look.py
 python3 tests/test_help_ui.py
+python3 tests/test_page_rules.py

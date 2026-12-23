@@ -31,10 +31,10 @@ async function bump(env, key, limit) { // counts per connection or account per d
   const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(today(), key).first();
   return (row?.n || 0) <= limit;
 }
-const ipKey = async (req, tag) => (await hash("ip" + today(), (req.headers.get("cf-connecting-ip") || "0") + "|" + tag)).slice(0, 24);
+const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KEY || ""), (req.headers.get("cf-connecting-ip") || "0") + "|" + tag)).slice(0, 24); // scrambled with the engine's secret, so the table can't be turned back into addresses
 
 export async function challenge(env, req) {
-  if (!(await bump(env, await ipKey(req, "ch"), 300))) return { error: "Too many tries from this connection today." };
+  if (!(await bump(env, await ipKey(req, "ch", env), 300))) return { error: "Too many tries from this connection today." };
   const c = random(32);
   await env.DB.prepare("DELETE FROM challenges WHERE created < ?").bind(Date.now() - 600000).run();
   await env.DB.prepare("DELETE FROM ratelimit WHERE day < ?").bind(new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)).run(); // connection counts are kept two days at most
@@ -92,7 +92,7 @@ export async function create(env, req, b) {
   if (b.agree !== true) return { error: "Tick the box to say you're 18 or older and have read what we keep." };
   if (kind === "brand" && (!tidy(b.name, 60) || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
   const c = contact(b); if (c.error) return c;
-  if (!(await bump(env, await ipKey(req, "new"), 40))) return { error: "Too many new accounts from this connection today. Try again tomorrow." };
+  if (!(await bump(env, await ipKey(req, "new", env), 40))) return { error: "Too many new accounts from this connection today. Try again tomorrow." };
   const id = random(16), code = makeCode();
   let key = null;
   if (b.cred) {
@@ -109,7 +109,7 @@ export async function create(env, req, b) {
 }
 
 export async function login(env, req, b) {
-  if (!(await bump(env, await ipKey(req, "in"), 100))) return { error: "Too many tries from this connection today." };
+  if (!(await bump(env, await ipKey(req, "in", env), 100))) return { error: "Too many tries from this connection today." };
   let id = "";
   if (b.code) {
     const row = await env.DB.prepare("SELECT id FROM accounts WHERE code_hash = ?").bind(await hash("c", cleanCode(b.code))).first();
@@ -170,17 +170,18 @@ export async function gate(env, req, b, role) {
   const a = await who(env, b.token);
   if (a) {
     if (role === "brand" && a.kind !== "brand") return { refuse: { error: "This tool is for brands. Add your brand to your account to use it.", need: "brand" } };
+    if (!(await bump(env, await ipKey(req, "acctip", env), 240))) return { refuse: { error: "That's a lot of reading from one connection today. Try again tomorrow." } }; // many accounts from one place share one ceiling
     if (!(await bump(env, "acct:" + a.id, DAY_LIMIT))) return { refuse: { error: "You've reached today's limit. It resets tomorrow." } };
     return free;
   }
   if (role === "brand") return { refuse: { error: "This tool is for brands. Create a free brand account to use it.", need: "brand" } };
   // no device id (another app calling the engine): count the connection for today instead
-  const device = String(b.device || "").length >= 16 ? await hash("d", b.device) : "ip:" + await ipKey(req, "free");
+  const device = String(b.device || "").length >= 16 ? await hash("d", b.device) : "ip:" + await ipKey(req, "free", env);
   // a new device id is easy to invent, so the connection has a daily ceiling too: high enough for a shared mobile network, low enough that no one can use up everyone's checks
-  if (!(await bump(env, await ipKey(req, "guest"), GUEST_LIMIT))) return { refuse: { error: "Too many free checks from this connection today. Create a free account to keep checking.", need: "account" } };
+  if (!(await bump(env, await ipKey(req, "guest", env), GUEST_LIMIT))) return { refuse: { error: "Too many free checks from this connection today. Create a free account to keep checking.", need: "account" } };
   const n = (await env.DB.prepare("SELECT n FROM freeuse WHERE device = ?").bind(device).first())?.n || 0;
   if (n >= FREE_CHECKS) return { refuse: { error: `You've used your ${FREE_CHECKS} free checks. Create a free account to keep checking.`, need: "account" } };
   return { ok: true, spend: async () => { await env.DB.prepare("INSERT INTO freeuse (device, n, day) VALUES (?, 1, ?) ON CONFLICT(device) DO UPDATE SET n = n + 1").bind(device, today()).run(); } };
 }
 
-export const mcpAllowed = async (env, req) => !env.DB || bump(env, await ipKey(req, "mcp"), 500);
+export const mcpAllowed = async (env, req) => !env.DB || bump(env, await ipKey(req, "mcp", env), 500);

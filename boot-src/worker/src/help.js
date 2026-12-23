@@ -1,6 +1,7 @@
 // The help desk. Two parts: a private report anyone can follow with a code, and a support group where people help each other.
 // No phone or email is asked for or kept here: the code is how a person reads the reply.
 import { who } from "./accounts.js";
+import { tooMany } from "./guard.js";
 import { say, SIGN, tidy } from "./creators.js";
 
 export const KINDS = ["An order", "A brand's page", "Boot itself", "A creator or workshop deal", "My listing", "Something else"];
@@ -12,10 +13,7 @@ const codeOf = (c) => { const s = String(c || "").toUpperCase().replace(/[^A-Z0-
 const DANGER = /\b(suicid\w*|kill (myself|me)|end (my|it all|my life)|want to die|self[- ]?harm|hurt myself|khudkushi|aatmahatya|marna chaht[aie])\b|आत्महत्या|मरना चाहत|जान दे/i;
 const CARE = { care: true, title: "Please talk to someone now.", text: "You matter more than any order or business. Tele-MANAS is free, open day and night, and speaks many Indian languages.", lines: [["Tele-MANAS", "14416"], ["Emergency", "112"]] };
 const SECRET = /\b(?:\d[ -]?){13,19}\b|\b(otp|cvv|pin)\b\D{0,12}\d{3,8}/i;
-async function many(env, req, tag, max) { // a daily ceiling per connection, kept as a scrambled code that changes each day
-  try { const day = now().slice(0, 10), ip = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode((req?.headers.get("cf-connecting-ip") || "0") + "|" + tag + "|" + day)))].slice(0, 10).map((b) => b.toString(16).padStart(2, "0")).join("");
-    const r = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(day, ip).first(); return (r?.n || 0) > max; } catch { return false; }
-}
+const many = tooMany; // a daily ceiling per connection
 function words(raw, min, max) {
   const x = tidy(raw, max); if (DANGER.test(x)) return { care: CARE }; if (SECRET.test(x)) return { error: "Never share a card number, OTP or PIN. Take it out and send again." };
   if (x.length < min) return { error: "Tell us a little more, in a sentence or two." };

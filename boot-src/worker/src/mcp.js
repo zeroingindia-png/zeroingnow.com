@@ -1,6 +1,7 @@
 // Model Context Protocol endpoint (Streamable HTTP, stateless JSON): lets Claude, ChatGPT and other AI apps use Boot as a tool.
 const S = (description) => ({ type: "string", description }), N = (description) => ({ type: "number", description });
 const obj = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
+import { readBody } from "./guard.js";
 export const MCP_TOOLS = [
   { name: "find_products", title: "Find Indian products", path: "/api/find", description: "Search about 530 products from Indian makers by plain words, budget, category or state. Returns today's recorded price, a link to the brand's own page and a short guide. Use it for gifts, home, clothing, food, skincare and stationery made in India. Works with Hindi words too.",
     inputSchema: obj({ query: S("Plain words, such as cotton kurta, filter coffee, brass lamp or हल्दी"), max_price: N("Highest price in rupees"), min_price: N("Lowest price in rupees"), category: S("Skincare, Hair and body, Clothing, Accessories, Food, Home, Stationery, Toys and kids, Art and culture, Experiences and services or Wellness"), state: S("Indian state the maker is from, such as Rajasthan"), limit: N("How many, up to 20") }) },
@@ -25,7 +26,7 @@ export const PROMPTS = [
 ];
 
 export async function handleMcp(request, callApi) {
-  const msg = await request.json().catch(() => null);
+  const got = await readBody(request, 200_000, true), msg = Array.isArray(got) || got.jsonrpc ? got : null; // at most ten calls in one message
   const reply = (id, result) => ({ jsonrpc: "2.0", id, result });
   const fail = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   const one = async (m) => {

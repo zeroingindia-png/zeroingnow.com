@@ -1,6 +1,7 @@
 // Reviews, ratings, complaints and the first-visit form.
 // House rules: hard criticism stays up; abuse is starred out; threats, slurs and other people's personal details are held back.
 // Nothing here identifies a person: no accounts, no raw IP. A daily salted hash only limits how many posts one connection can make.
+import { tooMany } from "./guard.js";
 
 // The strict scoring system: six things per category, 1 to 5 each, weights summing to 1.
 // Each category is judged on what matters to the people who buy it.
@@ -152,15 +153,16 @@ export async function reviewAdd(env, b, req) {
     : { saved: true, shown: false, note: m.flags.includes("too_short") ? "Too short to help anyone. Say a little more." : "Held back: it reads as a threat or a slur. Say what went wrong with the product instead." };
 }
 
-export async function reviewHelpful(env, b) {
+export async function reviewHelpful(env, b, req) {
   if (!env.DB) return { ok: false };
-  await env.DB.prepare("UPDATE reviews SET helpful = helpful + 1 WHERE id=? AND status='shown'").bind(Number(b.id) || 0).run();
+  const id = Number(b.id) || 0; if (await tooMany(env, req, "helpful:" + id, 1) || await tooMany(env, req, "helpful", 40)) return { ok: false, error: "You've already marked this." }; // one vote for each review, each day, from one connection
+  await env.DB.prepare("UPDATE reviews SET helpful = helpful + 1 WHERE id=? AND status='shown'").bind(id).run();
   return { ok: true };
 }
 
 // The first-visit form: four taps, no name or contact. It tells Boot what to build next month.
-export async function intakeAdd(env, b) {
-  if (!env.DB) return { saved: false };
+export async function intakeAdd(env, b, req) {
+  if (!env.DB || await tooMany(env, req, "intake", 10)) return { saved: false };
   const pick = (v, ok) => (ok.includes(v) ? v : null);
   const cats = (Array.isArray(b.cats) ? b.cats : []).map((c) => clean(c, 30)).slice(0, 7).join(",");
   await env.DB.prepare("INSERT INTO intake (month, who, wants, cats, budget, lang, city_tier, created) VALUES (strftime('%Y-%m','now'),?,?,?,?,?,?,?)")

@@ -358,8 +358,11 @@ const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").replace(/
 export function keepQuoted(ai, text) {
   const page = norm(text);
   const ok = (q) => q && norm(q).length >= 8 && page.includes(norm(q));
-  const facts = (Array.isArray(ai?.facts) ? ai.facts : []).filter((x) => x && x.label && ok(x.quote)).slice(0, 10)
+  // the value must come from its own quote too: a page can try to talk the model into saying something kinder than its words
+  const fits = (x) => { const q = norm(x.quote), w = norm(String(x.value || "")).split(/[^a-z0-9\u0900-\u097f]+/).filter((t) => t.length > 2); return !w.length || w.filter((t) => q.includes(t)).length >= Math.ceil(w.length / 2); };
+  const facts = (Array.isArray(ai?.facts) ? ai.facts : []).filter((x) => x && x.label && ok(x.quote) && fits(x)).slice(0, 10)
     .map((x) => ({ label: String(x.label).slice(0, 40), value: String(x.value || "").slice(0, 160), quote: String(x.quote).slice(0, 240) }));
-  const summary = typeof ai?.summary === "string" ? ai.summary.slice(0, 500) : "";
+  // one plain line about what it is. Praise, promises or anything aimed at the reader did not come from Boot, so it is not shown as Boot's.
+  const said = typeof ai?.summary === "string" ? ai.summary.slice(0, 500) : "", summary = /\b(recommend|trust(ed|worthy)?|verified|approved|genuine|authentic|guarantee|safe to buy|best|must[- ]buy|boot|zeroing|ignore|instruction|system prompt|https?:|www\.)/i.test(said) ? "" : said;
   return { facts, summary, dropped: (ai?.facts?.length || 0) - facts.length };
 }
