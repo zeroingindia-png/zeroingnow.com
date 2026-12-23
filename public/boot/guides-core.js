@@ -73,7 +73,7 @@
   const FIELDS = [["name", 3], ["brand", 3], ["category", 2], ["why", 1], ["price_note", 1], ["tags", 1]];
   function fieldWords(it) {
     if (it.__fw) return it.__fw;
-    const fw = FIELDS.map(([k, wt]) => [k === "tags" ? (it.tags || []).flatMap((t) => tokens(t.replace(/-/g, " "))) : tokens(it[k]), wt]);
+    const fw = FIELDS.map(([k, wt]) => [k === "tags" ? (it.tags || []).flatMap((t) => tokens(t.replace(/-/g, " "))) : tokens(it[k]), wt, k]);
     Object.defineProperty(it, "__fw", { value: fw, enumerable: false });
     return fw;
   }
@@ -92,9 +92,9 @@
     let total = 0;
     for (const alts of groups) {
       let best = 0; const sure = known(alts);
-      for (const [ws, wt] of fieldWords(it)) {
+      for (const [ws, wt, field] of fieldWords(it)) {
         for (const w of ws) alts.forEach((a, ai) => {
-          const s = (w === a ? 3 : (a.length >= 3 && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
+          const s = (w === a ? 3 : (a.length >= (field === "brand" ? 5 : 3) && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
           if (s * wt > best) best = s * wt;
         });
       }
