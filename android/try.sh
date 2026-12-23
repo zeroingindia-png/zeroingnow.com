@@ -2,7 +2,8 @@
 # Opens both apps on an Android 15 phone in the cloud, uses them the way a person would, and keeps the pictures. bash try.sh <folder>
 set -uo pipefail
 O="$1"; T="$ANDROID_HOME/cmdline-tools/latest/bin"; IMG="system-images;android-35;google_apis;x86_64"; : > "$O/try.txt"; say(){ echo "$*" | tee -a "$O/try.txt"; }
-yes 2>/dev/null | timeout 300 "$T/sdkmanager" "$IMG" emulator platform-tools > "$O/sdk.txt" 2>&1; tail -2 "$O/sdk.txt"; echo no | timeout 60 "$T/avdmanager" -s create avd -n p -k "$IMG" -d pixel_7 --force >/dev/null 2>&1
+export ANDROID_AVD_HOME=/tmp/avd; mkdir -p /tmp/avd; sudo chmod 666 /dev/kvm 2>/dev/null; ls -l /dev/kvm >> "$O/try.txt" 2>&1
+yes 2>/dev/null | timeout 300 "$T/sdkmanager" "$IMG" emulator platform-tools > "$O/sdk.txt" 2>&1; tail -2 "$O/sdk.txt"; echo no | timeout 60 "$T/avdmanager" create avd -n p -k "$IMG" -d pixel_7 --force > "$O/avd.txt" 2>&1; ls /tmp/avd >> "$O/try.txt"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 setsid nohup emulator -avd p -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 </dev/null >"$O/emu.txt" 2>&1 &
 timeout 200 adb wait-for-device; for _ in $(seq 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done

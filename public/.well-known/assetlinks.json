@@ -1,8 +1,27 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.zeroingnow.boot",
-        "sha256_cert_fingerprints": ["8A:08:9D:18:F9:FD:8E:F1:D0:EB:CA:A6:20:6F:51:8B:75:13:82:E9:C9:41:28:D6:DC:E6:16:D2:CD:7F:D3:03"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zeroingnow.app",
+      "sha256_cert_fingerprints": [
+        "92:8A:58:DF:74:67:78:46:29:2E:32:DC:15:54:BE:F1:C4:35:B6:EE:09:C8:31:F8:BA:13:EB:8C:8D:5A:D3:3B"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zeroingnow.boot",
+      "sha256_cert_fingerprints": [
+        "92:8A:58:DF:74:67:78:46:29:2E:32:DC:15:54:BE:F1:C4:35:B6:EE:09:C8:31:F8:BA:13:EB:8C:8D:5A:D3:3B",
+        "8A:08:9D:18:F9:FD:8E:F1:D0:EB:CA:A6:20:6F:51:8B:75:13:82:E9:C9:41:28:D6:DC:E6:16:D2:CD:7F:D3:03"
+      ]
+    }
+  }
+]
