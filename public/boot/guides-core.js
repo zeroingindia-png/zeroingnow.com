@@ -279,7 +279,7 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
   const LINKED = { "Indso": "Run by Zeroing's founder", "Ampor": "Works with Zeroing", "Vedi Kade": "Works with Zeroing" };
   // a number that looks random but is the same all day: used only to order equal matches fairly
   const mix = (t, day = 0) => { let h = (2166136261 ^ day) >>> 0; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 13)) >>> 0; };
-  const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : LINKED[brand] || "");
+  const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : ""); // product cards say who owns a brand only when a bigger company does; our own links are on the brand's page
   const api = { ask, OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, small, pic, TIER, LACK, medal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BootCore = api;
