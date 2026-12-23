@@ -150,6 +150,7 @@ ${sl ? `<section><div class="slow"><img src="${BOOT}art/t-${h(sl.id)}.webp" alt=
 ${rail(T("For someone you love"), "", reach(oneEach(stir(priced.filter((i) => (i.tags || []).includes("gift") && i.price > 500 && i.price <= 2500), "b"))), ask({ g: 1 }))}
 <section class="line" id="line" aria-label="${T("One maker, in one line")}">${lineCard()}</section>
 <div id="drops"></div>
+${keepBox()}
 <section><h2>${T("Go somewhere")}</h2><div class="places">${Object.entries(n).sort((a, b) => a[0].localeCompare(b[0])).map(([s, c]) => `<a href="#/from/${encodeURIComponent(s)}" style="--s:${(Math.sqrt(c / big)).toFixed(2)}">${h(T(s))}</a>`).join("")}</div></section>
 <section><div class="hd"><h2>${T("How it is made")}</h2><a class="lnk" href="#/craft">${T("See all")}</a></div><ul class="rail bricks" tabindex="0" aria-label="${T("How it is made")}">${stir(L.crafts.map((c) => ({ ...c, url: c.id }))).slice(0, 14).map((c) => brick("#/craft/" + c.id, craftPic(c), h(c.n[t]), h(c.p[t]))).join("")}</ul></section>
 ${rail(T("New on the shelves"), "", reach(oneEach(stir(L.items.filter((i) => i.added && i.added >= ago(30) && i.image), "n"))), "")}
@@ -248,7 +249,6 @@ ${l.length ? `<section><h2>${T("From {b}", { b: h(m.name) })}</h2><ul class="gri
     },
 
     how() {
-      const ios = /iP(hone|ad|od)/.test(navigator.userAgent), here = matchMedia("(display-mode: standalone)").matches || navigator.standalone || !!window.ZNative;
       return { title: T("How it works"), html: `<section><h1 tabindex="-1">${T("How it works")}</h1><ol class="steps"><li><b>${T("Find a thing")}</b><p class="sub">${T("Ask the way you talk: a gift for my mother under 1000.")}</p></li><li><b>${T("Turn the tag round")}</b><p class="sub">${T("The back says who is behind it, where it comes from, and what the shop's page leaves out.")}</p></li><li><b>${T("Buy from the maker")}</b><p class="sub">${T("The button opens their own shop. You pay them, and they send it to you.")}</p></li></ol></section>
 <section class="stack"><details><summary>${T("Can I pay here?")}</summary><div><p>${T("Not yet. You pay in each maker's own shop. Paying here, for several makers in one go, comes later, once payments, delivery and returns are properly in place.")}</p><p>${T("Tap “I'd buy this here” on anything you want. It tells us which makers to start with.")}</p></div></details>
 <details><summary>${T("Who can be here?")}</summary><div><p>${T("Brands, workshops and guides whose things are made in India. No one pays to be listed, and the order is mixed every day.")}</p><p><a href="../join.html">${T("Make something? Ask to be listed")}</a></p></div></details>
@@ -256,7 +256,7 @@ ${l.length ? `<section><h2>${T("From {b}", { b: h(m.name) })}</h2><ul class="gri
 <details><summary>${T("What do you keep about me?")}</summary><div><p>${T("No account, no name, no address. Your saved list stays on this phone. What you type in the search stays here too. We count which things people open and buy, not who they are.")}</p><p><a href="../legal.html">${T("Privacy and terms")}</a></p></div></details>
 <details><summary>${T("What is Boot?")}</summary><div><p>${T("Our free checker. Zeroing is where you find and buy. Boot is how you check: paste any product link, from any shop, and it says what the page leaves out.")}</p><p><a href="${BOOT}">${T("Open Boot")}</a></p></div></details>
 <details><summary>${T("How do you work out prices in my money?")}</summary><div><p>${T("They are close, not exact. Your bank or the shop decides the final amount.")} <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p></div></details></section>
-${here ? "" : `<section class="box"><h2>${T("Keep it on your phone")}</h2><p>${ios ? T("In Safari, tap Share, then Add to Home Screen.") : T("It opens like an app, and it takes almost no space.")}</p>${ios ? "" : `<div><button type="button" class="btn main" data-act="install">${T("Add Zeroing")}</button></div>`}</section>`}` };
+${keepBox()}` };
     },
 
     lost: () => ({ title: T("Not here"), html: `<div class="empty"><h1 tabindex="-1">${T("It isn't here any more")}</h1><p>${T("The maker may have taken it down, or the link is broken.")}</p><a class="btn main" href="#/find">${T("See everything")}</a></div>` }),
@@ -323,7 +323,11 @@ ${here ? "" : `<section class="box"><h2>${T("Keep it on your phone")}</h2><p>${i
   async function share(title, text, url) { count("share", {}); if (navigator.share) { try { await navigator.share({ title, text, url }); } catch { /* they changed their mind */ } return; }
     sheet(`<h2 id="sheet-h">${T("Share")}</h2><p class="sub" style="margin:8px 0 14px">${h(title)}</p><div class="stack"><a class="btn main" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text + " " + url)}">WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + "\n" + url)}">${T("Email")}</a><button type="button" class="btn" data-copy="${h(url)}">${T("Copy the link")}</button></div>`); }
   async function want(id, b) { b.disabled = true; let n = 0; try { const r = await fetch(ENGINE + "/api/want", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ item: id, to }), signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined }).then((x) => x.json()); if (r.error) throw new Error(r.error); n = r.n || 0; } catch { b.disabled = false; return toast(T("That didn't go through. Try again in a minute.")); } disk.set("zeroing:want", [...new Set([id, ...marks()])].slice(0, 300)); count("want", { id, to }); const w = $("want"); if (w) w.innerHTML = wantBox(id, true, n); }
-  let installer = null; addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; });
+  // the app is the website: this keeps it on the phone, with no store in between
+  let installer = null; addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; }); addEventListener("appinstalled", () => { installer = null; count("installed", {}); toast(T("Zeroing is on your phone now.")); document.querySelectorAll(".keepb").forEach((x) => x.remove()); });
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent), here = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone || !!window.ZNative;
+  const howKeep = () => (ios ? T("In Safari, tap Share, then Add to Home Screen.") : T("Open your browser's menu, then choose Install or Add to Home screen."));
+  function keepBox() { return here() ? "" : `<section class="box keepb"><h2>${T("Keep it on your phone")}</h2><p>${ios ? T("In Safari, tap Share, then Add to Home Screen.") : T("It opens like an app, and it takes almost no space.")}</p>${ios ? "" : `<div><button type="button" class="btn main" data-act="install">${T("Add Zeroing")}</button></div>`}</section>`; }
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest?.("[data-turn],[data-save],[data-share],[data-sharem],[data-want],[data-drop],[data-act],[data-copy],[data-buy],[data-visit],[data-keep],[data-w],[data-ink],[data-sharec],#skip,#clr"); if (!b) return; const d = b.dataset;
@@ -344,7 +348,7 @@ ${here ? "" : `<section class="box"><h2>${T("Keep it on your phone")}</h2><p>${i
     if (d.act === "close") return $("sheet").close?.();
     if (d.act === "lang") { hi = !hi; word.set("z:lang", hi ? "hi" : "en"); count("lang", { hi }); if (hi && !window.ZHI) return; return draw({ keep: true }); }
     if (d.act === "sharelist") { const a = saved().slice(0, 12); return share(T("Things I like"), a.map((s) => { const it = L.items.find((i) => key(i.url) === s.k); return `${nice(s.name)}, ${s.brand}: ${it ? `${HOME}app/t/${it.gid}.html` : s.url}`; }).join("\n"), `${HOME}app/`); }
-    if (d.act === "install") { if (installer) { installer.prompt(); installer = null; return; } return sheet(`<h2 id="sheet-h">${T("Keep it on your phone")}</h2><p style="margin:10px 0 14px">${T("Open your browser's menu, then choose Install or Add to Home screen.")}</p>`); }
+    if (d.act === "install") { if (installer) { installer.prompt(); installer = null; return; } return sheet(`<h2 id="sheet-h">${T("Keep it on your phone")}</h2><p style="margin:10px 0 14px">${howKeep()}</p>`); }
     if (d.act === "again") return start();
   });
   document.addEventListener("change", (e) => { const s = e.target; if (s.id === "to") { to = s.value; word.set("zeroing:to", to); count("place", { to }); return draw({ keep: true }); } if (s.dataset?.set) { const { name, F } = parse(), id = s.id, p = new URLSearchParams(); for (const [a, v] of Object.entries({ ...F, [s.dataset.set]: s.value.trim() })) if (v) p.set(a, v); go(`#/${name}${p.toString() ? "?" + p : ""}`, true); setTimeout(() => $(id)?.focus({ preventScroll: true }), 0); } });
@@ -357,9 +361,11 @@ ${here ? "" : `<section class="box"><h2>${T("Keep it on your phone")}</h2><p>${i
   let sx = 0, sy = 0; view.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; }); view.addEventListener("pointerup", (e) => { const f = e.target.closest?.(".tag .b"); if (f && Math.abs(e.clientX - sx) > 60 && Math.abs(e.clientY - sy) < 40) turn(f); });
   addEventListener("boot:prices", () => { tidy(); const d = $("drops"); if (d) d.innerHTML = drops(); });
 
+  { const sent = ["url", "text", "title"].map((k) => args.get(k)).filter(Boolean).join(" ").match(/https?:\/\/\S+/); if (sent) { location.replace(BOOT + "?url=" + encodeURIComponent(sent[0])); return; } } // a product page shared to Zeroing from another app: Boot reads it
   async function start() {
     try { await load(); broken = false; } catch (e) { broken = true; view.innerHTML = `<div class="empty"><h1 tabindex="-1">${T("The list didn't arrive")}</h1><p>${T("Your internet may have dropped. Try again.")}</p><button type="button" class="btn main" data-act="again">${T("Try again")}</button></div>`; frame("home"); console.warn("zeroing:", e.message); return; }
-    draw(); const later = window.requestIdleCallback || ((f) => setTimeout(f, 600));
+    draw(); if (args.has("keep") && !here()) setTimeout(() => sheet(`<h2 id="sheet-h">${T("Keep it on your phone")}</h2><p style="margin:10px 0 14px">${installer ? T("It opens like an app, and it takes almost no space.") : howKeep()}</p>${installer ? `<button type="button" class="btn main" data-act="install">${T("Add Zeroing")}</button>` : ""}`), 900);
+    const later = window.requestIdleCallback || ((f) => setTimeout(f, 600));
     later(() => { if (!window.BootPrices) { const s = document.createElement("script"); s.src = BOOT + "prices.js"; document.head.append(s); } startCounting(); if ("serviceWorker" in navigator && !window.ZNative && (location.protocol === "https:" || location.hostname === "127.0.0.1")) navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
   window.ZApp = { go, draw, hear, parse, get list() { return L; }, get to() { return to; }, set to(v) { to = v; }, get hi() { return hi; }, set hi(v) { hi = v; }, nice, near, shop, sends, makerOf, cost, key };

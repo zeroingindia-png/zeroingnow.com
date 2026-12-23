@@ -1,7 +1,7 @@
 {
   "name": "Boot",
   "short_name": "Boot",
-  "description": "The core team a small Indian brand can't afford yet. Free.",
+  "description": "Paste a product link. See who is behind it, and what the page doesn't say. Free.",
   "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",
@@ -9,8 +9,8 @@
   "theme_color": "#f7f4ee",
   "lang": "en-IN",
   "categories": [
-    "business",
-    "productivity"
+    "shopping",
+    "utilities"
   ],
   "icons": [
     {
@@ -46,6 +46,15 @@
       "name": "Check a product",
       "url": "./#product",
       "description": "Paste a product link and check it against the Zeroing standard"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "art/screen-1.webp",
+      "sizes": "720x1280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Paste a link, read the rest"
     }
   ]
 }

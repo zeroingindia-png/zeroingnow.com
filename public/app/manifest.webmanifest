@@ -8,7 +8,7 @@
  "display": "standalone",
  "background_color": "#f6f2ea",
  "theme_color": "#f6f2ea",
- "lang": "en",
+ "lang": "en-IN",
  "categories": [
   "shopping",
   "lifestyle"
@@ -44,5 +44,31 @@
    "name": "Makers",
    "url": "./#/makers"
   }
- ]
+ ],
+ "share_target": {
+  "action": "./",
+  "method": "GET",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url"
+  }
+ },
+ "screenshots": [
+  {
+   "src": "screen-1.webp",
+   "sizes": "720x1280",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Turn the tag round to see who is behind it"
+  },
+  {
+   "src": "screen-2.webp",
+   "sizes": "720x1280",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Shelves by material"
+  }
+ ],
+ "dir": "ltr"
 }
