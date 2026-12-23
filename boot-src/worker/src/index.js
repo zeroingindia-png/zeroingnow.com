@@ -10,6 +10,7 @@ import { handleMcp, openapi } from "./mcp.js";
 import * as accounts from "./accounts.js";
 import * as creators from "./creators.js";
 import * as workshops from "./workshops.js";
+import * as help from "./help.js";
 import { RUN as SHOP } from "./shop.js";
 
 const INTERNAL = new WeakSet(); // requests the MCP endpoint makes to itself, already counted there
@@ -496,6 +497,12 @@ const worker = {
         const run = { join: workshops.join, mine: workshops.mine, leave: workshops.leave, list: workshops.list, jobs: workshops.jobs, job: workshops.add, close: workshops.close, answer: workshops.answer, review: workshops.review }[pathname.slice(15)];
         if (!run) return json({ error: "Not found" }, 404);
         const r = await run(env, body, proven); return json(r, r.error ? 400 : 200);
+      }
+      if (pathname.startsWith("/api/help/")) {
+        if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+        const run = { report: help.report, read: help.read, add: help.add, list: help.list, ask: help.ask, answer: help.answer, mark: help.mark, take: help.take, mine: help.mine, desk: help.desk }[pathname.slice(10)];
+        if (!run) return json({ error: "Not found" }, 404);
+        const r = await run(env, body, req); return json(r, r.error ? 400 : 200);
       }
       if (SHOP[pathname]) { // Boot's own public lists: free to ask, with the same daily ceiling per connection as other apps
         if (!INTERNAL.has(req) && !(await accounts.mcpAllowed(env, req).catch(() => true))) return json({ error: "Boot has reached today's limit for this app. Try again tomorrow." }, 429);
