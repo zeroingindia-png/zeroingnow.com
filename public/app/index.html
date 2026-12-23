@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zeroing: one thing, one name</title>
+<meta name="description" content="Find things made in India, turn the tag round to see who is behind them, and buy from the maker's own shop. Free, no account.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zeroingnow.com/app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zeroing"><meta property="og:title" content="One thing. One name."><meta property="og:description" content="Things made in India, and who is behind them. Turn the tag round, then buy from the maker's own shop."><meta property="og:url" content="https://zeroingnow.com/app/"><meta property="og:image" content="https://zeroingnow.com/app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A swing tag turned round to show a maker's name"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Zeroing">
+<link rel="preload" href="../boot/fonts/anek-latin-wght.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../boot/fonts/bricolage-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#view" id="skip">Go to the page</a>
+<p class="early" id="early" hidden></p>
+<header class="top"><div class="wrap">
+<a class="logo" href="#/"><svg viewBox="0 0 1373 1002" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M365.7 1000.9C243.6 990.8 133.8 925.9 66.5 824.0C29.7 768.4 8.5 707.8 1.9 639.5C0.2 621.9 0.4 583.4 2.4 565.0C4.0 549.5 7.6 527.7 10.8 513.9L12.5 506.5L160.1 506.2L307.7 506.0L438.6 374.2C510.6 301.8 598.7 213.0 634.5 177.0C706.4 104.6 710.1 100.9 727.9 86.8C782.0 43.5 849.4 14.4 918.5 4.6C954.1 -0.5 996.7 -0.5 1032.5 4.6C1089.1 12.6 1147.6 35.0 1196.0 67.3C1273.8 119.3 1331.4 197.8 1356.9 287.0C1377.2 357.8 1377.9 428.2 1359.2 501.5L1357.4 508.5L1205.2 509.0L1053.0 509.5L871.3 692.6C771.3 793.4 682.5 882.5 674.0 890.6C641.3 921.8 611.0 942.9 571.5 962.1C525.8 984.3 480.5 996.6 428.5 1001.0C414.7 1002.1 380.1 1002.1 365.7 1000.9ZM423.0 732.6C448.8 727.0 468.8 716.4 489.2 697.4C495.0 692.0 539.6 647.5 588.2 598.5L676.5 509.5L493.0 509.2L309.6 509.0L304.7 513.7C302.0 516.4 297.0 522.2 293.6 526.8C268.8 559.7 261.2 604.2 273.6 643.5C283.3 674.0 305.1 701.3 332.7 717.4C345.8 725.0 362.5 730.9 378.5 733.6C388.8 735.3 412.9 734.8 423.0 732.6ZM1057.0 500.3C1079.9 475.2 1092.8 436.0 1089.1 402.5C1082.6 344.7 1044.4 301.1 987.6 286.9C975.7 283.9 951.5 283.2 937.9 285.5C918.9 288.7 899.0 296.8 883.2 308.0C878.5 311.3 860.6 328.6 832.8 356.8C809.0 380.8 765.9 424.2 737.1 453.2L684.5 506.0L868.2 506.0L1051.8 506.0L1057.0 500.3Z"/></svg><span>Zeroing</span></a>
+<form class="find" id="find" role="search" action="#/find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" aria-label="Look for something" placeholder="A sari, tea, a gift under 1000"><button type="button" id="clr" hidden aria-label="Clear the search">×</button></form>
+<div class="to"><label class="sr" for="to">Where are you?</label><select id="to"></select></div>
+</div></header>
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<main class="wrap" id="view"><section><h1>One thing. One name.</h1><p class="sub" style="margin-top:12px">Things made in India, and who is behind them.</p><div class="grid" aria-hidden="true"><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div></div></section></main>
+<noscript><div class="wrap stack"><p>This app needs JavaScript. The same things and makers are on plain pages: <a href="../boot/guides/">the things</a>, <a href="../boot/brands/">the makers</a>.</p></div></noscript>
+<footer class="wrap"><div class="foot" id="foot"></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h"></dialog>
+<script defer src="../boot/guides-core.js"></script><script defer src="hi.js"></script><script defer src="app.js"></script><script defer src="../consent.js"></script>
+</body>
+</html>

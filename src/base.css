@@ -1159,3 +1159,11 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
 .zpop-x { background: var(--paper-2); color: var(--ink); }
 .zpop-opts a { background: #fff; border-color: var(--line); color: var(--ink); }
 .zpop-opts a:hover, .zpop-opts a:focus-visible { background: var(--paper-2); }
+
+/* the app's door on the home page, from 1 January 2027 */
+.app-door { display: grid; gap: 30px; align-items: center; }
+.app-door .ad-say { display: grid; gap: 16px; justify-items: start; }
+.app-door .ad-say > * { max-width: 34rem; }
+.app-door .ad-boot { font-size: 0.95rem; opacity: 0.8; }
+.app-door .ad-pic img { width: 100%; height: auto; border-radius: 26px; display: block; }
+@media (min-width: 900px) { .app-door { grid-template-columns: 0.9fr 1.1fr; gap: 56px; } }

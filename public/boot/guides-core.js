@@ -94,12 +94,12 @@
       let best = 0; const sure = known(alts);
       for (const [ws, wt, field] of fieldWords(it)) {
         for (const w of ws) alts.forEach((a, ai) => {
-          const s = (w === a ? 3 : (a.length >= (field === "brand" ? 5 : 3) && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
+          const s = (w === a ? 3 : (a.length >= (field === "brand" ? 5 : 3) && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && (a.length > 5 || a[0] === w[0]) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
           if (s * wt > best) best = s * wt;
         });
       }
       if (!best) return 0;
-      total += best + (alts.includes(kindWord(it)) ? 3 : 0); // "coffee" means the drink before it means a coffee-scented gel
+      total += best + (alts.includes(kindWord(it)) ? 7 : 0); // "coffee" means the drink before it means a coffee-scented gel
     }
     return total;
   }

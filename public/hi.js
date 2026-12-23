@@ -7,6 +7,10 @@
     "The Zeroing standard": "Zeroing मानक", "Take part": "हिस्सा लें", "Explore: shelves and brands": "देखें: शेल्फ़ और ब्रांड", "Shop the brands": "ब्रांडों से ख़रीदें",
     "Podcast: Independent Society": "पॉडकास्ट: Independent Society", "Research: The Other Details": "रिसर्च: The Other Details", "Boot: check before you buy": "Boot: ख़रीदने से पहले जाँचें",
     "Journal": "जर्नल", "Contact": "संपर्क", "Apply to join Zeroing": "Zeroing से जुड़ने के लिए आवेदन करें", "Zeroing, home": "Zeroing, होम", "Main": "मुख्य",
+    // the app's door, from 1 January 2027
+    "The app": "ऐप", "Open the app": "ऐप खोलें", "The Zeroing app": "Zeroing ऐप", "Open from 1 January 2027": "1 जनवरी 2027 से खुला", "One thing. One name.": "एक चीज़। एक नाम।", "Meet the makers": "बनाने वालों से मिलिए",
+    "This is the Zeroing app. Find something made in India, turn the tag round to see who is behind it, and buy it in the maker's own shop. Free, and no account.": "यह Zeroing का ऐप है। भारत में बनी कोई चीज़ ढूँढिए, टैग पलटकर देखिए कि इसके पीछे कौन है, और बनाने वाले की अपनी दुकान से ख़रीदिए। मुफ़्त, और कोई खाता नहीं।",
+    "Checking something from another shop?": "किसी और दुकान की चीज़ जाँचनी है?", "reads the page for you.": "आपके लिए पेज पढ़ता है।", "Open the app →": "ऐप खोलें →",
     // footer
     "Independent Society": "Independent Society", "All episodes": "सभी एपिसोड", "Latest conversation": "नई बातचीत", "Suggest a guest": "मेहमान सुझाएँ",
     "Brands": "ब्रांड", "Brands worth knowing": "जानने लायक ब्रांड", "Get Boot": "Boot पाएँ", "How Boot works and earns": "Boot कैसे काम करता है और कैसे कमाता है",

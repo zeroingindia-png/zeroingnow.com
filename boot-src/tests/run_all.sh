@@ -15,6 +15,7 @@ node --no-warnings tests/test_usp.mjs
 echo "== connector for Claude and ChatGPT"; node --no-warnings tests/test_connector.mjs
 echo "== creators"; node --no-warnings tests/test_creators.mjs
 echo "== workshops"; node --no-warnings tests/test_workshops.mjs
+echo "== wants"; node --no-warnings tests/test_want.mjs
 echo "== how people type"; node --no-warnings tests/test_words.mjs
 echo "== attacks"; node --no-warnings tests/test_security.mjs
 echo "== copy"; node tests/test_copy.mjs
