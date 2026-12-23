@@ -87,3 +87,5 @@ body.wide main,body.wide .top,body.wide footer{max-width:1040px}
 .mini .noph{display:grid;place-items:center;aspect-ratio:1;background:var(--fill);color:var(--sub);margin-bottom:8px;padding:0!important}.mini .noph svg{width:52px;height:52px;opacity:.55}
 @media (min-width:560px){.gpic{float:right;width:240px;aspect-ratio:1;margin:4px 0 18px 28px}.guide>section,.guide>.card,.guide>details{clear:right}}
 #mb{display:block;width:100%;margin:16px 0}
+.only{font:italic 400 1.12rem/1.22 "Instrument Serif",Georgia,serif;color:var(--ink);margin:1px 0 3px}.blist .only+.m{-webkit-line-clamp:1;color:var(--sub);font-size:.84rem}
+.bpage .bstory{font-size:1.9rem;line-height:1.15;max-width:22ch}.bmore{margin:12px 0 0;max-width:56ch}.guide .by+.only{font-size:1.35rem;margin:6px 0 10px;max-width:30ch}

@@ -3,7 +3,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const norm = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
   let all = []; const day = Math.floor((Date.now() + 5.5 * 3600e3) / 864e5);
-  const row = (b) => `<li><a href="brands/${esc(b.id)}.html"><b data-noi18n>${esc(b.name)}</b><span lang="en">${esc(b.makes)}</span><small data-noi18n>${esc(b.place)}</small></a></li>`;
+  const row = (b) => `<li><a href="brands/${esc(b.id)}.html"><b data-noi18n>${esc(b.name)}</b><span lang="en"${b.only ? ' class="only"' : ""}>${esc(b.only || b.makes)}</span><small data-noi18n>${esc(b.place)}</small></a></li>`;
   // what to show around the products: { top, middle, end, any }
   function around({ cat, q, brand, only }) {
     if (!all.length || brand || only) return {};

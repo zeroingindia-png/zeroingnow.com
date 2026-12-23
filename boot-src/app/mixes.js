@@ -3,7 +3,7 @@
   const P = window.BootPrices, C = window.BootCore, rail = document.getElementById("mixes"); if (!P || !C || !rail) return;
   const { esc, inr } = P, get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* full */ } }, track = (e, p) => { try { window.posthog?.capture(e, p); } catch { /* fine */ } }, T = (s) => window.BootI18n?.t(s) || s;
   const day = Math.floor((Date.now() + 5.5 * 3600e3) / 864e5), week = Math.floor((day + 3) / 7), pic = (i) => P.picture(i.url) || C.small(i.image || "", 500), price = (i) => P.get(i.url)?.price ?? i.price; // a new week starts on Monday
-  let place = {}, all = []; const say = (i) => [i.name, i.why, i.brand].join(" ");
+  let place = {}, only = {}, all = []; const say = (i) => [i.name, i.why, i.brand].join(" ");
   const pool = () => (all.length ? all : (all = (window.BootCatalog?.() || []).filter((i) => i.gid && !i.gone && !P.get(i.url)?.gone && pic(i))));
   // twelve things, a different maker each time while there are enough makers
   function pick(ok, seed, weigh = () => 0) { const l = pool().filter(ok).map((i) => [weigh(i) + C.mix(i.url + seed, week) / 4294967296, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]), n = {}; return l.map((i) => [(n[i.brand] = (n[i.brand] || 0) + 1), i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 12); }
@@ -33,7 +33,7 @@
   function show(focus) {
     const i = m.items[n], on = P.saves.has(i.url); if (!i) return;
     dlg.innerHTML = `<header><button type="button" data-x aria-label="Close">${ico("M6 6l12 12M18 6L6 18")}</button><p><b>${esc(m.name)}</b><span>${n + 1} of ${m.items.length}</span></p><button type="button" data-share aria-label="Share this mix">${ico("M12 15V4M8 7.500l4-3.500 4 3.500M5 12.500V19h14v-6.500")}</button></header><div class="bar"><i style="width:${(n + 1) / m.items.length * 100}%"></i></div>
-<div class="now"><img src="${esc(pic(i))}" alt="${esc(i.name)}" referrerpolicy="no-referrer"><div class="nt"><h2 tabindex="-1" data-noi18n>${esc(i.name)}</h2><p><span data-noi18n>${esc(i.brand)}${place[i.brand] ? ", " + esc(place[i.brand].split(", ").pop()) : ""}</span></p><p class="np">${price(i) != null ? `${i.from ? "from " : ""}${inr(price(i))}` : ""} ${C.medal(i.gold)}</p></div>
+<div class="now"><img src="${esc(pic(i))}" alt="${esc(i.name)}" referrerpolicy="no-referrer"><div class="nt"><h2 tabindex="-1" data-noi18n>${esc(i.name)}</h2><p><span data-noi18n>${esc(i.brand)}${place[i.brand] ? ", " + esc(place[i.brand].split(", ").pop()) : ""}</span></p>${only[i.brand] ? `<p class="only" lang="en">${esc(only[i.brand])}</p>` : ""}<p class="np">${price(i) != null ? `${i.from ? "from " : ""}${inr(price(i))}` : ""} ${C.medal(i.gold)}</p></div>
 <div class="ctl"><button type="button" data-prev aria-label="Back"${n ? "" : " disabled"}>${ico("M15 5l-7 7 7 7")}</button><button type="button" class="hrt" data-love aria-pressed="${on}" aria-label="${on ? "Saved" : "Save"}">${ico("M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z")}</button><button type="button" data-next aria-label="Next">${ico("M9 5l7 7-7 7")}</button></div>
 ${adding ? `<div class="addl"><p>Add to a list</p>${lists().map((l) => `<button type="button" data-to="${l.id}"${l.items.includes(i.gid) ? " disabled" : ""}>${esc(l.name)}${l.items.includes(i.gid) ? " ✓" : ""}</button>`).join("")}<form data-nl><input maxlength="40" aria-label="New list name" placeholder="New list: Diya's wedding"><button>Add</button></form></div>` : ""}
 <div class="nb"><a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Buy from ${esc(i.brand)} ↗</a><div><button type="button" data-add>${adding ? "Done" : "Add to a list"}</button><a href="guides/${esc(i.gid)}.html">About it</a>${m.mine ? '<button type="button" data-drop>Take off this list</button>' : ""}</div></div></div>
@@ -62,6 +62,6 @@ ${adding ? `<div class="addl"><p>Add to a list</p>${lists().map((l) => `<button 
   // someone opened a shared list
   const q = new URLSearchParams(location.search), of = q.get("of"); let shared = !!of; const tryShared = () => { if (!shared || pool().length < 40) return; shared = false; const items = of.split(".").slice(0, 60).map((g) => pool().find((i) => i.gid === g)).filter(Boolean); if (items.length) open({ id: "shared", name: (q.get("list") || "A list for you").slice(0, 40), items }); };
   const go = () => { all = []; draw(); tryShared(); }; ["boot:prices", "boot:catalog"].forEach((x) => addEventListener(x, go)); addEventListener("boot:me", mine);
-  fetch("brands/brands.json").then((r) => r.json()).then((d) => { place = Object.fromEntries(d.brands.map((b) => [b.name, b.place])); go(); }).catch(() => { /* the state mix is a bonus */ });
+  fetch("brands/brands.json").then((r) => r.json()).then((d) => { place = Object.fromEntries(d.brands.map((b) => [b.name, b.place])); only = Object.fromEntries(d.brands.map((b) => [b.name, b.only || ""])); go(); }).catch(() => { /* the state mix is a bonus */ });
   window.BootMixes = { mixes, open }; go();
 })();

@@ -12,6 +12,7 @@ const core = require(join(root, "app/guides-core.js"));
 const { esc, guideModel, guideHtml, assignIds, icon, rupees } = core;
 
 const SITE = "https://zeroingnow.com/boot/guides/";
+const ONLY = Object.fromEntries(readFileSync(new URL("../research/usp.txt", import.meta.url), "utf8").trim().split("\n").map((l) => l.split("|"))); // one line for each maker
 const catalog = assignIds(JSON.parse(readFileSync(join(root, "app/catalog.json"), "utf8")).items);
 const out = join(root, "app/guides");
 if (existsSync(out)) rmSync(out, { recursive: true });
@@ -34,7 +35,7 @@ for (const it of catalog) {
   if (it.price != null) ld.offers = { "@type": "Offer", price: String(it.price), priceCurrency: "INR", url: it.url };
   const desc = `${it.name} by ${it.brand}${it.price != null ? `, ${rupees(it.price)}` : ""}: what it is, who makes it, the price, what to check on the label and questions to ask. Plus similar picks from other Indian brands.`;
   const extra = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
-  writeFileSync(join(out, it.gid + ".html"), head(`${it.name} by ${it.brand} · Boot guide`, desc, SITE + it.gid + ".html", extra) + guideHtml(m, { link, live }) + `<section class="prb" data-price-record="${esc(it.url)}" hidden></section><script src="../prices.js" defer></script><section class="rv" data-reviews="guide:${it.gid}" data-cat="${esc(it.category)}"></section><script src="../config.js"></script><script src="../reviews.js" defer></script>` + foot);
+  writeFileSync(join(out, it.gid + ".html"), head(`${it.name} by ${it.brand} · Boot guide`, desc, SITE + it.gid + ".html", extra) + guideHtml(m, { link, live }).replace(/<p class="by">.*?<\/p>/, (x) => x + (ONLY[core.slug(it.brand)] ? `<p class="only">${esc(ONLY[core.slug(it.brand)])}</p>` : "")) + `<section class="prb" data-price-record="${esc(it.url)}" hidden></section><script src="../prices.js" defer></script><section class="rv" data-reviews="guide:${it.gid}" data-cat="${esc(it.category)}"></section><script src="../config.js"></script><script src="../reviews.js" defer></script>` + foot);
 }
 
 // The index: every guide, grouped by category, with the category's icon.
