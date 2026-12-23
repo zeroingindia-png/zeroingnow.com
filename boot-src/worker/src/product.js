@@ -207,12 +207,23 @@ const GUIDES = [
 
 const ROBOT_WALL = /enter the characters you see below|are you a robot|verify you are (a )?human|captcha|access denied|unusual traffic/i;
 
-export function productCheck(url, p) {
+// A name such as "Enso Vintage Blush" doesn't say it is a pair of sunglasses, and a pair of sunglasses has no best-before date.
+// So when the name is silent, the shelf it came from decides, and then the words of its own page.
+const LASTS = /\b(frame (width|height)|lens (width|height)|temple length|sunglasses|eyewear|blouse piece|dimensions?|size guide|size chart|dry clean|hand wash|machine wash|sterling silver|handwoven|handloom|solid wood|stoneware|warranty|weight\s*[:\-]\s*[\d.]+ ?kg|chest|waist)\b/gi, GOESOFF = /\b(ingredients?|net (wt|weight|vol|qty)|best before|shelf life|apply|massage|brew|steep|serving|nutrition|fssai|skin type|dosage|refrigerat\w*)\b/gi;
+export function isDurable(name, body, cat) {
+  const n = String(name || ""); if (PERISHABLE.test(n)) return false; if (DURABLE.test(n)) return true;
+  if (/food|drink|skincare|beauty|hair|wellness/i.test(cat || "")) return false; if (/clothing|fashion|saree|accessor|home|jewel|bag|footwear|stationery|toys|music|garden|art|eyewear/i.test(cat || "")) return true;
+  const own = String(body || "").slice(0, 9000), kinds = (re) => new Set((own.match(re) || []).map((x) => x.toLowerCase())).size; return kinds(LASTS) > kinds(GOESOFF);
+}
+export function productCheck(url, p, more = {}) {
   if (p.text.length < 3000 && ROBOT_WALL.test(p.text)) throw new Error("That shop showed a robot check instead of the product. Try the brand's own product page, or another link.");
   const f = productFacts(url, p);
-  const text = p.text;
+  // some shops load their tabs with a script and leave the words only in the page's product data: read those too
+  const D = (p.products || [])[0] || {}, V = [].concat(D.hasVariant || [])[0] || {}, plain = (v) => String(v || "").replace(/<[^>]{0,300}>/g, " ").replace(/&[a-z]+;/gi, " ").replace(/\s+/g, " ").trim(), seenIn = (v) => !v || p.text.includes(v.slice(0, 60)) || p.text.includes(v.slice(-60));
+  const data = [plain(D.description || V.description), D.material || V.material ? "Material: " + plain([].concat(D.material || V.material).join(", ")) : "", ...[].concat(D.additionalProperty || []).slice(0, 40).map((x) => x?.name && x.value != null ? `${plain(x.name)}: ${plain(x.value)}` : "")].map((v) => v.slice(0, 6000)).filter((v) => v.length > 3 && !seenIn(v)).join(". ");
+  const text = data ? p.text + " . " + data : p.text;
   // Claims are read from the product's own part of the page: menus, headers and footers list other products and site-wide words.
-  const body = p.body && p.body.length > 300 ? p.body : text;
+  const body = p.body && p.body.length > 300 ? p.body + (data ? " . " + data : "") : text;
   const results = { origin: origin(text, f), honesty: honesty(body), craft: craft(body, f), design: design(body, f), culture: culture(body), sustainability: sustainability(body), price: price(body, f) };
   const guidelines = GUIDES.map(([key, name, rule]) => ({ key, name, rule, ...results[key] }));
   const fails = guidelines.filter((g) => g.status === "fails");
@@ -225,10 +236,10 @@ export function productCheck(url, p) {
   else verdict = { key: "unclear", label: "Can't tell yet", line: "The page leaves too much unsaid. The questions below are what a shopper should ask." };
   const thin = text.length < 600;
   const gi = giNames(body);
-  const label = { ...labelDetails(text, f), gi };
-  const pricing = priceDetails(body, f), durable = DURABLE.test(f.name || "") && !PERISHABLE.test(f.name || "");
+  const label = { ...labelDetails(text, f, isDurable(f.name, body, more.category)), gi };
+  const pricing = priceDetails(body, f), durable = isDurable(f.name, body, more.category);
   return {
-    gold: goldStandard({ text, body, f, label, pricing, g: guidelines, durable }),
+    gold: goldStandard({ text, body, f, label, pricing, g: guidelines, durable, shop: more.shop || [], known: more.known || null, list: more.list || null }),
     url, product: f, verdict, score: { points: score, out_of: GUIDES.length * 2 },
     label, pricing,
     guidelines,
@@ -318,10 +329,10 @@ const LICENCES = [
 const PERISHABLE = /\b(ingredients?|fssai|edible|food|tea|coffee|chocolate|sauce|spice|masala|honey|ghee|snack|cream|gel|serum|lotion|shampoo|soap|oil|balm|cosmetic|skin ?care|face wash|sunscreen|net (wt|weight|vol))\b/i;
 const DURABLE = /\b(kurta|saree|sari|shirt|dress|skirt|pants|trousers|top|jacket|dupatta|stole|scarf|bag|wallet|belt|sunglasses|cushion|rug|mug|plate|bowl|vase|lamp|journal|notebook|fabric|cotton|linen|silk|wool|leather|brass|copper|ceramic|wood(en)?)\b/i;
 
-export function labelDetails(text, f = {}) {
+export function labelDetails(text, f = {}, lasts) {
   // marketplaces put invisible direction marks between a label and its value ("Country of Origin ‏ : ‎ India")
   text = String(text || "").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[ \t]*:[ \t]*/g, ": ");
-  const durable = DURABLE.test(f.name || "") && !PERISHABLE.test(f.name || "");
+  const durable = lasts ?? (DURABLE.test(f.name || "") && !PERISHABLE.test(f.name || ""));
   const items = LABEL.map(([key, name, re]) => {
     if (key === "best_before" && durable) return { key, name, found: null, na: true, quote: "Not needed for this kind of product." };
     const m = re.exec(text);

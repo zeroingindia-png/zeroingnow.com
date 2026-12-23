@@ -1,6 +1,8 @@
-"""Two free checks, the account wall, a real passkey sign-up, sign-in and delete, in a real browser."""
+"""Two free checks, the account wall, sign-up and sign-in with an emailed code, and delete, in a real browser."""
+import json
 import subprocess
 import time
+import urllib.request
 
 from playwright.sync_api import sync_playwright
 
@@ -14,9 +16,6 @@ try:
         pg = c.new_page()
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        cdp = c.new_cdp_session(pg)
-        cdp.send("WebAuthn.enable")
-        cdp.send("WebAuthn.addVirtualAuthenticator", {"options": {"protocol": "ctap2", "transport": "internal", "hasResidentKey": True, "hasUserVerification": True, "isUserVerified": True, "automaticPresenceSimulation": True}})
         pg.goto("http://localhost:8798/?nointake=1")
         pg.click('[data-tab="product"]')
         pg.wait_for_selector("#freeleft:not(.hidden)")
@@ -34,17 +33,23 @@ try:
         check(3)
         pg.wait_for_selector("dialog.ac[open]")
         pg.screenshot(path="/tmp/ac1.png")
+        code = lambda e: json.load(urllib.request.urlopen("http://localhost:8795/test/box"))[e]
+        pg.click("#ac-go")
+        assert "email" in pg.inner_text(".ac .er")
+        pg.fill("#ac-e", "asha@example.in")
+        pg.click("#ac-go")
+        pg.wait_for_selector("#ac-c")
+        pg.screenshot(path="/tmp/ac2.png")
+        pg.fill("#ac-c", "000000" if code("asha@example.in") != "000000" else "000001")
+        pg.wait_for_function("document.querySelector('.ac .er').textContent.includes('not the code')")
+        pg.fill("#ac-c", code("asha@example.in"))  # sends itself at six numbers
+        pg.wait_for_selector("#ac-a")
+        pg.screenshot(path="/tmp/ac5.png")
+        pg.fill("#ac-t2", "98765 43210")
         pg.click("#ac-go")
         assert "18 or older" in pg.inner_text(".ac .er")
         pg.check("#ac-a")
         pg.click("#ac-go")
-        assert "email" in pg.inner_text(".ac .er")
-        pg.fill("#ac-e", "asha@example.in"); pg.fill("#ac-t2", "98765 43210")
-        pg.click("#ac-go")
-        pg.wait_for_selector(".ac .code")
-        code = pg.inner_text(".ac .code")
-        pg.screenshot(path="/tmp/ac2.png")
-        pg.click("#ac-ok")
         pg.wait_for_selector("#presult:not(.hidden)", timeout=30000)  # the check they asked for runs by itself
 
         # brand tools: a shopper adds a brand, then the tool opens
@@ -56,22 +61,29 @@ try:
         pg.click("#ac-go")
         pg.wait_for_selector("#brandneed.hidden", state="attached")
 
-        # sign out, back in with the passkey, out, back in with the code, then delete
+        # sign out, back in with a new code, then delete
         pg.click('[data-tab="more"]')
         pg.screenshot(path="/tmp/ac4.png")
-        for way in ("#ac-go", "code"):
-            pg.click('#acct [data-ac="out"]')
-            pg.click('#acct [data-ac="in"]')
-            if way == "code":
-                pg.fill("#ac-c", code)
-                pg.click("#ac-cd")
-            else:
-                pg.click(way)
-            pg.wait_for_selector('#acct [data-ac="out"]')
+        pg.click('#acct [data-ac="out"]')
+        pg.click('#acct [data-ac="new"]')
+        pg.fill("#ac-e", "asha@example.in")
+        pg.press("#ac-e", "Enter")
+        pg.wait_for_selector("#ac-c")
+        pg.fill("#ac-c", code("asha@example.in"))
+        pg.wait_for_selector('#acct [data-ac="out"]')
         assert "Haldi Works" in pg.inner_text("#acct")
         pg.click('#acct [data-ac="del"]')
         pg.click("#ac-go")
         pg.wait_for_selector('#acct [data-ac="new"]')
+        # before the sender is connected: details first, no dead end
+        urllib.request.urlopen("http://localhost:8795/test/off")
+        pg.reload()
+        pg.click('[data-tab="more"]')
+        pg.wait_for_function("document.querySelector('#acct [data-ac=new]')?.textContent.includes('Create')")
+        pg.click('#acct [data-ac="new"]')
+        pg.fill("#ac-e", "ravi@example.in"); pg.fill("#ac-t2", "9876543211"); pg.check("#ac-a")
+        pg.click("#ac-go")
+        pg.wait_for_selector('#acct [data-ac="out"]')
         assert not errs, errs
         b.close()
     print("account screens: ok")

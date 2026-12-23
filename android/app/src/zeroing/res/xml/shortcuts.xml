@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="shelves" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s1"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.zeroingnow.app" android:targetClass="com.zeroingnow.MainActivity" android:data="https://zeroingnow.com/app/#/shop" /></shortcut>
+  <shortcut android:shortcutId="saved" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s2"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.zeroingnow.app" android:targetClass="com.zeroingnow.MainActivity" android:data="https://zeroingnow.com/app/#/saved" /></shortcut>
+  <shortcut android:shortcutId="makers" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s3"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.zeroingnow.app" android:targetClass="com.zeroingnow.MainActivity" android:data="https://zeroingnow.com/app/#/makers" /></shortcut>
+</shortcuts>

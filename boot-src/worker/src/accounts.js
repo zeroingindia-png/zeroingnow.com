@@ -1,14 +1,11 @@
-// Boot accounts. A person gives an email and a phone number and signs in with a passkey (the phone's own fingerprint,
-// face or screen lock) or a one-time-shown recovery code. There is no password: only public keys and hashes are kept.
-// Email and phone are never shown to anyone but their owner, never logged, and not yet proven by a code (verified = 0).
-// Four product checks are free without an account; brand tools need a brand account.
+// Boot accounts. A person signs in with a code sent to their email. There is no password and nothing to save.
+// An email and a phone number are kept so Zeroing can reach the person about their account. They are never shown to
+// anyone but their owner and never logged. Four product checks are free without an account; brand tools need a brand account.
 
 export const FREE_CHECKS = 4;
 const DAY_LIMIT = 60; // AI reads per account per day
 const GUEST_LIMIT = 120; // checks a day without an account, per connection
 const SESSION_DAYS = 180;
-const ORIGINS = ["https://zeroingnow.com", "https://www.zeroingnow.com"];
-const RP = "zeroingnow.com";
 const enc = new TextEncoder();
 
 const now = () => new Date().toISOString();
@@ -21,11 +18,7 @@ const random = (n) => b64u(crypto.getRandomValues(new Uint8Array(n)));
 const sameBytes = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; };
 const tidy = (s, n) => String(s || "").replace(/[<>\u0000-\u001f]/g, "").trim().slice(0, n);
 const hostOf = (u) => { try { const h = new URL(/^https?:/i.test(u) ? u : "https://" + u).hostname.replace(/^www\./, "").toLowerCase(); return h.includes(".") ? h : ""; } catch { return ""; } };
-// 20 letters and digits without look-alikes, about 98 bits: safe to store as a plain hash
-const makeCode = () => { const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; while (s.length < 20) for (const b of crypto.getRandomValues(new Uint8Array(24))) if (b < 248 && s.length < 20) s += A[b % 31]; return s.match(/.{5}/g).join("-"); };
-const cleanCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 
-const site = (env) => ({ origins: env.TEST_ORIGIN ? [env.TEST_ORIGIN] : ORIGINS, rp: env.TEST_ORIGIN ? new URL(env.TEST_ORIGIN).hostname : RP });
 
 async function bump(env, key, limit) { // counts per connection or account per day; true while under the limit
   const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(today(), key).first();
@@ -33,33 +26,71 @@ async function bump(env, key, limit) { // counts per connection or account per d
 }
 const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KEY || ""), (req.headers.get("cf-connecting-ip") || "0") + "|" + tag)).slice(0, 24); // scrambled with the engine's secret, so the table can't be turned back into addresses
 
-export async function challenge(env, req) {
-  if (!(await bump(env, await ipKey(req, "ch", env), 300))) return { error: "Too many tries from this connection today." };
-  const c = random(32);
-  await env.DB.prepare("DELETE FROM challenges WHERE created < ?").bind(Date.now() - 600000).run();
-  await env.DB.prepare("DELETE FROM ratelimit WHERE day < ?").bind(new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)).run(); // connection counts are kept two days at most
-  await env.DB.prepare("DELETE FROM freeuse WHERE day < ?").bind(new Date(Date.now() - 180 * 864e5).toISOString().slice(0, 10)).run(); // and free-check counts six months
-  await env.DB.prepare("INSERT INTO challenges (c, created) VALUES (?, ?)").bind(c, Date.now()).run();
-  return { challenge: c, rp: site(env).rp };
+// ---------- the one-time code ----------
+// A six-digit code goes to the person's email. It works once, for ten minutes, and allows five tries.
+// The database keeps a scrambled form of the email and of the code, never the code itself.
+const CODE_MIN = 10, TRIES = 5, PROOF_MIN = 30;
+const mailKey = (env, email) => hash("e|" + (env.PII_KEY || ""), email);
+export const canMail = (env) => !!(env.RESEND_KEY || env.BREVO_KEY || (env.EMAIL && env.EMAIL_ON === "1") || env.TEST_MAIL);
+async function mail(env, to, code) {
+  const from = env.MAIL_FROM || "code@zeroingnow.com", name = "Zeroing", subject = `${code} is your sign-in code`;
+  const text = `Your sign-in code is ${code}\n\nIt works for ${CODE_MIN} minutes, once. Nobody from Zeroing or Boot will ever ask you for it.\n\nIf you didn't ask for this, you can ignore it. Nothing has changed.\n\nZeroing`;
+  const html = `<div style="font:16px/1.55 Arial,sans-serif;color:#1c1a17;max-width:440px"><p>Your sign-in code is</p><p style="font-size:34px;font-weight:700;letter-spacing:6px;margin:8px 0 16px">${code}</p><p>It works for ${CODE_MIN} minutes, once. Nobody from Zeroing or Boot will ever ask you for it.</p><p style="color:#6b655c">If you didn't ask for this, you can ignore it. Nothing has changed.</p><p>Zeroing</p></div>`;
+  if (env.TEST_MAIL) return void env.TEST_MAIL(to, code);
+  const send = async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error("mail " + r.status); };
+  if (env.RESEND_KEY) return send("https://api.resend.com/emails", { authorization: "Bearer " + env.RESEND_KEY }, { from: `${name} <${from}>`, to: [to], subject, text, html });
+  if (env.BREVO_KEY) return send("https://api.brevo.com/v3/smtp/email", { "api-key": env.BREVO_KEY }, { sender: { name, email: from }, to: [{ email: to }], subject, textContent: text, htmlContent: html });
+  await env.EMAIL.send({ to, from: { email: from, name }, subject, text, html });
+}
+const OFF = "Codes by email aren't switched on yet. You can keep using Boot on the phone you're signed in on.";
+
+// Asks for a code. The answer is the same whether or not the email has an account, so nobody can use it to look people up.
+export async function code(env, req, b) {
+  const email = mailOf(b.email); if (!email) return { error: "Check your email address, e.g. name@example.com" };
+  if (!canMail(env)) return { error: OFF, off: true };
+  const eh = await mailKey(env, email), t = Date.now(), slow = { error: "That's a lot of codes for one day. Try again tomorrow." };
+  if (!(await bump(env, await ipKey(req, "code", env), 40))) return slow;
+  const last = await env.DB.prepare("SELECT created FROM otps WHERE eh = ?").bind(eh).first();
+  if (last && t - last.created < 40000) return { error: "A code is on its way. Give it a minute, and look in spam too.", wait: Math.ceil((40000 - (t - last.created)) / 1000) };
+  if (!(await bump(env, await ipKey(req, "code|" + eh, env), 8)) || !(await bump(env, "code:" + eh, 25))) return slow;
+  let n; do { n = crypto.getRandomValues(new Uint32Array(1))[0]; } while (n >= 4294000000); const c = String(n % 1000000).padStart(6, "0");
+  await env.DB.prepare("DELETE FROM otps WHERE created < ?").bind(t - 3600000).run();
+  await env.DB.prepare("DELETE FROM ratelimit WHERE day < ?").bind(new Date(t - 2 * 864e5).toISOString().slice(0, 10)).run(); // connection counts are kept two days at most
+  await env.DB.prepare("DELETE FROM freeuse WHERE day < ?").bind(new Date(t - 180 * 864e5).toISOString().slice(0, 10)).run(); // and free-check counts six months
+  await env.DB.prepare("INSERT INTO otps (eh, code, tries, created, proof) VALUES (?,?,0,?,NULL) ON CONFLICT(eh) DO UPDATE SET code = excluded.code, tries = 0, created = excluded.created, proof = NULL").bind(eh, await hash("o|" + (env.PII_KEY || ""), eh + c), t).run();
+  try { await mail(env, email, c); } catch { await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run(); return { error: "The email didn't go out. Check the address and try again." }; }
+  return { sent: true, minutes: CODE_MIN };
 }
 
-// Common checks on what the browser signed: right action, our own unused challenge, our own site, person present.
-async function ceremony(env, cred, type) {
-  const clientData = unb64u(cred.clientDataJSON), auth = unb64u(cred.authenticatorData);
-  const cd = JSON.parse(new TextDecoder().decode(clientData)), s = site(env);
-  if (cd.type !== type || !s.origins.includes(cd.origin)) throw new Error("That sign-in didn't come from Boot.");
-  const used = await env.DB.prepare("DELETE FROM challenges WHERE c = ? AND created > ? RETURNING c").bind(String(cd.challenge), Date.now() - 600000).first();
-  if (!used) throw new Error("That took too long. Try again.");
-  if (auth.length < 37 || !sameBytes(auth.slice(0, 32), await sha(s.rp)) || !(auth[32] & 1)) throw new Error("That sign-in didn't come from Boot.");
-  return { clientData, auth };
+// Every account made before emails were looked up this way gets its scrambled email the first time someone signs in.
+async function backfill(env) {
+  const { results } = await env.DB.prepare("SELECT id, email FROM accounts WHERE eh IS NULL AND email IS NOT NULL AND email != '' LIMIT 300").all();
+  for (const r of results) { const e = mailOf(await unseal(env, r.email)); if (e) await env.DB.prepare("UPDATE accounts SET eh = ? WHERE id = ?").bind(await mailKey(env, e), r.id).run(); }
 }
 
-const ALG = { "-7": { name: "ECDSA", namedCurve: "P-256", hash: "SHA-256" }, "-257": { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" } };
-const importKey = (spki, alg) => crypto.subtle.importKey("spki", unb64u(spki), ALG[alg], false, ["verify"]);
-function derToRaw(sig) { // ECDSA signatures arrive as DER; WebCrypto wants r and s side by side
-  let i = 2; if (sig[1] & 0x80) i += sig[1] & 0x7f;
-  const part = () => { if (sig[i++] !== 2) throw new Error("bad signature"); const n = sig[i++]; const v = sig.slice(i, i + n); i += n; const t = v[0] === 0 ? v.slice(1) : v; if (t.length > 32) throw new Error("bad signature"); const o = new Uint8Array(32); o.set(t, 32 - t.length); return o; };
-  const r = part(), s = part(), out = new Uint8Array(64); out.set(r, 0); out.set(s, 32); return out;
+// Checks the code. Someone with an account is signed in; someone new gets a short-lived proof that the email is theirs.
+export async function enter(env, req, b) {
+  const email = mailOf(b.email), c = String(b.code || "").replace(/\D/g, ""); if (!email || c.length !== 6) return { error: "Type the six numbers from the email." };
+  if (!(await bump(env, await ipKey(req, "enter", env), 80))) return { error: "Too many tries from this connection today." };
+  const eh = await mailKey(env, email), t = Date.now();
+  const row = await env.DB.prepare("UPDATE otps SET tries = tries + 1 WHERE eh = ? AND tries < ? AND created > ? AND code != '' RETURNING code, tries").bind(eh, TRIES, t - CODE_MIN * 60000).first();
+  if (!row) return { error: "That code has run out. Ask for a new one.", again: true };
+  if (!sameBytes(enc.encode(row.code), enc.encode(await hash("o|" + (env.PII_KEY || ""), eh + c)))) return row.tries >= TRIES ? { error: "That code has run out. Ask for a new one.", again: true } : { error: "That's not the code in the email. Check it and try again." };
+  const proof = random(24);
+  const won = await env.DB.prepare("UPDATE otps SET code = '', proof = ?, created = ? WHERE eh = ? AND code = ? RETURNING eh").bind(await hash("p", proof), t, eh, row.code).first(); // a code opens one door, once
+  if (!won) return { error: "That code has run out. Ask for a new one.", again: true };
+  await backfill(env);
+  const a = b.change === true ? null : await opened(env, await env.DB.prepare("SELECT * FROM accounts WHERE eh IN (?, ?) ORDER BY verified DESC, seen DESC LIMIT 1").bind(eh, await hash("e|", email)).first()); // the second form is from before the engine had its key
+  if (!a) return { proof, isnew: true };
+  await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run();
+  // the first proven sign-in ends any session opened before the email was proven, so nobody who typed your email can stay inside
+  if (!a.verified) { await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(a.id).run(); }
+  await env.DB.prepare("UPDATE accounts SET verified = 1, eh = ? WHERE id = ?").bind(eh, a.id).run();
+  return { token: await open(env, a.id), account: view({ ...a, verified: 1 }) };
+}
+async function proven(env, email, proof) {
+  if (!proof) return false; const eh = await mailKey(env, email);
+  return !!(await env.DB.prepare("DELETE FROM otps WHERE eh = ? AND proof = ? AND created > ? RETURNING eh").bind(eh, await hash("p", String(proof)), Date.now() - PROOF_MIN * 60000).first());
 }
 
 async function open(env, account) {
@@ -75,13 +106,13 @@ const piiKey = async (env) => crypto.subtle.importKey("raw", await sha("pii|" + 
 export async function seal(env, v) { if (!env.PII_KEY || !v) return v || ""; const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await piiKey(env), enc.encode(v))); return "e1." + b64u(iv) + "." + b64u(c); }
 export async function unseal(env, v) { if (!String(v || "").startsWith("e1.")) return v || ""; try { const [, iv, c] = v.split("."); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(iv) }, await piiKey(env), unb64u(c))); } catch { return ""; } }
 const opened = async (env, a) => (a ? { ...a, email: await unseal(env, a.email), phone: await unseal(env, a.phone) } : a);
-const view = (a) => ({ kind: a.kind, name: a.name || "", site: a.site || "", since: a.created.slice(0, 10), email: a.email || "", phone: a.phone || "", news: !!a.news, ...(a.staff ? { staff: true } : {}) });
+const view = (a) => ({ kind: a.kind, name: a.name || "", site: a.site || "", since: a.created.slice(0, 10), email: a.email || "", phone: a.phone || "", news: !!a.news, proven: !!a.verified, ...(a.staff ? { staff: true } : {}) });
 const KINDS = new Set(["shopper", "brand", "creator", "maker"]);
 
+function mailOf(v) { const e = String(v || "").trim().toLowerCase(); return e.length <= 200 && /^[^\s@<>"',;:]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e) ? e : ""; }
 // An email and a phone number, tidied. Indian numbers can be typed as 10 digits; others need their country code.
 export function contact(b) {
-  const email = String(b.email || "").trim().toLowerCase();
-  if (email.length > 200 || !/^[^\s@<>"',;:]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(email)) return { error: "Check your email address, e.g. name@example.com" };
+  const email = mailOf(b.email); if (!email) return { error: "Check your email address, e.g. name@example.com" };
   const raw = String(b.phone || "").trim(), d = raw.replace(/\D/g, ""), india = d.replace(/^(?:0091|91|0)(?=[6-9]\d{9}$)/, "");
   const phone = /^[6-9]\d{9}$/.test(india) && (!raw.startsWith("+") || d.startsWith("91")) ? "+91" + india : raw.startsWith("+") && !d.startsWith("91") && d.length >= 8 && d.length <= 15 ? "+" + d : "";
   return phone ? { email, phone } : { error: "Check your phone number. Indian numbers have 10 digits; for others, start with + and the country code." };
@@ -93,39 +124,11 @@ export async function create(env, req, b) {
   if (kind === "brand" && (!tidy(b.name, 60) || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
   const c = contact(b); if (c.error) return c;
   if (!(await bump(env, await ipKey(req, "new", env), 40))) return { error: "Too many new accounts from this connection today. Try again tomorrow." };
-  const id = random(16), code = makeCode();
-  let key = null;
-  if (b.cred) {
-    await ceremony(env, b.cred, "webauthn.create");
-    const alg = String(b.cred.alg);
-    if (!ALG[alg] || !b.cred.id || String(b.cred.id).length > 1400) return { error: "This phone's passkey type isn't supported. Use a recovery code instead." };
-    await importKey(b.cred.publicKey, alg); // refuse anything that isn't a real key
-    if (await env.DB.prepare("SELECT cred FROM passkeys WHERE cred = ?").bind(b.cred.id).first()) return { error: "This passkey already has an account. Sign in instead." };
-    key = [String(b.cred.id), b.cred.publicKey, alg];
-  }
-  await env.DB.prepare("INSERT INTO accounts (id, kind, name, site, code_hash, created, seen, email, phone, news) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(id, kind, tidy(b.name, 60), kind === "brand" ? web : "", await hash("c", cleanCode(code)), now(), today(), await seal(env, c.email), await seal(env, c.phone), b.news === true ? 1 : 0).run();
-  if (key) await env.DB.prepare("INSERT INTO passkeys (cred, account, pub, alg, created) VALUES (?,?,?,?,?)").bind(key[0], id, key[1], key[2], now()).run();
-  return { token: await open(env, id), code, account: view({ kind, name: tidy(b.name, 60), site: kind === "brand" ? web : "", created: now(), ...c, news: b.news === true }) };
-}
-
-export async function login(env, req, b) {
-  if (!(await bump(env, await ipKey(req, "in", env), 100))) return { error: "Too many tries from this connection today." };
-  let id = "";
-  if (b.code) {
-    const row = await env.DB.prepare("SELECT id FROM accounts WHERE code_hash = ?").bind(await hash("c", cleanCode(b.code))).first();
-    if (!row) return { error: "That code doesn't match an account. Check it and try again." };
-    id = row.id;
-  } else {
-    const c = b.cred || {}, { clientData, auth } = await ceremony(env, c, "webauthn.get");
-    const row = await env.DB.prepare("SELECT account, pub, alg FROM passkeys WHERE cred = ?").bind(String(c.id)).first();
-    if (!row) return { error: "There's no Boot account for that passkey yet. Create one." };
-    const signed = new Uint8Array([...auth, ...await sha(clientData)]), sig = unb64u(c.signature), alg = String(row.alg);
-    const ok = await crypto.subtle.verify(ALG[alg], await importKey(row.pub, alg), alg === "-7" ? derToRaw(sig) : sig, signed);
-    if (!ok) return { error: "That sign-in didn't check out. Try again." };
-    id = row.account;
-  }
-  const a = await opened(env, await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(id).first());
-  return a ? { token: await open(env, id), account: view(a) } : { error: "That account was deleted." };
+  const ok = canMail(env) ? await proven(env, c.email, b.proof) : false;
+  if (canMail(env) && !ok) return { error: "Ask for a new code first, so we know the email is yours.", again: true };
+  const id = random(16), eh = await mailKey(env, c.email);
+  await env.DB.prepare("INSERT INTO accounts (id, kind, name, site, code_hash, created, seen, email, phone, news, eh, verified) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(id, kind, tidy(b.name, 60), kind === "brand" ? web : "", "none:" + id, now(), today(), await seal(env, c.email), await seal(env, c.phone), b.news === true ? 1 : 0, eh, ok ? 1 : 0).run();
+  return { token: await open(env, id), account: view({ kind, name: tidy(b.name, 60), site: kind === "brand" ? web : "", created: now(), ...c, news: b.news === true, verified: ok }) };
 }
 
 export async function who(env, token) {
@@ -135,9 +138,9 @@ export async function who(env, token) {
 
 export async function me(env, b) {
   const a = await who(env, b.token);
-  if (a) return { account: view(a) };
+  if (a) return { account: view(a), codes: canMail(env) };
   const n = b.device ? (await env.DB.prepare("SELECT n FROM freeuse WHERE device = ?").bind(await hash("d", b.device)).first())?.n || 0 : 0;
-  return { account: null, free_left: Math.max(0, FREE_CHECKS - n) };
+  return { account: null, codes: canMail(env), free_left: Math.max(0, FREE_CHECKS - n) };
 }
 
 export async function update(env, b) {
@@ -145,9 +148,11 @@ export async function update(env, b) {
   const kind = b.kind === "brand" || a.kind === "brand" ? "brand" : KINDS.has(b.kind) ? b.kind : a.kind, name = tidy(b.name ?? a.name, 60), web = hostOf(b.site || a.site || "");
   if (kind === "brand" && (!name || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
   let c = { email: a.email, phone: a.phone }; if (b.email !== undefined || b.phone !== undefined) { c = contact({ email: b.email ?? a.email, phone: b.phone ?? a.phone }); if (c.error) return c; }
+  const moved = c.email !== a.email; let ver = a.verified || 0;
+  if (moved && canMail(env)) { if (!(await proven(env, c.email, b.proof))) return { error: "We'll send a code to the new email first.", need: "code" }; ver = 1; } else if (moved) ver = 0;
   const news = b.news === undefined ? a.news || 0 : b.news === true ? 1 : 0;
-  await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=?, email=?, phone=?, news=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", await seal(env, c.email), await seal(env, c.phone), news, a.id).run();
-  return { account: view({ ...a, kind, name, site: kind === "brand" ? web : "", ...c, news }) };
+  await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=?, email=?, phone=?, news=?, eh=?, verified=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", await seal(env, c.email), await seal(env, c.phone), news, await mailKey(env, c.email), ver, a.id).run();
+  return { account: view({ ...a, kind, name, site: kind === "brand" ? web : "", ...c, news, verified: ver }) };
 }
 
 export async function logout(env, b) {
@@ -158,7 +163,8 @@ export async function logout(env, b) {
 
 export async function remove(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
-  for (const q of ["DELETE FROM replies WHERE account=?", "DELETE FROM replies WHERE ask IN (SELECT id FROM asks WHERE account=?)", "DELETE FROM asks WHERE account=?", "DELETE FROM marks WHERE account=?", "DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM passkeys WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
+  await env.DB.prepare("DELETE FROM plists WHERE account=?").bind(a.id).run().catch(() => {}); // the table arrives with the first shared list
+  for (const q of ["DELETE FROM replies WHERE account=?", "DELETE FROM replies WHERE ask IN (SELECT id FROM asks WHERE account=?)", "DELETE FROM asks WHERE account=?", "DELETE FROM marks WHERE account=?", "DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
   return { deleted: true };
 }
 

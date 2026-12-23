@@ -38,14 +38,14 @@ CREATE TABLE IF NOT EXISTS ratelimit (day TEXT, ip TEXT, n INTEGER DEFAULT 0, PR
 -- Brand site verification for replies: one row per (site, device key); only the key's hash is stored
 CREATE TABLE IF NOT EXISTS verify (code TEXT PRIMARY KEY, host TEXT NOT NULL, owner TEXT NOT NULL, verified INTEGER DEFAULT 0, created TEXT, checked TEXT);
 CREATE INDEX IF NOT EXISTS verify_host ON verify(host, owner);
--- Accounts: no email, phone or password. A nickname or brand name and site, public keys, and hashes only.
-CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT, site TEXT, code_hash TEXT NOT NULL, created TEXT NOT NULL, seen TEXT, email TEXT, phone TEXT, news INTEGER DEFAULT 0, staff INTEGER DEFAULT 0);
+-- Accounts: no password. Email and phone are sealed when the engine has its key; eh is a scrambled email, only for finding the account at sign-in.
+CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT, site TEXT, code_hash TEXT NOT NULL, created TEXT NOT NULL, seen TEXT, email TEXT, phone TEXT, news INTEGER DEFAULT 0, staff INTEGER DEFAULT 0, eh TEXT, verified INTEGER DEFAULT 0);
 CREATE UNIQUE INDEX IF NOT EXISTS accounts_code ON accounts(code_hash);
-CREATE TABLE IF NOT EXISTS passkeys (cred TEXT PRIMARY KEY, account TEXT NOT NULL, pub TEXT NOT NULL, alg TEXT NOT NULL, created TEXT);
-CREATE INDEX IF NOT EXISTS passkeys_account ON passkeys(account);
+CREATE INDEX IF NOT EXISTS accounts_eh ON accounts(eh);
+-- One-time sign-in codes, scrambled, kept an hour at most
+CREATE TABLE IF NOT EXISTS otps (eh TEXT PRIMARY KEY, code TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, proof TEXT);
 CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, account TEXT NOT NULL, expires INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS sessions_account ON sessions(account);
-CREATE TABLE IF NOT EXISTS challenges (c TEXT PRIMARY KEY, created INTEGER NOT NULL);
 -- How many of the free checks a device has used (a scrambled random ID, not the person)
 CREATE TABLE IF NOT EXISTS freeuse (device TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, day TEXT);
 
@@ -68,3 +68,6 @@ CREATE INDEX IF NOT EXISTS ticketnotes_code ON ticketnotes(code);
 CREATE INDEX IF NOT EXISTS replies_ask ON replies(ask);
 -- "I'd buy this here" in the Zeroing app: a number for each thing and country. Nothing about the person.
 CREATE TABLE IF NOT EXISTS wants (item TEXT NOT NULL, country TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, last TEXT, PRIMARY KEY (item, country));
+-- Lists people share by name, and things people check (a product page and a number, never who checked it).
+CREATE TABLE IF NOT EXISTS plists (id TEXT PRIMARY KEY, account TEXT NOT NULL, by TEXT, title TEXT NOT NULL, note TEXT, items TEXT NOT NULL, follows INTEGER NOT NULL DEFAULT 0, reports INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'live', created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS checked (k TEXT PRIMARY KEY, url TEXT NOT NULL, name TEXT NOT NULL, brand TEXT, price INTEGER, image TEXT, told TEXT, n INTEGER NOT NULL DEFAULT 1, first TEXT, last TEXT);
