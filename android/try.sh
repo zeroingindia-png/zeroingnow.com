@@ -2,12 +2,12 @@
 # Opens both apps on an Android 15 phone in the cloud, uses them the way a person would, and keeps the pictures. bash try.sh <folder>
 set -uo pipefail
 O="$1"; T="$ANDROID_HOME/cmdline-tools/latest/bin"; IMG="system-images;android-35;google_apis;x86_64"; : > "$O/try.txt"; say(){ echo "$*" | tee -a "$O/try.txt"; }
-yes | "$T/sdkmanager" "$IMG" emulator platform-tools >/dev/null 2>&1; echo no | "$T/avdmanager" -s create avd -n p -k "$IMG" -d pixel_7 --force >/dev/null 2>&1
+yes 2>/dev/null | timeout 300 "$T/sdkmanager" "$IMG" emulator platform-tools > "$O/sdk.txt" 2>&1; tail -2 "$O/sdk.txt"; echo no | timeout 60 "$T/avdmanager" -s create avd -n p -k "$IMG" -d pixel_7 --force >/dev/null 2>&1
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-emulator -avd p -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 >/tmp/emu.log 2>&1 &
-timeout 420 adb wait-for-device; for _ in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
+setsid nohup emulator -avd p -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 </dev/null >"$O/emu.txt" 2>&1 &
+timeout 200 adb wait-for-device; for _ in $(seq 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
 adb shell settings put global window_animation_scale 0; adb shell settings put system screen_off_timeout 1800000; adb shell input keyevent 82
-shot(){ adb exec-out screencap -p > "$O/$1.png"; }; top(){ adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -o 'com\.[a-zA-Z.]*/[a-zA-Z.]*' | head -1; }
+adb(){ timeout 60 "$ANDROID_HOME/platform-tools/adb" "$@"; }; say "booted: $(adb shell getprop sys.boot_completed)"; shot(){ adb exec-out screencap -p > "$O/$1.png"; }; top(){ adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -o 'com\.[a-zA-Z.]*/[a-zA-Z.]*' | head -1; }
 adb install -r "$O/app-zeroing-debug.apk" | tail -1 | tee -a "$O/try.txt"; adb install -r "$O/app-boot-debug.apk" | tail -1 | tee -a "$O/try.txt"
 Z=com.zeroingnow.app; B=com.zeroingnow.boot; A=com.zeroingnow.MainActivity
 adb logcat -c

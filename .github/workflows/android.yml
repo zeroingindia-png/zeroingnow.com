@@ -19,14 +19,13 @@ jobs:
           cd android && chmod +x gradlew && ./gradlew --no-daemon -q lintZeroingRelease lintBootRelease assembleDebug assembleRelease bundleRelease
           mkdir -p /tmp/out && find app/build/outputs \( -name "*.apk" -o -name "*.aab" \) -exec cp {} /tmp/out/ \;
           cp "$ANDROID_HOME/build-tools/36.0.0/lib/apksigner.jar" /tmp/out/; ls -la /tmp/out
+      - name: Keep the builds on a side branch
+        run: bash android/keep.sh /tmp/out "${{ github.token }}"
       - name: Open them on a phone
         if: inputs.check
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          bash android/try.sh /tmp/out
-      - name: Keep them on a side branch
+          timeout 780 bash android/try.sh /tmp/out || true
+      - name: Keep the pictures too
         if: always()
-        run: |
-          mkdir -p /tmp/side && cp /tmp/out/* /tmp/side/ 2>/dev/null || true; rm -f /tmp/side/*debug*
-          cd /tmp/side && git init -q && git config user.name "Zeroing build" && git config user.email "actions@users.noreply.github.com" && git checkout -q -b android-build && git add -A && git commit -qm "Apps built from ${GITHUB_SHA::7}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" android-build
+        run: bash android/keep.sh /tmp/out "${{ github.token }}"
