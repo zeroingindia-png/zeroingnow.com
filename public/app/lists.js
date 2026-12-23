@@ -41,6 +41,7 @@ window.ZMore = (Z) => {
   PAGE.lists = () => {
     const a = mine(), f = disk.get("zeroing:follow", []); setTimeout(others, 0);
     return { title: T("Lists"), html: `<section><h1 tabindex="-1" class="big">${T("Lists")}</h1><p class="sub" style="margin-top:12px;max-width:46ch">${T("Make one for a wedding, a new home or a friend. Send it to someone, or share it with everyone.")}</p><form class="row" data-newl style="margin-top:16px"><label class="sr" for="nl">${T("Name your list")}</label><input class="pickr" id="nl" maxlength="40" autocomplete="off" placeholder="${T("For Diya's wedding")}"><button class="btn main">${T("Start a list")}</button></form></section>
+${a.length ? "" : `<section><h2>${T("Or begin with one of these")}</h2><ul class="wall">${[["w-patola", T("For a wedding")], ["w-kitchen", T("For a new home")], ["w-kantha", T("For someone far away")], ["w-paper", T("For me, one day")]].map(([i, n]) => `<li><button type="button" class="brick" data-begin="${h(n)}"><img src="${BOOT}art/${i}.webp" alt="" decoding="async"><b>${n}</b></button></li>`).join("")}</ul></section>`}
 ${a.length ? `<section><h2>${T("Yours")}</h2><ul class="lgrid">${a.map((l) => cover(`#/list/my-${l.id}`, l.name, n$(things(l.items).length), things(l.items))).join("")}</ul></section>` : ""}
 <section id="pub" aria-live="polite">${Array.isArray(f) && f.length ? `<h2>${T("You follow")}</h2><ul class="lgrid">${f.map((x) => cover(`#/list/${x.id}`, x.title, h(T("by {n}", { n: x.by })), things(x.items || []))).join("")}</ul>` : ""}</section>` };
   };
@@ -106,6 +107,7 @@ ${a.length ? `<section><h2>${T("Yours")}</h2><ul class="lgrid">${a.map((l) => co
     if (d.l === "report") { await post("/api/lists/report", { id: cur.pub.id }); b.textContent = T("Thank you. We will look."); b.disabled = true; }
   });
   document.addEventListener("change", (e) => { const s = e.target; if (!s.dataset?.cset) return; const c = care(); c[s.dataset.cset] = s.dataset.cset === "max" ? Number(s.value) || 0 : s.value; disk.set("zeroing:care", c); const id = s.id; draw({ keep: true }); document.getElementById(id)?.focus({ preventScroll: true }); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-begin]"); if (!b) return; const id = Date.now().toString(36); if (keep([{ id, name: b.dataset.begin, items: [] }, ...mine()])) { count("list_new", {}); location.hash = `#/list/my-${id}`; } });
   document.addEventListener("submit", async (e) => {
     const f = e.target, d = f.dataset; if (!("newl" in d) && !("pub" in d) && !d.wf) return; e.preventDefault();
     if ("newl" in d) { const v = f.querySelector("input").value.trim(); if (!v) return f.querySelector("input").focus(); const id = Date.now().toString(36); if (!keep([{ id, name: v, items: d.newl ? [d.newl] : [] }, ...mine()])) return; count("list_new", {}); if (d.newl) { document.getElementById("sheet").close?.(); return toast(T("On your list: {n}", { n: v })); } return go(`#/list/my-${id}`); }

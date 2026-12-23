@@ -166,7 +166,7 @@ function score(it) {
 function card(it, best) {
   const price = it.price != null ? `<div class="pr">${it.price_max || it.from ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
-    ${(() => { const u = window.BootPrices?.picture(it.url); return u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="ph none">${window.BootCore?.icon ? window.BootCore.icon(it.category, 64) : ""}</span>`; })()}
+    ${(() => { const u = window.BootPrices?.picture(it.url); return u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="ph"><img src="${window.BootCore?.art(it.category) || "art/g-loom.webp"}" alt="" loading="lazy" decoding="async"></span>`; })()}
     <div class="row1"><span class="b">${esc(it.brand)}${window.BootCore && window.BootCore.ownerNote(it.brand) ? `<small class="own">${esc(window.BootCore.ownerNote(it.brand))}</small>` : ""}</span><span class="lab">${esc(it.category)}</span>${window.BootPrices ? window.BootPrices.saveBtn(it) : ""}</div>
     <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen && it.seen < NEWEST ? `<div class="note" style="margin-top:2px">Price from ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
@@ -387,6 +387,7 @@ function renderProduct(r) {
     if (el && window.BootReviews) { el.dataset.reviews = "url:" + u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); window.BootReviews.mount(el); }
   } catch { /* no reviews without a page address */ }
   const p = r.product;
+  if (p.brand && p.brand === p.brand.toUpperCase()) p.brand = (CAT || []).find((i) => i.brand.toUpperCase() === p.brand)?.brand || p.brand; // write a name the way we write everyone's
   const what = `${esc(p.name || r.url)}<small>${[p.brand, p.price ? "₹" + p.price.toLocaleString("en-IN") : ""].filter(Boolean).map(esc).join(" · ")}</small>`;
   const counts = r.guidelines.reduce((o, g) => ((o[g.status] = (o[g.status] || 0) + 1), o), {});
   $("pverdict").className = "verdict " + r.verdict.key;
@@ -650,8 +651,10 @@ if (window.HTMLDialogElement) { const D = window.HTMLDialogElement.prototype, op
 addEventListener("popstate", () => { if (history.state?.over) return; const d = [...document.querySelectorAll("dialog[open]")].pop();
   if (d) { d.close(); return; } if ($("sheet-filters").classList.contains("on")) { sheet("sheet-filters", false); return; }
   const t = location.hash.slice(1) || homeTab(); if (TABS.includes(t) && !$("v-" + t).classList.contains("on")) go(t, false); });
-// a picture that can't load leaves a calm blank, not a broken icon
-document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.style.visibility = "hidden"; }, true);
+// a picture that can't load is asked for once more, then a drawn material takes its place
+document.addEventListener("error", (e) => { const i = e.target; if (i.tagName !== "IMG") return; if (i.dataset.sw || !i.closest(".ph,.pt,.cv,.now,.trk,.vs")) { i.style.visibility = "hidden"; return; }
+  const u = i.getAttribute("src"); if (!i.dataset.again && navigator.onLine) { i.dataset.again = u; setTimeout(() => { i.src = u; }, 1500); return; }
+  i.dataset.sw = "1"; const C = window.BootCore, it = (window.BootCatalog?.() || []).find((x) => window.BootPrices?.picture(x.url) === u || C?.small(x.image || "", 500) === u); i.src = C?.art(it?.category) || "art/g-loom.webp"; }, true);
 function sheet(id, on) {
   $(id).classList.toggle("on", on); $("scrim").classList.toggle("on", on);
   document.body.style.overflow = on ? "hidden" : "";
