@@ -34,7 +34,7 @@ CHECK = """() => { const W = innerWidth, out = [];
     if (r.width && r.right > W + 1 && cs.position !== 'fixed' && !scrolls(el)) { out.push('off screen: ' + (el.textContent||'').trim().slice(0,50)); break; } }
   document.querySelectorAll('img').forEach(i => { if (!i.hasAttribute('alt')) out.push('image without alt: ' + i.src.split('/').pop().slice(0,60)); if (i.complete && i.naturalWidth === 0 && i.loading !== 'lazy' && i.src.startsWith(location.origin)) out.push('broken image: ' + i.src.split('/').pop().slice(0,60)); });
   if (!document.title) out.push('no title'); if (!document.querySelector('meta[name=description]')) out.push('no description');
-  if (document.querySelectorAll('h1').length !== 1) out.push(document.querySelectorAll('h1').length + ' main headings');
+  const h1 = [...document.querySelectorAll('h1')].filter(h => h.getClientRects().length); if (h1.length !== 1) out.push(h1.length + ' main headings on show');
   if (/\\{[A-Z_]{2,}\\}|undefined|\\[object Object\\]|NaN\\b/.test(document.body.innerText)) out.push('unfinished text: ' + (document.body.innerText.match(/.{0,30}(\\{[A-Z_]{2,}\\}|undefined|\\[object Object\\]|NaN\\b).{0,20}/)||[''])[0]);
   return out; }"""
 
