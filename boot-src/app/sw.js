@@ -7,6 +7,6 @@ self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => 
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => { if (r.ok && (!u.search || /^\?v=\d+$/.test(u.search))) { const copy = r.clone(); caches.open(SHELL).then((c) => c.put(u.origin + u.pathname, copy)); } return r; }) // never keep an error page, or a copy per search
+  e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => { if (r.ok && (!u.search || /^\?v=\d+$/.test(u.search))) { const c0 = r.clone(), copy = c0.redirected ? new Response(c0.body, { status: 200, headers: c0.headers }) : c0; caches.open(SHELL).then((c) => c.put(u.origin + u.pathname, copy)); } return r; }) // never keep an error page, or a copy per search
     .catch(() => caches.match(u.origin + u.pathname).then((r) => r || (e.request.mode === "navigate" ? caches.match("index.html") : Response.error()))));
 });

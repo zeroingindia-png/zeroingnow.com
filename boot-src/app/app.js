@@ -695,4 +695,11 @@ if (sharedLink) {
   go(TABS.includes(start) ? start : homeTab(), false);
 }
 
+// Keep Boot on the phone, straight from the browser: a small card on You, or at once when someone arrives with ?keep
+{ let ask = null; const here = matchMedia("(display-mode: standalone)").matches || navigator.standalone || window.ZNative, ios = /iP(hone|ad|od)/.test(navigator.userAgent);
+  const card = document.createElement("div"); card.className = "card keepb"; card.innerHTML = `<p><b>Keep Boot on your phone</b></p><p>${ios ? "In Safari, tap Share, then Add to Home Screen." : "It opens like an app, and you can share a product link to it from any other app."}</p>${ios ? "" : '<button class="btn" type="button">Add Boot</button>'}`;
+  card.querySelector("button")?.addEventListener("click", () => { if (ask) { ask.prompt(); ask = null; } else card.querySelectorAll("p")[1].textContent = "Open your browser's menu, then choose Install or Add to Home screen."; });
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ask = e; }); addEventListener("appinstalled", () => { track("installed", {}); card.remove(); });
+  if (!here) { if (shared.has("keep")) $("v-find").prepend(card); else $("v-more").append(card); } }
+
 if ("serviceWorker" in navigator && !window.ZNative) navigator.serviceWorker.register("sw.js").catch(() => {});

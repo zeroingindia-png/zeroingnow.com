@@ -5,6 +5,6 @@ self.addEventListener("install", (e) => e.waitUntil(caches.open(NAME).then((c) =
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("zeroing-") && k !== NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return; const plain = u.origin + u.pathname;
-  e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => { if (r.ok && r.status === 200) { const copy = r.clone(); e.waitUntil(caches.open(NAME).then((c) => c.put(plain, copy)).catch(() => {})); } return r; })
+  e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => { if (r.ok && r.status === 200) { const c0 = r.clone(), copy = c0.redirected ? new Response(c0.body, { status: 200, headers: c0.headers }) : c0; e.waitUntil(caches.open(NAME).then((c) => c.put(plain, copy)).catch(() => {})); } return r; })
     .catch(() => caches.match(plain).then((r) => r || (e.request.mode === "navigate" ? caches.match("index.html") : Response.error()))));
 });

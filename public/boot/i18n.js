@@ -108,7 +108,7 @@
     "Good things from homegrown Indian brands, side by side.": "भारतीय घरेलू ब्रांडों की अच्छी चीज़ें, एक साथ।",
     "Anyone": "कोई भी", "Myself": "अपने लिए", "A gift": "तोहफ़ा", "Everything": "सब कुछ", "Skincare": "स्किनकेयर", "Hair and body": "बाल और शरीर", "Clothing": "कपड़े",
     "Bags and accessories": "बैग और एक्सेसरीज़", "Food and drink": "खाना-पीना", "Home": "घर", "Stationery": "स्टेशनरी",
-    "Paste a link, or search": "लिंक पेस्ट करें, या खोजें", "Search products and brands": "प्रोडक्ट और ब्रांड खोजें",
+    "Keep Boot on your phone": "Boot को फ़ोन पर रख लें", "Add Boot": "Boot जोड़ें", "In Safari, tap Share, then Add to Home Screen.": "Safari में Share दबाएँ, फिर Add to Home Screen चुनें।", "It opens like an app, and you can share a product link to it from any other app.": "यह ऐप की तरह खुलता है, और किसी भी दूसरे ऐप से इसे प्रोडक्ट लिंक भेज सकते हैं।", "Open your browser's menu, then choose Install or Add to Home screen.": "ब्राउज़र का मेन्यू खोलें, फिर Install या Add to Home screen चुनें।", "Paste a link, or search": "लिंक पेस्ट करें, या खोजें", "Search products and brands": "प्रोडक्ट और ब्रांड खोजें",
     "Mixed": "मिला-जुला", "Price: low to high": "कीमत: कम से ज़्यादा", "Price: high to low": "कीमत: ज़्यादा से कम", "Price, low to high": "कीमत, कम से ज़्यादा", "Price, high to low": "कीमत, ज़्यादा से कम",
     "Brand, A to Z": "ब्रांड, A से Z", "Filters": "फ़िल्टर", "Sort": "क्रम", "Sort by": "क्रम से", "Budget": "बजट", "Any": "कोई भी", "Brand": "ब्रांड", "All brands": "सभी ब्रांड",
     "Under ₹600": "₹600 से कम", "Under ₹2,000": "₹2,000 से कम", "Under ₹4,000": "₹4,000 से कम", "Under ₹10,000": "₹10,000 से कम",
