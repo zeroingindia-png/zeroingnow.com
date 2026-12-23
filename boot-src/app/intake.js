@@ -14,7 +14,7 @@
   const box = document.createElement("div");
   box.className = "intake"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Help Boot learn what you need");
   const css = document.createElement("style");
-  css.textContent = ".intake{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:460px;margin:0 auto;background:var(--card);border:1px solid #e3ddd2;border-radius:16px;box-shadow:0 10px 30px var(--line);padding:16px}.intake h3{margin:0 0 4px;font-size:1.05rem}.intake p{margin:0 0 10px;color:#6b655c;font-size:.85rem}.intake .opts{display:flex;flex-wrap:wrap;gap:8px}.intake .opts button{font:inherit;font-size:.9rem;padding:9px 12px;border-radius:20px;border:1px solid #d8d1c4;background:var(--card);cursor:pointer}.intake .opts button:hover{border-color:#24211D}.intake .foot{display:flex;justify-content:space-between;margin-top:12px;font-size:.8rem;color:#6b655c}.intake .foot button{font:inherit;background:none;border:0;color:#24211D;text-decoration:underline;cursor:pointer}";
+  css.textContent = ".intake{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:460px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:16px}.intake h3{margin:0 0 4px;font-size:1.05rem}.intake p{margin:0 0 10px;color:var(--sub);font-size:.85rem}.intake .opts{display:flex;flex-wrap:wrap;gap:8px}.intake .opts button{color:inherit;font:inherit;font-size:.9rem;padding:9px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer}.intake .opts button:hover{border-color:var(--ink)}.intake .foot{display:flex;justify-content:space-between;margin-top:12px;font-size:.8rem;color:var(--sub)}.intake .foot button{font:inherit;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer}";
   const finish = (sent) => { try { localStorage.setItem(KEY, sent ? "answered" : "skipped"); } catch { /* ignore */ } box.remove(); };
   async function send() {
     try { await fetch((window.BOOT_ENGINE || "").replace(/\/$/, "") + "/api/intake", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(ans) }); } catch { /* best effort */ }
@@ -29,8 +29,9 @@
     box.querySelector("[data-skip]").addEventListener("click", () => finish(false));
     box.querySelector("button").focus({ preventScroll: true });
   }
-  // Ask after the first real use, not on arrival: 20 seconds in, or after the first check.
+  // Ask once Boot has been useful: after the first check, or on a later visit. Never on arrival.
   const start = () => { if (box.isConnected) return; document.head.appendChild(css); document.body.appendChild(box); step(); };
-  setTimeout(start, 20000);
+  let seen = 0; try { seen = Number(localStorage.getItem("boot:visits")) || 0; if (!sessionStorage.getItem("boot:v")) { sessionStorage.setItem("boot:v", "1"); localStorage.setItem("boot:visits", ++seen); } } catch { /* storage off */ }
+  if (seen > 1) setTimeout(start, 40000);
   window.addEventListener("boot:checked", () => setTimeout(start, 1500), { once: true });
 })();
