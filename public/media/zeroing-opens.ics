@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Zeroing//EN
+BEGIN:VEVENT
+UID:zeroing-opens-2027@zeroingnow.com
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Zeroing opens
+DESCRIPTION:Things made in India\, and who made them. https://zeroingnow.com/app/
+URL:https://zeroingnow.com/app/
+END:VEVENT
+END:VCALENDAR

@@ -15,3 +15,5 @@ src/graphify-out/
 
 # made by tools/app_build.mjs on every publish
 public/app/t/
+public/app/shelf/
+public/app/craft/

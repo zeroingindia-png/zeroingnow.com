@@ -19,7 +19,7 @@ const ONLY = Object.fromEntries(readFileSync(join(root, "research/usp.txt"), "ut
 const PICS = JSON.parse(readFileSync(join(root, "research/pictures.json"), "utf8"));
 // makers with no picture get a material that fits their craft; it is a texture we drew, never a product
 const GROUND = [[/\bgames?\b|\btoys?\b/i, "wood"], [/leather|bag|footwear|shoe|sandal|jutti|wallet/i, "leather"], [/coffee/i, "coffee"], [/denim|jeans/i, "denim"], [/embroider|applique|kantha|chikan|mirror|crochet|doll|puppet/i, "stitch"], [/paper|book|type design|stationery|print/i, "fibre"], [/brass|copper|bell.?metal|metalwork|metalsmith/i, "brass"], [/clay|ceramic|pottery|earthen|terracotta/i, "clay"], [/wood|bamboo|game|toy|cane|areca|palm|coconut/i, "wood"], [/weav|handloom|loom|khadi|textile|saree|sari|cloth|cotton|wool|silk|linen/i, "loom"], [/soap|skin|hair|attar|perfume|fragrance|serum|cream|oil/i, "petal"], [/seed|grain|millet|flour|tea|spice|chocolate|cacao|food|snack|pickle|honey/i, "grain"]];
-const KIND = { Clothing: "loom", Accessories: "leather", Skincare: "petal", "Hair and body": "petal", Wellness: "petal", Food: "grain", Home: "clay", Stationery: "fibre", "Toys and kids": "wood", "Art and culture": "stitch", "Experiences and services": "clay" };
+const KIND = { Pets: "leather", Garden: "fibre", "Music and sport": "wood", Cleaning: "fibre", Clothing: "loom", Accessories: "leather", Skincare: "petal", "Hair and body": "petal", Wellness: "petal", Food: "grain", Home: "clay", Stationery: "fibre", "Toys and kids": "wood", "Art and culture": "stitch", "Experiences and services": "clay" };
 const ground = (b) => (GROUND.find(([re]) => re.test(`${b.craft} ${b.makes}`)) || [0, KIND[b.category] || "loom"])[1];
 const photo = (b, w, cls = "") => `<span class="ph ${cls} g-${ground(b)}">${icon(b.category, 44)}${pic(b.items.find((i) => i.image)?.image || PICS[b.id], w)}</span>`;
 // a woman is named among the founders in the linked sources
@@ -41,7 +41,8 @@ const brands = readdirSync(dir).filter((f) => f.endsWith(".json"))
 const VAGUE = new Set(["Freedom Tree", "Raw Mango", "Suta"]);
 const TESTS = { "independent": (b) => !OWNERS[b.name] && !LINKED[b.name], "people named": (b) => b.founders.length > 0, "a place": (b) => !!(b.city || b.state),
   "a craft, material or skill named": (b) => !!b.craft && !VAGUE.has(b.name), "a story with a source": (b) => !!b.story && (b.sources || []).some((s) => /story/.test(s.fact)), "someone other than the brand has written about it": (b) => !has(b, /brand source only/i) };
-const passes = (b) => Object.values(TESTS).every((t) => t(b)), missing = (b) => Object.entries(TESTS).filter(([, t]) => !t(b)).map(([n]) => n);
+const SHELF = new Set(JSON.parse(readFileSync(join(dir, "new-shelves.json"), "utf8")).map((b) => b.name)); // added to fill the shelves; the 100 was closed before they came
+const passes = (b) => !SHELF.has(b.name) && Object.values(TESTS).every((t) => t(b)), missing = (b) => Object.entries(TESTS).filter(([, t]) => !t(b)).map(([n]) => n);
 const place = (b) => [b.city, b.state].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");
 
 const TR = JSON.parse(readFileSync(join(root, "research/trade.json"), "utf8")), trade = (b) => TR.items[b.id] || {};
