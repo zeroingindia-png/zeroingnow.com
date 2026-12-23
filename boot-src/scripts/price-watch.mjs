@@ -21,12 +21,14 @@ function offers(prod) {
   return out;
 }
 
-const get = async (u) => { const r = await fetch(u, { headers: { "user-agent": UA, accept: "text/html", "accept-language": "en-IN", cookie: "localization=IN" }, redirect: "follow", signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(String(r.status)); return parse((await r.text()).slice(0, 4_000_000)); };
+// "Too many requests" means slower, not no. Most shops share one host, so when one asks us to slow down, every lane waits.
+let calm = 0; async function ask(u, o) { for (let n = 0; ; n++) { const w = calm - Date.now(); if (w > 0) await wait(w + Math.random() * 2000); const r = await fetch(u, { ...o, signal: AbortSignal.timeout(20000) }); if (r.status !== 429 || n >= 3) return r; await r.body?.cancel(); calm = Math.max(calm, Date.now() + Math.min(120, Number(r.headers.get("retry-after")) || 20 * (n + 1)) * 1000); } }
+const get = async (u) => { const r = await ask(u, { headers: { "user-agent": UA, accept: "text/html", "accept-language": "en-IN", cookie: "localization=IN" }, redirect: "follow" }); if (!r.ok) throw new Error(String(r.status)); return parse((await r.text()).slice(0, 4_000_000)); };
 // a brand's policy, contact and about pages are read once a week, each brand on its own day, and only the answers found are kept
 const weekday = (h) => [...h].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % 7 === Math.floor(Date.now() / 864e5) % 7;
 
 async function read(url, cat, shop) {
-  const r = await fetch(url, { headers: { "user-agent": UA, accept: "text/html", "accept-language": "en-IN", cookie: "localization=IN" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+  const r = await ask(url, { headers: { "user-agent": UA, accept: "text/html", "accept-language": "en-IN", cookie: "localization=IN" }, redirect: "follow" });
   if (r.status === 404 || r.status === 410) return { gone: true };
   if (!r.ok) throw new Error(String(r.status));
   if (keyOf(r.url) !== keyOf(url) && !/\/products?\//.test(r.url)) return { gone: true }; // sent to the home page: the product is off the shop
@@ -49,7 +51,8 @@ const lanes = new Map(); // one shop at a time per host, with a pause, so no sma
 for (const it of items.slice(0, Number(LIMIT) || items.length)) { const h = new URL(it.url).hostname; if (!lanes.has(h)) lanes.set(h, []); lanes.get(h).push(it); }
 const tally = { read: 0, changed: 0, gone: 0, failed: 0 };
 const failedHosts = {};
-await Promise.all([...lanes].map(async ([h, list]) => {
+const queue = [...lanes].sort((a, b) => b[1].length - a[1].length);
+await Promise.all(Array.from({ length: 6 }, async () => { let job; while ((job = queue.shift())) { const [h, list] = job;
   let misses = 0; const was = shops[h], shop = { known: was || null, due: !was || weekday(h) || process.env.SHOPS === "all", pages: null, list: null };
   for (const it of list) {
     if (misses >= 3) { tally.failed++; continue; } // the shop is saying no: stop asking today
@@ -74,7 +77,7 @@ await Promise.all([...lanes].map(async ([h, list]) => {
     await wait(1500);
   }
   if (shop.known) shops[h] = shop.known;
-}));
+} }));
 writeFileSync(OUT, "{" + `"updated":${JSON.stringify(out.updated)},"note":${JSON.stringify(out.note)},"items":{\n` + Object.keys(out.items).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(out.items[k])).join(",\n") + "\n}}\n");
 const S = { updated: today, note: "What each brand answers once for everything it sells, with the page of its own site that says it. Read once a week." }; writeFileSync(SHOPS, JSON.stringify(S).slice(0, -1) + ',"shops":{\n' + Object.keys(shops).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(shops[k])).join(",\n") + "\n}}\n");
 console.log(today, JSON.stringify(tally), JSON.stringify(failedHosts));
