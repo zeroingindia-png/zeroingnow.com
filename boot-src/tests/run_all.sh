@@ -33,5 +33,6 @@ python3 tests/test_profile.py
 python3 tests/test_sizes.py
 python3 tests/test_human.py
 python3 tests/test_look.py
+python3 tests/test_twelve.py
 python3 tests/test_help_ui.py
 python3 tests/test_page_rules.py
