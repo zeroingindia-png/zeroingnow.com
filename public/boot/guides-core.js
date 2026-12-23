@@ -7,7 +7,7 @@
   const STOP = new Set("a an and the of for with in on to by from at or set pack pcs piece pieces size one two three new our your this that is are be it its g gm kg ml l cm mm x".split(" "));
   const stem = (w) => (/(ss|x|z|ch|sh)es$/.test(w) ? w.slice(0, -2) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w); // shoes → shoe, dresses → dress
   const words = (t) => norm(t).split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
-  const tokens = (t) => words(t).filter((w) => w.length > 1 && !STOP.has(w) && !/^\d+$/.test(w)).map(stem);
+  const tokens = (t) => words(t).filter((w) => w.length > 1 && !STOP.has(w) && !/^\d+(ml|gms?|kg|mg|ltr|cm|mm|pcs?)?$/.test(w)).map(stem);
 
   // Words shoppers use interchangeably, in English, Hindi and Indian English. Each group is one meaning.
   const SYN = [
@@ -18,12 +18,12 @@
     ["achaar", "अचार", "achar", "pickle"], ["masala", "मसाला", "spice"], ["atta", "आटा", "flour"], ["namkeen", "नमकीन", "snack", "chip"], ["mithai", "मिठाई", "sweet"],
     ["chocolate", "चॉकलेट", "choco", "cacao", "cocoa"], ["millet", "ragi", "bajra", "jowar"], ["muesli", "granola"],
     ["sabun", "soap", "साबुन"], ["tel", "oil", "तेल"], ["moisturiser", "क्रीम", "moisturizer", "cream", "lotion"], ["sunscreen", "सनस्क्रीन", "sunblock", "spf"],
-    ["facewash", "cleanser"], ["serum", "essence"], ["kajal", "काजल", "kohl"], ["lip", "lipbalm"], ["shampoo", "शैंपू", "शैम्पू"], ["deodorant", "deo"],
+    ["facewash", "cleanser"], ["serum", "essence"], ["kajal", "काजल", "kohl"], ["lip", "lipbalm"], ["shampoo", "शैंपू", "शैम्पू", "shampu"], ["jewellery", "jewelry", "jewelery", "jewellry", "ज्वेलरी", "गहने", "गहना", "gehna"], ["bottle", "bottel", "botal", "बोतल"], ["pottery", "ceramic", "stoneware", "सिरेमिक"], ["silver", "चांदी", "चाँदी", "chandi"], ["embroidery", "embroidered", "कढ़ाई"], ["deodorant", "deo"],
     ["diya", "lamp", "दीया", "दीपक"], ["agarbatti", "अगरबत्ती", "incense", "dhoop"], ["candle", "मोमबत्ती"], ["mug", "cup", "कप", "कुल्हड़", "kulhad"], ["thali", "plate", "थाली"], ["katori", "कटोरी", "bowl"],
     ["dhurrie", "durrie", "rug", "carpet"], ["chadar", "चादर", "bedsheet", "bedcover"], ["cushion", "pillow"], ["towel", "तौलिया", "gamcha"],
     ["notebook", "कॉपी", "डायरी", "journal", "diary"], ["gift", "तोहफ़ा", "उपहार", "गिफ्ट", "present", "tohfa"], ["cotton", "सूती", "sooti", "suti", "mul", "mulmul"], ["silk", "रेशम", "रेशमी", "सिल्क", "resham"], ["wool", "ऊनी", "ऊन", "woollen", "woolen"], ["brass", "पीतल", "pital"], ["copper", "तांबा", "tamba"], ["shirt", "शर्ट", "कमीज़"], ["perfume", "इत्र", "attar", "ittar"], ["leather", "चमड़ा"], ["toy", "खिलौना", "खिलौने", "khilona", "khilone"], ["doll", "गुड़िया", "gudiya"], ["shoe", "जूते", "जूता", "joote", "juta", "footwear", "loafer", "sneaker", "slip-on"], ["sandal", "सैंडल", "सैंडिल", "चप्पल", "chappal", "slipper", "slide", "flip"], ["jutti", "जूती", "mojari"],
     ["cookware", "बर्तन", "bartan", "patili", "kadai", "tawa", "utensil"], ["clay", "मिट्टी", "mitti", "earthen", "terracotta"], ["bamboo", "बांस", "बाँस", "baans"], ["basket", "टोकरी", "tokri"], ["curtain", "पर्दा", "पर्दे", "parda"], ["chair", "कुर्सी", "kursi"], ["quilt", "रजाई", "razai"],
-    ["painting", "पेंटिंग", "चित्र", "chitra", "artwork"], ["trip", "यात्रा", "yatra", "tour", "travel", "journey"], ["pad", "पैड", "napkin", "menstrual", "period"], ["shawl", "शॉल", "shaal", "pashmina"], ["paper", "काग़ज़", "कागज", "kagaz"], ["coconut", "नारियल", "nariyal"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block"],
+    ["painting", "पेंटिंग", "चित्र", "chitra", "artwork"], ["trip", "यात्रा", "yatra", "tour", "travel", "journey"], ["pad", "पैड", "napkin", "menstrual", "period"], ["shawl", "शॉल", "shaal", "pashmina"], ["paper", "काग़ज़", "कागज", "kagaz"], ["coconut", "नारियल", "nariyal"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block", "ब्लॉक"], ["print", "printed", "प्रिंट", "छपाई"],
   ].map((g) => g.map(stem));
   const SYN_OF = new Map();
   for (const g of SYN) for (const w of g) SYN_OF.set(w, g);
@@ -58,6 +58,7 @@
     t = t.replace(/(?:under|below|less than|within|upto|up to|max(?:imum)?|budget(?: of)?)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?)\s*(k\b)?(?:\s*(?:rs|rupees?|\/-))?/i, (m, n, k) => { max = num(n, k); return " "; });
     if (!max) t = t.replace(/(?:₹|rs\.?\s*)?([\d,]+)\s*(k\b)?\s*(?:रुपये|रुपए|रु\.?|rs|rupees?)?\s*(?:से कम|के अंदर|के अन्दर|के नीचे|तक|se kam|ke andar|tak)/i, (m, n, k) => { max = num(n, k); return " "; });
     if (!max) t = t.replace(/(?:₹|\brs\.?)\s*([\d,]{2,})/i, (m, n) => { max = num(n); return " "; });
+    if (!max) t = t.replace(/(\S\s+)(\d{1,2},?\d{3}|[1-9]\d\d)$/, (m, a, n) => { const v = num(n); if (v < 100 || (v % 50 && v % 100 !== 99)) return m; max = v; return a; }); // "gift 500", "sari 3000": a round number at the end is what they want to spend
     t = t.replace(/(^|\s)(?:for\s+)?(?:an?\s+)?\d{1,2}(?:\s*(?:-|to)\s*\d{1,2})?\s*-?\s*(?:years?|yrs?|months?|साल|महीने)(?:\s*-?\s*olds?|\s*के)?(?=\s|$)/gi, () => { whom = "kids"; return " "; }); // "for a 3 year old" says who, not what
     for (const [k, re] of WHOM) { re.lastIndex = 0; const u = ` ${t} `.replace(re, " "); if (u.trim() !== t.trim() && (u.trim() || whom)) { whom ||= k; t = u.trim(); } }
     const who = PEOPLE.test(t); PEOPLE.lastIndex = 0; const gift = who || /(^|\s)(gifts?|gifting|presents?|birthday|anniversary|tohfa|तोहफ़ा|तोहफा|उपहार|गिफ्ट|जन्मदिन)(?=\s|$)/i.test(t);

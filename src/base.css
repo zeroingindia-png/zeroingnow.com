@@ -1167,3 +1167,50 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
 .app-door .ad-boot { font-size: 0.95rem; opacity: 0.8; }
 .app-door .ad-pic img { width: 100%; height: auto; border-radius: 26px; display: block; }
 @media (min-width: 900px) { .app-door { grid-template-columns: 0.9fr 1.1fr; gap: 56px; } }
+
+/* look closer: real hands beside drawn materials, one small detail each */
+.closer-head { display: grid; gap: 14px; margin-bottom: 28px; }
+.closer-head p { max-width: 34rem; }
+.closer-wall { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(250px, 70vw, 330px); }
+.closer-wall .cw-a img { object-position: 50% 100%; }
+.closer-wall a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 18px; color: #fff; text-decoration: none; background: var(--ink); }
+.closer-wall img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .4s var(--ease, ease); }
+.closer-wall a::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(22, 18, 14, .86) 78%); }
+.closer-wall span { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 15px; display: grid; gap: 5px; }
+.closer-wall b { font: italic 400 clamp(1.3rem, 5.4vw, 1.7rem)/1.06 var(--font-serif); letter-spacing: -.01em; text-wrap: balance; }
+.closer-wall i { display: none; font-style: normal; font-size: .95rem; }
+.closer-wall small { font-size: .8rem; opacity: .86; }
+.closer-wall a:hover img, .closer-wall a:focus-visible img { filter: brightness(1.12); }
+.closer-wall .cw-a, .closer-wall .cw-f { grid-column: span 2; }
+.closer-wall .cw-a b, .closer-wall .cw-f b { font-size: clamp(1.8rem, 7.4vw, 2.5rem); }
+.closer-wall .cw-a i, .closer-wall .cw-f i { display: block; }
+.closer-foot { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; margin-top: 20px; }
+.closer-foot p { font-size: .92rem; color: var(--ink-2); max-width: 34rem; }
+@media (min-width: 900px) {
+  .closer-wall { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(300px, 29vw, 400px); gap: 14px; }
+  .closer-wall .cw-a { grid-column: span 6; } .closer-wall .cw-b, .closer-wall .cw-c, .closer-wall .cw-d, .closer-wall .cw-e { grid-column: span 3; } .closer-wall .cw-f { grid-column: span 6; }
+  .closer-wall span { left: 22px; right: 22px; bottom: 20px; }
+}
+/* Boot on the home page: four things pages say, counted */
+.boot-door { display: grid; gap: 34px; align-items: center; }
+.boot-door .bd-small { font-size: .95rem; color: var(--ink-2); }
+.bd-count { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 3vw, 34px); }
+.bd-count figcaption { font: italic 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.08 var(--font-serif); text-wrap: balance; }
+.bd-count ul { list-style: none; margin: 22px 0 16px; padding: 0; display: grid; gap: 17px; }
+.bd-count li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 2px 12px; align-items: baseline; }
+.bd-count li b { font: 650 1.35rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bd-count li i { grid-column: 1 / -1; height: 7px; margin-top: 6px; border-radius: 9px; background: linear-gradient(var(--neel), var(--neel)) 0 / var(--w) 100% no-repeat var(--paper-2); }
+.bd-count > p { font-size: .84rem; color: var(--ink-2); }
+@media (min-width: 900px) { .boot-door { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
+/* the two apps, on the Get Boot page */
+.ta { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 18px; }
+.ta li { display: grid; overflow: hidden; border-radius: 26px; background: #fff; border: 1px solid var(--line); }
+.ta img { width: 100%; height: auto; aspect-ratio: 720 / 760; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); }
+.ta li > div { padding: clamp(20px, 2.6vw, 32px); display: grid; gap: 12px; justify-items: start; align-content: start; }
+.ta h3 { font: 650 clamp(1.6rem, 2.4vw, 2rem)/1.05 var(--font-display); }
+.ta small { font-size: .85rem; color: var(--ink-2); }
+.ta-web { display: inline-block; padding: 10px 0; }
+.ta-note { margin-top: 24px; display: grid; gap: 10px 40px; font-size: .97rem; }
+.ta-note code { overflow-wrap: anywhere; }
+@media (min-width: 760px) { .ta { grid-template-columns: 1fr 1fr; } .ta-note { grid-template-columns: 1fr 1fr; } .ta-note details { grid-column: 1 / -1; } }
