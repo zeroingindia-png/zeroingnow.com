@@ -537,62 +537,10 @@ def icon(key):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{d}</svg>') if d else ""
 
 
-# ---- Explore: shelves and brands from Boot's list (public/boot/catalog.json); counts refresh live in the browser ----
-SHELVES = [
-    ("Skincare", "Gels, creams, oils and cleansers",
-     '<path d="M7 9h10v10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5z"/><path d="M6 5.5h12V9H6z"/><path d="M10 13.5h4"/>'),
-    ("Hair and body", "Shampoos, soaps, washes and lotions",
-     '<path d="M9 10h6l1 2.5v7a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 19.5v-7z"/><path d="M11 10V7h2v3"/><path d="M12 7V4.5h4.5"/><path d="M16.5 4.5v1.5"/>'),
-    ("Clothing", "Kurtas, saris, shirts and dresses",
-     '<path d="M9 3.5 12 6l3-2.5 4.5 3-1.8 3.5-1.7-.8V20.5H8V9.2l-1.7.8L4.5 6.5z"/><path d="M12 6v4"/>'),
-    ("Accessories", "Bags, eyewear, belts and stoles",
-     '<path d="M5 9h14l-1 11.5H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M5.5 13h13"/>'),
-    ("Food", "Coffee, tea, chocolate and pantry",
-     '<path d="M4.5 11h15a7.5 7.5 0 0 1-15 0z"/><path d="M8 20.5h8"/><path d="M10 8c-1-1.2-1-2.4 0-3.5M14 8c-1-1.2-1-2.4 0-3.5"/>'),
-    ("Home", "Linen, brass, ceramics and lamps",
-     '<path d="M9 3.5h6"/><path d="M10 3.5v3.2c-2.6 1.3-4 3.7-4 6.8 0 3.8 2.7 7 6 7s6-3.2 6-7c0-3.1-1.4-5.5-4-6.8V3.5"/><path d="M7 13.5c3.3 1.2 6.7 1.2 10 0"/>'),
-    ("Stationery", "Journals and notebooks",
-     '<path d="M6 3.5h10.5A1.5 1.5 0 0 1 18 5v14.5a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M9 3.5v17.5"/><path d="M12 8h3.5M12 11h3.5"/>'),
-]
-
-
-def catalog():
-    try:
-        with open(os.path.join(OUT, "boot", "catalog.json"), encoding="utf-8") as f:
-            return json.load(f).get("items", [])
-    except (OSError, ValueError):
-        return []
-
-
-def boot_link(P, **q):
-    from urllib.parse import urlencode
-    return f'{P}boot/?{E(urlencode(q))}#find'
-
-
+# ---- Explore: shelves and brands, counted at each publish from Boot's own lists (see explore.py) ----
 def explore_main(P):
-    items = catalog()
-    cats, brands = {}, {}
-    for it in items:
-        cats[it.get("category", "")] = cats.get(it.get("category", ""), 0) + 1
-        brands[it.get("brand", "")] = brands.get(it.get("brand", ""), 0) + 1
-    picks = lambda n: f"{n} pick" + ("" if n == 1 else "s")
-    tiles = "\n".join(
-        f'      <li><a class="shelf" href="{boot_link(P, cat=name)}">'
-        f'<svg class="shelf-ico" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{d}</svg>'
-        f'<span class="shelf-name">{E(name)}</span><span class="shelf-what">{E(what)}</span>'
-        f'<span class="shelf-n" data-cat="{E(name)}">{picks(cats.get(name, 0))}</span></a></li>'
-        for name, what, d in SHELVES)
-    try:
-        with open(os.path.join(OUT, "boot", "brands", "brands.json"), encoding="utf-8") as f:
-            directory = json.load(f).get("brands", [])
-    except (OSError, ValueError):
-        directory = []
-    wall = "\n".join(
-        f'      <li><a class="bw" href="{P}boot/brands/{E(b["id"])}.html"><span class="bw-name">{E(b["name"])}</span>'
-        f'<span class="bw-n">{E(b.get("place") or b["category"])}</span></a></li>'
-        for b in sorted(directory, key=lambda b: b["name"].lower()))
-    totals = f"{len(items)} picks from {len(brands)} brands" if items else "Homegrown picks, read from each brand's own site"
-    return read("pages", "explore.html").replace("{CAT_TILES}", tiles).replace("{BRAND_WALL}", wall).replace("{BRAND_COUNT}", str(len(directory))).replace("{TOTALS}", totals)
+    from explore import main   # counts every number from Boot's own lists; try it alone with: python3 explore.py
+    return main(P, read("pages", "explore.html"))
 
 
 # ---- Journal: short, sourced notes for Zeroing and Boot. Bodies live in src/journal/<slug>.html ----

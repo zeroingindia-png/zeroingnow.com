@@ -22,6 +22,14 @@ export const CRITERIA_BY_CAT = {
     C("durability", "Holds up in daily use", 0.2, ""), C("service", "Delivery, packing, replies", 0.1, "arrived safe?"), C("value", "Worth the money", 0.1, "")],
   Stationery: [C("matches_page", "Matches the page", 0.2, ""), C("paper", "Paper and build", 0.3, "bleed, binding, cover"), C("finish", "Finish", 0.15, ""),
     C("durability", "Holds up", 0.15, ""), C("service", "Delivery and replies", 0.1, ""), C("value", "Worth the money", 0.1, "")],
+  "Toys and kids": [C("safe", "Safe for the age it says", 0.25, "edges, small parts, paint"), C("build", "Build quality", 0.2, "joins, wood, stitching"),
+    C("play", "A child goes back to it", 0.2, "after the first week"), C("matches_page", "Looks like the photos", 0.15, "size, colour"), C("service", "Delivery, packing, replies", 0.1, ""), C("value", "Worth the money", 0.1, "")],
+  "Art and culture": [C("matches_page", "Looks like the photos", 0.25, "size, colour, detail"), C("work", "Quality of the work", 0.25, "line, finish, material"),
+    C("maker", "Artist or maker named", 0.2, "with the piece, or on the page"), C("service", "Packing, delivery, replies", 0.2, "arrived safe?"), C("value", "Worth the money", 0.1, "")],
+  "Experiences and services": [C("matches_page", "As promised", 0.25, "plan, stay, food, timing"), C("guide", "The person leading it", 0.25, "knowledge, care, patience"),
+    C("safety", "Felt safe", 0.2, "travel, women, children, health"), C("local", "Good for the people who live there", 0.1, "who earned from it"), C("service", "Booking, changes, refunds", 0.1, ""), C("value", "Worth the money", 0.1, "")],
+  Wellness: [C("comfort", "Comfortable", 0.25, ""), C("works", "Does its job", 0.25, "no leaks, stays in place"), C("wash", "Washing and drying", 0.2, "stains, smell, shape"),
+    C("durability", "Holds up over time", 0.1, ""), C("label_info", "Clear about materials", 0.1, ""), C("value", "Worth the money", 0.1, "")],
   Other: [C("matches_page", "Matches what the page said", 0.25, ""), C("quality", "Quality and how long it lasts", 0.2, ""), C("value", "Worth the money", 0.2, ""),
     C("label_info", "Label and information complete", 0.15, ""), C("service", "Delivery, returns and replies", 0.1, ""), C("maker", "Open about who made it", 0.1, "")],
 };
@@ -34,6 +42,10 @@ export const CONTEXT_BY_CAT = {
   Food: [["used_for", "Bought it", ["Once", "2–3 times", "Regularly"]]],
   Home: [["used_for", "Used it for", ["1 week", "1 month", "6 months", "1 year+"]]],
   Stationery: [["used_for", "Used it for", ["A few days", "1 month", "Finished it"]]],
+  "Toys and kids": [["used_for", "Played with for", ["A few days", "1 month", "6 months+"]], ["type", "Child's age", ["Under 1", "1 to 3", "3 to 6", "6 to 12"]]],
+  "Art and culture": [["used_for", "Had it for", ["A few days", "1 month", "1 year+"]]],
+  "Experiences and services": [["used_for", "You went", ["Alone", "As a couple", "With family", "In a group"]]],
+  Wellness: [["used_for", "Used it for", ["1 cycle", "3 cycles", "6 cycles", "1 year+"]]],
   Other: [["used_for", "Used it for", ["1 week", "1 month", "6 months+"]]],
 };
 export const CATS = Object.keys(CRITERIA_BY_CAT);
@@ -48,7 +60,7 @@ const ABUSE = ["fuck", "fucking", "shit", "bitch", "bastard", "asshole", "dick",
   "chutiya", "chutiye", "madarchod", "behenchod", "bhenchod", "bhosdi", "bhosdike", "gandu", "harami", "kutta", "kutti", "kamina", "randi", "saala", "saali", "lodu", "lavde", "lund"];
 // Held back entirely: threats and slurs that target people or groups.
 const HOLD = [/\b(kill|murder|rape|burn)\s+(you|him|her|them|the owner|the founder)\b/i, /\b(maar\s*dunga|jaan\s*se)\b/i,
-  /\b(chamar|bhangi|katua|mulla|nigger|faggot|tranny)\b/i];
+  /\b(chamar(?!\s*(studio|\.com|\.in))|bhangi|katua|mulla|nigger|faggot|tranny)\b/i];
 const PHONE = /(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/g;
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;
 const LINK = /https?:\/\/\S+|www\.\S+/gi;

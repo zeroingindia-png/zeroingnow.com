@@ -8,4 +8,4 @@ for (const it of cat.items) { const r = R[key(it.url)]; if (!r) continue; if (r.
   if (p) { if (p[1] !== it.price && /(₹|\brs\.?\s?\d)/i.test(it.price_note || "")) it.price_note = ""; it.price = p[1]; it.mrp = p[2] || null; it.seen = r.c; if (r.m) it.from = true; else delete it.from; n++; } }
 // filters come from the words in each listing, the same way for every brand
 const WORDS = { handloom: /hand ?loom|hand[- ]?woven|hand[- ]?spun|khadi/i, upcycled: /upcycl|recycl|deadstock|\bwaste\b|repurpos|discarded/i }; for (const it of cat.items) for (const [t, re] of Object.entries(WORDS)) { it.tags = it.tags.filter((x) => x !== t); if (re.test(it.name + " " + (it.why || ""))) it.tags.push(t); }
-writeFileSync(f, JSON.stringify(cat, null, 1)); console.log(`catalogue: ${n} prices refreshed, ${gone} no longer on the shop, ${cat.items.filter((i) => i.image).length} pictures`);
+const { items, ...top } = cat; writeFileSync(f, JSON.stringify(top).slice(0, -1) + `,"items":[\n${items.map((i) => JSON.stringify(i)).join(",\n")}\n]}\n`); console.log(`catalogue: ${n} prices refreshed, ${gone} no longer on the shop, ${cat.items.filter((i) => i.image).length} pictures`);

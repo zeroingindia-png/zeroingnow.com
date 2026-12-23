@@ -1,0 +1,18 @@
+// Reads every word a visitor can see on Boot's own pages and holds it to docs/COPY.md.
+// It cannot judge taste. It can catch what a second-language reader or a translation button would trip on.
+import { readFileSync, readdirSync } from "node:fs"; import assert from "node:assert";
+const dir = new URL("../app/", import.meta.url), pages = readdirSync(dir).filter((f) => f.endsWith(".html"));
+const strip = (h) => h.replace(/<(script|style|svg|template)[\s\S]*?<\/\1>/g, " ").replace(/<(br|\/p|\/li|\/h\d|\/td|\/th|\/tr|\/div|\/span|\/b|\/label|\/summary|\/a|\/button|\/option|\/small|\/dt|\/dd|\/blockquote)[^>]*>/g, "\n").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;|&#8209;/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ");
+const lines = {}; for (const p of pages) lines[p] = strip(readFileSync(new URL(p, dir), "utf8")).split("\n").map((s) => s.replace(/\s+/g, " ").trim()).filter((s) => /[a-z]{3}/i.test(s));
+// text the scripts write: sentences inside quotes
+for (const f of readdirSync(dir).filter((f) => f.endsWith(".js") && !/i18n|sw\.js/.test(f))) { const t = readFileSync(new URL(f, dir), "utf8"); lines[f] = [...t.matchAll(/"([A-Z][^"\\<>{}]{18,300})"|>([A-Z][^<>{}"`$]{18,300})</g)].map((m) => (m[1] || m[2]).trim()).filter((s) => / /.test(s) && !/^[A-Z][a-z]+(, [A-Z])/.test(s)); }
+const BAN = [[/\b(no[- ]brainer|game[- ]changer|one[- ]stop|level up|hit the spot|steal of a deal|bang for (your|the) buck|low[- ]hanging|cherry on|piece of cake|deep dive|double[- ]edged|under the hood|on the fly|heads[- ]up|rule of thumb|red flag|silver bullet|win[- ]win|go[- ]to\b|hassle[- ]free|seamless)/i, "idiom or slang"], [/\b(world[- ]class|curated|revolutionary|cutting[- ]edge|state[- ]of[- ]the[- ]art|best[- ]in[- ]class|unparalleled|exquisite|premium quality|handpicked)\b/i, "a big word about ourselves"],
+  [/\b(exotic|ethnic wear|tribal look|the needy|underprivileged)\b/i, "speaks down to makers"], [/\b(lakh|crore)s?\b(?![^.]*\d{1,3},\d{3})/i, "lakh or crore without the plain number"], [/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/, "a date that can be read two ways"], [/\b(click here|read more here)\b/i, "a link that doesn't say where it goes"], [/\b(utilis|utiliz|leverag|facilitat|in order to|prior to|commence|endeavou?r)\w*/i, "a long word where a short one works"], [/\b(oops|uh[- ]oh|whoops)\b/i, "blames nobody but helps nobody"]];
+const LOCAL = { MRP: /highest price|most anyone may charge|printed on the pack|MRP \(|incl/i, COD: /cash on delivery|pay when/i, "GI ": /geographical|protected (place )?name/i, ODR: /online|portal|delayed/i, GST: /tax/i, UTM: /never/i, AOV: /never/i, SKU: /never/i };
+const bad = [], long = [];
+for (const [p, L] of Object.entries(lines)) { const whole = L.join(" "); for (const s of L) { for (const [re, why] of BAN) if (re.test(s)) bad.push(`${p}: ${why}: "${(s.match(new RegExp(".{0,40}" + re.source + ".{0,40}", re.flags)) || [s])[0]}"`);
+  for (const x of s.split(/(?<=[.!?:;])\s+|\s·\s/)) { const n = x.split(/\s+/).filter((w) => /[a-z]/i.test(w)).length; if (n > 27) long.push([n, p, x]); } }
+  for (const [k, ok] of Object.entries(LOCAL)) if (new RegExp(`\\b${k.trim()}\\b`).test(whole) && !ok.test(whole)) bad.push(`${p}: "${k.trim()}" is never explained`); }
+long.sort((a, b) => b[0] - a[0]);
+if (process.argv.includes("--list")) { for (const b of bad) console.log(" -", b); for (const [n, p, x] of long.slice(0, 60)) console.log(` ${n} words, ${p}: ${x}`); console.log(bad.length, "to fix,", long.length, "sentences over 27 words"); }
+else { assert.deepEqual(bad, [], bad.join("\n")); assert.equal(long.length, 0, long.map(([n, p, x]) => `${n} words, ${p}: ${x}`).join("\n")); console.log(`copy: ok, ${Object.values(lines).flat().length} lines read`); }

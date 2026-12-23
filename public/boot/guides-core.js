@@ -5,7 +5,7 @@
 
   const norm = (t) => String(t ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
   const STOP = new Set("a an and the of for with in on to by from at or set pack pcs piece pieces size one two three new our your this that is are be it its g gm kg ml l cm mm x".split(" "));
-  const stem = (w) => (w.length > 4 && w.endsWith("es") && !w.endsWith("ses") ? w.slice(0, -2) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+  const stem = (w) => (/(ss|x|z|ch|sh)es$/.test(w) ? w.slice(0, -2) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w); // shoes → shoe, dresses → dress
   const words = (t) => norm(t).split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
   const tokens = (t) => words(t).filter((w) => w.length > 1 && !STOP.has(w) && !/^\d+$/.test(w)).map(stem);
 
@@ -21,7 +21,9 @@
     ["facewash", "cleanser"], ["serum", "essence"], ["kajal", "काजल", "kohl"], ["lip", "lipbalm"], ["shampoo", "शैंपू", "शैम्पू"], ["deodorant", "deo"],
     ["diya", "lamp", "दीया", "दीपक"], ["agarbatti", "अगरबत्ती", "incense", "dhoop"], ["candle", "मोमबत्ती"], ["mug", "cup", "कप", "कुल्हड़", "kulhad"], ["thali", "plate", "थाली"], ["katori", "कटोरी", "bowl"],
     ["dhurrie", "durrie", "rug", "carpet"], ["chadar", "चादर", "bedsheet", "bedcover"], ["cushion", "pillow"], ["towel", "तौलिया", "gamcha"],
-    ["notebook", "कॉपी", "डायरी", "journal", "diary"], ["gift", "तोहफ़ा", "उपहार", "गिफ्ट", "present", "tohfa"], ["cotton", "सूती", "sooti", "suti", "mul", "mulmul"], ["silk", "रेशम", "रेशमी", "सिल्क", "resham"], ["wool", "ऊनी", "ऊन", "woollen", "woolen"], ["brass", "पीतल", "pital"], ["copper", "तांबा", "tamba"], ["shirt", "शर्ट", "कमीज़"], ["perfume", "इत्र", "attar", "ittar"], ["leather", "चमड़ा"], ["toy", "खिलौना", "khilona"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block"],
+    ["notebook", "कॉपी", "डायरी", "journal", "diary"], ["gift", "तोहफ़ा", "उपहार", "गिफ्ट", "present", "tohfa"], ["cotton", "सूती", "sooti", "suti", "mul", "mulmul"], ["silk", "रेशम", "रेशमी", "सिल्क", "resham"], ["wool", "ऊनी", "ऊन", "woollen", "woolen"], ["brass", "पीतल", "pital"], ["copper", "तांबा", "tamba"], ["shirt", "शर्ट", "कमीज़"], ["perfume", "इत्र", "attar", "ittar"], ["leather", "चमड़ा"], ["toy", "खिलौना", "खिलौने", "khilona", "khilone"], ["doll", "गुड़िया", "gudiya"], ["shoe", "जूते", "जूता", "joote", "juta", "footwear", "loafer", "sneaker", "slip-on"], ["sandal", "सैंडल", "सैंडिल", "चप्पल", "chappal", "slipper", "slide", "flip"], ["jutti", "जूती", "mojari"],
+    ["cookware", "बर्तन", "bartan", "patili", "kadai", "tawa", "utensil"], ["clay", "मिट्टी", "mitti", "earthen", "terracotta"], ["bamboo", "बांस", "बाँस", "baans"], ["basket", "टोकरी", "tokri"], ["curtain", "पर्दा", "पर्दे", "parda"], ["chair", "कुर्सी", "kursi"], ["quilt", "रजाई", "razai"],
+    ["painting", "पेंटिंग", "चित्र", "chitra", "artwork"], ["trip", "यात्रा", "yatra", "tour", "travel", "journey"], ["pad", "पैड", "napkin", "menstrual", "period"], ["shawl", "शॉल", "shaal", "pashmina"], ["paper", "काग़ज़", "कागज", "kagaz"], ["coconut", "नारियल", "nariyal"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block"],
   ].map((g) => g.map(stem));
   const SYN_OF = new Map();
   for (const g of SYN) for (const w of g) SYN_OF.set(w, g);
@@ -46,16 +48,22 @@
 
   // People type the way they talk: "gift for mother under 1000", "1000 से कम साड़ी", "I want a good soap below ₹300".
   // Take out the budget and the filler, and keep the thing they are looking for.
+  // Who it is for ranks and rules things out; it never has to appear in the name.
+  const WHOM = [["women", /(^|\s)(women'?s?|woman|womens|lad(?:y|ies)'?s?|girls?'?s?|female|महिला|महिलाओं|औरतों|लड़कियों|लड़की)(?=\s|$)/gi], ["men", /(^|\s)(men'?s?|mens|man|gents?'?s?|boys?'?s?|male|पुरुष|पुरुषों|मर्दों|लड़कों|लड़का)(?=\s|$)/gi], ["kids", /(^|\s)(kids?'?s?|child(?:ren)?'?s?|bab(?:y|ies)'?s?|toddlers?|infants?|बच्चों|बच्चे|बच्चा|शिशु)(?=\s|$)/gi]];
+  function forWhom(it) { const n = norm(it.name); return /\b(women|woman|ladies|girl)/.test(n) ? "women" : /\b(men|man|gents|boy)('?s)?\b/.test(n) ? "men" : it.category === "Toys and kids" || /\b(kid|child|children|baby|toddler)/.test(n) ? "kids" : ""; }
   const PEOPLE = /(^|\s)(mother|mom|mum|mummy|maa|dad|father|papa|parents?|sister|brother|wife|husband|girlfriend|boyfriend|gf|bf|friends?|boss|teacher|him|her|them|मां|माँ|मम्मी|पापा|पिता|बहन|भाई|पत्नी|पति|दोस्त)(?=\s|$)/gi;
-  const FILLER = /(^|\s)(i|me|my|want|need|looking|find|show|buy|get|best|good|nice|cheap|affordable|some|something|anything|things?|products?|online|please|budget|price|rs|rupees?|under|below|within|upto|up|than|less|max|maximum|के|लिए|का|की|को|में|कुछ|अच्छा|अच्छी|अच्छे|सस्ता|सस्ती|चाहिए|मुझे|रुपये|रुपए|रुपयों)(?=\s|$)/gi;
+  const FILLER = /(^|\s)(i|i'm|am|is|are|me|my|we|you|do|does|have|has|any|which|what|where|can|could|would|like|give|sell|that|of|want|need|looking|find|show|buy|get|best|good|nice|cheap|affordable|some|something|anything|things?|products?|online|please|budget|price|rs|rupees?|under|below|within|upto|up|than|less|max|maximum|के|लिए|का|की|को|में|कुछ|अच्छा|अच्छी|अच्छे|सस्ता|सस्ती|चाहिए|मुझे|रुपये|रुपए|रुपयों)(?=\s|$)/gi;
   function ask(raw) {
-    let t = String(raw || "").trim(), max = 0; const num = (n, k) => Math.round(Number(String(n).replace(/,/g, "")) * (k ? 1000 : 1));
+    let t = String(raw || "").trim(), max = 0, whom = ""; const num = (n, k) => Math.round(Number(String(n).replace(/,/g, "")) * (k ? 1000 : 1));
     t = t.replace(/(?:under|below|less than|within|upto|up to|max(?:imum)?|budget(?: of)?)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?)\s*(k\b)?(?:\s*(?:rs|rupees?|\/-))?/i, (m, n, k) => { max = num(n, k); return " "; });
     if (!max) t = t.replace(/(?:₹|rs\.?\s*)?([\d,]+)\s*(k\b)?\s*(?:रुपये|रुपए|रु\.?|rs|rupees?)?\s*(?:से कम|के अंदर|के अन्दर|के नीचे|तक|se kam|ke andar|tak)/i, (m, n, k) => { max = num(n, k); return " "; });
     if (!max) t = t.replace(/(?:₹|\brs\.?)\s*([\d,]{2,})/i, (m, n) => { max = num(n); return " "; });
+    t = t.replace(/(^|\s)(?:for\s+)?(?:an?\s+)?\d{1,2}(?:\s*(?:-|to)\s*\d{1,2})?\s*-?\s*(?:years?|yrs?|months?|साल|महीने)(?:\s*-?\s*olds?|\s*के)?(?=\s|$)/gi, () => { whom = "kids"; return " "; }); // "for a 3 year old" says who, not what
+    for (const [k, re] of WHOM) { re.lastIndex = 0; const u = ` ${t} `.replace(re, " "); if (u.trim() !== t.trim() && (u.trim() || whom)) { whom ||= k; t = u.trim(); } }
     const who = PEOPLE.test(t); PEOPLE.lastIndex = 0; const gift = who || /(^|\s)(gifts?|gifting|presents?|birthday|anniversary|tohfa|तोहफ़ा|तोहफा|उपहार|गिफ्ट|जन्मदिन)(?=\s|$)/i.test(t);
     if (max || gift) { t = ` ${t} `; for (let i = 0; i < 2; i++) t = t.replace(PEOPLE, " ").replace(FILLER, " ").replace(/(^|\s)(gifts?|gifting|presents?|tohfa|तोहफ़ा|तोहफा|उपहार|गिफ्ट|birthday|anniversary|जन्मदिन|for|a|an|the|to)(?=\s|$)/gi, " "); }
-    return { text: t.replace(/\s+/g, " ").trim(), max, gift };
+    if (!max && !gift && t.trim().split(/\s+/).length > 1) { let u = ` ${t} `; for (let i = 0; i < 2; i++) u = u.replace(FILLER, " ").replace(/(^|\s)(for|a|an|the|to|with|from|made|in|india|indian)(?=\s|$)/gi, " "); if (u.trim()) t = u; } // talk to it like a person; keep the thing you want
+    return { text: t.replace(/\s+/g, " ").trim(), max, gift, whom };
   }
 
   // A query becomes groups of alternatives; every group must match somewhere in the item.
@@ -69,21 +77,29 @@
     Object.defineProperty(it, "__fw", { value: fw, enumerable: false });
     return fw;
   }
+  // Forgive a typo only when nothing on the shelves is spelt that way: "kursi" (chair) is a real word, not a slip for "kurti".
+  let VOCAB = null; const KNOWN = new Map();
+  function learn(items) { VOCAB = new Set(); KNOWN.clear(); for (const it of items) for (const [ws] of fieldWords(it)) for (const w of ws) VOCAB.add(w); }
+  function known(alts) {
+    if (!VOCAB) return false; const k = alts.join("|");
+    if (!KNOWN.has(k)) KNOWN.set(k, alts.some((a) => VOCAB.has(a)) || alts.some((a) => a.length >= 4 && [...VOCAB].some((w) => w.startsWith(a))));
+    return KNOWN.get(k);
+  }
   // 0 = no match. Exact word beats prefix beats a typo; a word in the name or brand beats one in the description.
   function matchScore(it, q) {
     const groups = Array.isArray(q) ? q : expandQuery(q);
     if (!groups.length) return 1;
     let total = 0;
     for (const alts of groups) {
-      let best = 0;
+      let best = 0; const sure = known(alts);
       for (const [ws, wt] of fieldWords(it)) {
         for (const w of ws) alts.forEach((a, ai) => {
-          const s = (w === a ? 3 : (a.length >= 3 && w.startsWith(a)) ? 2 : (typoBudget(a) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
+          const s = (w === a ? 3 : (a.length >= 3 && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
           if (s * wt > best) best = s * wt;
         });
       }
       if (!best) return 0;
-      total += best;
+      total += best + (alts.includes(kindWord(it)) ? 3 : 0); // "coffee" means the drink before it means a coffee-scented gel
     }
     return total;
   }
@@ -92,10 +108,12 @@
   const KIND_SETS = {
     wear: [["saree", /\b(saree|sari)s?\b/], ["kurta", /\bkurt(a|i|as|is)\b/], ["dupatta", /\b(dupatta|stole|scarf|scarves|shawl)s?\b/],
       ["set", /\bco-?ord|\bset\b/], ["shirt", /\bshirts?\b/], ["dress", /\bdress(es)?\b/], ["top", /\b(top|tee|t-shirt|blouse)s?\b/],
+      ["sandals", /\b(sandal|slide|slider|flip flop|chappal)s?\b/], ["shoes", /\b(shoe|loafer|sneaker|jutti|mojari|heel|wedge|slip-on)s?\b/], ["spectacles", /\bspectacles\b/], ["watch case", /\bwatch case\b/], ["tunic", /\b(tunic|kaftan|phiran|overshirt|jumper|jumpsuit)s?\b/], ["ensemble", /\bensembles?\b/], ["cloth", /\b(fabric|yarn)s?\b/],
       ["trousers", /\b(pant|pants|trouser|trousers|pyjama|pajama|shorts|skirt)s?\b/], ["jacket", /\b(jacket|coat|bundi|vest)s?\b/],
-      ["bag", /\b(bag|tote|jhola|sling|backpack|clutch|pouch)e?s?\b/], ["wallet", /\b(wallet|card holder|purse)s?\b/], ["belt", /\bbelts?\b/],
+      ["bag", /\b(bag|tote|jhola|sling|backpack|clutch|pouch|crossbody)e?s?\b/], ["wallet", /\b(wallet|card holder|purse)s?\b/], ["belt", /\bbelts?\b/],
       ["sunglasses", /\b(sunglass|sunglasses|eyewear|glasses)\b/], ["jewellery", /\b(earring|necklace|bangle|ring|bracelet|jhumka|pendant)s?\b/]],
-    home: [["cushion", /\b(cushion|pillow)s?\b/], ["rug", /\b(rug|dhurrie|durrie|carpet|mat)s?\b/], ["bedding", /\b(bedsheet|bed sheet|bedcover|quilt|razai|duvet|comforter)s?\b/],
+    home: [["cookware", /\b(tawa|patili|kadai|cooker|kalchatti|lagaan|chombu|cookware|pan|handi|skillet)s?\b/], ["furniture", /\b(chair|coffee table|desk|stool|magazine rack|bench|shelf)s?\b/], ["curtain", /\bcurtains?\b/], ["basket", /\bbaskets?\b/], ["coaster", /\bcoasters?\b/], ["table linen", /\b(napkin|runner|table cover|table mat|placemat)s?\b/], ["bottle", /\bbottles?\b/],
+      ["cushion", /\b(cushion|pillow)s?\b/], ["rug", /\b(rug|dhurrie|durrie|carpet|mat)s?\b/], ["bedding", /\b(bedsheet|bed sheet|bedcover|quilt|razai|duvet|comforter)s?\b/],
       ["towel", /\b(towel|gamcha)s?\b/], ["mug", /\b(mug|cup|kulhad|tumbler|glass)s?\b/], ["tableware", /\b(plate|bowl|thali|katori|platter|tray|serveware|dinner)s?\b/],
       ["vase", /\b(vase|planter|pot)s?\b/], ["lamp", /\b(lamp|diya|lantern|light)s?\b/], ["candle", /\b(candle|incense|agarbatti|dhoop)s?\b/]],
     paper: [["journal", /\b(journal|notebook|diary|sketchbook|planner)s?\b/], ["pen", /\b(pen|pencil)s?\b/]],
@@ -103,12 +121,16 @@
       ["ghee", /\bghee\b/], ["honey", /\bhoney\b/], ["pickle", /\b(pickle|achaar|achar|chutney)s?\b/], ["spice", /\b(masala|spice|chilli|pepper|turmeric|haldi)s?\b/],
       ["snack", /\b(namkeen|chips|snack|bhujia|makhana|nuts?)\b/], ["sweet", /\b(mithai|laddoo|ladoo|barfi|sweet)s?\b/],
       ["breakfast", /\b(muesli|granola|oats|cereal|millet)s?\b/], ["spread", /\b(butter|spread|jam)s?\b/], ["bar", /\bbars?\b/], ["oil", /\boils?\b/]],
+    play: [["puzzle", /\bpuzzles?\b/], ["doll", /\bdolls?\b/], ["board game", /\b(board game|marbles|gilli|spinning top)\b/], ["book", /\bbooks?\b/], ["climber", /\b(pikler|tower|gym|slide|climber)\b/], ["toy", /\b(toy|vehicle|truck|slider|sorter|easel|set)s?\b/]],
+    art: [["class", /\b(masterclass|class|workshop)\b/], ["painting", /\bpaintings?\b/], ["embroidery", /\b(rumal|handkerchief|wall hanging)s?\b/]],
+    trip: [["trip", /\b(trip|traverse|escape|safari|journey|winter|walk|trail|tour|stay)s?\b/]],
+    care: [["cloth pads", /\b(pads?|period|liner)s?\b/]],
     body: [["sunscreen", /\b(sunscreen|sunblock|spf)\b/], ["cleanser", /\b(face ?wash|cleanser|cleansing)\b/], ["serum", /\bserums?\b/],
-      ["gel", /\bgels?\b/], ["lip", /\blip\b/], ["mask", /\b(mask|scrub|ubtan|pack)s?\b/], ["moisturiser", /\b(moisturi[sz]er|cream|lotion|butter)s?\b/],
+      ["gel", /\bgels?\b/], ["lip", /\blip\b/], ["make-up", /\b(kohl|kajal|lipstick|mascara|brow|lip oil|foundation|colour duo)s?\b/], ["mask", /\b(mask|scrub|ubtan|pack)s?\b/], ["moisturiser", /\b(moisturi[sz]er|cream|lotion|butter)s?\b/],
       ["shampoo", /\bshampoos?\b/], ["conditioner", /\bconditioners?\b/], ["hair oil", /\bhair oil\b/], ["soap", /\b(soap|sabun|bathing bar)s?\b/],
       ["body wash", /\b(body wash|shower gel)\b/], ["fragrance", /\b(perfume|deo|deodorant|attar|eau de|mist)s?\b/], ["oil", /\boils?\b/]],
   };
-  const SETS_FOR = { Clothing: ["wear"], Accessories: ["wear"], Home: ["home", "paper"], Stationery: ["paper", "home"], Food: ["food"], Skincare: ["body"], "Hair and body": ["body"] };
+  const SETS_FOR = { Clothing: ["wear"], Accessories: ["wear"], Home: ["home", "paper"], Stationery: ["paper", "home"], Food: ["food"], Skincare: ["body"], "Hair and body": ["body", "home"], "Toys and kids": ["play"], "Art and culture": ["art", "home"], "Experiences and services": ["trip"], Wellness: ["care"] };
   function kindOf(it) {
     const sets = SETS_FOR[it.category] || Object.keys(KIND_SETS);
     for (const text of [it.name, it.price_note]) {
@@ -118,6 +140,7 @@
     }
     return "";
   }
+  function kindWord(it) { if (it.__kw === undefined) Object.defineProperty(it, "__kw", { value: stem(kindOf(it).split(" ")[0]), enumerable: false }); return it.__kw; }
   // Tags every item has say nothing about likeness.
   const COMMON = new Set(["made-in-india", "for-me"]);
 
@@ -155,12 +178,17 @@
       const n = (used.get(base) || 0) + 1; used.set(base, n);
       Object.defineProperty(it, "gid", { value: n === 1 ? base : base + "-" + n, enumerable: false, configurable: true });
     }
+    learn(catalog);
     return catalog;
   }
 
   // What to look for on the label or page, by category. Names follow the engine's label checklist.
   const PERISHABLE = new Set(["Food", "Skincare", "Hair and body"]);
   function labelChecklist(category) {
+    if (category === "Experiences and services") return { items: [
+      ["Who runs it, with an address", "The person or company you are paying, not only a brand name."], ["What the price covers", "Stay, food, travel, permits, guide and taxes, and what it leaves out."],
+      ["Dates, group size and how hard it is", "So you know who it suits, and who it doesn't."], ["Cancelling and refunds", "How much comes back, and by when, if you or they cancel."],
+      ["Safety on the day", "First aid, insurance, women travellers, children, altitude."], ["Someone to call", "A phone number that works on the day itself."]], licences: [], note: "Ask for the full price with taxes in writing before you pay anything." };
     const L = [
       ["Maker or marketer, with address", "Who is responsible for it, and where they are."],
       ["Country of origin", "Where it was made."],
@@ -170,7 +198,8 @@
     if (PERISHABLE.has(category)) L.push(["Best before or expiry", "Things that go off must show a date."]);
     L.push(["Customer care contact", "A phone, email or grievance officer to reach if something goes wrong."]);
     L.push(category === "Food" ? ["Full ingredient list", "Every ingredient, in order."] : PERISHABLE.has(category) ? ["Full ingredient list", "Every ingredient, ideally with INCI names."] : ["Material", "What it's made of, e.g. 100% cotton."]);
-    const lic = category === "Food" ? [["FSSAI licence number", "A 14-digit number you can look up.", "https://foscos.fssai.gov.in/"]]
+    if (category === "Toys and kids") L.push(["Age it is for", "Small parts are a choking risk for a child under three."]);
+    const lic = category === "Toys and kids" ? [["ISI mark", "Toys for children under 14 must carry it in India. Handicraft artisans registered with the government are exempt, so ask which applies.", "https://www.bis.gov.in/"]] : category === "Food" ? [["FSSAI licence number", "A 14-digit number you can look up.", "https://foscos.fssai.gov.in/"]]
       : PERISHABLE.has(category) ? [["Cosmetic manufacturing licence", "A licence number you can look up.", "https://cdscoonline.gov.in/"]] : [];
     return { items: L, licences: lic, note: "Marketplace listings must show the seller, maker or importer, country of origin, MRP and a grievance contact (Consumer Protection (E-Commerce) Rules, 2020, and the Legal Metrology packaging rules)." };
   }
@@ -181,6 +210,9 @@
     if (it.mrp && it.price != null && it.mrp > it.price) q.push(`Did it actually sell at ${rupees(it.mrp)} before this discount? What was the lowest price in the last 30 days?`);
     if (it.category === "Food") q.push("What is the FSSAI licence number, and what is the best-before date of the batch you will send?");
     else if (PERISHABLE.has(it.category)) q.push("Can you share the full ingredient list and the cosmetic manufacturing licence number?");
+    else if (it.category === "Toys and kids") q.push("What age is it for, and does it carry the ISI mark? If not, is the maker a registered handicraft artisan?", "What wood, paint and finish is it? Is it safe if a child chews it?");
+    else if (it.category === "Experiences and services") return ["What exactly does the price cover, taxes included, and what will I pay for separately?", "If I cancel, or you do, how much comes back and by when?", "How big is the group, how hard is it, and who is it not right for?", "Who leads it, and what happens if someone is hurt or falls ill?", "Who earns from this trip locally, and how much of it?"];
+    else if (it.category === "Wellness") q.push("What is each layer made of, how do I wash and dry it, and how long does it last?");
     else q.push("What exactly is it made of, and how should I care for it?");
     if ((it.tags || []).includes("handloom")) q.push("Is it woven on a handloom? Does it carry the Handloom Mark, and which weavers made it?");
     q.push("What happens if it arrives damaged or isn't what the page showed?");
@@ -191,7 +223,7 @@
   function standardKnown(it) {
     const tags = it.tags || [];
     const k = [];
-    if (tags.includes("made-in-india")) k.push(["Origin", "Boot's catalogue lists it as made in India, from the brand's own site. Confirm with a live check."]);
+    if (tags.includes("made-in-india") && it.category !== "Experiences and services") k.push(["Origin", "Boot's catalogue lists it as made in India, from the brand's own site. Confirm with a live check."]);
     if (it.price != null) k.push(["Price", `A price of ${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` against an MRP of ${rupees(it.mrp)}` : ""} was shown on the brand's site${it.seen ? ` on ${it.seen}` : ""}.`]);
     if (tags.includes("handloom")) k.push(["Craft", "Listed as handloom on the brand's site."]);
     if (tags.includes("ingredients-listed")) k.push(["Honesty", "The brand's page listed its ingredients when Boot last looked."]);
@@ -223,6 +255,10 @@
     Food: '<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
     Home: '<path d="M3 11l9-7 9 7M6 9v11h12V9"/><path d="M10 20v-5h4v5"/>',
     Stationery: '<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM9 3v18M12 8h4"/>',
+    "Toys and kids": '<circle cx="8" cy="17" r="2.6"/><circle cx="16.5" cy="17" r="2.6"/><path d="M5.4 14.4H19V11h-5V7H8.500v4h-3z"/>',
+    "Art and culture": '<path d="M4 20l9.500-9.500"/><path d="M12.500 6.500l5 5"/><path d="M14.500 8.500l3.700-3.700a1.700 1.700 0 0 1 2.400 2.400L17 11"/><path d="M4 20c0-3 1.300-4.600 3.300-4.600 1.500 0 2.200 1 2.200 2.200C9.500 19.300 7.500 20 4 20z"/>',
+    "Experiences and services": '<path d="M12 21c4-4.700 6-8 6-10.700a6 6 0 0 0-12 0C6 13 8 16.300 12 21z"/><circle cx="12" cy="10.300" r="2.200"/>',
+    Wellness: '<path d="M12 20c-4.600-3-7.200-5.800-7.200-9.200A4 4 0 0 1 12 8.300a4 4 0 0 1 7.200 2.500C19.200 14.200 16.600 17 12 20z"/>',
   };
   const icon = (cat, size = 22) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[cat] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
 
@@ -239,9 +275,9 @@
   function guideHtml(m, mode) {
     const yes = (v) => (v ? esc(v) : '<span class="ns">Not shown</span>');
     const priceRows = [
-      ["Price", m.price != null ? (m.from ? "from " : "") + rupees(m.price) : null], ["MRP", m.mrp != null ? rupees(m.mrp) : null],
-      ["Discount", m.discount != null ? m.discount + "% off the MRP" : (m.mrp != null && m.price != null ? "None shown" : null)],
-      ["Pack or size", m.price_note || null], ["Seen on", m.seen ? dateText(m.seen) + ", on the brand's own site" : null],
+      ["Price", m.price != null ? (m.from ? "from " : "") + rupees(m.price) : m.price_note || null], ...(m.price == null || m.category === "Experiences and services" ? [] : [["MRP", m.mrp != null ? rupees(m.mrp) : null]]),
+      ...(m.mrp != null && m.price != null ? [["Discount", m.discount != null ? m.discount + "% off the MRP" : "None shown"]] : []),
+      ...(m.price != null && m.price_note ? [["Pack or size", m.price_note]] : []), ["Seen on", m.seen ? dateText(m.seen) + ", on the brand's own site" : null],
     ];
     const std = m.standard;
     const go = `<div class="act"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.gone ? "See" : "Buy from"} ${esc(m.brand)} ↗</a>${mode.live}</div>`;
@@ -249,10 +285,10 @@
 <p class="crumb">${icon(m.category, 16)} <span>${esc(m.category)}</span></p>
 ${pic(m.image, 900, "gpic")}<h1>${esc(m.name)}</h1>
 <p class="by">by <b>${esc(m.brand)}</b>${ownerNote(m.brand) ? ` · ${esc(ownerNote(m.brand))}` : ""}</p>
-${m.gone ? `<p class="goneb">This page was not on the brand's shop when Boot looked on ${dateText(m.gone)}. See what's similar below.</p>` : m.price != null ? `<p class="gtop">${m.from ? "from " : ""}${rupees(m.price)}${m.mrp ? ` <s>${rupees(m.mrp)}</s>` : ""}${m.price_note ? ` <span>${esc(m.price_note)}</span>` : ""}</p>` : ""}${go}
+${m.gone ? `<p class="goneb">This page was not on the brand's shop when Boot looked on ${dateText(m.gone)}. See what's similar below.</p>` : m.price != null ? `<p class="gtop">${m.from ? "from " : ""}${rupees(m.price)}${m.mrp ? ` <s>${rupees(m.mrp)}</s>` : ""}${m.price_note ? ` <span>${esc(m.price_note)}</span>` : ""}</p>` : m.price_note ? `<p class="gtop"><span>${esc(m.price_note)}</span></p>` : ""}${go}
 ${m.gold && !m.gone && m.gold[0] / m.gold[1] < .4 ? `<section class="gs1"><h2>How much the page tells you</h2><p>Boot could read only part of this page, so it isn't rated. Look at the brand's own page for the details.</p></section>` : m.gold && !m.gone ? `<section class="gs1"><h2>How much the page tells you</h2><p class="gbig ${(TIER[m.gold[2]] || "none").toLowerCase()}"><b>${m.gold[0]}</b> of ${m.gold[1]}${TIER[m.gold[2]] ? ` · ${TIER[m.gold[2]]}` : ""}</p>${m.gold[3] ? `<p>Not on the page: ${esc(m.gold[3].split(" ").map((k) => LACK[k] || k).slice(0, 6).join(", "))}${m.gold[3].split(" ").length > 6 ? ", and more" : ""}.</p>` : ""}<p class="note">The same 36 checks for every brand. It rates the page, not the product. <a href="../how.html#gold">How it works</a></p></section>` : ""}
 ${m.what ? `<section><h2>What it is</h2><p>${esc(m.what)}</p></section>` : ""}
-<section><h2>The basics</h2><dl class="kv">${[["Brand", m.brand], ["Made in", m.gold ? (/\borigin\b/.test(m.gold[3]) || m.gold[0] / m.gold[1] < .4 ? null : "India") : std.known.some(([n]) => n === "Origin") ? "India" : null], ...(m.gone ? [] : priceRows)].map(([k, v]) => `<dt>${k}</dt><dd>${yes(v)}</dd>`).join("")}</dl><p class="note">From 1 January 2027, shops must show the lowest price of the last 30 days next to any discount.</p>${m.source ? `<p class="note">Source: <a href="${esc(m.source)}" target="_blank" rel="noopener">the brand's page</a></p>` : ""}</section>
+<section><h2>The basics</h2><dl class="kv">${[["Brand", m.brand], [m.category === "Experiences and services" ? "Where" : "Made in", m.gold ? (/\borigin\b/.test(m.gold[3]) || m.gold[0] / m.gold[1] < .4 ? null : "India") : std.known.some(([n]) => n === "Origin") ? "India" : null], ...(m.gone ? [] : priceRows)].map(([k, v]) => `<dt>${k}</dt><dd>${yes(v)}</dd>`).join("")}</dl>${m.discount != null ? `<p class="note">From 1 January 2027, online shops in India must show the lowest price of the last 30 days next to any discount.</p>` : ""}${m.source ? `<p class="note">Where this comes from: <a href="${esc(m.source)}" target="_blank" rel="noopener">${esc((/^https?:\/\/(?:www\.)?([^/]+)/.exec(m.source) || [0, "source"])[1])} ↗</a></p>` : ""}</section>
 ${m.similar.others.length ? `<section><h2>Similar, from other makers</h2><ul class="minis">${m.similar.others.map((c) => miniCard(c, mode.link)).join("")}</ul></section>` : ""}
 ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p class="note">Compare the size, material and label before you choose.</p><ul class="minis">${m.similar.cheaper.map((c) => miniCard(c, mode.link)).join("")}</ul></section>` : ""}
 <details class="fold"><summary>Questions to ask the seller</summary><ol class="qs">${m.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ol></details>
@@ -280,7 +316,7 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
   // a number that looks random but is the same all day: used only to order equal matches fairly
   const mix = (t, day = 0) => { let h = (2166136261 ^ day) >>> 0; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 13)) >>> 0; };
   const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : ""); // product cards say who owns a brand only when a bigger company does; our own links are on the brand's page
-  const api = { ask, OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, small, pic, TIER, LACK, medal };
+  const api = { ask, OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, learn, forWhom, small, pic, TIER, LACK, medal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BootCore = api;
 })(typeof self !== "undefined" ? self : this);

@@ -22,10 +22,12 @@ try:
             pg.wait_for_timeout(450)
             return pg.evaluate("[...document.querySelectorAll('#picks .item')].map(i=>[i.querySelector('.n').textContent,+(i.querySelector('.pr')?.firstChild.textContent.replace(/\\D/g,'')||0)])")
 
-        for q, most in {"gift for mother under 1000": 1000, "1000 से कम साड़ी": 1000, "soap below ₹300": 300, "coffee under 2k": 2000}.items():
+        for q, most in {"gift for mother under 1000": 1000, "500 से कम साबुन": 500, "soap below ₹300": 300, "coffee under 2k": 2000}.items():
             got = search(q)
             assert got and all(x[1] <= most for x in got), (q, got[:4])
             assert not pg.is_visible("#mixes"), "results come first"
+        got = search("1000 से कम साड़ी")  # none that cheap: say so, and show the closest first
+        assert got and got[0][1] == min(x[1] for x in got) and "₹1,000" in pg.inner_text("#picks .near"), got[:3]
         assert "saree" in search("सूती साड़ी")[0][0].lower()
         assert search("birthday gift for her"), "a gift search never comes back empty"
         pg.fill("#q", "")

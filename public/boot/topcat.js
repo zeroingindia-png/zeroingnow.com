@@ -10,6 +10,10 @@
     Food: ["For a pantry you can read.", "Rated on taste, freshness, honest ingredients and price per 100 g."],
     Home: ["For homes built slowly, piece by piece.", "Rated on build, finish and how it holds up in daily use."],
     Stationery: ["For people who still write things down.", "Rated on paper, binding and how it holds up."],
+    "Toys and kids": ["For small hands, and the grown-ups who check first.", "Rated on safety, build, and whether a child goes back to it."],
+    "Art and culture": ["For your wall, and for the painter's name beside it.", "Rated on the work, how it's packed, and whether the artist is named."],
+    "Experiences and services": ["For days you'll still talk about later.", "Rated on the guide, what was promised, safety and who earns from it."],
+    Wellness: ["For your body, without the whispering.", "Rated on comfort, leaks, washing and how long it lasts."],
   };
   const cache = {};
   window.BootTop = async (cat, el, items) => {
