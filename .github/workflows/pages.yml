@@ -3,6 +3,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Zeroing's app opens on 1 January 2027 at midnight in India, 18:30 UTC on 31 December. Three tries, because GitHub's clock runs late.
+    - cron: "33 18 31 12 *"
+    - cron: "3 19 31 12 *"
+    - cron: "33 20 31 12 *"
+    # Every Monday: fresh money rates for the app.
+    - cron: "40 1 * * 1"
 permissions:
   contents: read
   pages: write
@@ -19,6 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 build.py
+      - run: node tools/app_build.mjs   # the app's shared-link pages, money rates, and what waits for opening day
       - run: python3 tools/page_rules.py   # what may run on each page
       - run: touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3

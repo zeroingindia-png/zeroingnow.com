@@ -7,7 +7,11 @@ preview.html
 !public/media/*.png
 !public/*.png
 !public/boot/*.png
+!public/app/*.png
 __pycache__/
 .claude/worktrees/
 graphify-out/
 src/graphify-out/
+
+# made by tools/app_build.mjs on every publish
+public/app/t/

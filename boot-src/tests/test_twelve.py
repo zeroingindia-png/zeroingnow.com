@@ -17,7 +17,7 @@ with sync_playwright() as p:
         c.add_init_script(f"try{{localStorage.setItem('z:consent','no');localStorage.setItem('boot:lang','{lang}')}}catch(e){{}}")
         pg = c.new_page()
         errs = []
-        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)))
         pg.goto("http://localhost:8798/twelve.html")
         pg.wait_for_timeout(200)
         t = pg.inner_text("main")

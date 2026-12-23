@@ -11,6 +11,7 @@ import * as accounts from "./accounts.js";
 import * as creators from "./creators.js";
 import * as workshops from "./workshops.js";
 import * as help from "./help.js";
+import { want, wants } from "./want.js";
 import { RUN as SHOP } from "./shop.js";
 import { safeUrl, readBody, tooMany, pick, plainError, SAFE } from "./guard.js";
 
@@ -548,6 +549,12 @@ const worker = {
           return json(await transparency(env));
         case "/api/needs":
           return json(await monthlyNeeds(env));
+        case "/api/want": { // the Zeroing app's "I'd buy this here"
+          if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+          const r = await want(env, req, body); return json(r, r.error ? 400 : 200);
+        }
+        case "/api/wants":
+          return json(env.DB ? await wants(env) : { wants: [] });
         case "/api/skills":
           return json({ skills: listSkills(), add: "Add a folder with a SKILL.md under skills/ in github.com/zeroingindia-png/zeroing-boot; the next push deploys it." });
         case "/api/ask": {

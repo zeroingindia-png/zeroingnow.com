@@ -66,3 +66,5 @@ CREATE TABLE IF NOT EXISTS replies (id INTEGER PRIMARY KEY AUTOINCREMENT, ask IN
 CREATE TABLE IF NOT EXISTS marks (account TEXT NOT NULL, item TEXT NOT NULL, kind TEXT NOT NULL, PRIMARY KEY (account, item, kind));
 CREATE INDEX IF NOT EXISTS ticketnotes_code ON ticketnotes(code);
 CREATE INDEX IF NOT EXISTS replies_ask ON replies(ask);
+-- "I'd buy this here" in the Zeroing app: a number for each thing and country. Nothing about the person.
+CREATE TABLE IF NOT EXISTS wants (item TEXT NOT NULL, country TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, last TEXT, PRIMARY KEY (item, country));

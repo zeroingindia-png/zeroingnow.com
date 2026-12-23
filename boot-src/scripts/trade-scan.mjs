@@ -23,7 +23,14 @@ async function one(b) {
   const pages = [home]; for (const u of pick.slice(0, 8)) { await wait(1200); try { pages.push(await get(u)); } catch { /* skip */ } }
   const og = home.html.match(/<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image)["'][^>]*>/i)?.[0].match(/content=["']([^"']+)["']/i)?.[1]; if (og) try { const i = new URL(og.replace(/&amp;/g, "&"), home.url); i.protocol = "https:"; if (!/logo|favicon|icon|placeholder/i.test(i.pathname)) o.img = i.href; } catch { /* no picture */ }
   o.pages = pages.length; const contact = [...links].find(([, t]) => /contact/.test(t)); if (contact) o.contact = contact[0];
-  for (const [k, [re]] of Object.entries(FACTS)) for (const p of pages) { const s = sentences(parse(p.html).text).find((x) => re.test(x) && x.length < 1500); if (!s || o[k]) continue; const q = cut(s, re); if (k !== "returns" && NO.test(q)) { o["no_" + k] ??= { quote: q, from: p.url }; continue; } o[k] = { quote: q, from: p.url }; }
+  for (const [k, [re]] of Object.entries(FACTS)) for (const p of pages) {
+    const all = sentences(parse(p.html).text), at = all.findIndex((x) => re.test(x) && x.length < 1500); if (at < 0 || o[k]) continue;
+    // "Do you ship abroad?" is a question, not a promise: keep the answer that follows it
+    let s = all[at]; if (/\?["”’)]*$/.test(s)) { const next = all.slice(at + 1, at + 4).filter((x) => !/\?$/.test(x)).join(" ").slice(0, 400); if (!next) continue; s = s.slice(-90) + " " + next; }
+    const q = cut(s, re); if (k !== "returns" && NO.test(q)) { o["no_" + k] ??= { quote: q, from: p.url }; continue; } o[k] = { quote: q, from: p.url };
+  }
+  // which of our first six countries a shop names in a sentence about sending things (a country menu does not count)
+  const near = new Set(); for (const p of pages) for (const x of sentences(parse(p.html).text)) if (x.length < 400 && /\b(ship|deliver|send|courier|dispatch)/i.test(x) && !NO.test(x)) for (const [c, r] of [["SG", /\bsingapore\b/i], ["MY", /\bmalaysia\b/i], ["PH", /\bphilippines\b/i], ["TH", /\bthailand\b/i], ["VN", /\bviet ?nam\b/i], ["ID", /\bindonesia\b/i]]) if (r.test(x)) near.add(c); if (near.size) o.near = [...near];
   return o;
 }
 const q = [...brands]; await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) { const b = q.shift(); try { out.items[b.id] = await one(b); } catch (e) { out.items[b.id] = { error: e.message.slice(0, 80) }; } } }));
