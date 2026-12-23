@@ -4,7 +4,7 @@
   const P = window.BootPrices, C = window.BootCore, $ = (i) => document.getElementById(i); if (!P || !C) return;
   const { esc, inr } = P, day = Math.floor((Date.now() + 5.5 * 3600e3) / 864e5), get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* full */ } };
   const track = (e, p) => { try { window.posthog && window.posthog.capture(e, p); } catch { /* fine */ } };
-  const h = $("hero"); if (h) h.style.setProperty("--ph", `url("hero/h${day % 6}.webp")`);
+  const h = $("hero"); if (h) { h.style.setProperty("--ph", `url("hero/h${day % 6}.webp")`); h.style.setProperty("--fy", [42, 40, 7, 1, 62, 48][day % 6] + "%"); } // --fy: how far down each photo its face or hands are
   const img = (it) => P.picture(it.url), items = () => (window.BootCatalog?.() || []).filter((i) => img(i) && !P.get(i.url)?.gone);
   const pic = (it) => `<img src="${esc(img(it))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 

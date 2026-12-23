@@ -118,6 +118,16 @@ ${n ? `<ul class="rvl">${d.reviews.slice(0, 4).map(said).join("")}</ul>${n > 4 ?
   const near2 = "IntersectionObserver" in window ? new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { near2.unobserve(x.target); reviews(x.target); } }), { rootMargin: "300px" }) : null;
   new MutationObserver(() => { const el = document.querySelector("[data-rv]:not([data-on]):not([data-seen])"); if (el) { el.dataset.seen = "1"; near2 ? near2.observe(el) : reviews(el); } }).observe(document.getElementById("view"), { childList: true, subtree: true });
 
+  // ---------- you: everything that is yours, and our other app ----------
+  PAGE.me = () => {
+    const n = (disk.get("boot:saved", []) || []).length || 0, c = care(), go = (u, t, d, x = "") => `<li><a href="${u}"${x}><span><b>${t}</b><span class="sub sm">${d}</span></span>${svg(I.go)}</a></li>`, seenN = seen().length;
+    return { title: T("You"), html: `<section><h1 tabindex="-1">${T("You")}</h1><p class="sub" style="margin-top:8px">${T("No account needed. All of this stays on this phone.")}</p><ul class="menu">
+${go("#/saved", T("Saved"), n ? (n === 1 ? T("1 thing") : T("{n} things", { n })) : T("Nothing yet. Tap a heart."))}${go("#/lists", T("Lists"), T("For a wedding, a home, a friend"))}${go("#/you", T("What matters to you?"), c.on.length ? T("{n} chosen", { n: c.on.length }) : T("Tell the shelves what you like"))}${go("#/promise", T("Your promise"), T("In your own hand, on a paper tag"))}</ul></section>
+<section class="bootc"><img src="${BOOT}art/w-paper.webp" alt="" loading="lazy" width="96" height="96"><div><h2>${T("Seen something somewhere else?")}</h2><p class="sub">${T("Paste its link in Boot, our other app. It says what the page leaves out.")}</p><a class="btn" href="${BOOT}">${T("Open Boot")}</a></div></section>
+${seenN > 2 ? rail(T("You were looking at"), "", seen(), "") : ""}
+<section><h2>${T("Help")}</h2><ul class="menu">${go("#/how", T("How it works"), T("Buying, prices, and who can be here"))}${go("#/bulk", T("Big orders"), T("For an office, a wedding or a shop"))}<li><button type="button" data-tell="idea"><span><b>${T("Tell us something")}</b><span class="sub sm">${T("A person reads every message")}</span></span>${svg(I.go)}</button></li>${go("../contact.html", T("Write to us"), T("We answer from the Zeroing email"))}<li><button type="button" data-act="lang" lang="${Z.hi() ? "en" : "hi"}"><span><b>${Z.hi() ? "English" : "हिन्दी"}</b><span class="sub sm" lang="${Z.hi() ? "en" : "hi"}">${Z.hi() ? "Read Zeroing in English" : "Zeroing को हिन्दी में पढ़ें"}</span></span>${svg(I.go)}</button></li></ul></section>` };
+  };
+
   // ---------- small doors to these pages, on the pages people already use ----------
   const wrap = (name, fn) => { const was = PAGE[name]; PAGE[name] = (...a) => { const p = was(...a); try { p.html = fn(p.html, ...a) || p.html; } catch (e) { console.warn("zeroing:", e.message); } return p; }; };
   const after = (html, n, add) => { let i = -1; for (let k = 0; k < n; k++) { i = html.indexOf("</section>", i + 1); if (i < 0) return html + add; } return html.slice(0, i + 10) + add + html.slice(i + 10); };

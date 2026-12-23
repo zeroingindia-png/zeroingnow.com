@@ -10,10 +10,11 @@ header.top .zmark{color:var(--ink);display:inline-flex;align-items:center;justif
 .tabs div{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;font-size:.75rem;font-weight:500;color:var(--sub);text-decoration:none}.tabs a.on{color:var(--ink);font-weight:700}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hero{position:relative;min-height:clamp(178px,24vh,230px);display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;border-radius:20px;overflow:hidden;color:#fff;background:#3a2c20 center/cover;margin:4px 0 18px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.12) 0%,rgba(20,14,8,.82) 88%);z-index:-1}
+.hero{position:relative;min-height:clamp(200px,27vh,250px);display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;border-radius:20px;overflow:hidden;color:#fff;background:#241b14 var(--ph,none) no-repeat 50% var(--fy,50%)/cover;margin:4px 0 18px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.02) 0%,rgba(20,14,8,.2) 42%,rgba(20,14,8,.86) 90%);z-index:-1}
 .hero h1{font:italic 400 clamp(2.2rem,9vw,3.4rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;color:#fff;margin:0;max-width:18ch}.hero p{color:#fff;margin:8px 0 0;font-size:1.06rem;line-height:1.45;max-width:44ch}
 html.hi .hero h1{font-style:normal;font-family:Hind,sans-serif;font-size:2.2rem;line-height:1.25;max-width:none}
 @media print{.tabs{display:none}}
 body>main{padding-top:0}main .hero:first-child{margin-top:4px}
+@media(min-width:820px){.hero,.hero.sm{min-height:300px;padding:34px 38px;background-size:62% auto;background-position:100% var(--fy,50%);background-color:#241b14}.hero::before{background:linear-gradient(90deg,#241b14 38%,rgba(36,27,20,.72) 50%,rgba(36,27,20,0) 74%)}.hero .lede,.hero p{max-width:36ch}.hero h1,.hero.sm h1{max-width:12ch}}
 @media (min-width:960px){body{padding-bottom:0}.tabs{top:0;bottom:auto;background:none;border:0;padding:0;pointer-events:none}.tabs div{display:flex;justify-content:center;gap:6px;height:64px;align-items:center;width:max-content}.tabs a{pointer-events:auto;flex-direction:row;gap:8px;font-size:.9375rem;padding:0 14px;min-height:44px;border-radius:999px}.tabs a:hover{background:var(--fill,#eee8dd)}.tabs svg{width:18px;height:18px}.know{top:72px}}
