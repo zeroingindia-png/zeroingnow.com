@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 build.py
+      - run: python3 tools/page_rules.py   # what may run on each page
       - run: touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
