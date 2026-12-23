@@ -8,7 +8,7 @@ import { parse } from "../worker/src/index.js";
 import { productCheck } from "../worker/src/product.js";
 
 const [, , OUT = "/tmp/found.json", BF, CF] = process.argv, HERE = (p) => new URL(p, import.meta.url);
-const UA = "BootByZeroing/0.1 (+https://zeroingnow.com/boot/how.html; reads a few public pages once)", PAUSE = Number(process.env.PAUSE || 1300), MAX = 8;
+const UA = "BootByZeroing/0.1 (+https://zeroingnow.com/boot/how.html; reads a few public pages once)", PAUSE = Number(process.env.PAUSE || 1300), MAX = Number(process.env.MAX || 8);
 const brands = JSON.parse(readFileSync(BF || HERE("../app/brands/brands.json"), "utf8")).brands, have = {};
 for (const i of JSON.parse(readFileSync(CF || HERE("../app/catalog.json"), "utf8")).items) if (!i.gone) have[i.brand] = (have[i.brand] || 0) + 1;
 const wait = (n) => new Promise((r) => setTimeout(r, n)), bare = (h) => h.replace(/^www\./, "");
@@ -53,6 +53,11 @@ async function read(b) {
   const lists = all.filter((u) => LIST.test(new URL(u).pathname) && !ITEM.test(u)).sort((x, y) => (/all|shop|best|new/i.test(y) ? 1 : 0) - (/all|shop|best|new/i.test(x) ? 1 : 0));
   for (const u of lists.slice(0, 4)) { if (items.size >= 14) break; await wait(PAUSE); try { for (const x of links(await get(u), host)) if (ITEM.test(x) && ask(x)) items.add(x); } catch { /* skip */ } }
   o.seen = items.size; o.lists = lists.slice(0, 6); if (!items.size) o.links = all.slice(0, 40);
+  if (items.size < 4) { // an address that does not say "product": open a few plain links and keep the pages that carry product data or one clear price
+    const LANG = /^\/(de|fr|ja|zh|ko|ar|es|it|ru|pt|nl|el|cl|tr|pl|hi)(\/|$)/i, seen = new Set(all), queue = all.filter((u) => !LANG.test(new URL(u).pathname) && new URL(u).pathname.length > 1), found = new Set(); let opened = 0;
+    while (queue.length && opened < 26 && found.size < MAX) { const u = queue.shift(); await wait(PAUSE); opened++; try { const pg = await get(u), doc = parse(pg.html); if (doc.products?.length === 1 || /property=["']og:type["'][^>]*content=["'](og:)?product["']/i.test(pg.html)) found.add(pg.url.split("?")[0]); else for (const x of links(pg, host)) if (!seen.has(x) && ask(x) && !LANG.test(new URL(x).pathname)) { seen.add(x); queue.unshift(x); } } catch { /* skip */ } }
+    for (const u of found) items.add(u); o.opened = opened; o.seen = items.size;
+  }
   const step = Math.max(1, Math.floor(items.size / MAX)), pick = [...items].filter((_, i) => i % step === 0).slice(0, MAX); // spread over the shop, not one corner of it
   for (const u of pick) {
     await wait(PAUSE);

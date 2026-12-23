@@ -124,13 +124,14 @@
     play: [["puzzle", /\bpuzzles?\b/], ["doll", /\bdolls?\b/], ["board game", /\b(board game|marbles|gilli|spinning top)\b/], ["book", /\bbooks?\b/], ["climber", /\b(pikler|tower|gym|slide|climber)\b/], ["toy", /\b(toy|vehicle|truck|slider|sorter|easel|set)s?\b/]],
     art: [["class", /\b(masterclass|class|workshop)\b/], ["painting", /\bpaintings?\b/], ["embroidery", /\b(rumal|handkerchief|wall hanging)s?\b/]],
     trip: [["trip", /\b(trip|traverse|escape|safari|journey|winter|walk|trail|tour|stay)s?\b/]],
+    pet: [["chew", /\bchews?\b/], ["harness", /\bharness\b/], ["bed", /\b(bed|mat)\b/]], grow: [["seeds", /\bseeds?\b/], ["plant", /\bplants?\b/]], play2: [["harmonium", /\bharmonium\b/], ["drum", /\b(tabla|khol)\b/], ["yoga mat", /\byoga\b/], ["bat", /\bbats?\b/]], clean: [["cleaner", /\b(cleaner|detergent|dishwash\w*)\b/], ["wipes", /\b(towel|wipes?|sponge)\b/]],
     care: [["cloth pads", /\b(pads?|period|liner)s?\b/]],
     body: [["sunscreen", /\b(sunscreen|sunblock|spf)\b/], ["cleanser", /\b(face ?wash|cleanser|cleansing)\b/], ["serum", /\bserums?\b/],
       ["gel", /\bgels?\b/], ["lip", /\blip\b/], ["make-up", /\b(kohl|kajal|lipstick|mascara|brow|lip oil|foundation|colour duo)s?\b/], ["mask", /\b(mask|scrub|ubtan|pack)s?\b/], ["moisturiser", /\b(moisturi[sz]er|cream|lotion|butter)s?\b/],
       ["shampoo", /\bshampoos?\b/], ["conditioner", /\bconditioners?\b/], ["hair oil", /\bhair oil\b/], ["soap", /\b(soap|sabun|bathing bar)s?\b/],
       ["body wash", /\b(body wash|shower gel)\b/], ["fragrance", /\b(perfume|deo|deodorant|attar|eau de|mist)s?\b/], ["oil", /\boils?\b/]],
   };
-  const SETS_FOR = { Clothing: ["wear"], Accessories: ["wear"], Home: ["home", "paper"], Stationery: ["paper", "home"], Food: ["food"], Skincare: ["body"], "Hair and body": ["body", "home"], "Toys and kids": ["play"], "Art and culture": ["art", "home"], "Experiences and services": ["trip"], Wellness: ["care"] };
+  const SETS_FOR = { Clothing: ["wear"], Accessories: ["wear"], Home: ["home", "paper"], Stationery: ["paper", "home"], Food: ["food"], Skincare: ["body"], "Hair and body": ["body", "home"], "Toys and kids": ["play"], "Art and culture": ["art", "home"], "Experiences and services": ["trip"], Wellness: ["care"], Pets: ["pet"], Garden: ["grow"], "Music and sport": ["play2"], Cleaning: ["clean"] };
   function kindOf(it) {
     const sets = SETS_FOR[it.category] || Object.keys(KIND_SETS);
     for (const text of [it.name, it.price_note]) {
@@ -248,6 +249,10 @@
   const dateText = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : (d || ""); };
   // One simple line icon per category, drawn in the current text colour.
   const ICON_PATHS = {
+    Pets: '<ellipse cx="12" cy="15.500" rx="4.200" ry="3.500"/><circle cx="6.500" cy="10.500" r="1.600"/><circle cx="10" cy="7.500" r="1.600"/><circle cx="14" cy="7.500" r="1.600"/><circle cx="17.500" cy="10.500" r="1.600"/>',
+    Garden: '<path d="M12 20v-8"/><path d="M12 12c0-4 2.500-6 6.500-6 0 4-2.500 6-6.500 6z"/><path d="M12 14.500c0-3-2-4.800-5.500-4.800 0 3 2 4.800 5.500 4.800z"/>',
+    "Music and sport": '<circle cx="8" cy="17" r="2.600"/><path d="M10.600 17V5l7 2.200v3"/>',
+    Cleaning: '<path d="M9 9h6l1.500 11h-9z"/><path d="M10.500 9V5.500h4.500L17.500 4"/>',
     Skincare: '<path d="M9 3h6v3H9zM7 6h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M10 12h4"/>',
     "Hair and body": '<path d="M10 3h4v4h-4zM8 7h8l1 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9z"/>',
     Clothing: '<path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
