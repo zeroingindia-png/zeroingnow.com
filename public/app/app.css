@@ -115,3 +115,8 @@ body .crafts .withart{align-items:start;align-content:start}
 
 .az{margin-top:14px}.az .chip{min-width:44px;text-align:center;padding:8px 13px}
 .today .ask .h3{font:640 1.2rem/1.25 var(--head)}
+
+/* side by side, and what a price has been */
+.cmp{margin-top:20px;max-width:calc(var(--n)*320px)}.cmp table{width:100%;table-layout:fixed;border-collapse:collapse}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:4px 14px 14px 0;font-weight:400;overflow-wrap:anywhere}.cmp thead b{display:block;margin-top:10px;font:600 1rem/1.3 var(--head)}.cmp thead a{text-decoration:none}.cmp .im{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--fill)}.cmp .im img{width:100%;height:100%;object-fit:cover}.cmp .q th{border-top:1px solid var(--line);padding:12px 0 2px;color:var(--sub);font-size:.9375rem}.cmp td>a:not(.btn){display:inline-block;padding:6px 0;margin:-6px 0}.cmp .btn{padding-inline:12px;white-space:normal;text-align:center}
+.was summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.was li{display:flex;justify-content:space-between;max-width:20rem;padding:6px 0;border-bottom:1px solid var(--line)}.was p{margin-top:8px}
+[data-was]:empty{display:none}

@@ -2,7 +2,7 @@
 // Your choices and your own lists stay on this phone. A list goes to everyone only when you sign in and share it by name.
 window.ZMore = (Z) => {
   "use strict";
-  const { PAGE, T, h, disk, L, ask, card, rail, oneEach, stir, reach, cost, key, state, makerOf, makerRow, nice, pic, rs, show, sheet, share, toast, count, draw, go, ENGINE, HOME, BOOT, svg, I, sends, away, Shelves } = Z;
+  const { PAGE, T, h, disk, L, ask, card, rail, oneEach, stir, reach, cost, key, state, makerOf, makerRow, nice, pic, rs, show, sheet, share, toast, count, draw, go, ENGINE, HOME, BOOT, svg, I, sends, away, Shelves, similar, rec, there, outLink, lacks, seen } = Z;
   const words = (i) => [i.name, i.why, makerOf(i).craft, makerOf(i).makes].join(" ").toLowerCase(), made = (i) => Shelves.madeOf(i) || [];
   const post = (path, body = {}) => fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, token: (() => { try { return localStorage.getItem("boot:session") || undefined; } catch { return undefined; } })() }) }).then((r) => r.json()).catch(() => ({ error: T("Your internet may have dropped. Try again.") }));
   const signed = () => { try { return !!localStorage.getItem("boot:session"); } catch { return false; } };
@@ -73,6 +73,28 @@ ${a.length ? `<section><h2>${T("Yours")}</h2><ul class="lgrid">${a.map((l) => co
   // ---------- big orders ----------
   PAGE.bulk = () => { const l = L().makers.filter((m) => (m.trade || []).some((x) => x === "bulk" || x === "custom")).sort((a, b) => a.name.localeCompare(b.name));
     return { title: T("Big orders"), html: `<section><h1 tabindex="-1" class="big">${T("Big orders")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("For an office, a wedding, a hotel or a shop. These makers say they take bulk or custom work. You write to them, and they give the price.")}</p><ul class="list crafts">${l.map((m) => makerRow(m, [m.trade.includes("bulk") ? T("Bulk") : "", m.trade.includes("custom") ? T("Made to order") : ""], m.makes || "")).join("")}</ul></section>` }; };
+
+  // ---------- side by side: up to three things, kept in the address so it can be sent to someone ----------
+  PAGE.compare = (id) => {
+    const at = (l) => "#/compare/" + l.map((i) => i.gid).join(","), its = [...new Set(id.split(","))].map((x) => L().id[x]).filter(Boolean).slice(0, 3); if (!its.length) return { title: T("Compare"), html: `<section><h1 tabindex="-1">${T("Compare")}</h1><div class="empty"><p>${T("Open anything you like and tap Compare.")}</p><a class="btn main" href="#/find">${T("Look around")}</a></div></section>` };
+    const none = `<span class="sub">${T("We haven't noted this yet")}</span>`, one = its.length === 1, s = similar(its[0], L().items, { others: 12, cheaper: 4 }), mine = seen().filter((i) => Shelves.shelfOf(i)[1] === Shelves.shelfOf(its[0])[1]);
+    const near = (k) => oneEach(stir(L().items.filter((i) => !i.gone && Shelves.shelfOf(i)[k] === Shelves.shelfOf(its[0])[k]), "v"));
+    const more = its.length < 3 ? [...new Map([...mine, ...s.cheaper, ...s.others, ...near(1), ...near(0)].map((i) => [i.gid, i])).values()].filter((i) => !its.includes(i) && i.image && i.price != null).slice(0, 10) : [];
+    const prices = its.map((i) => cost(i)), low = Math.min(...prices.filter((x) => x != null)), t = Z.hi() ? 2 : 1;
+    const row = (n, f, always) => { const c = its.map(f); return always || c.some(Boolean) ? `<tbody><tr class="q"><th scope="rowgroup" colspan="${its.length}">${n}</th></tr><tr>${c.map((x) => `<td>${x || none}</td>`).join("")}</tr></tbody>` : ""; };
+    const far = (i) => ({ yes: T("Yes"), no: T("Only within India"), "": T("Ask before you pay") })[sends(makerOf(i)) || ""];
+    const table = `<div class="cmp" style="--n:${its.length}"><table><caption class="sr">${T("Side by side")}</caption><thead><tr>${its.map((i) => `<th scope="col"><a href="#/t/${i.gid}"><span class="im">${pic(i, 400)}</span><b>${h(nice(i.name).split(" · ")[0])}</b></a>${one ? "" : `<a class="lnk sub" href="${at(its.filter((x) => x !== i))}" data-keep>${T("Take off")}<span class="sr">: ${h(nice(i.name))}</span></a>`}</th>`).join("")}</tr></thead>
+${row(T("Price"), (i) => { const c = cost(i), r = rec(i); return c == null ? "" : `<b class="num">${show(c)}</b>${!one && c === low && prices.filter((x) => x === low).length === 1 ? `<br><span class="sub sm">${T("Costs the least")}</span>` : ""}${i.price_note ? `<br><span class="sub sm">${h(i.price_note)}</span>` : ""}${r?.drop ? `<br><span class="sub sm">${T("It was {p} before", { p: show(r.drop.from) })}</span>` : ""}`; }, 1)}
+${row(T("Who is behind it"), (i) => { const m = makerOf(i); return `${m.id ? `<a href="#/m/${m.id}">${h(i.brand)}</a>` : h(i.brand)}${m.place ? `<br><span class="sub sm">${h(m.place)}</span>` : ""}`; }, 1)}
+${row(T("What it is made of"), (i) => h((Shelves.madeOf(i) || []).filter((x) => !/^(silver|gold)$/i.test(x) || /jewel|ring|earring|necklace|bangle|anklet/i.test(Shelves.shelfOf(i)[1] + " " + i.name)).map((x) => T(String(x))).join(", ")))}
+${row(T("How long this takes to make."), (i) => { const x = L().time[key(i.url)]; return x ? h(x[t]) : ""; })}
+${row(T("Sending it back."), (i) => { const b = L().back[makerOf(i).id]; return b ? `“${h(b[0])}.” <a href="${h(b[1])}" target="_blank" rel="noopener">${T("Read it on their page")}</a>` : ""; })}
+${away() ? row(T("Sends to {c}", { c: there() }), far, 1) : ""}
+${row(T("What their page tells you"), (i) => { const l = lacks(i).slice(0, 3); return i.gold ? `${T("{a} of {b} things", { a: i.gold[0], b: i.gold[1] })}${l.length ? `<br><span class="sub sm">${T("Not there: {l}.", { l: h(l.join(", ")) })}</span>` : ""}` : `<span class="sub">${T("Not read yet")}</span>`; }, 1)}
+<tbody><tr>${its.map((i) => `<td>${rec(i)?.gone || i.gone ? `<span class="sub">${T("No longer in their shop")}</span>` : outLink(i, "btn")}</td>`).join("")}</tr></tbody></table></div>`;
+    return { title: T("Compare"), html: `<section><h1 tabindex="-1">${T("Side by side")}</h1><p class="sub" style="margin-top:8px;max-width:48ch">${one ? T("Pick one or two more to put next to it.") : T("The same questions, asked of each. We don't pick a winner.")}</p>${table}${one ? "" : `<div class="row" style="margin-top:18px"><button type="button" class="btn" data-sharecmp>${svg(I.share)}${T("Send this to someone")}</button></div>`}</section>${more.length ? `<section><h2>${one ? T("Put next to it") : T("Add one more")}</h2><ul class="rail" tabindex="0" aria-label="${T("Add one more")}">${more.map((i) => `<li class="pc"><a href="${at([...its, i])}"><span class="im">${pic(i, 480)}</span><h3>${h(nice(i.name).split(" · ")[0])}</h3></a><span class="sub sm">${h(i.brand)}</span><span class="p sm num">${show(cost(i))}</span></li>`).join("")}</ul></section>` : ""}` };
+  };
+  document.addEventListener("click", (e) => { if (e.target.closest?.("[data-sharecmp]")) share(T("Side by side"), T("Which one would you pick?"), HOME + "app/" + location.hash); });
 
   // ---------- small doors to these pages, on the pages people already use ----------
   const wrap = (name, fn) => { const was = PAGE[name]; PAGE[name] = (...a) => { const p = was(...a); try { p.html = fn(p.html, ...a) || p.html; } catch (e) { console.warn("zeroing:", e.message); } return p; }; };
