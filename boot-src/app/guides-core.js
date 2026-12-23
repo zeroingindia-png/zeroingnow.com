@@ -219,7 +219,7 @@
   const LACK = { maker: "maker's address", origin: "country of origin", town: "the place or people behind it", contact: "customer care contact", full_list: "full list of contents", amounts: "amounts or measurements", quantity: "net quantity", making: "how it is made", how: "how to use or care for it", suits: "who it suits", caution: "cautions", date: "shelf life", bold: "proof for a bold claim", green: "the practice behind a green claim", licence: "licence number", checked: "who tested it", price: "a clear price", mrp: "MRP with taxes", pressure: "no pressure lines", lowest30: "30-day lowest price", delivery: "delivery time or cost", returns: "returns", pay: "ways to pay", voices: "buyer reviews" };
   const medal = (q) => (q && TIER[q[2]] ? `<span class="md ${(TIER[q[2]] || "none").toLowerCase()}">${TIER[q[2]] ? TIER[q[2]] + " · " : ""}${q[0]} of ${q[1]}</span>` : "");
   function miniCard(c, link) {
-    return `<li><a class="mini${c.image ? " wp" : ""}" href="${esc(link(c))}">${pic(c.image, 400)}<span class="mb">${esc(c.brand)}</span><span class="mn">${esc(c.name)}</span>${c.price != null ? `<span class="mp">${c.from ? "from " : ""}${rupees(c.price)}</span>` : ""}${medal(c.gold)}</a></li>`;
+    return `<li><a class="mini wp" href="${esc(link(c))}">${c.image ? pic(c.image, 400) : `<span class="noph" aria-hidden="true">${icon(c.category, 52)}</span>`}<span class="mb">${esc(c.brand)}</span><span class="mn">${esc(c.name)}</span>${c.price != null ? `<span class="mp">${c.from ? "from " : ""}${rupees(c.price)}</span>` : ""}${medal(c.gold)}</a></li>`;
   }
   // mode: { link(item) -> href of that item's guide, live -> html for the "check this page now" control }
   function guideHtml(m, mode) {

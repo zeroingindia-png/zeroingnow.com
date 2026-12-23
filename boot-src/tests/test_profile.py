@@ -1,5 +1,5 @@
 """A shopper's own page: name, a shopping plan with picks inside the budget, saved on this phone only."""
-import json, re, threading, http.server, functools, os
+import re, threading, http.server, functools, os
 from playwright.sync_api import sync_playwright
 os.chdir(os.path.join(os.path.dirname(__file__), "..")); H = functools.partial(http.server.SimpleHTTPRequestHandler, directory="app"); H.log_message = lambda *a: None
 s = http.server.ThreadingHTTPServer(("127.0.0.1", 8811), H); threading.Thread(target=s.serve_forever, daemon=True).start()

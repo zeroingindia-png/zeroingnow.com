@@ -167,10 +167,12 @@ function card(it, best) {
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
     ${(() => { const u = window.BootPrices?.picture(it.url); return u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="ph none">${window.BootCore?.icon ? window.BootCore.icon(it.category, 64) : ""}</span>`; })()}
     <div class="row1"><span class="b">${esc(it.brand)}${window.BootCore && window.BootCore.ownerNote(it.brand) ? `<small class="own">${esc(window.BootCore.ownerNote(it.brand))}</small>` : ""}</span><span class="lab">${esc(it.category)}</span>${window.BootPrices ? window.BootPrices.saveBtn(it) : ""}</div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
+    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen && it.seen < NEWEST ? `<div class="note" style="margin-top:2px">Price from ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
-let SHOWN = 24;
+let SHOWN = 12, NEWEST = "";
+// whole rows only: round up to the number of columns on this screen
+const rows = (n) => { const w = $("picks").clientWidth || 360, c = innerWidth < 600 ? 2 : Math.max(2, Math.floor((w + 14) / 192)); return Math.ceil(n / c) * c; };
 function interleave(items) {
   const by = new Map();
   for (const it of items) { if (!by.has(it.brand)) by.set(it.brand, []); by.get(it.brand).push(it); }
@@ -213,9 +215,10 @@ function showPicks() {
   list.sort(by);
   // one mixed list: brands interleaved so no shop dominates; price sorts keep strict price order
   if (sort === "best") list = interleave(list);
+  NEWEST = CAT.reduce((m, i) => (i.seen > m ? i.seen : m), "");
   let h = near ? `<p class="note near">${near === "close" ? `Nothing for all of "${esc(q)}", so here is what's closest.` : `We don't have "${esc(q)}" yet. Meanwhile, some good things from Indian brands.`}</p>` : "";
   if (relaxed) h += `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`;
-  if (list.length) h += `<div class="grp">${list.slice(0, SHOWN).map((i) => card(i)).join("")}${list.length > SHOWN ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(24, list.length - SHOWN)} more of ${list.length - SHOWN}</button>` : ""}<p class="note">Prices as shown on each brand's own website on the date given. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
+  if (list.length) h += `<div class="grp">${list.slice(0, rows(SHOWN)).map((i) => card(i)).join("")}${list.length > rows(SHOWN) ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(rows(SHOWN + 24), list.length) - rows(SHOWN)} more of ${list.length - rows(SHOWN)}</button>` : ""}<p class="note">Prices as shown on each brand's own website${NEWEST ? ` on ${day(NEWEST)}` : ""}, unless a card gives another date. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
   h = (MK.top || "") + h + (MK.end || ""); if (MK.middle && $("z100")) $("z100").innerHTML = MK.middle;
   if (!list.length && F.only === "saved") h = `<p class="empty">Nothing saved yet. Tap the bookmark on anything you like, and Boot will keep an eye on its price.</p>`;

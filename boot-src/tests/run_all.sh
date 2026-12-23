@@ -13,6 +13,7 @@ echo "== price tag"; node tests/test_tag.mjs
 echo "== gold standard"; node tests/test_gold.mjs
 echo "== connector for Claude and ChatGPT"; node --no-warnings tests/test_connector.mjs
 echo "== creators"; node --no-warnings tests/test_creators.mjs
+echo "== workshops"; node --no-warnings tests/test_workshops.mjs
 echo "== 100 simulated users"
 python3 tests/mock_engine.py & ME=$!; (cd app && python3 -m http.server 8798 >/dev/null 2>&1) & HS=$!; sleep 2
 trap 'kill $ME $HS 2>/dev/null || true' EXIT
@@ -22,4 +23,6 @@ python3 tests/test_product_ui.py
 python3 tests/test_ux.py
 python3 tests/test_search_never_empty.py
 python3 tests/test_account_ui.py
+python3 tests/test_workshops_ui.py
 python3 tests/test_profile.py
+python3 tests/test_sizes.py
