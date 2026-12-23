@@ -29,7 +29,7 @@ with sync_playwright() as p:
 
     shot("front", A + "t/ampor-enso-mystic-merlot")
     shot("back", A + "t/ampor-enso-mystic-merlot", lambda g: g.click("[data-turn]"))
-    shot("shelves", A + "shop")
+    shot("shelves", A + "find?d=kitchen")
     shot("compare", A + "compare/ampor-enso-mystic-merlot,ampor-levo-dusky-olive")
     shot("today", A)
     shot("boot", "http://127.0.0.1:8831/")
