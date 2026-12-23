@@ -17,7 +17,11 @@ const catalog = assignIds(JSON.parse(readFileSync(join(root, "app/catalog.json")
 // what only this maker does, in one line, from the facts sourced on its page
 const ONLY = Object.fromEntries(readFileSync(join(root, "research/usp.txt"), "utf8").trim().split("\n").map((l) => l.split("|")));
 const PICS = JSON.parse(readFileSync(join(root, "research/pictures.json"), "utf8"));
-const photo = (b, w, cls = "") => `<span class="ph ${cls} t${1 + [...b.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 4}">${icon(b.category, 44)}${pic(b.items.find((i) => i.image)?.image || PICS[b.id], w)}</span>`;
+// makers with no picture get a material that fits their craft; it is a texture we drew, never a product
+const GROUND = [[/\bgames?\b|\btoys?\b/i, "wood"], [/leather|bag|footwear|shoe|sandal|jutti|wallet/i, "leather"], [/coffee/i, "coffee"], [/denim|jeans/i, "denim"], [/embroider|applique|kantha|chikan|mirror|crochet|doll|puppet/i, "stitch"], [/paper|book|type design|stationery|print/i, "fibre"], [/brass|copper|bell.?metal|metalwork|metalsmith/i, "brass"], [/clay|ceramic|pottery|earthen|terracotta/i, "clay"], [/wood|bamboo|game|toy|cane|areca|palm|coconut/i, "wood"], [/weav|handloom|loom|khadi|textile|saree|sari|cloth|cotton|wool|silk|linen/i, "loom"], [/soap|skin|hair|attar|perfume|fragrance|serum|cream|oil/i, "petal"], [/seed|grain|millet|flour|tea|spice|chocolate|cacao|food|snack|pickle|honey/i, "grain"]];
+const KIND = { Clothing: "loom", Accessories: "leather", Skincare: "petal", "Hair and body": "petal", Wellness: "petal", Food: "grain", Home: "clay", Stationery: "fibre", "Toys and kids": "wood", "Art and culture": "stitch", "Experiences and services": "clay" };
+const ground = (b) => (GROUND.find(([re]) => re.test(`${b.craft} ${b.makes}`)) || [0, KIND[b.category] || "loom"])[1];
+const photo = (b, w, cls = "") => `<span class="ph ${cls} g-${ground(b)}">${icon(b.category, 44)}${pic(b.items.find((i) => i.image)?.image || PICS[b.id], w)}</span>`;
 // a woman is named among the founders in the linked sources
 const WOMEN = new Set(["11.11 / eleven eleven", "Bare Necessities", "Blue Tokai", "Bluecat Paper", "Bunai", "Chidiyaa", "Chumbak", "Doodlage", "Earth Rhythm", "Ethicus", "Fizzy Goblet", "Forest Essentials", "Freedom Tree", "Juicy Chemistry", "Ka-Sha", "Khara Kapas", "Kiniho", "Nicobar", "Nor Black Nor White", "P-TAL", "Sarita Handa", "Sirohi", "Studio Coppre", "Suta", "The Good Gift (The Good Doll)", "Upasana", "Vilvah", "Zishta", "Zouk", "Thenga", "Kara Weaves", "Runway Nagaland", "Boito", "Meiraas", "Kadam Haat", "Avani", "House of Ekam", "Tara Books", "MeMeraki", "Tharangini Studio", "Kreeda", "Boond Fragrances", "Spiti Ecosphere", "Porgai Artisans", "Bandhej", "Kullvi Whims", "Kashmir Loom", "Tamul Plates"]);
 const has = (r, re) => (r.flags || []).some((f) => re.test(f));
@@ -55,7 +59,7 @@ const page = (title, desc, url, body, { wide = false, ld = null } = {}) => `<!do
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}">
 <meta name="theme-color" content="#f6f2ea"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="../guides/guide.css"><link rel="stylesheet" href="../shell.css">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body${wide ? ' class="wide"' : ""}>
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="https://zeroingnow.com/boot/art/og-100.jpg"><meta name="twitter:card" content="summary_large_image">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body${wide ? ' class="wide"' : ""}>
 ${top("../", '<a class="all" href="./">All brands</a>')}<main>${body}</main>
 <footer><p>Facts come from the public sources linked on each page. No brand pays to be listed, and the order is A to Z. <a href="https://zeroingnow.com/standards">Read the standard</a> · <a href="../#check">Is this your brand? Tell us what to fix</a></p></footer>${tabs("../")}</body></html>`;
 
