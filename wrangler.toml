@@ -1,8 +1,9 @@
+# zeroingnow.com on Cloudflare (Workers static assets). GitHub builds the site; the "cloudflare" job in .github/workflows/pages.yml sends
+# the finished "public" folder here once the repository has two secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 name = "zeroing-site"
-pages_build_output_dir = "./public"
-compatibility_date = "2026-10-01"
+compatibility_date = "2026-12-01"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "zeroing-forms"
-database_id = "daf9974d-35bf-4e98-b86f-ae5e5d3e50ca"
+[assets]
+directory = "./public"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"

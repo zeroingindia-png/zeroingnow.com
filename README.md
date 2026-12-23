@@ -3,7 +3,7 @@
 Live at https://zeroingnow.com. Hosted on GitHub Pages: every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes `public/`. The custom domain is set in the repository's Settings → Pages.
 
 - `public/` is what goes live.
-- Forms (join, guest, contact, details, newsletter) are emailed to the Zeroing inbox through FormSubmit. `functions/api/submit.js` and `wrangler.toml` are kept only for a possible later move to Cloudflare Pages; GitHub Pages does not use them.
+- Forms (join, guest, contact, details, newsletter) are emailed to the Zeroing inbox through FormSubmit. `functions/api/submit.js` is not used. `wrangler.toml` is for Cloudflare: the site is also sent there once the repository has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 - `src/` holds the page sources, shared header, closing section, styles and script. `src/logo_path.txt` is the Zeroing mark.
 - Run `python3 build.py` after editing `src/` to regenerate every page in `public/`.
 - Brand details and episode links live at the top of `build.py`.
