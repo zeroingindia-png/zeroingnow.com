@@ -319,9 +319,11 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
   };
   const LINKED = { "Indso": "Run by Zeroing's founder", "Ampor": "Works with Zeroing", "Vedi Kade": "Works with Zeroing" };
   // a number that looks random but is the same all day: used only to order equal matches fairly
+  // the drawn material that stands in when a shop's own picture is missing or slow
+  const ART = { Clothing: "w-clothes", Accessories: "w-carry", Home: "w-home", Stationery: "w-paper", Pets: "w-pets", Garden: "w-garden", "Music and sport": "w-play", Cleaning: "g-fibre", Food: "w-food", Skincare: "w-skin", "Hair and body": "w-body", "Toys and kids": "w-kids", "Art and culture": "w-art", "Experiences and services": "w-go", Wellness: "g-fibre" }, art = (cat) => `art/${ART[cat] || "g-loom"}.webp`;
   const mix = (t, day = 0) => { let h = (2166136261 ^ day) >>> 0; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 13)) >>> 0; };
   const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : ""); // product cards say who owns a brand only when a bigger company does; our own links are on the brand's page
-  const api = { ask, OWNERS, LINKED, ownerNote, mix, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, learn, forWhom, small, pic, TIER, LACK, medal };
+  const api = { ask, OWNERS, LINKED, ownerNote, mix, art, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, learn, forWhom, small, pic, TIER, LACK, medal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BootCore = api;
 })(typeof self !== "undefined" ? self : this);

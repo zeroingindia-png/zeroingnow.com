@@ -64,5 +64,4 @@ ${done ? `<p class="gr" role="status"><b>${S.said === Q.a ? "You knew." : "It's 
     r.onerror = (e) => { stop(); q.placeholder = e.error === "not-allowed" ? "Allow the microphone, or type here" : "Didn't catch that. Try again, or type here"; }; r.onend = () => { if (r) stop(); };
     b.classList.add("on"); b.setAttribute("aria-pressed", "true"); q.placeholder = "Listening…"; try { r.start(); } catch { stop(); } });
 })();
-// a picture that won't load never leaves a broken square
-document.addEventListener("error", (e) => { const i = e.target; if (i.tagName === "IMG" && i.closest(".ph,.vs,.pt")) { i.style.visibility = "hidden"; } }, true);
+
