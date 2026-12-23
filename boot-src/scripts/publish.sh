@@ -2,7 +2,7 @@
 # Publish Boot to zeroingnow.com: bash scripts/publish.sh "what changed". Tests must have passed first.
 set -euo pipefail
 B="$(cd "$(dirname "$0")/.." && pwd)"; S="$B/../zeroingnow.com"; R=zeroingindia-png/zeroingnow.com; M="${1:?say what changed}"
-cd "$B" && git add -A && (git diff --cached --quiet || git commit -qm "$M") && git pull -q --rebase && git push -q
+cd "$B" && node scripts/stamp.mjs && git add -A && (git diff --cached --quiet || git commit -qm "$M") && git pull -q --rebase && git push -q
 cd "$S"; BR="pub-$(date +%m%d%H%M%S)"; git stash -q -u 2>/dev/null || true; git checkout -q main; git pull -q; git checkout -qb "$BR"; git stash pop -q 2>/dev/null || true
 mv public/boot/downloads /tmp/bdl.$$; rm -rf public/boot; cp -r "$B/app" public/boot; mv /tmp/bdl.$$ public/boot/downloads
 for d in app docs tests scripts; do rm -rf "boot-src/$d"; cp -r "$B/$d" "boot-src/$d"; done; rm -rf boot-src/tests/__pycache__; cp -r "$B/worker/src" boot-src/worker/; cp "$B/worker/schema.sql" boot-src/worker/
