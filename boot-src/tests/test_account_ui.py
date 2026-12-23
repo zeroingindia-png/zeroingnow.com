@@ -77,7 +77,8 @@ try:
         pg.wait_for_selector('#acct [data-ac="new"]')
         # before the sender is connected: details first, no dead end
         urllib.request.urlopen("http://localhost:8795/test/off")
-        pg.reload()
+        try: pg.reload()
+        except Exception: pg.wait_for_timeout(1500); pg.reload()  # the app reloads itself once when a new version takes over
         pg.click('[data-tab="more"]')
         pg.wait_for_function("document.querySelector('#acct [data-ac=new]')?.textContent.includes('Create')")
         pg.click('#acct [data-ac="new"]')

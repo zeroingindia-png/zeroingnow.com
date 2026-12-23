@@ -33,7 +33,8 @@ try:
         pg.wait_for_function("document.querySelectorAll('#t-out .th li').length===2")
         pg.click("#t-ok")
         pg.wait_for_selector("text=Solved.")
-        pg.reload()
+        try: pg.reload()
+        except Exception: pg.wait_for_timeout(1500); pg.reload()  # the app reloads itself once when a new version takes over
         assert pg.input_value("#t-c") == code
         pg.wait_for_selector("text=Yours could be the first")
         pg.click("[data-try=Buying]")

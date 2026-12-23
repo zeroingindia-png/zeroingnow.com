@@ -56,7 +56,8 @@ try:
         pg.wait_for_selector("#wst .code")
         assert pg.inner_text("#wst .code").startswith("BOOT-")
         assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        pg.reload()
+        try: pg.reload()
+        except Exception: pg.wait_for_timeout(1500); pg.reload()  # the app reloads itself once when a new version takes over
         pg.wait_for_function("document.getElementById('w-n').value==='Bagru Hand Block'")
 
         br = ctx()
