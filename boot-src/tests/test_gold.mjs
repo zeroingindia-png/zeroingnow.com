@@ -5,7 +5,7 @@ const good = mk("Block printed cotton kurta", kurta, 2400).gold; assert.equal(go
 const hype = mk("Glow cream", "Glow cream. Only 3 left! Clinically proven. 100% natural. Eco-friendly. Buy now.", 499).gold; assert.equal(hype.tier, "None"); assert.ok(hype.met <= 2, "hype scored " + hype.met);
 assert.equal(good.checks.length, 36); for (const c of [...good.checks, ...hype.checks]) { if (c.met === false) assert.ok(c.fix, "no fix for " + c.key); if (c.met) assert.ok(c.quote, "no evidence for " + c.key); }
 // words from the page's own furniture are not evidence
-const junk = mk("Cotton kurta", "Cotton kurta. Open media 1 in modal. Open media 2 in modal. View more from this artisan. Customer Reviews Be the first to write a review 0% (0) 0% (0). Shipping and cancellation. FAQ's Connect with us. Verified.", 900).gold;
+const junk = mk("Cotton kurta", "Cotton kurta. Open media 1 in modal. Open media 2 in modal. <?xml version=\"1.0\"?> View more from this artisan. Customer Reviews Be the first to write a review 0% (0) 0% (0). Shipping and cancellation. FAQ's Connect with us. Verified.", 900).gold;
 for (const k of ["amounts", "voices", "town", "cancel", "faq"]) assert.equal(junk.checks.find((c) => c.key === k).met, false, "counted page furniture as " + k);
 // the essentials decide the medal; without the further checks a full page is Silver, never lower
 const plain = mk("Block printed cotton kurta", kurta.split(" Printed by Ramesh")[0], 2400).gold; assert.equal(plain.tier, "Silver"); assert.deepEqual(plain.core[0], plain.core[1]); assert.ok(plain.more[0] * 2 < plain.more[1]);
