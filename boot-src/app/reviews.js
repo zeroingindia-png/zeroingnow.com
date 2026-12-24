@@ -3,8 +3,7 @@
   "use strict";
   const API = () => (window.BOOT_ENGINE || "https://zeroing-boot.zeroingindia.workers.dev").replace(/\/$/, "");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const CRIT_UNUSED = [
-    ["label_info", "Label and information complete"], ["service", "Delivery, returns and replies"], ["maker", "Open about who made it"]];
+  const here = document.currentScript?.src || "", TK = window.ZTalk?.({ hi: () => document.documentElement.classList.contains("hi"), engine: API, mark: new URL("zeroing-mark.png", here || location.href).href, count: (n, d) => window.posthog?.capture?.(n, d) });
   const COMP = [["not_delivered", "Never arrived"], ["wrong_item", "Wrong item"], ["damaged", "Arrived damaged"], ["refund", "Refund or return refused"],
     ["misleading_claim", "Page claim wasn't true"], ["quality", "Fell apart or failed"], ["overcharged", "Charged above MRP"], ["other", "Something else"]];
   const ROLE = { shopper: "Shopper", brand: "Says they are the brand (not verified)", creator: "Creator" };
@@ -41,10 +40,10 @@
         m.textContent = r.error || r.note || "Posted."; if (r.saved) { if (window.posthog?.capture) window.posthog.capture("brand_reply", {}); setTimeout(reload, 900); } }; };
     host ? (await post("/api/verify/start", { host }).then((r) => (r.verified ? step3() : r.code ? step2(r.code) : step1())).catch(step1)) : step1();
   }
-  function item(r) {
+  function item(r, thing) {
     const comp = (r.flags || []).find((f) => f.startsWith("complaint:"));
     const label = comp ? (COMP.find((c) => c[0] === comp.slice(10)) || [, "Complaint"])[1] : r.kind === "tip" ? "Tip" : r.stars ? "★".repeat(r.stars) + "☆".repeat(5 - r.stars) : "";
-    return `<li class="rv-item ${r.kind}"><div class="rv-head"><b>${esc(label)}</b><span>${esc(r.name || "Anonymous")} · ${esc(ROLE[r.role] || "Shopper")} · ${day(r.created)}</span></div>${r.ctx && Object.keys(r.ctx).length ? `<p class="rv-tags">${Object.entries(r.ctx).map(([k, v]) => `<span>${esc(k === "again" ? (v === "yes" ? "Would buy again" : "Wouldn't buy again") : v)}</span>`).join("")}</p>` : ""}<p>${esc(r.body)}</p>${replyHtml(r.reply)}<div class="rv-acts"><button type="button" class="rv-help" data-id="${r.id}">Helpful · ${r.helpful || 0}</button>${r.reply ? "" : `<button type="button" class="rv-asbrand" data-id="${r.id}">Reply as the brand</button>`}</div><div class="rv-brandbox" hidden></div></li>`;
+    return `<li class="rv-item ${r.kind}"><div class="rv-head"><b>${esc(label)}</b><span>${esc(r.name || "Anonymous")} · ${esc(ROLE[r.role] || "Shopper")} · ${day(r.created)}</span></div>${r.ctx && Object.keys(r.ctx).length ? `<p class="rv-tags">${Object.entries(r.ctx).map(([k, v]) => `<span>${esc(k === "again" ? (v === "yes" ? "Would buy again" : "Wouldn't buy again") : v)}</span>`).join("")}</p>` : ""}<p>${esc(r.body)}</p>${replyHtml(r.reply)}${TK ? TK.html(r, thing) : ""}${r.reply ? "" : `<div class="rv-acts"><button type="button" class="rv-asbrand" data-id="${r.id}">Reply as the brand</button></div>`}<div class="rv-brandbox" hidden></div></li>`;
   }
   function form(def) {
     const rate = def.criteria.map((c) => `<fieldset class="rv-rate"><legend>${esc(c.label)}${c.hint ? ` <small>${esc(c.hint)}</small>` : ""}</legend>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="s_${c.key}" value="${n}"><span>${n}</span></label>`).join("")}</fieldset>`).join("");
@@ -58,19 +57,19 @@
 <div class="rv-row"><label class="rv-l">Name (optional)<input name="name" maxlength="40" autocomplete="nickname"></label><label class="rv-l">You are<select name="role"><option value="shopper">A shopper</option><option value="creator">A creator</option><option value="brand">The brand</option></select></label></div>
 <input name="website" tabindex="-1" autocomplete="off" class="rv-hp" aria-hidden="true">
 <button class="btn" type="submit">Post</button><p class="rv-msg" role="status"></p>
-<p class="rv-rules">Hard criticism stays up. Abuse is starred out. Threats, slurs and anyone's phone number or address are held back. No account, nothing that identifies you.</p></form>`;
+<p class="rv-rules">Hard criticism stays up. Abuse is starred out. Threats, slurs and anyone's phone number or address are held back. No account, and nothing that identifies you. You can take yours down from the same phone.</p></form>`;
   }
 
   async function mount(el) {
     const key = el.dataset.reviews, cat = el.dataset.cat || "Other"; if (!key) return;
     el.innerHTML = `<h2>Ratings, reviews and complaints</h2><div class="rv-body"><p class="rv-hint">Loading…</p></div><div class="rv-formwrap"></div>`;
     const body = el.querySelector(".rv-body"), fw = el.querySelector(".rv-formwrap");
-    let def = null;
+    let def = null; const thing = { name: el.dataset.name || document.querySelector("h1")?.textContent || "", brand: el.dataset.brand || "", url: el.dataset.url || (key.startsWith("guide:") ? `https://zeroingnow.com/boot/guides/${key.slice(6)}.html` : "https://zeroingnow.com/boot/") };
     const load = async () => {
       try {
         const d = await (await fetch(API() + "/api/reviews?item=" + encodeURIComponent(key) + "&cat=" + encodeURIComponent(cat))).json();
-        body.innerHTML = scoreBlock(d.trust) + (d.reviews.length ? `<ul class="rv-list">${d.reviews.map(item).join("")}</ul>` : (d.trust.ratings || d.trust.complaints ? `<p class="rv-hint">No one has posted yet. Be the first, and be honest.</p>` : ""));
-        if (!def && d.form) { def = d.form; fw.innerHTML = form(def); wire(); }
+        body.innerHTML = scoreBlock(d.trust) + (d.reviews.length ? `<ul class="rv-list">${d.reviews.map((r) => item(r, thing)).join("")}</ul>` : (d.trust.ratings || d.trust.complaints ? `<p class="rv-hint">No one has posted yet. Be the first, and be honest.</p>` : ""));
+        TK?.land(body); if (!def && d.form) { def = d.form; fw.innerHTML = form(def); wire(); }
       } catch { body.innerHTML = `<p class="rv-hint">Couldn't load reviews right now.</p>`; }
       if (!def) { // the form never depends on the list loading: fall back to the general criteria
         def = { criteria: [["matches_page", "Matches what the page said"], ["quality", "Quality and how long it lasts"], ["value", "Worth the money"], ["label_info", "Label and information complete"], ["service", "Delivery, returns and replies"], ["maker", "Open about who made it"]].map(([key, label]) => ({ key, label, hint: "" })), context: [{ key: "used_for", label: "Used it for", options: ["1 week", "1 month", "6 months+"] }] };
@@ -88,7 +87,7 @@
         if (kind === "review" && Object.keys(scores).length < 4) { msg.textContent = "Rate at least four of the six things."; return; }
         msg.textContent = "Posting…";
         try {
-          const r = await (await fetch(API() + "/api/review", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ item: key, cat, kind, scores, ctx, complaint: fd.get("complaint"), body: fd.get("body"), name: fd.get("name"), role: fd.get("role"), website: fd.get("website") }) })).json();
+          const r = await (await fetch(API() + "/api/review", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ item: key, cat, kind, scores, ctx, complaint: fd.get("complaint"), body: fd.get("body"), name: fd.get("name"), role: fd.get("role"), website: fd.get("website"), own: TK?.own() }) })).json(); TK?.posted(r.id);
           msg.textContent = r.error || r.note || "Posted.";
           if (r.saved && r.shown) { f.reset(); load(); }
           if (window.posthog?.capture) window.posthog.capture("review_posted", { kind, category: cat, shown: !!r.shown });
@@ -99,8 +98,6 @@
     el.addEventListener("click", async (e) => {
       const ab = e.target.closest(".rv-asbrand");
       if (ab) { const box = ab.closest("li").querySelector(".rv-brandbox"); box.hidden = !box.hidden; if (!box.hidden) brandFlow(box, ab.dataset.id, load); return; }
-      const b = e.target.closest(".rv-help"); if (!b || b.disabled) return; b.disabled = true;
-      try { await fetch(API() + "/api/helpful", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: b.dataset.id }) }); b.textContent = b.textContent.replace(/\d+$/, (n) => +n + 1); } catch { /* ignore */ }
     });
   }
   window.BootReviews = { mount };
