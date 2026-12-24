@@ -75,18 +75,28 @@
   "name": "Vedi Kade",
   "url": "https://vedikade.com",
   "category": "Clothing",
-  "city": "",
-  "state": "",
+  "city": "Tirunelveli",
+  "state": "Tamil Nadu",
   "founded": null,
   "founders": [],
   "makes": "Sarees, skirts and dresses in handloom and checks",
-  "story": "",
+  "story": "Its checked dresses, tops and skirts are finished by local stitching communities in Tirunelveli.",
   "craft": "Madras checks and Tamil handloom",
   "sources": [
    {
     "fact": "craft",
     "title": "Vedi Kade shop",
     "href": "https://vedikade.com/products/stormy-dusk-chedi-butta-handloom-saree"
+   },
+   {
+    "fact": "city",
+    "title": "Manufacturing details (Vedi Kade)",
+    "href": "https://vedikade.com/products/vedi-coord"
+   },
+   {
+    "fact": "story",
+    "title": "Manufacturing details (Vedi Kade)",
+    "href": "https://vedikade.com/products/vedi-coord"
    }
   ],
   "flags": [

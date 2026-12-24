@@ -9,6 +9,7 @@ import { readShop, listFor } from "./pages.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
 import * as accounts from "./accounts.js";
+import * as testpay from "./pay.js";
 import * as creators from "./creators.js";
 import * as workshops from "./workshops.js";
 import * as help from "./help.js";
@@ -452,11 +453,16 @@ const worker = {
       }
       if (pathname.startsWith("/api/account/")) {
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
-        const run = pick({ code: () => accounts.code(env, req, body), enter: () => accounts.enter(env, req, body), create: () => accounts.create(env, req, body),
+        const run = pick({ code: () => accounts.code(env, req, body), enter: () => accounts.enter(env, req, body), google: () => accounts.google(env, req, body), create: () => accounts.create(env, req, body),
           me: () => accounts.me(env, body), update: () => accounts.update(env, body), logout: () => accounts.logout(env, body), delete: () => accounts.remove(env, body) }, pathname.slice(13));
         if (!run) return json({ error: "Not found" }, 404);
         try { const r = await run(); return json(r, r.error ? 400 : 200); }
         catch (e) { return json({ error: /Boot|too long/.test(e.message) ? e.message : "That didn't work. Try again." }, 400); }
+      }
+      if (pathname.startsWith("/api/testpay/")) { // Razorpay with pretend money, for the test checkout (pay.js)
+        if (req.method !== "POST") return json({ error: "POST only." }, 405);
+        const run = pick({ state: () => testpay.state(env), start: () => testpay.start(env, async () => !(await busy("testpay", 40)), body), check: () => testpay.check(env, body) }, pathname.slice(13));
+        if (!run) return json({ error: "Not found" }, 404); const r = await run(); return json(r, r.error ? 400 : 200);
       }
       if (pathname.startsWith("/api/creators/")) {
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);

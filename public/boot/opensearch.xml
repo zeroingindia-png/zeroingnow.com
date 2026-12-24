@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"><ShortName>Boot</ShortName><Description>Search things made in India, and see why each one is in the results</Description><InputEncoding>UTF-8</InputEncoding><Image width="192" height="192" type="image/png">https://zeroingnow.com/boot/icon-192.png</Image><Url type="text/html" template="https://zeroingnow.com/boot/?q={searchTerms}"/></OpenSearchDescription>
