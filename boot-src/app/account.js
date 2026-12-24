@@ -85,7 +85,7 @@ ${proof ? "" : mailField(email)}${phoneField()}<p class="hint">Only to reach you
       signedIn(r); track("account_created", { kind, code: !!proof }); close(true);
     };
     const br = dlg.querySelector("#ac-br"); if (br) br.onclick = () => aboutSheet("brand", val("#ac-e"), "");
-    dlg.querySelector("#ac-p").onclick = (e) => { e.preventDefault(); close(false); if (!document.querySelector('[data-tab="more"]')) { location.href = "./#privacy"; return; } document.querySelector('[data-tab="more"]').click(); setTimeout(() => document.getElementById("privacy")?.scrollIntoView(), 60); };
+    dlg.querySelector("#ac-p").onclick = (e) => { e.preventDefault(); close(false); if (!document.querySelector('[data-tab="more"]')) { location.href = "/boot/#privacy"; return; } document.querySelector('[data-tab="more"]').click(); setTimeout(() => document.getElementById("privacy")?.scrollIntoView(), 60); };
   }
   function upgradeSheet() {
     sheet(`<h2 id="ac-t">Add your brand</h2><p>This opens the brand tools on your account.</p>${brandFields(state.account)}<button class="btn" type="button" id="ac-go">Save</button>`);

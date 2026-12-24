@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright
 B = "http://localhost:8830/"
 # question, the link they would look for in the footer, what the page must say (English source text)
 ASK = [
- ("How do I get my brand listed?", "../join.html", r"apply|application"),
- ("How long before you answer me?", "../join.html", r"14 days"),
- ("What does it cost me to be listed?", "../join.html", r"Listing is free"),
+ ("How do I get my brand listed?", "../sell.html", r"apply|application"),
+ ("How long before you answer me?", "../sell.html", r"14 days"),
+ ("What does it cost me to be listed?", "../sell.html", r"Listing is free"),
  ("What standard will I be read against?", "../standards.html", r"Made in India"),
  ("How is my page graded?", "../boot/how.html#gold", r"Tells you a lot"),
  ("Can I pay for a better grade?", "../boot/how.html#gold", r"Nobody can pay"),

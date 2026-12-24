@@ -192,8 +192,8 @@
     var max = +t.getAttribute('maxlength');
     var c = document.createElement('span'); c.className = 'count'; c.setAttribute('aria-hidden', 'true');
     t.insertAdjacentElement('afterend', c);
-    function upd() { var n = max - t.value.length; c.textContent = n + ' characters left'; c.classList.toggle('low', n < max * 0.1); }
-    t.addEventListener('input', upd); upd();
+    function upd() { var n = max - t.value.length; c.textContent = document.documentElement.lang === 'hi' ? n + ' अक्षर बाक़ी' : n + ' characters left'; c.classList.toggle('low', n < max * 0.1); }
+    t.addEventListener('input', upd); t.addEventListener('filled', upd); upd(); new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   });
 
   // photographs fade in once loaded
