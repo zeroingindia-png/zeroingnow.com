@@ -12,7 +12,9 @@ const codeOf = (c) => { const s = String(c || "").toUpperCase().replace(/[^A-Z0-
 // Someone who may be in danger gets people, not a form. Nothing they wrote is stored.
 const DANGER = /\b(suicid\w*|kill (myself|me)|end (my|it all|my life)|want to die|self[- ]?harm|hurt myself|khudkushi|aatmahatya|marna chaht[aie])\b|आत्महत्या|मरना चाहत|जान दे/i;
 const CARE = { care: true, title: "Please talk to someone now.", text: "You matter more than any order or business. Tele-MANAS is free, open day and night, and speaks many Indian languages.", lines: [["Tele-MANAS", "14416"], ["Emergency", "112"]] };
-const SECRET = /\b(?:\d[ -]?){13,19}\b|\b(otp|cvv|pin)\b\D{0,12}\d{3,8}/i;
+// A card number passes its own checksum; a tracking or order number almost never does. "PIN code 110001" is an address, not a secret.
+const card = (t) => (t.match(/\b(?:\d[ -]?){12,18}\d\b/g) || []).some((x) => { const d = x.replace(/\D/g, ""); if (!/^[2-6]/.test(d)) return false; let n = 0; for (let i = 0; i < d.length; i++) { let v = +d[d.length - 1 - i]; if (i % 2) v = v > 4 ? v * 2 - 9 : v * 2; n += v; } return n % 10 === 0; });
+const SECRET = { test: (t) => card(t) || /\b(otp|cvv)\b\D{0,12}\d{3,8}|\b(upi|atm|card|my)\s+pin\b(?!\s*-?code)\D{0,12}\d{4,6}\b|\bpin\b(?!\s*-?\s*(code|no\.?\s*[1-9]\d{5}))\D{0,12}\d{4}\b(?!\d)/i.test(t) };
 const many = tooMany; // a daily ceiling per connection
 function words(raw, min, max) {
   const x = tidy(raw, max); if (DANGER.test(x)) return { care: CARE }; if (SECRET.test(x)) return { error: "Never share a card number, OTP or PIN. Take it out and send again." };

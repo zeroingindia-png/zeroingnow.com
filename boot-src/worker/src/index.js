@@ -57,7 +57,8 @@ async function verifyStart(env, b) {
   if (!owner) return { error: "Missing device key. Reload Boot and try again." };
   const row = await env.DB.prepare("SELECT code, verified FROM verify WHERE host=? AND owner=?").bind(host, owner).first();
   if (row) return { host, code: row.code, verified: !!row.verified };
-  const n = await env.DB.prepare("SELECT COUNT(*) n FROM verify WHERE host=?").bind(host).first();
+  await env.DB.prepare("DELETE FROM verify WHERE host=? AND verified=0 AND created < ?").bind(host, new Date(Date.now() - 7 * 864e5).toISOString()).run(); // old, unused requests don't count, so nobody can lock a brand out of its own site
+  const n = await env.DB.prepare("SELECT COUNT(*) n FROM verify WHERE host=? AND verified=0").bind(host).first();
   if ((n?.n || 0) >= 20) return { error: "Too many verification requests for this site. Write to contact@zeroingnow.com." };
   const code = "boot-verify-" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare("INSERT INTO verify (code, host, owner, created) VALUES (?,?,?,?)").bind(code, host, owner, new Date().toISOString()).run();
@@ -69,7 +70,7 @@ async function verifyCheck(env, b, ctx) {
   if (!row) return { error: "Start by asking for a code." };
   if (row.verified) return { host, verified: true };
   let html = "";
-  try { ({ html } = await fetchText("https://" + host + "/", ctx)); } catch { try { ({ html } = await fetchText("https://www." + host + "/", ctx)); } catch { return { host, verified: false, error: "Couldn't open your homepage." }; } }
+  try { ({ html } = await fetchText("https://" + host + "/", ctx, true)); } catch { try { ({ html } = await fetchText("https://www." + host + "/", ctx, true)); } catch { return { host, verified: false, error: "Couldn't open your homepage." }; } }
   const ok = html.includes(row.code);
   await env.DB.prepare("UPDATE verify SET verified=?, checked=? WHERE code=?").bind(ok ? 1 : 0, new Date().toISOString(), row.code).run();
   return { host, verified: ok, ...(ok ? {} : { error: "The code isn't on your homepage yet. It can take a few minutes after you publish." }) };
@@ -96,11 +97,11 @@ async function replyAdd(env, b, ctx) {
   return { saved: true, note: "Your reply is live under the review, marked with your verified website." };
 }
 
-export async function fetchText(raw, ctx) {
+export async function fetchText(raw, ctx, fresh = false) { // fresh: read the live page, not today's kept copy
   const url = checkUrl(raw);
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const key = new Request("https://boot-cache/" + encodeURIComponent(url));
-  if (cache) {
+  if (cache && !fresh) {
     const hit = await cache.match(key);
     if (hit) return { url: hit.headers.get("x-final-url") || url, html: await hit.text() };
   }
@@ -610,7 +611,7 @@ const worker = {
               const p = parse(html);
               const prices = [...new Set([...p.text.matchAll(PRICE)].map((m) => Number(m[1].replace(/,/g, ""))).filter((n) => n > 0))].sort((a, b) => a - b);
               return { url, title: p.title, promise: p.meta.description || (p.heads[0] || [, ""])[1], headings: p.heads.slice(0, 12).map((h) => h[1]), prices_seen_inr: prices.slice(0, 20) };
-            } catch (e) { return { url: u, error: e.message }; }
+            } catch (e) { return { url: u, error: plainError(e).error }; }
           }));
           tally("ok");
           return json({ compared: rows });

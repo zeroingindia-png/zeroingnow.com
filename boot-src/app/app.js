@@ -1,6 +1,7 @@
 const ENGINE = (window.BOOT_ENGINE || "").replace(/\/$/, "");
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const web = (u) => (/^https?:\/\//i.test(u || "") ? u : "#"); // a link from anywhere else is only ever a web address
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -404,7 +405,7 @@ function renderProduct(r) {
   const three = `<ul class="three"><li><span>The page shows</span>${says.length ? esc(T2(says.slice(0, 4))) : "very little Boot could confirm"}</li><li><span>It leaves out</span>${gaps.length ? esc(T2(gaps.slice(0, 4))) : "nothing Boot checks for"}</li>${short.length ? `<li><span>Falls short on</span>${esc(T2(short))}</li>` : ""}<li><span>Ask the brand</span>${r.questions[0] ? esc(r.questions[0].ask) : "nothing left to ask"}</li></ul>`;
   const G = r.gold, tr = (x) => (window.BootI18n ? window.BootI18n.t(x) : x);
   // one grade, in words, the same one shown on every card, guide and answer
-  const gring = G ? `<div class="gold ${G.level}" role="img" aria-label="${G.says}: ${G.met} of ${G.of} questions answered">${window.BootCore.bars({ lot: 3, some: 2, little: 1 }[G.level])}<div><strong>${G.says}</strong><p>${G.met} of ${G.of} questions answered.</p><p>It is about the page, not how good the product is.</p></div></div>` : "";
+  const gring = G ? `<div class="gold ${esc(G.level)}" role="img" aria-label="${esc(G.says)}: ${G.met} of ${G.of} questions answered">${window.BootCore.bars({ lot: 3, some: 2, little: 1 }[G.level])}<div><strong>${esc(G.says)}</strong><p>${G.met} of ${G.of} questions answered.</p><p>It is about the page, not how good the product is.</p></div></div>` : "";
   const glyph = { meets: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', partly: "½", fails: "!", missing: "?", cant_tell: "?" };
   const beads = `<ul class="beads" aria-label="The seven checks">${r.guidelines.map((g) => `<li><button type="button" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}"><i aria-hidden="true">${glyph[g.status]}</i><span>${esc(g.name === "Sustainability" ? "Green" : g.name)}</span></button></li>`).join("")}</ul>`;
   $("pverdict").innerHTML = `<p class="what">${what}</p>` + gring + `${r.verdict.key === "no_fit" ? `<p class="fix nf">${esc(r.verdict.line)}</p>` : ""}${three}<p class="bk">Seven things we look at. Tap one to read more.</p>` + beads + `${/^https:/.test(p.image || "") ? `<a class="howlink glens" href="https://lens.google.com/uploadbyurl?url=${encodeURIComponent(p.image)}" target="_blank" rel="noopener">Find this elsewhere with Google Lens ↗</a>` : ""}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
@@ -428,9 +429,9 @@ function renderProduct(r) {
   $("plabel").innerHTML = lab.items.map((i) => i.na ? `<div class="chk na"><span class="na-dot" aria-hidden="true">–</span><b>${esc(i.name)}${tipFor(i.key)}<span class="sr"> not needed</span></b><p>${esc(i.quote)}</p>${tipIn(i.key)}</div>` : `<div class="chk">${i.found ? ok : no}<b>${esc(i.name)}${tipFor(i.key)}<span class="sr"> ${i.found ? "shown" : "not shown on the page"}</span></b>${i.found ? `<p>${esc(i.quote)}</p>` : "<p>Not shown on the page.</p>"}${tipIn(i.key)}</div>`).join("");
   if ((lab.elsewhere || []).length) $("plabel").innerHTML += `<h3 class="gi-h">Found on the brand's other pages</h3><p class="note">Not on the product page itself, where the rules want it, but the brand does publish it.</p>` +
     lab.elsewhere.map((x) => `<div class="chk">${ok}<b>${esc(x.name)}</b><p>“${esc(x.quote)}”</p><p><a href="${esc(x.from)}" target="_blank" rel="noopener">Read it on the brand's site</a></p></div>`).join("");
-  $("plic").innerHTML = `<h3>Licence and registration numbers${tip("licence")}</h3>${tipBody("licence")}` + (lab.licences.length ? lab.licences.map((l) => `<div class="chk">${ok}<b>${esc(l.name)}: ${esc(l.value)}</b><p><a href="${esc(l.check_at)}" target="_blank" rel="noopener">Check it on the official site</a></p></div>`).join("") : '<p class="fix">No licence or registration number found on the page. Food needs an FSSAI number; cosmetics a manufacturing licence; Ayurvedic products an AYUSH licence.</p>');
+  $("plic").innerHTML = `<h3>Licence and registration numbers${tip("licence")}</h3>${tipBody("licence")}` + (lab.licences.length ? lab.licences.map((l) => `<div class="chk">${ok}<b>${esc(l.name)}: ${esc(l.value)}</b><p><a href="${esc(web(l.check_at))}" target="_blank" rel="noopener">Check it on the official site</a></p></div>`).join("") : '<p class="fix">No licence or registration number found on the page. Food needs an FSSAI number; cosmetics a manufacturing licence; Ayurvedic products an AYUSH licence.</p>');
   if ((lab.gi || []).length) $("plic").innerHTML += `<h3 class="gi-h">Protected place names (GI)</h3><p class="note">Only registered makers may use these names. Seeing one is a reason to ask, not proof either way.</p>` +
-    lab.gi.map((g) => `<div class="chk gi">${ok}<b>${esc(g.name)}</b><p>${esc(g.quote)}</p><p><a href="${esc(g.check_at)}" target="_blank" rel="noopener">Look it up in the GI registry</a></p></div>`).join("");
+    lab.gi.map((g) => `<div class="chk gi">${ok}<b>${esc(g.name)}</b><p>${esc(g.quote)}</p><p><a href="${esc(web(g.check_at))}" target="_blank" rel="noopener">Look it up in the GI registry</a></p></div>`).join("");
   const yn = (b) => (b ? "Yes" : "Not shown");
   $("pprice").innerHTML = [["Price", pr.price ? "₹" + pr.price.toLocaleString("en-IN") : "Not shown"], ["MRP", pr.mrp ? "₹" + pr.mrp.toLocaleString("en-IN") : "Not shown"], ["Discount", pr.discount_pct ? pr.discount_pct + "%" : "None shown"],
     ["Inclusive of all taxes", yn(pr.taxes_included)], ["30-day lowest price", yn(pr.prior_price_shown)], ["Cash on delivery", yn(pr.cod)], ["Returns", pr.returns || "Not shown"], ["Delivery", pr.shipping_note || "Not shown"]]
@@ -514,13 +515,13 @@ $("fxform").addEventListener("submit", async (e) => {
   try {
     const r = await api("/api/product", { url }); const items = [];
     for (const i of (r.label?.items || [])) if (!i.na) items.push({ ok: i.found ?? i.shown ?? !!i.quote, k: i.key, name: i.name, quote: i.quote });
-    for (const g of r.guidelines || []) items.push({ ok: g.status === "meets", k: g.key === "origin" ? "origin_g" : g.key, name: g.name, quote: (g.evidence || [])[0] });
+    for (const g of r.guidelines || []) items.push({ ok: g.status === "meets", k: g.key === "origin" ? "origin_g" : g.key, name: g.name, quote: (g.evidence || [])[0]?.quote });
     const add = items.filter((i) => !i.ok && FIX[i.k]), good = items.filter((i) => i.ok);
     $("fxout").innerHTML = `<p class="fxsum">${add.length ? `${add.length} things to add, ${good.length} already good` : "Your page covers everything Boot checks."}</p>
       <ul class="fx">${add.map((i) => `<li class="add"><b>${esc(T(FIX[i.k][0]))}</b><p>${esc(T(FIX[i.k][1]))}</p></li>`).join("")}
       ${good.map((i) => `<li class="ok"><b>${esc(T("Already good"))}: ${esc(T(i.name))}</b>${i.quote ? `<p>“${esc(String(i.quote).slice(0, 140))}”</p>` : ""}</li>`).join("")}</ul>
       <p class="note">Fix the page, then check it again. Boot reads the live page, so the public reading updates on its own.</p>`;
-    if (r.gold) { const miss = r.gold.checks.filter((c) => c.met === false); $("fxout").innerHTML = `<div class="gold ${r.gold.level}">${window.BootCore.bars({ lot: 3, some: 2, little: 1 }[r.gold.level])}<div><strong>${r.gold.says}</strong><p>${r.gold.met} of ${r.gold.of} questions answered. ${miss.length ? `${miss.length} to go. Each line says what to add.` : "Nothing is missing."}</p></div></div><ol class="gfix">${miss.map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.fix)}</span></li>`).join("")}</ol>` + $("fxout").innerHTML; }
+    if (r.gold) { const miss = r.gold.checks.filter((c) => c.met === false); $("fxout").innerHTML = `<div class="gold ${esc(r.gold.level)}">${window.BootCore.bars({ lot: 3, some: 2, little: 1 }[r.gold.level])}<div><strong>${esc(r.gold.says)}</strong><p>${r.gold.met} of ${r.gold.of} questions answered. ${miss.length ? `${miss.length} to go. Each line says what to add.` : "Nothing is missing."}</p></div></div><ol class="gfix">${miss.map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.fix)}</span></li>`).join("")}</ol>` + $("fxout").innerHTML; }
     show("fxout", true); track("fix_list", { to_add: add.length });
   } catch (err) { $("fxerr").textContent = "Couldn't read that page: " + (err.message || "try again"); show("fxerr", true); }
   show("fxload", false);

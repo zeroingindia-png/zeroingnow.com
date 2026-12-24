@@ -114,6 +114,8 @@ export async function google(env, req, b) {
   await env.DB.prepare("INSERT INTO otps (eh, code, tries, created, proof) VALUES (?,'',0,?,?) ON CONFLICT(eh) DO UPDATE SET code = '', tries = 0, created = excluded.created, proof = excluded.proof").bind(eh, Date.now(), await hash("p", proof)).run();
   return letIn(env, eh, email, proof, false, { email, name: tidy(c.given_name || c.name, 40) });
 }
+// The proven account behind an email, if there is one.
+const owner = async (env, eh, email) => opened(env, await env.DB.prepare("SELECT * FROM accounts WHERE eh IN (?, ?) AND verified = 1 ORDER BY seen DESC LIMIT 1").bind(eh, await hash("e|", email)).first());
 async function proven(env, email, proof) {
   if (!proof) return false; const eh = await mailKey(env, email);
   return !!(await env.DB.prepare("DELETE FROM otps WHERE eh = ? AND proof = ? AND created > ? RETURNING eh").bind(eh, await hash("p", String(proof)), Date.now() - PROOF_MIN * 60000).first());
@@ -154,6 +156,8 @@ export async function create(env, req, b) {
   const ok = canMail(env) ? await proven(env, c.email, b.proof) : false;
   if (canMail(env) && !ok) return { error: "Ask for a new code first, so we know the email is yours.", again: true };
   const id = random(16), eh = await mailKey(env, c.email);
+  // the email already has an account (a second phone, or a second press): go into that one, never make a twin
+  const twin = ok ? await owner(env, eh, c.email) : null; if (twin) return { token: await open(env, twin.id), account: view(twin) };
   await env.DB.prepare("INSERT INTO accounts (id, kind, name, site, code_hash, created, seen, email, phone, news, eh, verified) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(id, kind, tidy(b.name, 60), kind === "brand" ? web : "", "none:" + id, now(), today(), await seal(env, c.email), await seal(env, c.phone), b.news === true ? 1 : 0, eh, ok ? 1 : 0).run();
   return { token: await open(env, id), account: view({ kind, name: tidy(b.name, 60), site: kind === "brand" ? web : "", created: now(), ...c, news: b.news === true, verified: ok }) };
 }
@@ -176,7 +180,8 @@ export async function update(env, b) {
   if (kind === "brand" && (!name || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
   let c = { email: a.email, phone: a.phone }; if (b.email !== undefined || b.phone !== undefined) { c = contact({ email: b.email ?? a.email, phone: b.phone ?? a.phone, nophone: a.kind === "shopper" && !a.phone && kind === "shopper" }); if (c.error) return c; }
   const moved = c.email !== a.email; let ver = a.verified || 0;
-  if (moved && canMail(env)) { if (!(await proven(env, c.email, b.proof))) return { error: "We'll send a code to the new email first.", need: "code" }; ver = 1; } else if (moved) ver = 0;
+  if (moved && canMail(env)) { if (!(await proven(env, c.email, b.proof))) return { error: "We'll send a code to the new email first.", need: "code" };
+    const other = await owner(env, await mailKey(env, c.email), c.email); if (other && other.id !== a.id) return { error: "That email already has its own account. Sign in with it, or use a different email here." }; ver = 1; } else if (moved) ver = 0;
   const news = b.news === undefined ? a.news || 0 : b.news === true ? 1 : 0;
   await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=?, email=?, phone=?, news=?, eh=?, verified=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", await seal(env, c.email), await seal(env, c.phone), news, await mailKey(env, c.email), ver, a.id).run();
   return { account: view({ ...a, kind, name, site: kind === "brand" ? web : "", ...c, news, verified: ver }) };
