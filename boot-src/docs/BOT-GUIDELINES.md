@@ -4,6 +4,7 @@
 
 Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
 
+- **Who we are**: Zeroing is run by Zero India, New Delhi. Public email: contact@zeroingnow.com, everywhere. Write Zeroing™ where the mark matters; never ® until ZI gives a registration number.
 - **One grade everywhere**: how many plain questions a page answers. "Tells you a lot" (two in three or more), "Tells you some" (half or more), "Leaves a lot out" (less). Never Gold, Silver, Bronze or a mark out of 100. The rule lives in one place: `level` in app/guides-core.js.
 - **Readings go live every day**: "Daily price record" reads the shops, then the website's own daily publish (tools/fresh.sh) puts prices, dates and grades on every page. If a page shows a reading older than 3 days, that is a fault: fix it first.
 - **Pictures**: real photographs only (docs/PHOTOS.md). No drawn textures on shelves or cards.

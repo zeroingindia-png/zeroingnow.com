@@ -290,9 +290,9 @@
       viaMail()
         .then(function (res) {
           if (res.ok) { form.reset(); status.textContent = DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
-          else { status.textContent = res.error || 'That did not go through. Try again, or email zeroingindia@gmail.com.'; track('form_failed', form, { reason: 'rejected' }); }
+          else { status.textContent = res.error || 'That did not go through. Try again, or email contact@zeroingnow.com.'; track('form_failed', form, { reason: 'rejected' }); }
         })
-        .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email zeroingindia@gmail.com.'; })
+        .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email contact@zeroingnow.com.'; })
         .then(function () { button.disabled = false; });
     });
   });
