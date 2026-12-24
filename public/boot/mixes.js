@@ -19,13 +19,13 @@
       ["gift", "The gift shelf", "₹500 to ₹2,000", pick((i) => i.tags.includes("gift") && price(i) >= 500 && price(i) <= 2000, "g")],
       ["home", "A softer home", "Brass, linen, clay and light", pick((i) => i.category === "Home", "o")],
       ["skin", "Skin, simply", "Gels, oils and cleansers", pick((i) => i.category === "Skincare" || i.category === "Hair and body", "k")],
-      ["told", "They tell you everything", "The best-explained pages on Boot", pick((i) => i.gold && i.gold[2] !== "N", "t", (i) => i.gold[0] / i.gold[1] * 6)]]
+      ["told", "They tell you everything", "The best-explained pages on Boot", pick((i) => i.gold && i.gold[0] / i.gold[1] >= .5, "t", (i) => i.gold[0] / i.gold[1] * 6)]]
       .filter((m) => m[3].length >= 6).map(([id, name, sub, items]) => ({ id, name, sub, items }));
   }
   const cover = (m, tag = "button") => `<${tag} type="button" class="mx" data-mix="${esc(m.id)}"><span class="cv">${m.items.slice(0, 4).map((i) => `<img src="${esc(pic(i))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`).join("")}</span><b>${esc(m.name)}</b><small>${esc(m.sub || `${m.items.length} things`)}</small></${tag}>`;
   // the shelves as materials you could touch; a tile presses the same button as the row at the top
-  const WALL = [["Clothing", "Clothing"], ["Accessories", "Bags and accessories"], ["Home", "Home"], ["Food", "Food and drink"], ["Skincare", "Skincare"], ["Hair and body", "Hair and body"], ["Stationery", "Stationery"], ["Toys and kids", "Toys"], ["Art and culture", "Art and culture"], ["Garden", "Garden"]];
-  const wall = () => `<h2 class="wh">Choose by touch</h2><div class="wall">${WALL.map(([c, n], i) => `<button type="button" class="${i === 0 || i === 3 ? "wide" : ""}" data-wall="${esc(c)}"><img src="${C.art(c)}" alt="" loading="lazy" decoding="async"><b>${esc(T(n))}</b></button>`).join("")}</div>`;
+  const WALL = [["Clothing", "Clothing"], ["Accessories", "Bags and accessories"], ["Home", "Home"], ["Food", "Food and drink"], ["Skincare", "Skincare"], ["Hair and body", "Hair and body"], ["Art and culture", "Art and culture"], ["Garden", "Garden"]];
+  const wall = () => `<h2 class="wh">Browse the shelves</h2><div class="wall">${WALL.map(([c, n], i) => `<button type="button" class="${i === 0 || i === 3 ? "wide" : ""}" data-wall="${esc(c)}"><img src="${C.photo(c)}" alt="" loading="lazy" decoding="async"><b>${esc(T(n))}</b></button>`).join("")}</div>`;
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-wall]"); if (!b) return; document.querySelector(`[data-k="cat"] [data-v="${b.dataset.wall}"]`)?.click(); document.getElementById("goods")?.scrollIntoView({ block: "start" }); });
   let M = []; const lists = () => get("boot:lists", []), full = (l) => ({ id: "l:" + l.id, name: l.name, sub: "", items: l.items.map((g) => pool().find((i) => i.gid === g)).filter(Boolean), mine: true });
   function draw() { if (pool().length < 40) return; M = mixes(); rail.innerHTML = `<h2>Mixes made for you</h2><p>Play through things from Indian makers, one at a time.</p><div class="mxr">${M.map((m) => cover(m)).join("")}</div>${wall()}`; mine(); }

@@ -142,7 +142,7 @@ export async function me(env, b) {
   const a = await who(env, b.token);
   if (a) return { account: view(a), codes: canMail(env) };
   const n = b.device ? (await env.DB.prepare("SELECT n FROM freeuse WHERE device = ?").bind(await hash("d", b.device)).first())?.n || 0 : 0;
-  return { account: null, codes: canMail(env), free_left: Math.max(0, FREE_CHECKS - n) };
+  return { account: null, codes: canMail(env), ...(canMail(env) ? {} : { has: { lock: !!env.PII_KEY, mail: !!(env.RESEND_KEY || env.BREVO_KEY) } }), free_left: Math.max(0, FREE_CHECKS - n) };
 }
 
 export async function update(env, b) {

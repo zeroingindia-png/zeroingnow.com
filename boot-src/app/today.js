@@ -10,7 +10,6 @@ button.tc{cursor:pointer}.tc ul{list-style:none;margin:0;padding:0;display:grid;
 @media (min-width:1100px){.td{margin:0;padding:2px 0 8px}.tc{flex:1 1 0}}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   const SLOW = [["chikan", "Five to ten years"], ["patola", "Six months, after a two-year wait"], ["kani", "Four to eighteen months"], ["bidri", "Years in the dark"], ["muga", "Nine months"], ["mirror", "A mirror with no glass"]];
-  const LOOK = ["stitch", "seed", "attar", "pocket", "bowl", "board", "pot", "paper"];
   let brands = [];
   const name = (t) => (t.length > 34 ? t.slice(0, 32).trim() + "…" : t);
   function draw() {
@@ -22,10 +21,8 @@ button.tc{cursor:pointer}.tc ul{list-style:none;margin:0;padding:0;display:grid;
     if (b) cards.push(`<a class="tc" href="brands/${esc(b.id)}.html"><span class="k">Today's maker${b.place ? " · " + esc(b.place) : ""}</span>${b.only ? `<b class="only" lang="en">${esc(b.only)}</b><p><b data-noi18n>${esc(b.name)}.</b> ${esc(b.story || b.makes)}</p>` : `<b>${esc(b.name)}</b><p>${esc(b.story || b.makes)}</p>`}<em>Meet them</em></a>`);
     const f = window.BootShorts?.first();
     if (f) cards.unshift(`<button type="button" class="tc sc" data-shorts><span class="k">Seven shorts</span><b class="ser" lang="en">${esc(f.t)}</b><em>Swipe through today's</em></button>`);
-    const L = LOOK[n % LOOK.length];
     const W = SLOW[n % SLOW.length];
-    cards.unshift(`<a class="tc lkc" href="twelve.html#${W[0]}"><img src="art/t-${W[0]}-s.webp" alt="" loading="lazy" decoding="async"><span class="k">Money can't hurry this</span><b class="ser" lang="en">${W[1]}</b><em>See what takes that long</em></a>`);
-    cards.splice(1, 0, `<a class="tc lkc" href="look.html"><img src="art/${L}.webp" alt="" loading="lazy" decoding="async"><span class="k">Look closer</span><b class="ser" lang="en">What is this?</b><em>Guess, then meet the maker</em></a>`);
+    cards.unshift(`<a class="tc" href="twelve.html#${W[0]}"><span class="k">Money can't hurry this</span><b class="ser" lang="en">${W[1]}</b><em>See what takes that long</em></a>`);
     if (Date.now() >= Date.UTC(2026, 11, 31, 18, 30)) cards.unshift(`<a class="tc" href="../app/"><span class="k">New: the Zeroing app</span><b class="ser" lang="en">Want something made here?</b><p>Boot checks a page. Zeroing is where you find the thing, and who made it.</p><em>Open Zeroing</em></a>`); // from 1 January 2027
     box.innerHTML = `<h2>Today</h2><div class="td">${cards.join("")}</div>`;
   }

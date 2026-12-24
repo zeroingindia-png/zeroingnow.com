@@ -1,0 +1,892 @@
+[
+ {
+  "name": "Nicobar",
+  "url": "https://www.nicobar.com",
+  "category": "Clothing",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2016,
+  "founders": [
+   "Simran Lal",
+   "Raul Rai"
+  ],
+  "makes": "Clothing, home goods, travel accessories and gifts",
+  "story": "A plain polka dot dress picked up the name Nico Dress from customers and became a regular in the range.",
+  "craft": "cotton, mulmul and silk",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Elle India: Nicobar at ten",
+    "href": "https://elle.in/fashion/nicobar-at-ten-a-decade-of-design-community-and-modern-indian-dressing-11187051"
+   },
+   {
+    "fact": "founders",
+    "title": "Elle India: Nicobar at ten",
+    "href": "https://elle.in/fashion/nicobar-at-ten-a-decade-of-design-community-and-modern-indian-dressing-11187051"
+   },
+   {
+    "fact": "story",
+    "title": "Elle India: Nicobar at ten",
+    "href": "https://elle.in/fashion/nicobar-at-ten-a-decade-of-design-community-and-modern-indian-dressing-11187051"
+   },
+   {
+    "fact": "craft",
+    "title": "Elle India: Nicobar at ten",
+    "href": "https://elle.in/fashion/nicobar-at-ten-a-decade-of-design-community-and-modern-indian-dressing-11187051"
+   },
+   {
+    "fact": "city",
+    "title": "Nicobar journal, press",
+    "href": "https://journal.nicobar.com/?p=2720"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "No Nasties",
+  "url": "https://www.nonasties.in",
+  "category": "Clothing",
+  "city": "Assagao",
+  "state": "Goa",
+  "founded": 2011,
+  "founders": [
+   "Apurva Kothari"
+  ],
+  "makes": "Organic cotton clothing and home linen",
+  "story": "Apurva Kothari left a technology career and started the label from a spare bedroom in Mumbai.",
+  "craft": "organic cotton",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Local Samosa: Apurva Kothari on building No Nasties",
+    "href": "https://www.localsamosa.com/business/no-nasties-on-building-actually-with-abhishansa-12754166"
+   },
+   {
+    "fact": "founders",
+    "title": "Local Samosa: Apurva Kothari on building No Nasties",
+    "href": "https://www.localsamosa.com/business/no-nasties-on-building-actually-with-abhishansa-12754166"
+   },
+   {
+    "fact": "story",
+    "title": "Local Samosa: Apurva Kothari on building No Nasties",
+    "href": "https://www.localsamosa.com/business/no-nasties-on-building-actually-with-abhishansa-12754166"
+   },
+   {
+    "fact": "craft",
+    "title": "Local Samosa: Apurva Kothari on building No Nasties",
+    "href": "https://www.localsamosa.com/business/no-nasties-on-building-actually-with-abhishansa-12754166"
+   },
+   {
+    "fact": "city",
+    "title": "Gomantak Times: homegrown in Goa",
+    "href": "https://www.gomantaktimes.com/my-goa/shopping-in-goa/cool-cosy-and-homegrown-in-goa"
+   }
+  ],
+  "flags": [
+   "started in Mumbai; now in Assagao, Goa"
+  ]
+ },
+ {
+  "name": "Nor Black Nor White",
+  "url": "https://norblacknorwhite.in",
+  "category": "Clothing",
+  "city": "Delhi",
+  "state": "Delhi",
+  "founded": 2010,
+  "founders": [
+   "Mriga Kapadiya",
+   "Amrit Kumar"
+  ],
+  "makes": "Clothing built around Indian textiles and dye crafts",
+  "story": "The founders became friends in Toronto, then moved to India together to learn older textile techniques.",
+  "craft": "bandhani, ikat, tie-dye",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Harper's Bazaar India: how NorBlack NorWhite evolved",
+    "href": "https://www.harpersbazaar.in/fashion/story/how-norblack-norwhite-has-evolved-into-a-broader-cultural-shift-today-1394870-2026-05-21"
+   },
+   {
+    "fact": "founders",
+    "title": "Harper's Bazaar India: how NorBlack NorWhite evolved",
+    "href": "https://www.harpersbazaar.in/fashion/story/how-norblack-norwhite-has-evolved-into-a-broader-cultural-shift-today-1394870-2026-05-21"
+   },
+   {
+    "fact": "city",
+    "title": "Harper's Bazaar India: how NorBlack NorWhite evolved",
+    "href": "https://www.harpersbazaar.in/fashion/story/how-norblack-norwhite-has-evolved-into-a-broader-cultural-shift-today-1394870-2026-05-21"
+   },
+   {
+    "fact": "story",
+    "title": "Harper's Bazaar India: how NorBlack NorWhite evolved",
+    "href": "https://www.harpersbazaar.in/fashion/story/how-norblack-norwhite-has-evolved-into-a-broader-cultural-shift-today-1394870-2026-05-21"
+   },
+   {
+    "fact": "craft",
+    "title": "Harper's Bazaar India: how NorBlack NorWhite evolved",
+    "href": "https://www.harpersbazaar.in/fashion/story/how-norblack-norwhite-has-evolved-into-a-broader-cultural-shift-today-1394870-2026-05-21"
+   }
+  ],
+  "flags": [
+   "started in Mumbai; flagship and workshop now in Delhi"
+  ]
+ },
+ {
+  "name": "Okhai",
+  "url": "https://okhai.org",
+  "category": "Clothing",
+  "city": "",
+  "state": "Gujarat",
+  "founded": null,
+  "founders": [],
+  "makes": "Handcrafted clothing, accessories and home goods by women artisans",
+  "story": "It grew from a 1995 village survey looking for work beyond farming for women in drought-prone Okhamandal.",
+  "craft": "hand embroidery and crafts of Okhamandal, Gujarat",
+  "sources": [
+   {
+    "fact": "story",
+    "title": "Tata newsroom: Okhai, brand with a soul",
+    "href": "https://www.tata.com/newsroom/okhai-brand-with-a-soul"
+   },
+   {
+    "fact": "craft",
+    "title": "Tata newsroom: Okhai, brand with a soul",
+    "href": "https://www.tata.com/newsroom/okhai-brand-with-a-soul"
+   },
+   {
+    "fact": "city",
+    "title": "Tata newsroom: Okhai, brand with a soul",
+    "href": "https://www.tata.com/newsroom/okhai-brand-with-a-soul"
+   },
+   {
+    "fact": "press",
+    "title": "30 Stades: Okhai and rural women artisans",
+    "href": "https://30stades.com/enterprise/how-okhai-handcrafted-success-story-with-25000-rural-women-artisans-and-ecommerce-platform-1701320"
+   }
+  ],
+  "flags": [
+   "founding year disputed: 2002 and 2008 both given",
+   "grew out of Tata Chemicals Society for Rural Development; registered as Okhai Centre for Empowerment"
+  ]
+ },
+ {
+  "name": "Pascati",
+  "url": "https://pascati.com",
+  "category": "Food",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": 2015,
+  "founders": [
+   "Devansh Ashar"
+  ],
+  "makes": "Chocolate made from Indian cacao",
+  "story": "Devansh Ashar moved from restaurant management to chocolate after taking an online course in 2014.",
+  "craft": "cacao from Idukki and Malabar, Kerala",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "The Better India: Indian bean-to-bar chocolates",
+    "href": "https://thebetterindia.com/220148/unique-chocolates-india-buy-online-bean-to-bar-fair-trade-cocoa-ang136/"
+   },
+   {
+    "fact": "founders",
+    "title": "The Better India: Indian bean-to-bar chocolates",
+    "href": "https://thebetterindia.com/220148/unique-chocolates-india-buy-online-bean-to-bar-fair-trade-cocoa-ang136/"
+   },
+   {
+    "fact": "city",
+    "title": "The Better India: Indian bean-to-bar chocolates",
+    "href": "https://thebetterindia.com/220148/unique-chocolates-india-buy-online-bean-to-bar-fair-trade-cocoa-ang136/"
+   },
+   {
+    "fact": "story",
+    "title": "The Better India: Indian bean-to-bar chocolates",
+    "href": "https://thebetterindia.com/220148/unique-chocolates-india-buy-online-bean-to-bar-fair-trade-cocoa-ang136/"
+   },
+   {
+    "fact": "craft",
+    "title": "The Better India: Indian bean-to-bar chocolates",
+    "href": "https://thebetterindia.com/220148/unique-chocolates-india-buy-online-bean-to-bar-fair-trade-cocoa-ang136/"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Paul and Mike",
+  "url": "https://www.paulandmike.co",
+  "category": "Food",
+  "city": "Kochi",
+  "state": "Kerala",
+  "founded": 2019,
+  "founders": [
+   "Vikas Temani"
+  ],
+  "makes": "Chocolate made from South Indian cacao",
+  "story": "Vikas Temani, who holds a master's in biotechnology, heads the label; its cacao farm work began in 2016.",
+  "craft": "South Indian cacao",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Zee Zest: interview with Vikas Temani",
+    "href": "https://zeezest.com/food/paul-and-mike-founder-vikas-temani-in-an-interview-724"
+   },
+   {
+    "fact": "founders",
+    "title": "Zee Zest: interview with Vikas Temani",
+    "href": "https://zeezest.com/food/paul-and-mike-founder-vikas-temani-in-an-interview-724"
+   },
+   {
+    "fact": "city",
+    "title": "Zee Zest: interview with Vikas Temani",
+    "href": "https://zeezest.com/food/paul-and-mike-founder-vikas-temani-in-an-interview-724"
+   },
+   {
+    "fact": "story",
+    "title": "Zee Zest: interview with Vikas Temani",
+    "href": "https://zeezest.com/food/paul-and-mike-founder-vikas-temani-in-an-interview-724"
+   },
+   {
+    "fact": "craft",
+    "title": "Zee Zest: interview with Vikas Temani",
+    "href": "https://zeezest.com/food/paul-and-mike-founder-vikas-temani-in-an-interview-724"
+   }
+  ],
+  "flags": [
+   "owned by Synthite, a large flavour and fragrance extracts company (per Zee Zest)"
+  ]
+ },
+ {
+  "name": "Phool",
+  "url": "https://phool.co",
+  "category": "Home",
+  "city": "Kanpur",
+  "state": "Uttar Pradesh",
+  "founded": 2017,
+  "founders": [
+   "Ankit Agarwal"
+  ],
+  "makes": "Incense and a leather alternative made from temple flower waste",
+  "story": "Ankit Agarwal left a job as an automation scientist after seeing temple flowers dumped into the Ganga.",
+  "craft": "recycled temple flowers",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory: Phool and flowercycling",
+    "href": "https://yourstory.com/2025/07/phool-flowercycling-sustainable-innovation"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory: Phool and flowercycling",
+    "href": "https://yourstory.com/2025/07/phool-flowercycling-sustainable-innovation"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory: Phool and flowercycling",
+    "href": "https://yourstory.com/2025/07/phool-flowercycling-sustainable-innovation"
+   },
+   {
+    "fact": "story",
+    "title": "YourStory: Phool and flowercycling",
+    "href": "https://yourstory.com/2025/07/phool-flowercycling-sustainable-innovation"
+   },
+   {
+    "fact": "craft",
+    "title": "YourStory: Phool and flowercycling",
+    "href": "https://yourstory.com/2025/07/phool-flowercycling-sustainable-innovation"
+   }
+  ],
+  "flags": [
+   "source also names a co-founder, Prateek (surname not given)",
+   "investor backed"
+  ]
+ },
+ {
+  "name": "Pilgrim",
+  "url": "https://discoverpilgrim.com",
+  "category": "Skincare",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": 2019,
+  "founders": [
+   "Anurag Kedia",
+   "Gagandeep Makker"
+  ],
+  "makes": "Face, skin and hair care products and fragrances",
+  "story": "Anurag Kedia started the brand in 2019 and runs it as chief executive.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Entrepreneur India: Pilgrim raises INR 200 crore",
+    "href": "https://india.entrepreneur.com/news-and-trends/pilgrim-secures-inr-200-cr-in-funding-to-drive-omnichannel/488643"
+   },
+   {
+    "fact": "founders",
+    "title": "Entrepreneur India: Pilgrim raises INR 200 crore",
+    "href": "https://india.entrepreneur.com/news-and-trends/pilgrim-secures-inr-200-cr-in-funding-to-drive-omnichannel/488643"
+   },
+   {
+    "fact": "city",
+    "title": "Entrepreneur India: Pilgrim raises INR 200 crore",
+    "href": "https://india.entrepreneur.com/news-and-trends/pilgrim-secures-inr-200-cr-in-funding-to-drive-omnichannel/488643"
+   },
+   {
+    "fact": "story",
+    "title": "Entrepreneur India: Pilgrim raises INR 200 crore",
+    "href": "https://india.entrepreneur.com/news-and-trends/pilgrim-secures-inr-200-cr-in-funding-to-drive-omnichannel/488643"
+   }
+  ],
+  "flags": [
+   "investor backed; no acquisition seen"
+  ]
+ },
+ {
+  "name": "Raw Mango",
+  "url": "https://rawmango.com",
+  "category": "Clothing",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2008,
+  "founders": [
+   "Sanjay Garg"
+  ],
+  "makes": "Saris and clothing from handwoven textiles",
+  "story": "Designer Sanjay Garg has described his buyers as ranging from 24 to 70, from students to artists.",
+  "craft": "handwoven textiles",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "Quartz India: Sanjay Garg's Raw Mango",
+    "href": "https://qz.com/india/1102949/sanjay-gargs-raw-mango-an-indian-designer-is-turning-handwoven-textiles-into-museum-worthy-works-of-art"
+   },
+   {
+    "fact": "story",
+    "title": "Quartz India: Sanjay Garg's Raw Mango",
+    "href": "https://qz.com/india/1102949/sanjay-gargs-raw-mango-an-indian-designer-is-turning-handwoven-textiles-into-museum-worthy-works-of-art"
+   },
+   {
+    "fact": "craft",
+    "title": "Quartz India: Sanjay Garg's Raw Mango",
+    "href": "https://qz.com/india/1102949/sanjay-gargs-raw-mango-an-indian-designer-is-turning-handwoven-textiles-into-museum-worthy-works-of-art"
+   },
+   {
+    "fact": "city",
+    "title": "Business Standard: Sanjay Garg and Raw Mango",
+    "href": "https://business-standard.com/article/current-affairs/sanjay-garg-the-man-behind-distinctive-boutique-handloom-brand-raw-mango-118081001384_1.html"
+   },
+   {
+    "fact": "founded",
+    "title": "Business Standard: Sanjay Garg and Raw Mango",
+    "href": "https://business-standard.com/article/current-affairs/sanjay-garg-the-man-behind-distinctive-boutique-handloom-brand-raw-mango-118081001384_1.html"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Rustic Art",
+  "url": "https://www.rusticart.in",
+  "category": "Skincare",
+  "city": "Satara",
+  "state": "Maharashtra",
+  "founded": 2010,
+  "founders": [],
+  "makes": "Soaps, shampoos, creams and home cleaning products from plant ingredients",
+  "story": "Sunita Jaju grew up making soaps and shampoos at home with her mother.",
+  "craft": "cold-pressed oils and local herbs",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "The Better India: Rustic Art from Satara",
+    "href": "https://thebetterindia.com/216560/natural-chemical-free-soaps-detergents-creams-rustic-art-empowering-small-biz-ang136"
+   },
+   {
+    "fact": "city",
+    "title": "The Better India: Rustic Art from Satara",
+    "href": "https://thebetterindia.com/216560/natural-chemical-free-soaps-detergents-creams-rustic-art-empowering-small-biz-ang136"
+   },
+   {
+    "fact": "story",
+    "title": "The Better India: Rustic Art from Satara",
+    "href": "https://thebetterindia.com/216560/natural-chemical-free-soaps-detergents-creams-rustic-art-empowering-small-biz-ang136"
+   },
+   {
+    "fact": "craft",
+    "title": "The Better India: Rustic Art from Satara",
+    "href": "https://thebetterindia.com/216560/natural-chemical-free-soaps-detergents-creams-rustic-art-empowering-small-biz-ang136"
+   }
+  ],
+  "flags": [
+   "founder sources differ: The Better India names Sunita Jaju; SheThePeople names Surabhi and Sunita Jaju; YourStory (2011) names Swati Maheshwari and her aunt"
+  ]
+ },
+ {
+  "name": "Sarita Handa",
+  "url": "https://saritahanda.com",
+  "category": "Home",
+  "city": "",
+  "state": "",
+  "founded": 1992,
+  "founders": [
+   "Sarita Handa"
+  ],
+  "makes": "Home furnishings, furniture and decor",
+  "story": "Sarita Handa started the company in 1992 with a bank loan of Rs 10 lakh.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Wikipedia: Sarita Handa",
+    "href": "https://en.wikipedia.org/wiki/Sarita_Handa"
+   },
+   {
+    "fact": "founders",
+    "title": "Wikipedia: Sarita Handa",
+    "href": "https://en.wikipedia.org/wiki/Sarita_Handa"
+   },
+   {
+    "fact": "story",
+    "title": "Wikipedia: Sarita Handa",
+    "href": "https://en.wikipedia.org/wiki/Sarita_Handa"
+   }
+  ],
+  "flags": [
+   "city unclear: Wikipedia says Delhi, other coverage points to Gurugram",
+   "independent sourcing is Wikipedia only"
+  ]
+ },
+ {
+  "name": "Sirohi",
+  "url": "https://sirohi.org",
+  "category": "Home",
+  "city": "Muzaffarnagar",
+  "state": "Uttar Pradesh",
+  "founded": 2019,
+  "founders": [
+   "Gauri Malik"
+  ],
+  "makes": "Handwoven furniture and decor from natural and upcycled materials",
+  "story": "Gauri Malik, a former investment banker, began the work in her parents' garage in Muzaffarnagar.",
+  "craft": "weaving with cotton, jute, moonj and upcycled waste",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "30 Stades: Gauri Malik and Sirohi",
+    "href": "https://30stades.com/enterprise/investment-banker-gauri-malik-built-sustainable-luxury-home-decor-brand-sirohi-empowers-women-2398200"
+   },
+   {
+    "fact": "founders",
+    "title": "30 Stades: Gauri Malik and Sirohi",
+    "href": "https://30stades.com/enterprise/investment-banker-gauri-malik-built-sustainable-luxury-home-decor-brand-sirohi-empowers-women-2398200"
+   },
+   {
+    "fact": "city",
+    "title": "30 Stades: Gauri Malik and Sirohi",
+    "href": "https://30stades.com/enterprise/investment-banker-gauri-malik-built-sustainable-luxury-home-decor-brand-sirohi-empowers-women-2398200"
+   },
+   {
+    "fact": "story",
+    "title": "30 Stades: Gauri Malik and Sirohi",
+    "href": "https://30stades.com/enterprise/investment-banker-gauri-malik-built-sustainable-luxury-home-decor-brand-sirohi-empowers-women-2398200"
+   },
+   {
+    "fact": "craft",
+    "title": "30 Stades: Gauri Malik and Sirohi",
+    "href": "https://30stades.com/enterprise/investment-banker-gauri-malik-built-sustainable-luxury-home-decor-brand-sirohi-empowers-women-2398200"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Sleepy Owl",
+  "url": "https://sleepyowl.co",
+  "category": "Food",
+  "city": "Delhi",
+  "state": "Delhi",
+  "founded": 2016,
+  "founders": [
+   "Ajai Thandi",
+   "Arman Sood",
+   "Ashwajeet Singh"
+  ],
+  "makes": "Coffee, including cold brew",
+  "story": "Co-founder Ajai Thandi had worked as an investment banker in New York before the coffee venture.",
+  "craft": "Cold brew coffee",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Indian Startup Times: Sleepy Owl deep dive",
+    "href": "https://www.indianstartuptimes.com/startup-deep-dive/sleepy-owl-deep-dive/"
+   },
+   {
+    "fact": "founders",
+    "title": "Indian Startup Times: Sleepy Owl deep dive",
+    "href": "https://www.indianstartuptimes.com/startup-deep-dive/sleepy-owl-deep-dive/"
+   },
+   {
+    "fact": "city",
+    "title": "Indian Startup Times: Sleepy Owl deep dive",
+    "href": "https://www.indianstartuptimes.com/startup-deep-dive/sleepy-owl-deep-dive/"
+   },
+   {
+    "fact": "story",
+    "title": "Indian Startup Times: Sleepy Owl deep dive",
+    "href": "https://www.indianstartuptimes.com/startup-deep-dive/sleepy-owl-deep-dive/"
+   },
+   {
+    "fact": "craft",
+    "title": "Indian Startup Times: Sleepy Owl deep dive",
+    "href": "https://www.indianstartuptimes.com/startup-deep-dive/sleepy-owl-deep-dive/"
+   }
+  ],
+  "flags": [
+   "investor backed: DSG Consumer Partners and Rukam Capital hold large stakes; no acquisition seen"
+  ]
+ },
+ {
+  "name": "Studio Coppre",
+  "url": "https://www.studiocoppre.com",
+  "category": "Home",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": 2014,
+  "founders": [
+   "Chhanda Bihari",
+   "Rashmi Ranade"
+  ],
+  "makes": "Copper and other metal homeware made with artisans",
+  "story": "The founding team first worked together in 2012 on a project with INTACH around the copper craft.",
+  "craft": "Maharashtra copper craft",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "The Better India: Studio Coppre",
+    "href": "https://thebetterindia.com/194788/lifestyle-copperware-copper-decor-style-pune-artisans-design-ecofriendly"
+   },
+   {
+    "fact": "founders",
+    "title": "The Better India: Studio Coppre",
+    "href": "https://thebetterindia.com/194788/lifestyle-copperware-copper-decor-style-pune-artisans-design-ecofriendly"
+   },
+   {
+    "fact": "city",
+    "title": "The Better India: Studio Coppre",
+    "href": "https://thebetterindia.com/194788/lifestyle-copperware-copper-decor-style-pune-artisans-design-ecofriendly"
+   },
+   {
+    "fact": "story",
+    "title": "The Better India: Studio Coppre",
+    "href": "https://thebetterindia.com/194788/lifestyle-copperware-copper-decor-style-pune-artisans-design-ecofriendly"
+   },
+   {
+    "fact": "craft",
+    "title": "The Better India: Studio Coppre",
+    "href": "https://thebetterindia.com/194788/lifestyle-copperware-copper-decor-style-pune-artisans-design-ecofriendly"
+   }
+  ],
+  "flags": [
+   "source names four co-founders; two given without surnames"
+  ]
+ },
+ {
+  "name": "Subko",
+  "url": "https://www.subko.coffee",
+  "category": "Food",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Rahul Reddy"
+  ],
+  "makes": "Coffee, cacao and chocolate, and baked goods",
+  "story": "Rahul Reddy calls cacao the cousin of coffee, since both grow in the same South Indian landscapes.",
+  "craft": "South Indian cacao",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "Harper's Bazaar India: a chocolate factory in Mumbai",
+    "href": "https://www.harpersbazaar.in/travel-food/story/what-does-it-take-to-build-a-chocolate-factory-in-the-heart-of-mumbai-3167"
+   },
+   {
+    "fact": "city",
+    "title": "Harper's Bazaar India: a chocolate factory in Mumbai",
+    "href": "https://www.harpersbazaar.in/travel-food/story/what-does-it-take-to-build-a-chocolate-factory-in-the-heart-of-mumbai-3167"
+   },
+   {
+    "fact": "story",
+    "title": "Harper's Bazaar India: a chocolate factory in Mumbai",
+    "href": "https://www.harpersbazaar.in/travel-food/story/what-does-it-take-to-build-a-chocolate-factory-in-the-heart-of-mumbai-3167"
+   },
+   {
+    "fact": "craft",
+    "title": "Harper's Bazaar India: a chocolate factory in Mumbai",
+    "href": "https://www.harpersbazaar.in/travel-food/story/what-does-it-take-to-build-a-chocolate-factory-in-the-heart-of-mumbai-3167"
+   }
+  ],
+  "flags": [
+   "founding year not confirmed in an opened source",
+   "investor backed"
+  ]
+ },
+ {
+  "name": "Suta",
+  "url": "https://suta.in",
+  "category": "Clothing",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": 2016,
+  "founders": [
+   "Sujata Biswas",
+   "Taniya Biswas"
+  ],
+  "makes": "Handwoven saris and other clothing and accessories",
+  "story": "Sisters Sujata and Taniya Biswas started with Rs 6 lakh.",
+  "craft": "handloom weaving",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Business Today: Suta's founders",
+    "href": "https://www.businesstoday.in/latest/corporate/story/bootstrapped-to-rs-75-cr-how-sutas-sister-duo-is-weaving-an-ipo-dream-477960-2025-05-27"
+   },
+   {
+    "fact": "founders",
+    "title": "Business Today: Suta's founders",
+    "href": "https://www.businesstoday.in/latest/corporate/story/bootstrapped-to-rs-75-cr-how-sutas-sister-duo-is-weaving-an-ipo-dream-477960-2025-05-27"
+   },
+   {
+    "fact": "city",
+    "title": "Business Today: Suta's founders",
+    "href": "https://www.businesstoday.in/latest/corporate/story/bootstrapped-to-rs-75-cr-how-sutas-sister-duo-is-weaving-an-ipo-dream-477960-2025-05-27"
+   },
+   {
+    "fact": "story",
+    "title": "Business Today: Suta's founders",
+    "href": "https://www.businesstoday.in/latest/corporate/story/bootstrapped-to-rs-75-cr-how-sutas-sister-duo-is-weaving-an-ipo-dream-477960-2025-05-27"
+   },
+   {
+    "fact": "craft",
+    "title": "Business Today: Suta's founders",
+    "href": "https://www.businesstoday.in/latest/corporate/story/bootstrapped-to-rs-75-cr-how-sutas-sister-duo-is-weaving-an-ipo-dream-477960-2025-05-27"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "The Whole Truth",
+  "url": "https://thewholetruthfoods.com",
+  "category": "Food",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": 2019,
+  "founders": [
+   "Shashank Mehta"
+  ],
+  "makes": "Packaged foods such as snack bars",
+  "story": "It launched in 2019 under another name, And Nothing Else, and was renamed the next year.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Outlook Business: The Whole Truth",
+    "href": "https://www.outlookbusiness.com/enterprise/big-idea/the-whole-truth-raises-the-bar-in-healthy-eating-6159"
+   },
+   {
+    "fact": "founders",
+    "title": "Outlook Business: The Whole Truth",
+    "href": "https://www.outlookbusiness.com/enterprise/big-idea/the-whole-truth-raises-the-bar-in-healthy-eating-6159"
+   },
+   {
+    "fact": "city",
+    "title": "Outlook Business: The Whole Truth",
+    "href": "https://www.outlookbusiness.com/enterprise/big-idea/the-whole-truth-raises-the-bar-in-healthy-eating-6159"
+   },
+   {
+    "fact": "story",
+    "title": "Outlook Business: The Whole Truth",
+    "href": "https://www.outlookbusiness.com/enterprise/big-idea/the-whole-truth-raises-the-bar-in-healthy-eating-6159"
+   }
+  ],
+  "flags": [
+   "launched in 2019 as And Nothing Else; renamed in 2020",
+   "investor backed; no acquisition seen"
+  ]
+ },
+ {
+  "name": "Two Brothers Organic Farms",
+  "url": "https://twobrothersindiashop.com",
+  "category": "Food",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": 2014,
+  "founders": [
+   "Satyajit Hange",
+   "Ajinkya Hange"
+  ],
+  "makes": "Farm-made food products from organic farming",
+  "story": "The Hange brothers left bank jobs to farm family land, although their father advised against it.",
+  "craft": "organic farming",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory: Two Brothers Organic Farms",
+    "href": "https://yourstory.com/smbstory/two-brothers-organic-farms-d2c-brand"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory: Two Brothers Organic Farms",
+    "href": "https://yourstory.com/smbstory/two-brothers-organic-farms-d2c-brand"
+   },
+   {
+    "fact": "story",
+    "title": "YourStory: Two Brothers Organic Farms",
+    "href": "https://yourstory.com/smbstory/two-brothers-organic-farms-d2c-brand"
+   },
+   {
+    "fact": "craft",
+    "title": "YourStory: Two Brothers Organic Farms",
+    "href": "https://yourstory.com/smbstory/two-brothers-organic-farms-d2c-brand"
+   },
+   {
+    "fact": "city",
+    "title": "The Better India: Pune brothers and organic farming",
+    "href": "https://www.thebetterindia.com/320228/pune-brothers-quit-job-to-start-organic-farming-venture-worth-crores/"
+   }
+  ],
+  "flags": [
+   "city rests on a headline; farm is in a village, not Pune city proper"
+  ]
+ },
+ {
+  "name": "Vahdam",
+  "url": "https://www.vahdam.in",
+  "category": "Food",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2015,
+  "founders": [
+   "Bala Sarda"
+  ],
+  "makes": "Teas from Indian growing regions",
+  "story": "Bala Sarda comes from a family in the bulk tea trade and named the company after his father.",
+  "craft": "Darjeeling, Assam and Nilgiri tea",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Global Indian: Bala Sarda and Vahdam",
+    "href": "https://www.globalindian.com/story/cover-story/vahdams-got-the-tea-how-bala-sarda-built-his-made-in-india-for-the-world-brand/"
+   },
+   {
+    "fact": "founders",
+    "title": "Global Indian: Bala Sarda and Vahdam",
+    "href": "https://www.globalindian.com/story/cover-story/vahdams-got-the-tea-how-bala-sarda-built-his-made-in-india-for-the-world-brand/"
+   },
+   {
+    "fact": "story",
+    "title": "Global Indian: Bala Sarda and Vahdam",
+    "href": "https://www.globalindian.com/story/cover-story/vahdams-got-the-tea-how-bala-sarda-built-his-made-in-india-for-the-world-brand/"
+   },
+   {
+    "fact": "craft",
+    "title": "Global Indian: Bala Sarda and Vahdam",
+    "href": "https://www.globalindian.com/story/cover-story/vahdams-got-the-tea-how-bala-sarda-built-his-made-in-india-for-the-world-brand/"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory: Vahdam Teas",
+    "href": "https://yourstory.com/smbstory/vahdam-teas-indian-brand-delhi-entrepreneur-export-chai"
+   }
+  ],
+  "flags": [
+   "investor backed"
+  ]
+ },
+ {
+  "name": "Vilvah",
+  "url": "https://www.vilvahstore.com",
+  "category": "Skincare",
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "founded": 2017,
+  "founders": [
+   "Kruthika Kumaran"
+  ],
+  "makes": "Skin and hair care made with goat milk, oils and butters",
+  "story": "Kruthika Kumaran began with goat milk soap made at home, took a natural cosmetology course to refine the recipes, and sources the milk from her family's farm near Coimbatore.",
+  "craft": "goat milk from the family farm",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "The Better India: Vilvah",
+    "href": "https://thebetterindia.com/258740/vilvah-tamil-nadu-woman-entrepreneur-natural-skincare-goat-milk-products"
+   },
+   {
+    "fact": "founders",
+    "title": "The Better India: Vilvah",
+    "href": "https://thebetterindia.com/258740/vilvah-tamil-nadu-woman-entrepreneur-natural-skincare-goat-milk-products"
+   },
+   {
+    "fact": "city",
+    "title": "The Better India: Vilvah",
+    "href": "https://thebetterindia.com/258740/vilvah-tamil-nadu-woman-entrepreneur-natural-skincare-goat-milk-products"
+   },
+   {
+    "fact": "story",
+    "title": "The Better India: Vilvah",
+    "href": "https://thebetterindia.com/258740/vilvah-tamil-nadu-woman-entrepreneur-natural-skincare-goat-milk-products"
+   },
+   {
+    "fact": "craft",
+    "title": "The Better India: Vilvah",
+    "href": "https://thebetterindia.com/258740/vilvah-tamil-nadu-woman-entrepreneur-natural-skincare-goat-milk-products"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Zouk",
+  "url": "https://zouk.co.in",
+  "category": "Accessories",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": 2016,
+  "founders": [
+   "Disha Singh",
+   "Pradeep Krishnakumar"
+  ],
+  "makes": "Vegan bags and accessories using Indian fabrics",
+  "story": "Disha Singh has said it took her over a month to persuade the first artisans in Dharavi to work with her.",
+  "craft": "ikat, jute and khadi",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory: Zouk",
+    "href": "https://yourstory.com/herstory/2020/07/woman-entrepreneur-vegan-handicrafts-accessories-handbag"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory: Zouk",
+    "href": "https://yourstory.com/herstory/2020/07/woman-entrepreneur-vegan-handicrafts-accessories-handbag"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory: Zouk",
+    "href": "https://yourstory.com/herstory/2020/07/woman-entrepreneur-vegan-handicrafts-accessories-handbag"
+   },
+   {
+    "fact": "story",
+    "title": "YourStory: Zouk",
+    "href": "https://yourstory.com/herstory/2020/07/woman-entrepreneur-vegan-handicrafts-accessories-handbag"
+   },
+   {
+    "fact": "craft",
+    "title": "YourStory: Zouk",
+    "href": "https://yourstory.com/herstory/2020/07/woman-entrepreneur-vegan-handicrafts-accessories-handbag"
+   },
+   {
+    "fact": "founders",
+    "title": "Indian Television: Disha Singh and Pradeep Krishnakumar of Zouk",
+    "href": "https://indiantelevision.com/mam/we-remained-dedicated-to-our-core-values-zouks-disha-singh-and-pradeep-krishnakumar-230821/"
+   }
+  ],
+  "flags": []
+ }
+]

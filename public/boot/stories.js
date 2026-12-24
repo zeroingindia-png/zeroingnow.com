@@ -5,9 +5,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const inr = (n) => n == null ? "" : "₹" + Number(n).toLocaleString("en-IN");
   const day = (d) => { try { return new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch { return d; } };
-  const band = (n) => n >= 75 ? ["Shows a lot", "hi"] : n >= 55 ? ["Shows some", "mid"] : n >= 35 ? ["Leaves a lot out", "lo"] : ["Shows very little", "lo"];
-  const ring = (n, size = 56) => { const r = size / 2 - 5, c = 2 * Math.PI * r, k = band(n)[1];
-    return `<svg class="sr-ring ${k}" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="5" class="t"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="5" class="v" stroke-dasharray="${(c * n / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})" stroke-linecap="round"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle">${n}</text></svg>`; };
+  const core = window.BootCore, grade = (x) => core.level(x.gold[0], x.gold[1]), things = (x) => `${x.gold[0]} of ${x.gold[1]} questions answered`;
+  const lacks = (x) => String(x.gold[3] || "").split(" ").filter((k) => core.LACK[k] && k !== "pressure").map((k) => core.LACK[k]);
   const track = (e, p) => { try { window.posthog && window.posthog.capture(e, p); } catch {} };
   const utm = (u) => { try { const x = new URL(u); x.searchParams.set("utm_source", "boot"); x.searchParams.set("utm_medium", "app"); x.searchParams.set("utm_campaign", "story"); return x.toString(); } catch { return u; } };
 
@@ -19,9 +18,9 @@
 .sr-c{flex:0 0 78%;max-width:300px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;color:var(--ink);font:inherit}
 .sr-c:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .sr-top{display:flex;gap:12px;align-items:center}.sr-top b{display:block;font-size:.8rem;color:var(--sub);font-weight:600}.sr-top strong{display:block;font-size:1rem;line-height:1.25;margin-top:2px}
-.sr-heart{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.02rem;line-height:1.4;color:var(--ink);margin:2px 0 0}
+.sr-d .gk{list-style:none;padding:0;margin:14px 0}.sr-d .gk li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);margin:0}.sr-d .gk b{display:block;font-weight:600}.sr-heart{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.02rem;line-height:1.4;color:var(--ink);margin:2px 0 0}
 .sr-meta{font-size:.8rem;color:var(--sub);margin-top:auto}.sr-meta i{font-style:normal;font-weight:700;color:var(--ink)}
-.sr-ring .t{stroke:var(--fill)}.sr-ring .v{stroke:#2f7d4f}.sr-ring.mid .v{stroke:#b07a1f}.sr-ring.lo .v{stroke:var(--red)}.sr-ring text{font-size:17px;font-weight:700;fill:var(--ink)}
+.sr-g{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:.95rem}.sr-g b{font-weight:600}.sr-g .lv b{width:5px}
 .dr{display:grid;gap:10px;margin-top:6px}.dr a,.dr button{display:block;text-align:left;font:inherit;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
 .dr strong{display:block;font-size:1rem}.dr span{display:block;color:var(--sub);font-size:.9rem;margin-top:2px}.dr em{display:inline-block;font-style:normal;font-weight:700;font-size:.85rem;margin-top:8px;color:var(--red)}
 .dr .k{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:0 0 4px}
@@ -46,11 +45,12 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
 
   function railHtml(list) {
     return `<section class="zsec" aria-labelledby="sr-t"><div class="sr-h"><h2 id="sr-t">Read closely</h2><button type="button" data-sr-how>How we read</button></div>
-<p class="sr-k">We read each brand's own page against the Zeroing standard, then found who's behind it.</p>
+<p class="sr-k">What a brand's own page tells you before you pay, and who is behind it. Read again every day.</p>
 <div class="sr-rail" role="list">${list.map((s) => `<button type="button" class="sr-c" role="listitem" data-story="${esc(s.id)}">
-<div class="sr-top">${ring(s.score)}<div><b>${esc(s.brand)}</b><strong>${esc(s.product)}</strong></div></div>
+<div class="sr-top"><div><b data-noi18n>${esc(s.brand)}</b><strong>${esc(s.product)}</strong></div></div>
 <p class="sr-heart">${esc(s.heart)}</p>
-<p class="sr-meta"><i>${esc(band(s.score)[0])}</i> · label ${esc(s.label)} · ${esc(day(s.checked))}</p></button>`).join("")}</div></section>`;
+<p class="sr-g">${core.bars(grade(s).n)}<b>${grade(s).says}</b></p>
+<p class="sr-meta"><span>${things(s)}</span> · <span>read ${esc(day(s.seen))}</span></p></button>`).join("")}</div></section>`;
   }
   function doorsHtml() {
     const doors = (D.doors || []).map((d) => `<a href="${esc(utm(d.href))}" target="_blank" rel="noopener" data-door="${esc(d.title)}"><p class="k">${d.kind === "ngo" ? "Social enterprise" : "Craft community"}</p><strong>${esc(d.title)}</strong><span>${esc(d.line)}</span><em>${esc(d.cta)} ↗</em></a>`).join("");
@@ -66,18 +66,17 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
     let d = $("srd");
     if (!d) { d = document.createElement("dialog"); d.id = "srd"; d.className = "sr-d"; d.setAttribute("aria-labelledby", "srd-t"); document.body.appendChild(d);
       d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); }
-    const b = band(s.score);
     d.innerHTML = `<div class="in"><button class="x" type="button" aria-label="Close">×</button>
-<div class="sr-top">${ring(s.score, 64)}<div><b>${esc(s.brand)} · ${esc(s.cat)}</b><strong>${esc(b[0])}</strong></div></div>
-<h3 id="srd-t">${esc(s.product)}</h3><p class="by">${s.price ? inr(s.price) : ""}${s.mrp && s.mrp > (s.price || 0) ? ` <s>${inr(s.mrp)}</s>` : ""}${s.price ? " · " : ""}label ${esc(s.label)} shown · read ${esc(day(s.checked))}</p>
+<p class="by"><span data-noi18n>${esc(s.brand)}</span> · <span>${esc(s.cat)}</span></p>
+<h3 id="srd-t">${esc(s.product)}</h3><p class="by">${s.price ? inr(s.price) : ""}${s.mrp && s.mrp > (s.price || 0) ? ` <s>${inr(s.mrp)}</s>` : ""}</p>
+<p class="sr-g" style="margin:14px 0 2px;font-size:1.1rem">${core.bars(grade(s).n)}<b>${grade(s).says}</b></p><p class="sr-meta"><span>${things(s)}</span> · <span>read ${esc(day(s.seen))}</span></p>
 <p class="sr-heart" style="margin-top:12px">${esc(s.heart)}</p>
-<div class="q">“${esc(s.quote)}”<br><small>From the brand's own page.</small></div>
-<h4>The page shows</h4><ul>${s.shows.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-<h4>It leaves out</h4><ul>${s.leaves.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+<div class="q">“${esc(s.quote)}”<br><small>From the brand's own page, ${esc(day(s.checked))}.</small></div>
+${lacks(s).length ? `<h4>Not on the page</h4><ul>${lacks(s).slice(0, 5).map((x) => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join("")}</ul>` : ""}
 <h4>Ask the brand</h4><p style="margin:0">${esc(s.ask)}</p>
 <h4>Who's behind it</h4><ul class="hl">${s.highlights.map((h) => `<li>${esc(h.text)}<br><a href="${esc(h.href)}" target="_blank" rel="noopener">${esc(h.src)} ↗</a></li>`).join("")}</ul>
 <div class="cta"><a class="p" href="${esc(utm(s.url))}" target="_blank" rel="noopener" data-buy="${esc(s.brand)}">Buy from ${esc(s.brand)} ↗</a><button class="s" type="button" data-check-now="${esc(s.url)}">Read it live</button></div>
-<p class="fine">Page score is how much the page tells you, not how good the product is. Highlights are from the articles linked, in our words. No brand paid to be here.</p></div>`;
+<p class="fine">This is about the page, not how good the product is. Highlights are from the articles linked, in our words. No brand paid to be here.</p></div>`;
     d.querySelector(".x").onclick = () => d.close();
     d.querySelector("[data-check-now]").onclick = () => { d.close(); const u = $("purl"); if (u) { u.value = s.url; document.querySelector('[data-tab="product"]')?.click(); setTimeout(() => $("pgo")?.click(), 50); } };
     typeof d.showModal === "function" ? d.showModal() : d.setAttribute("open", "");
@@ -87,8 +86,10 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
     sheet.__how = sheet.__how || (() => { const d = document.createElement("dialog"); d.className = "sr-d"; document.body.appendChild(d); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); return d; })();
     const d = sheet.__how;
     d.innerHTML = `<div class="in"><button class="x" type="button" aria-label="Close">×</button><h3>How we read a page</h3>
-<p>Boot opens the brand's own product page and reads it against the seven checks of the <a href="https://zeroingnow.com/standards">Zeroing standard</a>: origin, honesty, craft, design, culture, sustainability and price. It also looks for the details Indian law asks a label to carry.</p>
-<p>The score is how much the page tells you. A low score doesn't mean a bad product; it means you'll need to ask more. Then we read what has been written about the people behind the brand, and link every source.</p>
+<p>Every day, Boot opens the brand's own product page and asks the same plain questions: who made it, where, what is in it, how to use it, what it costs, and what happens if you send it back.</p>
+<ul class="gk"><li>${core.bars(3)}<span><b>Tells you a lot</b> Two in three answers or more</span></li><li>${core.bars(2)}<span><b>Tells you some</b> Half or more</span></li><li>${core.bars(1)}<span><b>Leaves a lot out</b> Less than half</span></li></ul>
+<p>It is about the page, not how good the product is. If a page leaves a lot out, ask the brand before you buy.</p>
+<p><a href="how.html#gold">All the questions</a></p>
 <p class="fine">Brands can't pay to appear, to be read, or to be rated higher. If we read a page wrongly, the brand can ask us to look again from My brand.</p></div>`;
     d.querySelector(".x").onclick = () => d.close(); d.showModal ? d.showModal() : d.setAttribute("open", "");
   }
@@ -104,7 +105,7 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
     if (!$("sr-css")) { const st = document.createElement("style"); st.id = "sr-css"; st.textContent = css; document.head.appendChild(st); }
     if (!$("sr-rail-box")) { const box = document.createElement("div"); box.id = "sr-rail-box"; document.getElementById("picks")?.after(box); }
     if (!$("sr-doors-box")) { const box = document.createElement("div"); box.id = "sr-doors-box"; const sg = $("sugg"); sg && sg.before(box); }
-    const list = D.stories.slice().sort((a, b) => b.score - a.score);
+    const list = D.stories.filter((x) => x.gold && !x.gone && x.gold[0] / x.gold[1] >= .4).sort((a, b) => b.gold[0] / b.gold[1] - a.gold[0] / a.gold[1]);
     $("sr-rail-box").innerHTML = railHtml(list);
     $("sr-doors-box").innerHTML = doorsHtml();
     window.dispatchEvent(new Event("boot:i18n"));

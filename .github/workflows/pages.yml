@@ -8,8 +8,9 @@ on:
     - cron: "33 18 31 12 *"
     - cron: "3 19 31 12 *"
     - cron: "33 20 31 12 *"
-    # Every Monday: fresh money rates for the app.
-    - cron: "40 1 * * 1"
+    # Every day: the morning's reading of every shop goes on the pages, and fresh money rates. Twice, because GitHub's clock runs late.
+    - cron: "10 2 * * *"
+    - cron: "50 7 * * *"
 permissions:
   contents: read
   pages: write
@@ -25,6 +26,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - run: bash tools/fresh.sh   # today's prices, dates and grades on every Boot page
       - run: python3 build.py
       - run: node tools/app_build.mjs   # the app's shared-link pages, money rates, and what waits for opening day
       - run: python3 tools/page_rules.py   # what may run on each page

@@ -166,7 +166,7 @@ function score(it) {
 function card(it, best) {
   const price = it.price != null ? `<div class="pr">${it.price_max || it.from ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
-    ${(() => { const u = window.BootPrices?.picture(it.url); return u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="ph"><img src="${window.BootCore?.art(it.category) || "art/g-loom.webp"}" alt="" loading="lazy" decoding="async"></span>`; })()}
+    ${(() => { const u = window.BootPrices?.picture(it.url); return u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="ph"><img src="${window.BootCore?.art(it.category)}" alt="" loading="lazy" decoding="async"></span>`; })()}
     <div class="row1"><span class="b">${esc(it.brand)}${window.BootCore && window.BootCore.ownerNote(it.brand) ? `<small class="own">${esc(window.BootCore.ownerNote(it.brand))}</small>` : ""}</span><span class="lab">${esc(it.category)}</span>${window.BootPrices ? window.BootPrices.saveBtn(it) : ""}</div>
     <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen && it.seen < NEWEST ? `<div class="note" style="margin-top:2px">Price from ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
@@ -322,7 +322,7 @@ async function checkProduct(raw) {
     lastProduct = r;
     renderProduct(r); window.dispatchEvent(new Event("boot:checked"));
     if (window.BootPrices) { await window.BootPrices.ready; const h = window.BootPrices.record(r.url); $("precord").innerHTML = h; show("precord", !!h); }
-    fileIt("product", (r.product.name || r.url) + " · " + r.verdict.label, r);
+    fileIt("product", (r.product.name || r.url) + " · " + (r.gold?.says || r.verdict.label), r);
     const p = prefs(); p.checks = (p.checks || 0) + 1; store.set("boot:prefs", p); show("hint", false);
     track("check_result", { verdict: r.verdict.key, marketplace: !!r.product.marketplace, error: "none" });
   } catch (e) {
@@ -395,21 +395,14 @@ function renderProduct(r) {
   const T2 = (a) => a.map((x) => (window.BootI18n ? window.BootI18n.t(x[0].toUpperCase() + x.slice(1)) : x)).join(", ");
   const says = nm(["meets", "partly"]), gaps = nm(["missing", "cant_tell"]), short = nm(["fails"]);
   const three = `<ul class="three"><li><span>The page shows</span>${says.length ? esc(T2(says.slice(0, 4))) : "very little Boot could confirm"}</li><li><span>It leaves out</span>${gaps.length ? esc(T2(gaps.slice(0, 4))) : "nothing Boot checks for"}</li>${short.length ? `<li><span>Falls short on</span>${esc(T2(short))}</li>` : ""}<li><span>Ask the brand</span>${r.questions[0] ? esc(r.questions[0].ask) : "nothing left to ask"}</li></ul>`;
-  // One easy number, like Yuka's: how much the page tells you (not how good the product is). 60% the seven checks, 40% the legal label.
-  // coverage, not judgement: a page that clearly states something (even "made outside India") tells you more than one that says nothing
-  const told = r.guidelines.reduce((n, g) => n + (g.status === "meets" || g.status === "fails" ? 1 : g.status === "partly" ? 0.5 : 0), 0);
-  const lb = r.label || {}, gp = r.guidelines.length ? told / r.guidelines.length : 0, lp = lb.of ? (lb.shown || 0) / lb.of : 0;
-  const ps = Math.round(100 * (0.6 * gp + 0.4 * lp));
-  const band = ps >= 75 ? ["good", "Shows a lot"] : ps >= 50 ? ["fair", "Shows some"] : ps >= 25 ? ["weak", "Leaves a lot out"] : ["poor", "Shows very little"];
-  const ring = `<div class="pscore ${band[0]}" role="img" aria-label="Page score ${ps} out of 100: ${band[1]}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" stroke-dasharray="${ps} 100"/></svg><span><b>${ps}</b><small>/100</small></span><div><strong>${esc(band[1])}</strong><p>Page score: how much this page tells you, not how good the product is.</p></div></div>`;
   const G = r.gold, tr = (x) => (window.BootI18n ? window.BootI18n.t(x) : x);
-  const gring = G ? `<div class="gold ${G.tier.toLowerCase()}" role="img" aria-label="Meets ${G.met} of ${G.of} checks${G.tier === "None" ? "" : ": " + G.tier}"><p class="gn"><b>${G.met}</b><span>of ${G.of}</span></p><div><strong>${G.tier === "None" ? "Not at the standard yet" : G.tier + " standard"}</strong><p>${G.tier === "Gold" ? "This page answers almost everything a shopper should know." : `${G.core[0]} of ${G.core[1]} essentials, and ${G.more[0]} of ${G.more[1]} that go further. Gold needs ${Math.ceil(G.core[1] * .9)} essentials, every bold claim backed, and half of the rest.`}</p></div></div>
-<div class="gdots" aria-hidden="true">${G.checks.map((c) => `<i class="${c.met === null ? "na" : c.met ? "y" : "n"}"></i>`).join("")}</div>` : "";
+  // one grade, in words, the same one shown on every card, guide and answer
+  const gring = G ? `<div class="gold ${G.level}" role="img" aria-label="${G.says}: ${G.met} of ${G.of} questions answered">${window.BootCore.bars({ lot: 3, some: 2, little: 1 }[G.level])}<div><strong>${G.says}</strong><p>${G.met} of ${G.of} questions answered.</p><p>It is about the page, not how good the product is.</p></div></div>` : "";
   const glyph = { meets: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', partly: "½", fails: "!", missing: "?", cant_tell: "?" };
   const beads = `<ul class="beads" aria-label="The seven checks">${r.guidelines.map((g) => `<li><button type="button" class="${g.status}" data-gl="${g.key}" aria-label="${esc(g.name)}: ${ST[g.status]}"><i aria-hidden="true">${glyph[g.status]}</i><span>${esc(g.name === "Sustainability" ? "Green" : g.name)}</span></button></li>`).join("")}</ul>`;
-  $("pverdict").innerHTML = `<p class="what">${what}</p>` + (gring || ring) + beads + `<p class="vline">Zeroing standard: <b class="vk ${esc(r.verdict.key)}">${esc(r.verdict.label)}</b></p>${short.length ? "" : `<p class="fix">${esc(r.verdict.line)}</p>`}${three}${/^https:/.test(p.image || "") ? `<a class="howlink glens" href="https://lens.google.com/uploadbyurl?url=${encodeURIComponent(p.image)}" target="_blank" rel="noopener">Find this elsewhere with Google Lens ↗</a>` : ""}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
+  $("pverdict").innerHTML = `<p class="what">${what}</p>` + gring + `${r.verdict.key === "no_fit" ? `<p class="fix nf">${esc(r.verdict.line)}</p>` : ""}${three}<p class="bk">Seven things we look at. Tap one to read more.</p>` + beads + `${/^https:/.test(p.image || "") ? `<a class="howlink glens" href="https://lens.google.com/uploadbyurl?url=${encodeURIComponent(p.image)}" target="_blank" rel="noopener">Find this elsewhere with Google Lens ↗</a>` : ""}<a class="howlink" href="how.html">How Boot checks, and how it earns ›</a>`;
   const gbox = $("pgold"); if (gbox) { gbox.classList.toggle("hidden", !G); if (G) { const grp = [...new Set(G.checks.map((c) => c.group))];
-    gbox.innerHTML = `<h3>The gold standard, check by check</h3><p class="note">The same checks for every brand. It rates what the brand tells you, on this page or one tap away on its own policy, contact and about pages. It does not rate how good the product is.</p>` + grp.map((n) => { const c = G.checks.filter((x) => x.group === n), k = c.filter((x) => x.met !== null);
+    gbox.innerHTML = `<h3>Every question, one by one</h3><p class="note">The same questions for every brand. An answer counts if it is on this page, or one tap away on the brand\u2019s own policy, contact or about page.</p>` + grp.map((n) => { const c = G.checks.filter((x) => x.group === n), k = c.filter((x) => x.met !== null);
       return `<details class="gl"><summary><h4>${esc(n)}</h4><span class="st ${k.every((x) => x.met) ? "meets" : k.some((x) => x.met) ? "partly" : ""}">${k.filter((x) => x.met).length} of ${k.length}</span></summary><div class="body">${k.map((x) => `<div class="gc ${x.met ? "y" : "n"}"><i aria-hidden="true">${x.met ? "✓" : "–"}</i><div><b>${esc(x.name)}</b>${x.more ? `<em class="fur">Goes further</em>` : ""}<span class="sr"> ${x.met ? "shown" : "not shown"}</span>${x.met ? `<p data-noi18n>${esc(x.quote)}</p>${/^https?:/.test(x.from || "") ? `<p><a href="${esc(x.from)}" target="_blank" rel="noopener">One tap away on the brand's site ↗</a></p>` : ""}` : "<p>Boot couldn't find it.</p>"}</div></div>`).join("")}</div></details>`; }).join(""); } }
   $("plist").innerHTML = r.guidelines.map((g) => `<details class="gl" id="gl-${g.key}"${g.status === "fails" ? " open" : ""}><summary><h4>${esc(g.name)}</h4><span class="st ${g.status}">${ST[g.status]}</span></summary>
     <div class="body"><p class="rule">${esc(g.rule)}</p><p class="why">${esc(g.why)}</p>${distinct(g.evidence).map((e) => `<blockquote>${esc(e.quote || e.phrase)}</blockquote>`).join("")}${g.ask ? `<p class="ask"><b>Ask:</b> ${esc(g.ask)}</p>` : ""}</div></details>`).join("");
@@ -520,7 +513,7 @@ $("fxform").addEventListener("submit", async (e) => {
       <ul class="fx">${add.map((i) => `<li class="add"><b>${esc(T(FIX[i.k][0]))}</b><p>${esc(T(FIX[i.k][1]))}</p></li>`).join("")}
       ${good.map((i) => `<li class="ok"><b>${esc(T("Already good"))}: ${esc(T(i.name))}</b>${i.quote ? `<p>“${esc(String(i.quote).slice(0, 140))}”</p>` : ""}</li>`).join("")}</ul>
       <p class="note">Fix the page, then check it again. Boot reads the live page, so the public reading updates on its own.</p>`;
-    if (r.gold) { const miss = r.gold.checks.filter((c) => c.met === false); $("fxout").innerHTML = `<div class="gold ${r.gold.tier.toLowerCase()}"><p class="gn"><b>${r.gold.met}</b><span>of ${r.gold.of}</span></p><div><strong>${r.gold.tier === "None" ? "Not at the standard yet" : r.gold.tier + " standard"}</strong><p>${miss.length ? `${miss.length} to go. Each line says what to add.` : "Every check met."}</p></div></div><ol class="gfix">${miss.map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.fix)}</span></li>`).join("")}</ol>` + $("fxout").innerHTML; }
+    if (r.gold) { const miss = r.gold.checks.filter((c) => c.met === false); $("fxout").innerHTML = `<div class="gold ${r.gold.level}">${window.BootCore.bars({ lot: 3, some: 2, little: 1 }[r.gold.level])}<div><strong>${r.gold.says}</strong><p>${r.gold.met} of ${r.gold.of} questions answered. ${miss.length ? `${miss.length} to go. Each line says what to add.` : "Nothing is missing."}</p></div></div><ol class="gfix">${miss.map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.fix)}</span></li>`).join("")}</ol>` + $("fxout").innerHTML; }
     show("fxout", true); track("fix_list", { to_add: add.length });
   } catch (err) { $("fxerr").textContent = "Couldn't read that page: " + (err.message || "try again"); show("fxerr", true); }
   show("fxload", false);
@@ -556,7 +549,7 @@ $("pcopy").addEventListener("click", async () => {
 $("pshare").addEventListener("click", async () => {
   if (!lastProduct) return;
   const r = lastProduct;
-  const text = `${r.product.name || "This product"}: ${r.verdict.label}.\n` + r.guidelines.map((g) => `${g.name}: ${ST[g.status]}`).join(" · ") + "\nChecked with Boot by Zeroing: https://zeroingnow.com/boot/#product";
+  const text = `${r.product.name || "This product"}: ${r.gold ? `the page ${r.gold.says.charAt(0).toLowerCase() + r.gold.says.slice(1)} (${r.gold.met} of ${r.gold.of} questions answered)` : r.verdict.label}.\n` + r.guidelines.map((g) => `${g.name}: ${ST[g.status]}`).join(" · ") + "\nChecked with Boot by Zeroing: https://zeroingnow.com/boot/#product";
   if (navigator.share) { try { await navigator.share({ title: "Boot product check", text, url: r.url }); track("share_used", { method: "native" }); } catch { /* closed */ } return; }
   track("share_used", { method: "whatsapp" });
   location.href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + r.url);
@@ -654,7 +647,7 @@ addEventListener("popstate", () => { if (history.state?.over) return; const d = 
 // a picture that can't load is asked for once more, then a drawn material takes its place
 document.addEventListener("error", (e) => { const i = e.target; if (i.tagName !== "IMG") return; if (i.dataset.sw || !i.closest(".ph,.pt,.cv,.now,.trk,.vs")) { i.style.visibility = "hidden"; return; }
   const u = i.getAttribute("src"); if (!i.dataset.again && navigator.onLine) { i.dataset.again = u; i.style.visibility = "hidden"; i.onload = () => { i.style.visibility = ""; }; setTimeout(() => { i.src = u; }, 1500); return; }
-  i.dataset.sw = "1"; const C = window.BootCore, it = (window.BootCatalog?.() || []).find((x) => window.BootPrices?.picture(x.url) === u || C?.small(x.image || "", 500) === u); i.src = C?.art(it?.category) || "art/g-loom.webp"; }, true);
+  i.dataset.sw = "1"; const C = window.BootCore, it = (window.BootCatalog?.() || []).find((x) => window.BootPrices?.picture(x.url) === u || C?.small(x.image || "", 500) === u); i.src = C?.art(it?.category); }, true);
 function sheet(id, on) {
   $(id).classList.toggle("on", on); $("scrim").classList.toggle("on", on);
   document.body.style.overflow = on ? "hidden" : "";

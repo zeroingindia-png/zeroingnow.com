@@ -4,6 +4,10 @@
 
 Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
 
+- **One grade everywhere**: how many plain questions a page answers. "Tells you a lot" (two in three or more), "Tells you some" (half or more), "Leaves a lot out" (less). Never Gold, Silver, Bronze or a mark out of 100. The rule lives in one place: `level` in app/guides-core.js.
+- **Readings go live every day**: "Daily price record" reads the shops, then the website's own daily publish (tools/fresh.sh) puts prices, dates and grades on every page. If a page shows a reading older than 3 days, that is a fault: fix it first.
+- **Pictures**: real photographs only (docs/PHOTOS.md). No drawn textures on shelves or cards.
+- **Delivery, returns, refunds, ways to pay**: zeroingnow.com/buying. Check it against the three brands' own policies every week.
 - Boot only: every page ends with "Space for good", one non-profit or maker group a day and seven government helplines. Free, never paid. Rules in docs/SPACE-FOR-GOOD.md. It is not on the Zeroing app or website.
 - **Zeroing app** opens to everyone on 1 January 2027. Tabs: Home, Shop, Categories, Bag, You.
 - **Shop**: 25 things from Indso, Ampor and Vedi Kade. They go in one bag. Each brand has its own checkout, and packs and sends its own parcel. Zeroing takes no payment.

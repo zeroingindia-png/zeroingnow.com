@@ -718,7 +718,8 @@ def build():
         ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from Indso's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
         ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
         ("contact.html", "Contact Zeroing", "Write to Zeroing.", read("pages", "contact.html"), ""),
-        ("legal.html", "Zeroing Legal", "Disclaimer, privacy notice, terms of use and grievances for Zeroing.", read("pages", "legal.html"), ""),
+        ("buying.html", "Delivery, returns and payments", "How buying through Zeroing works: who you pay, delivery, returns, refunds and what to do if something goes wrong.", read("pages", "buying.html"), ""),
+        ("legal.html", "Zeroing Legal","Disclaimer, privacy notice, terms of use and grievances for Zeroing.", read("pages", "legal.html"), ""),
     ]
     for out, title, desc, main, current in simple:
         head, body = page(title, desc, main, P="", H="index.html", current=current)
@@ -825,6 +826,8 @@ SEO = {
                            "Seed Fund, Fund of Funds, credit guarantees and angel networks explained, how fake IPO and funding-fee scams work, and official sites to check or complain."),
     "contact.html": ("Contact Zeroing · Brands, guests, press and creators",
                      "Write to Zeroing to join as a brand, suggest a podcast guest, ask as press or collaborate as a creator. Based in New Delhi."),
+    "buying.html": ("Delivery, returns and payments · Zeroing",
+                    "How buying through Zeroing works: you pay each brand on its own checkout. Delivery, returns, refunds, cancelling, and what to do if something goes wrong."),
     "legal.html": ("Disclaimer, privacy and terms · Zeroing",
                    "How Zeroing handles your data, what we publish and why, our terms of use, and how to raise a grievance with us."),
     "explore.html": ("Explore homegrown Indian brands by shelf · Zeroing",

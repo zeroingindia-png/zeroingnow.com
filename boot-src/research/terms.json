@@ -1,0 +1,227 @@
+{
+ "read": "2026-12-23",
+ "items": {
+  "ampor": {
+   "returns": "Returns within 14 days of delivery",
+   "rfrom": "https://ampor.in/pages/faqs",
+   "cod": 0,
+   "cfrom": "https://ampor.in/pages/faqs"
+  },
+  "bandhej": {
+   "returns": "Returns within 7 days, for store credit",
+   "rfrom": "https://bandhej.com/pages/returns-exchanges",
+   "cod": 1,
+   "cfrom": "https://bandhej.com/pages/shipping-payments"
+  },
+  "11-11-eleven-eleven": {
+   "returns": "No returns if it arrives in good condition",
+   "rfrom": "https://11-11.in/pages/return-exchange-refund",
+   "cod": 1,
+   "cfrom": "https://11-11.in/pages/faq"
+  },
+  "anand-prakash": {
+   "returns": "Tell them within 5 days of receiving it",
+   "rfrom": "https://anandprakash.com/policies/shipping-policy"
+  },
+  "bare-necessities": {
+   "returns": "No returns once delivered",
+   "rfrom": "https://barenecessities.in/pages/faq"
+  },
+  "bunai": {
+   "returns": "7-day returns",
+   "rfrom": "https://www.bunai.com/"
+  },
+  "chidiyaa": {
+   "returns": "No refunds, except for missing or wrong items",
+   "rfrom": "https://chidiyaa.com/pages/exchange-refund-policy"
+  },
+  "chumbak": {
+   "returns": "Eligible items, within 7 days",
+   "rfrom": "https://www.chumbak.com/pages/help-faq",
+   "cod": 1,
+   "cfrom": "https://www.chumbak.com/pages/help-faq"
+  },
+  "coco-leni": {
+   "returns": "Returns within 7 days",
+   "rfrom": "https://cocoleni.com/pages/return-policy"
+  },
+  "doodlage": {
+   "returns": "Within 7 days",
+   "rfrom": "https://doodlage.in/pages/cash-on-delivery",
+   "cod": 1,
+   "cfrom": "https://doodlage.in/"
+  },
+  "fizzy-goblet": {
+   "returns": "Within 30 days of dispatch, unused",
+   "rfrom": "https://www.fizzygoblet.com/pages/returns-and-exchanges",
+   "cod": 1,
+   "cfrom": "https://www.fizzygoblet.com/pages/shipping-delivery"
+  },
+  "freedom-tree": {
+   "returns": "Only for damaged, defective or wrong items",
+   "rfrom": "https://freedomtree.in/"
+  },
+  "hidesign": {
+   "returns": "Returns within 7 days",
+   "rfrom": "https://hidesign.com/pages/faq"
+  },
+  "kadam-haat": {
+   "returns": "7-day returns and exchanges",
+   "rfrom": "https://www.kadamhaat.com/pages/return-refund-policy",
+   "cod": 1,
+   "cfrom": "https://www.kadamhaat.com/"
+  },
+  "kashmir-loom": {
+   "returns": "No returns if it arrives in good condition",
+   "rfrom": "https://kashmirloom.com/en-us/pages/customer-service"
+  },
+  "kashmirbox": {
+   "returns": "Crafts within 7 days, food within 48 hours",
+   "rfrom": "https://www.kashmirbox.com/pages/return-policy",
+   "cod": 1,
+   "cfrom": "https://www.kashmirbox.com/pages/return-policy"
+  },
+  "kullvi-whims": {
+   "returns": "5-day returns",
+   "rfrom": "https://kullviwhims.com/policies/refund-policy"
+  },
+  "khamir": {
+   "returns": "Eligible items, within 10 days",
+   "rfrom": "https://shop.khamir.org/policies/refund-policy"
+  },
+  "maati-ghar": {
+   "returns": "Unused items, within 7 days",
+   "rfrom": "https://www.maatighar.com/shipping-returns"
+  },
+  "memeraki": {
+   "returns": "No returns if it arrives as expected",
+   "rfrom": "https://www.memeraki.com/policies/refund-policy"
+  },
+  "mitticool": {
+   "returns": "Defective items, reported within 2 days",
+   "rfrom": "https://mitticool.com/frequently-asked-questions/"
+  },
+  "nicobar": {
+   "returns": "Returns within 15 days",
+   "rfrom": "https://www.nicobar.com/",
+   "cod": 1,
+   "cfrom": "https://www.nicobar.com/"
+  },
+  "okhai": {
+   "returns": "30-day replacement guarantee",
+   "rfrom": "https://okhai.org/pages/refund-and-cancellation-policy"
+  },
+  "p-tal": {
+   "returns": "Returns within 7 days",
+   "rfrom": "https://ptal.in/policies/refund-policy"
+  },
+  "paul-and-mike": {
+   "returns": "No returns once accepted",
+   "rfrom": "https://www.paulandmike.co/pages/shipping-and-return-policy",
+   "cod": 0,
+   "cfrom": "https://www.paulandmike.co/pages/shipping-and-return-policy"
+  },
+  "runway-nagaland": {
+   "returns": "Defective or wrong items, within 7 days",
+   "rfrom": "https://runwaynagaland.com/pages/shipping-and-returns"
+  },
+  "soklet": {
+   "returns": "No returns",
+   "rfrom": "https://soklet.in/pages/shipping-returns"
+  },
+  "tharangini-studio": {
+   "returns": "30-day returns",
+   "rfrom": "https://tharanginistudio.com/policies/refund-policy"
+  },
+  "studio-coppre": {
+   "returns": "Only for damage or a defect",
+   "rfrom": "https://www.studiocoppre.com/pages/shipping-returns-policy"
+  },
+  "soultree": {
+   "returns": "No returns",
+   "rfrom": "https://www.soultree.in/pages/policy",
+   "cod": 1,
+   "cfrom": "https://www.soultree.in/pages/policy"
+  },
+  "vahdam": {
+   "returns": "No returns; replacement in some cases",
+   "rfrom": "https://www.vahdam.in/pages/shipping-delivery",
+   "cod": 1,
+   "cfrom": "https://www.vahdam.in/pages/shipping-delivery"
+  },
+  "upasana": {
+   "returns": "30-day returns",
+   "rfrom": "https://www.upasana.in/policies/refund-policy"
+  },
+  "two-brothers-organic-farms": {
+   "returns": "No returns once confirmed",
+   "rfrom": "https://twobrothersindiashop.com/policies/refund-policy"
+  },
+  "vedi-kade": {
+   "returns": "One size exchange, within 10 days",
+   "rfrom": "https://vedikade.com/policies/refund-policy"
+  },
+  "zishta": {
+   "returns": "Damaged items, reported within 2 days",
+   "rfrom": "https://www.zishta.com/en-us/pages/return-policy",
+   "cod": 1,
+   "cfrom": "https://www.zishta.com/en-us/pages/return-policy"
+  },
+  "kara-weaves": {
+   "returns": "30-day returns",
+   "rfrom": "https://www.karaweaves.com/policies/refund-policy"
+  },
+  "khara-kapas": {
+   "returns": "14-day exchanges",
+   "rfrom": "https://kharakapas.com/"
+  },
+  "boond-fragrances": {
+   "returns": "No returns or exchanges",
+   "rfrom": "https://boondfragrances.com/en-us/pages/return-cancellation-policy",
+   "cod": 1,
+   "cfrom": "https://boondfragrances.com/en-us/policies/shipping-policy"
+  },
+  "indso": {
+   "returns": "No returns on opened or used products",
+   "rfrom": "https://indso.in/policies/refund-policy",
+   "cod": 1,
+   "cfrom": "https://indso.in/policies/refund-policy"
+  },
+  "tara-books": {
+   "returns": "30-day returns in India",
+   "rfrom": "https://tarabooks.com/returns/"
+  },
+  "earth-rhythm": {
+   "cod": 1,
+   "cfrom": "https://earthrhythm.com/pages/shipping-returns"
+  },
+  "juicy-chemistry": {
+   "cod": 1,
+   "cfrom": "https://juicychemistry.com/pages/shipping-policy"
+  },
+  "house-of-ekam": {
+   "cod": 1,
+   "cfrom": "https://houseofekam.com/"
+  },
+  "pilgrim": {
+   "cod": 1,
+   "cfrom": "https://discoverpilgrim.com/pages/copy-of-shipping-returns"
+  },
+  "slurrp-farm": {
+   "cod": 1,
+   "cfrom": "https://slurrpfarm.com/"
+  },
+  "the-whole-truth": {
+   "cod": 1,
+   "cfrom": "https://thewholetruthfoods.com/"
+  },
+  "ethicus": {
+   "cod": 0,
+   "cfrom": "https://www.ethicus.in/pages/shipping-payment-policy"
+  },
+  "injiri": {
+   "cod": 0,
+   "cfrom": "https://www.injiri.com/policies/shipping-policy"
+  }
+ }
+}
