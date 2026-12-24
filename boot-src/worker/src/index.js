@@ -57,7 +57,7 @@ async function verifyStart(env, b) {
   const row = await env.DB.prepare("SELECT code, verified FROM verify WHERE host=? AND owner=?").bind(host, owner).first();
   if (row) return { host, code: row.code, verified: !!row.verified };
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM verify WHERE host=?").bind(host).first();
-  if ((n?.n || 0) >= 20) return { error: "Too many verification requests for this site. Write to zeroingindia@gmail.com." };
+  if ((n?.n || 0) >= 20) return { error: "Too many verification requests for this site. Write to contact@zeroingnow.com." };
   const code = "boot-verify-" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare("INSERT INTO verify (code, host, owner, created) VALUES (?,?,?,?)").bind(code, host, owner, new Date().toISOString()).run();
   return { host, code, verified: false };
