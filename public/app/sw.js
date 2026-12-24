@@ -1,5 +1,5 @@
 // Keeps the app and the last list on the phone, so it opens on a slow train. Always asks for the newest first.
-const NAME = "zeroing-v22", B = "../boot/";
+const NAME = "zeroing-v23", B = "../boot/";
 const FILES = ["./", "index.html", "app.css", "lists.js", "promise.js", "store.js", "join.js", "app.js", "hi.js", "own.json", "abroad.json", "facts.json", "crafts.json", "write.js", "manifest.webmanifest", "icon-192.png", B + "guides-core.js", B + "shelves.js", B + "console.js", B + "prices.js", B + "catalog.json", B + "brands/brands.json", B + "twelve.json", B + "fonts/anek-latin-wght.woff2", B + "fonts/bricolage-wght.woff2", B + "fonts/instrument-serif-italic.woff2"];
 const clean = (r) => (r.redirected ? new Response(r.body, { status: 200, headers: r.headers }) : r); // a page reached through a redirect can still open offline
 self.addEventListener("install", (e) => e.waitUntil(caches.open(NAME).then((c) => Promise.allSettled(FILES.map((f) => fetch(new Request(f, { cache: "reload" })).then((r) => (r.ok ? c.put(f, clean(r)) : 0))))).then(() => self.skipWaiting())));

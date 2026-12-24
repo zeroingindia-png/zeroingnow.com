@@ -88,9 +88,11 @@ ${a.length ? `<section><h2>${T("Yours")}</h2><ul class="lgrid">${a.map((l) => co
     return { title: T("Checked by people"), html: `<section><h1 tabindex="-1" class="big">${T("Checked by people")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("Things people often check in Boot, whose pages say made in India. We have not met these makers yet.")}</p><div id="ck" style="margin-top:18px" aria-live="polite"><div class="grid" aria-hidden="true"><div class="ghost"></div><div class="ghost"></div></div></div></section>` }; };
 
   // ---------- big orders ----------
+  const askWords = () => [T("Hello, I found you on Zeroing."), T("What I need:"), T("How many:"), T("By when:"), T("Which city:"), T("Please tell me your price, the smallest order you take, and how long it needs.")].join("\n");
+  const mailTo = (m) => `mailto:${m.email}?subject=${encodeURIComponent(T("A big order, from Zeroing"))}&body=${encodeURIComponent(askWords())}`;
   PAGE.bulk = () => {
     const by = (k) => L().makers.filter((m) => (m.trade || []).includes(k)).sort((a, b) => a.name.localeCompare(b.name)), many = by("bulk"), own = by("custom").filter((m) => !many.includes(m)), list = (l) => `<ul class="list crafts">${l.map((m) => makerRow(m, [], m.makes || "")).join("")}</ul>`;
-    const ask = [T("Hello, I found you on Zeroing."), T("What I need:"), T("How many:"), T("By when:"), T("Which city:"), T("Please tell me your price, the smallest order you take, and how long it needs.")].join("\n");
+    const ask = askWords();
     return { title: T("Big orders"), html: `<section><h1 tabindex="-1" class="big">${T("Big orders")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("For an office, a wedding or a shop. Open a maker, then write to them for a price.")}</p><details class="askw"><summary>${T("What to write")}</summary><p>${h(ask).replace(/\n/g, "<br>")}</p><button type="button" class="btn sml" data-copy="${h(ask)}" data-said="Copied">${T("Copy these words")}</button></details></section>
 <section><h2>${T("They take big orders")}</h2>${list(many)}</section>${own.length ? `<section><h2>${T("They make to order")}</h2>${list(own)}</section>` : ""}` };
   };
@@ -164,7 +166,7 @@ ${seenN > 2 ? rail(T("You were looking at"), "", seen(), "") : ""}
   document.addEventListener("click", async (e) => { const b = e.target.closest?.("[data-bell]"); if (!b) return; const on = b.dataset.bell === "1" ? await window.ZNative.dropsOn() : await window.ZNative.dropsOff(); if (b.dataset.bell === "1" && !on) toast(T("Notifications are off for Zeroing in your phone's settings.")); count("bell", { on }); bell(); });
   wrap("saved", (html) => { if (window.ZNative) setTimeout(bell, 0); return (window.ZNative ? html.replace("</h1>", '</h1><div class="box" id="bell" style="margin-top:14px"></div>') : html) + `<section class="line prc"><q>${T("Make it a list, and send it to someone.")}</q><a class="btn" href="#/lists">${T("Lists")}</a></section>`; });
   wrap("makers", (html) => html.replace('<div class="picks"', `<p style="margin-top:12px"><a class="lnk" href="#/bulk">${T("Big orders for offices, weddings and shops")}</a></p><div class="picks"`));
-  wrap("m", (html, id) => { const m = L().mk[id], t = m?.trade || []; return t.includes("bulk") || t.includes("custom") ? html.replace("</dl>", `<div><dt>${T("Big orders")}</dt><dd>${[t.includes("bulk") ? T("Takes bulk orders") : "", t.includes("custom") ? T("Makes to order") : ""].filter(Boolean).join(". ")}. <a href="${BOOT}brands/${h(m.id)}.html">${T("Write to them")}</a></dd></div></dl>`) : html; });
+  wrap("m", (html, id) => { const m = L().mk[id], t = m?.trade || []; return t.includes("bulk") || t.includes("custom") ? html.replace("</dl>", `<div><dt>${T("Big orders")}</dt><dd>${[t.includes("bulk") ? T("Takes bulk orders") : "", t.includes("custom") ? T("Makes to order") : ""].filter(Boolean).join(". ")}. <a href="${h(m.email ? mailTo(m) : `${BOOT}brands/${m.id}.html`)}">${T("Write to them")}</a></dd></div></dl>`) : html; });
 
   // ---------- doing things ----------
   document.addEventListener("click", async (e) => {
