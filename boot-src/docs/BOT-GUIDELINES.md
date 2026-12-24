@@ -1,5 +1,25 @@
 # Boot: 100 guidelines for the bots
 
+## True today: read this first (24 December 2026)
+
+Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
+
+- **Zeroing app** opens to everyone on 1 January 2027. Tabs: Home, Shop, Categories, Bag, You.
+- **Shop**: 25 things from Indso, Ampor and Vedi Kade. They go in one bag. Each brand has its own checkout, and packs and sends its own parcel. Zeroing takes no payment.
+- **Everything else** (about 1,000 things) opens in its maker's own shop.
+- **Looking round needs no sign-in.** Signing in uses a six-digit code by email. Never write "no account": write "free to use".
+- **Makers named on the tag**: all of Vedi Kade (handloom weavers, by village) and all of Indso (its manufacturer). Not Ampor yet. So never say every product names its maker.
+- **Boot**: 4 free checks, then a free account.
+- **Do not write** "no commission", "water-based", "community" for Zeroing, "fake" or "white-label". Write "Indso".
+
+### Before anything is made or posted
+
+1. Say the intent in one sentence. If the thing does not serve it, do not make it.
+2. Check every claim against this list and the live app, in words, before any picture is drawn.
+3. Films: agree the words first. Render once. A changed word is not a reason to render again unless the film is untrue.
+4. When the app changes, check the words of what is waiting to be posted the same day.
+
+
 Every bot that works on Boot (shopper, price, competitor, product expert, trust, moderation, UX, security, research, editor) follows these. Each run scores itself 0–2 on every guideline that applied (0 broken, 1 partly, 2 kept) and writes the lowest five into its report as next week's fixes. A guideline broken twice in a month becomes a test.
 
 Every word a person reads also follows [COPY.md](COPY.md): twelve rules, and eight readers from Johor Bahru to Kochi who judge each page.
