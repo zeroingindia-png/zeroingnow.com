@@ -12,10 +12,9 @@ with sync_playwright() as p:
     for u in P:
         if u['type'] in ('shopper','overseas'):
             pg.evaluate("location.hash='#find'"); pg.click('.tabs [data-tab=find]')
-            pg.evaluate("v => document.querySelector(`[data-k=for] [data-v='${v}']`).click()", u["for"]); pg.click(f'[data-k=cat] [data-v="{u["cat"]}"]')
-            pg.click('#openFilters'); pg.click('#clearFilters')
-            for t in u['tags']: pg.click(f'[data-k=tags] [data-v="{t}"]')
-            pg.select_option('#budget',u['budget']); pg.click('#showN'); pg.wait_for_timeout(120)
+            pg.click(f'[data-k=cat] [data-v="{u["cat"]}"]')
+            if pg.query_selector('[data-sift]'): # this person's budget, as the band nearest to it
+                pg.click('[data-sift]'); pg.wait_for_selector('.siftd[open]'); pg.evaluate("b=>{const l=[...document.querySelectorAll('.siftd input[data-u]')],x=l.filter(i=>!b||+(i.dataset.u.split('-')[1]||1e9)<=b).pop()||l[0]; if(b&&x)x.click()}", int(u['budget'] or 0)); pg.click('[data-done]'); pg.wait_for_timeout(120)
             items=pg.eval_on_selector_all('.item',"e=>e.map(x=>({brand:x.querySelector('.b').textContent,z:!!x.querySelector('.lab.z'),best:x.classList.contains('best')}))")
             res.append({**u,"results":len(items),"zeroing":sum(i['z'] for i in items),"best":[i['brand'] for i in items if i['best']]})
         else:

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; media-src 'self' blob:; connect-src 'self' https://zeroing-boot.zeroingindia.workers.dev https://raw.githubusercontent.com https://eu.i.posthog.com https://eu-assets.i.posthog.com data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'"><script defer src="safe.js?v=82"></script><script defer src="good.js?v=82"></script><script defer src="console.js?v=82"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; media-src 'self' blob:; connect-src 'self' https://zeroing-boot.zeroingindia.workers.dev https://raw.githubusercontent.com https://eu.i.posthog.com https://eu-assets.i.posthog.com data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'"><script defer src="safe.js?v=83"></script><script defer src="good.js?v=83"></script><script defer src="console.js?v=83"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boot: check any product link before you buy · Zeroing</title>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Boot", "url": "https://zeroingnow.com/boot/", "description": "Paste a product link. Boot reads the page and tells you who made it, what the label says, what the price really is, and what to ask. Free, by Zeroing.", "applicationCategory": "ShoppingApplication", "operatingSystem": "Any", "inLanguage": ["en-IN", "hi-IN"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "Zeroing", "url": "https://zeroingnow.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zeroing", "item": "https://zeroingnow.com/"}, {"@type": "ListItem", "position": 2, "name": "Boot", "item": "https://zeroingnow.com/boot/"}]}]}</script>
 <link rel="canonical" href="https://zeroingnow.com/boot/">
@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="search" type="application/opensearchdescription+xml" title="Boot by Zeroing" href="opensearch.xml"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="reviews.css?v=82">
+<link rel="stylesheet" href="reviews.css?v=83"><link rel="stylesheet" href="sift.css?v=83">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -343,7 +343,8 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <section class="sec" id="mixes"></section>
   <section class="sec" id="goods" aria-labelledby="h-goods"><h2 id="h-goods">Products</h2>
   <a class="stdl" href="https://zeroingnow.com/standards">What we look for in a product</a>
-  <div class="bar2"><span class="count" id="count" aria-live="polite"></span><span class="b2r"><button class="pill hidden" id="dropsb" type="button" aria-pressed="true">Price drops ×</button><button class="pill" id="savedb" type="button" aria-pressed="false">Saved</button><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></span></div>
+  <div class="bar2"><span class="count" id="count" aria-live="polite"></span><span class="b2r"><button class="pill hidden" id="dropsb" type="button" aria-pressed="true">Price drops ×</button><button class="pill" id="savedb" type="button" aria-pressed="false">Saved</button></span></div>
+  <div class="bsift" id="bsift"></div>
   <button class="btn line hidden" type="button" id="shareq">Share these results</button>
   <button class="btn line hidden" type="button" id="sharel">Share my list</button>
   <div id="picks"></div>
@@ -361,7 +362,6 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <a class="dirlink" href="twelve.html"><b>Twelve things money can't hurry</b><span>And who makes them ›</span></a>
   <a class="dirlink" href="sale.html"><b>50% off what?</b><span>See what a sale really saves you ›</span></a>
   <a class="dirlink" href="workshops.html"><b>Get something made</b><span>Straight from the workshop ›</span></a>
-  <a class="dirlink" href="creators.html"><b>Creators and brands</b><span>Work together, on clear terms ›</span></a>
   <a class="dirlink" href="help.html"><b>Help and support</b><span>Helplines, reports and people who've been there ›</span></a>
   <details class="sg"><summary>Know an Indian brand that belongs here?</summary><form class="card sugg" id="sugg" novalidate><p class="note">Suggest it. A person checks every suggestion against the Zeroing standard before it's added.</p>
     <div class="field"><label for="sbrand">Brand name</label><input id="sbrand" maxlength="80" autocomplete="off"></div>
@@ -527,14 +527,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
 </div></nav>
 
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet-filters" role="dialog" aria-modal="true" aria-labelledby="t-filters"><div class="wrap">
-  <div class="grab"></div>
-  <div class="head"><button type="button" id="clearFilters">Clear</button><h3 id="t-filters">Filters</h3><button type="button" data-close>Done</button></div>
-  <h3 style="margin-top:14px">Who it is for</h3>
-  <div class="segc seg" data-k="for" role="group" aria-label="Who it is for">
-    <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button>
-  </div>
-  <div class="hidden"><div class="qsort" id="qsort" role="group" aria-label="Sort"><button type="button" data-s="best" aria-pressed="true">Mixed</button><button type="button" data-s="low" aria-pressed="false">Price: low to high</button><button type="button" data-s="high" aria-pressed="false">Price: high to low</button></div></div>
+<div hidden><select id="budget" tabindex="-1"><option value="">Any</option><option value="600">600</option><option value="2000">2000</option><option value="4000">4000</option><option value="10000">10000</option></select><select id="brand" tabindex="-1"><option value="">All brands</option></select><select id="sort" tabindex="-1"><option value="best">Mixed</option><option value="low">low</option><option value="high">high</option><option value="brand">brand</option></select></div>
   <h3 style="margin-top:20px">What matters</h3>
   <div class="wrapchips seg multi" data-k="tags">
     <button type="button" data-v="made-in-india" aria-pressed="false">Made in India</button><button type="button" data-v="handloom" aria-pressed="false">Handloom</button><button type="button" data-v="upcycled" aria-pressed="false">Upcycled or recycled</button>
@@ -547,24 +540,26 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <div class="btns"><button class="btn" type="button" data-close id="showN">Show picks</button></div>
 </div></div>
 
-<script src="config.js?v=82"></script>
-<script src="guides-core.js?v=82"></script>
-<script src="why.js?v=82"></script>
-<script src="prices.js?v=82"></script>
-<script src="reviews.js?v=82"></script>
-<script src="intake.js?v=82"></script>
-<script src="i18n.js?v=82"></script>
-<script src="consent.js?v=82" defer></script>
-<script src="topcat.js?v=82"></script>
-<script src="stories.js?v=82" defer></script>
-<script src="account.js?v=82"></script>
-<script src="lens.js?v=82"></script>
-<script src="app.js?v=82"></script>
-<script src="makers.js?v=82"></script>
-<script src="play.js?v=82"></script>
-<script src="profile.js?v=82"></script>
-<script src="mixes.js?v=82"></script>
-<script src="shorts.js?v=82"></script>
-<script src="today.js?v=82"></script>
+<script src="config.js?v=83"></script>
+<script src="guides-core.js?v=83"></script>
+<script src="why.js?v=83"></script>
+<script src="shelves.js?v=83"></script>
+<script src="sift.js?v=83"></script>
+<script src="prices.js?v=83"></script>
+<script src="reviews.js?v=83"></script>
+<script src="intake.js?v=83"></script>
+<script src="i18n.js?v=83"></script>
+<script src="consent.js?v=83" defer></script>
+<script src="topcat.js?v=83"></script>
+<script src="stories.js?v=83" defer></script>
+<script src="account.js?v=83"></script>
+<script src="lens.js?v=83"></script>
+<script src="app.js?v=83"></script>
+<script src="makers.js?v=83"></script>
+<script src="play.js?v=83"></script>
+<script src="profile.js?v=83"></script>
+<script src="mixes.js?v=83"></script>
+<script src="shorts.js?v=83"></script>
+<script src="today.js?v=83"></script>
 </body>
 </html>
