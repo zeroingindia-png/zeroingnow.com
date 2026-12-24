@@ -14,7 +14,7 @@ with sync_playwright() as p:
         c.route("**/*", route); g.goto(B)
         if hi: g.evaluate("localStorage.setItem('z:lang','hi')")
         g.goto(B + "#/store"); g.reload(); g.wait_for_selector(".grid .pc"); wide = lambda t: ok(g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0, f"{n} sideways {t}")
-        ok(g.locator(".grid .pc").count() == 25, "25 things"); ok(g.locator(".grid [data-bag]").count() == 25, "every one can be added"); wide("shop")
+        ok(g.locator(".grid .pc:not(.askc)").count() == 25, "25 things"); ok(g.locator(".grid [data-bag]").count() == 25, "every one can be added"); wide("shop")
         t = [x.bounding_box() for x in g.locator(".tabs a").all()]; ok(all(x["width"] >= 44 for x in t), "tabs narrow"); ok(g.evaluate("[...document.querySelectorAll('.tabs a span')].every(e=>e.scrollWidth<=e.parentElement.clientWidth+1)"), f"{n} tab words cut")
         prices = lambda: [int(re.sub(r"\D", "", x)) for x in g.locator(".grid .p b").all_inner_texts()]
         g.goto(B + "#/store?s=low"); g.wait_for_timeout(200); x = prices(); ok(x == sorted(x), "low order"); g.goto(B + "#/store?s=high"); g.wait_for_timeout(200); x = prices(); ok(x == sorted(x)[::-1], "high order")

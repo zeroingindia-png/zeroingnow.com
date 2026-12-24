@@ -86,7 +86,7 @@ export async function enter(env, req, b) {
   await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run();
   // the first proven sign-in ends any session opened before the email was proven, so nobody who typed your email can stay inside
   if (!a.verified) { await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(a.id).run(); }
-  await env.DB.prepare("UPDATE accounts SET verified = 1, eh = ? WHERE id = ?").bind(eh, a.id).run();
+  await env.DB.prepare("UPDATE accounts SET verified = 1, eh = ?, email = ?, phone = ? WHERE id = ?").bind(eh, await seal(env, a.email), await seal(env, a.phone), a.id).run(); // an account from before the engine had its key is scrambled now
   return { token: await open(env, a.id), account: view({ ...a, verified: 1 }) };
 }
 async function proven(env, email, proof) {
