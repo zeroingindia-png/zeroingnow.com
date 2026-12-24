@@ -3,6 +3,7 @@
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
 import { lens } from "./lens.js";
+import * as talk from "./talk.js";
 import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency, appealAdd, badgeSvg, moderate } from "./reviews.js";
 import { productCheck, keepQuoted } from "./product.js";
 import { readShop, listFor } from "./pages.js";
@@ -523,12 +524,15 @@ const worker = {
           return json(r, r.error ? 400 : 200);
         }
         case "/api/reviews":
-          return json(await reviewsList(env, String(q("item") || ""), String(q("cat") || "")));
+          { const r = await reviewsList(env, String(q("item") || ""), String(q("cat") || "")); if (env.DB && r.reviews?.length) try { const by = await talk.under(env, r.reviews); for (const x of r.reviews) x.talk = by[x.id] || []; } catch { /* the reviews matter more than the talk under them */ } return json(r); }
+        case "/api/review/comment": case "/api/review/report": case "/api/review/remove": {
+          if (req.method !== "POST") return json({ error: "POST only." }, 405);
+          const r = await ({ comment: talk.say, report: talk.report, remove: talk.remove })[pathname.slice(12)](env, body, req); tally(r.error ? "refused" : "ok"); return json(r, r.error ? 400 : 200); }
         case "/api/top":
           return json(await topRated(env, String(q("cat") || "")));
         case "/api/review":
           if (req.method !== "POST") return json({ error: "Send a review with POST." }, 405);
-          { const r = await reviewAdd(env, body, req); tally(r.shown ? "shown" : r.saved ? "held" : "refused"); return json(r); }
+          { const r = await reviewAdd(env, body, req); if (r.id) await talk.claim(env, r.id, body.own); tally(r.shown ? "shown" : r.saved ? "held" : "refused"); return json(r); }
         case "/api/helpful":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
           return json(await reviewHelpful(env, body, req));

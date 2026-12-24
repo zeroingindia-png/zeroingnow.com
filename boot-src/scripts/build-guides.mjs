@@ -21,7 +21,7 @@ mkdirSync(out, { recursive: true });
 const head = (title, desc, canonical, extra = "") => `<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#f7f4ee"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="../reviews.css">
+<meta name="theme-color" content="#f7f4ee"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="../reviews.css"><link rel="stylesheet" href="../talk.css">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${/og:image/.test(extra) ? "" : `<meta property="og:image" content="https://zeroingnow.com/boot/art/og-boot.jpg"><meta name="twitter:card" content="summary_large_image">`}${extra}</head><body>
 ${top("../", '<a class="all" href="./">All guides</a>')}<main>`;
 const foot = `</main><footer><p>Boot reads public pages and quotes them. A guide is not a verdict on a brand. <a href="https://zeroingnow.com/standards">Read the standard</a> · <a href="../#find">Open Boot</a></p></footer>${tabs("../")}</body></html>\n`;
@@ -39,7 +39,7 @@ for (const it of catalog) {
   else { ld["@type"] = "WebPage"; ld.about = { "@type": "Thing", name: it.name }; delete ld.brand; delete ld.category; } // Google calls a Product with no price an error, so a thing we have no price for is only a page about it
   const desc = `${it.name} by ${it.brand}${it.price != null ? `, ${rupees(it.price)}` : ""}: what it is, who makes it, the price, what to check on the label and questions to ask. Plus similar picks from other Indian brands.`;
   const extra = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>${extraImg}`;
-  writeFileSync(join(out, it.gid + ".html"), head(`${it.name} by ${it.brand} · Boot guide`, desc, SITE + it.gid + ".html", extra) + guideHtml(m, { link, live }).replace(/<p class="by">.*?<\/p>/, (x) => x + (ONLY[core.slug(it.brand)] ? `<p class="only">${esc(ONLY[core.slug(it.brand)])}</p>` : "")) + `<section class="prb" data-price-record="${esc(it.url)}" hidden></section><script src="../prices.js" defer></script><section class="rv" data-reviews="guide:${it.gid}" data-cat="${esc(it.category)}"></section><script src="../config.js"></script><script src="../reviews.js" defer></script>` + foot);
+  writeFileSync(join(out, it.gid + ".html"), head(`${it.name} by ${it.brand} · Boot guide`, desc, SITE + it.gid + ".html", extra) + guideHtml(m, { link, live }).replace(/<p class="by">.*?<\/p>/, (x) => x + (ONLY[core.slug(it.brand)] ? `<p class="only">${esc(ONLY[core.slug(it.brand)])}</p>` : "")) + `<section class="prb" data-price-record="${esc(it.url)}" hidden></section><script src="../prices.js" defer></script><section class="rv" data-reviews="guide:${it.gid}" data-cat="${esc(it.category)}" data-name="${esc(it.name)}" data-brand="${esc(it.brand)}"></section><script src="../config.js"></script><script src="../talk.js" defer></script><script src="../reviews.js" defer></script>` + foot);
 }
 
 // The index: every guide, grouped by category, with the category's icon.

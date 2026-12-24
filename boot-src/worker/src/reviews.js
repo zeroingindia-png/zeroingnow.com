@@ -153,10 +153,10 @@ export async function reviewAdd(env, b, req) {
   const flags = [...m.flags];
   if (kind === "complaint") flags.push("complaint:" + (COMPLAINTS.includes(b.complaint) ? b.complaint : "other"));
   if (role === "brand") flags.push("says_they_are_the_brand_not_verified");
-  await env.DB.prepare("INSERT INTO reviews (item, cat, ctx, kind, stars, scores, body, name, role, status, flags, ip_hash, created) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
-    .bind(item, cat, JSON.stringify(ctx), kind, stars, scores && JSON.stringify(scores), m.text, name, role, m.status, JSON.stringify(flags), ip, new Date().toISOString()).run();
+  const put = await env.DB.prepare("INSERT INTO reviews (item, cat, ctx, kind, stars, scores, body, name, role, status, flags, ip_hash, created) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id")
+    .bind(item, cat, JSON.stringify(ctx), kind, stars, scores && JSON.stringify(scores), m.text, name, role, m.status, JSON.stringify(flags), ip, new Date().toISOString()).first(); const id = put?.id;
   return m.status === "shown"
-    ? { saved: true, shown: true, flags, note: flags.length ? "Posted. We tidied it: " + flags.join(", ").replace(/_/g, " ") + "." : "Posted. Thank you." }
+    ? { saved: true, shown: true, id, flags, note: flags.length ? "Posted. We tidied it: " + flags.join(", ").replace(/_/g, " ") + "." : "Posted. Thank you." }
     : { saved: true, shown: false, note: "Held back: it reads as a threat or a slur. Say what went wrong with the product instead." };
 }
 
