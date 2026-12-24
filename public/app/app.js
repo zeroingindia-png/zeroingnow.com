@@ -296,9 +296,10 @@ ${keepBox()}` };
       [T("If you make things"), [["../join.html", T("List your brand")], [BOOT + "#check", T("Check your own page")], [BOOT + "creators.html", T("Creators and brands")], [BOOT + "workshops.html", T("Workshops")], ["../playbooks.html", T("What we learned")], ["../funding-guide.html", T("Startup money guide")]]],
       [T("Policies"), [["../legal.html#app", T("Terms of the app")], ["../legal.html#privacy", T("Privacy")], ["../buying.html", T("Buying policy")], ["../legal.html#terms", T("Terms of use")], ["../legal.html#disclaimer", T("Disclaimer")], ["../legal.html#grievance", T("Grievance officer")]]],
     ], wide = matchMedia("(min-width:760px)").matches, was = [...document.querySelectorAll("#foot details")].map((d) => d.open);
-    $("foot").innerHTML = `<div class="fcols">${S1.map(([t, l], k) => `<details${wide || was[k] ? " open" : ""}><summary>${t}</summary><ul>${l.map(([u, n]) => `<li>${u[0] === "!" ? `<button type="button" data-tell="${u.slice(1)}">${n}</button>` : `<a href="${h(u)}">${n}</a>`}</li>`).join("")}</ul></details>`).join("")}</div>
+    $("foot").innerHTML = `<div data-console="app"></div><div class="fcols">${S1.map(([t, l], k) => `<details${wide || was[k] ? " open" : ""}><summary>${t}</summary><ul>${l.map(([u, n]) => `<li>${u[0] === "!" ? `<button type="button" data-tell="${u.slice(1)}">${n}</button>` : `<a href="${h(u)}">${n}</a>`}</li>`).join("")}</ul></details>`).join("")}</div>
 <div class="fend"><p class="soc"><a href="https://www.instagram.com/zeroingnow/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@zeroingnow" target="_blank" rel="noopener">YouTube</a><button type="button" data-act="lang" lang="${hi ? "en" : "hi"}">${hi ? "English" : "हिन्दी"}</button></p>
 <p>${T("You pay the brand, in its own checkout. The brand packs, sends and answers for it. Zeroing takes no payment.")}</p><p>${T("Pictures and prices belong to each shop, and open there. Prices are read once a day.")}</p><p>© 2026 Zero India · ${T("New Delhi, India")} · <a href="mailto:contact@zeroingnow.com">contact@zeroingnow.com</a></p><p><a href="../legal.html#trademark">${T("Zeroing™ is our trademark.")}</a></p></div>`;
+    window.ZConsole?.mount($("foot").querySelector("[data-console]"), "app");
   }
   document.addEventListener("click", (e) => { if (e.target.closest?.("#foot summary") && matchMedia("(min-width:760px)").matches) e.preventDefault(); }); // on a wide screen the lists are simply open
   let fresh = false; // the saved bar shows once you save something on this visit
@@ -360,7 +361,7 @@ ${keepBox()}` };
     if (d.want) return want(d.want, b); 
     if (d.sharec) { const c = L.crafts.find((x) => x.id === d.sharec); return share(c.n[hi ? 1 : 0], `${c.n[hi ? 1 : 0]}. ${c.l[hi ? 1 : 0]}`, `${HOME}app/craft/${c.id}.html`); }
     if (d.drop) { disk.set("boot:saved", saved().filter((s) => s.k !== d.drop)); draw({ keep: true }); toast(T("Taken off your list")); view.querySelector("h1").focus({ preventScroll: true }); return; }
-    if (d.copy) { navigator.clipboard?.writeText(d.copy).then(() => toast(T("Link copied")), () => toast(d.copy)); return; }
+    if (d.copy) { navigator.clipboard?.writeText(d.copy).then(() => toast(T(d.said || "Link copied")), () => toast(d.copy)); return; }
     if (d.buy) return count("buy", { id: d.buy, brand: L.id[d.buy]?.brand, to }); if (d.visit) return count("visit", { id: d.visit, to });
     if ("keep" in d && b.tagName === "A" && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const y = scrollY; go(b.getAttribute("href"), true); scrollTo(0, Math.min(y, scrollY)); const same = [...view.querySelectorAll("[data-keep]")].find((x) => x.textContent === b.textContent); same?.focus({ preventScroll: true }); same?.scrollIntoView({ block: "nearest", inline: "nearest" }); return; }
     if (d.act === "more") { const n = shown; shown += 24; draw({ keep: true }); view.querySelectorAll(".grid .pc a, .list .mk")[n]?.focus({ preventScroll: true }); return; }

@@ -1,5 +1,5 @@
 // The last step before publishing. For every page: puts the release number on each local style and script, so a new page can never load an
-// old file; adds safe.js and good.js; and writes the page's own rule for what may run on it (a Content-Security-Policy). Only our files, and the exact
+// old file; adds safe.js, good.js and console.js; and writes the page's own rule for what may run on it (a Content-Security-Policy). Only our files, and the exact
 // inline scripts we wrote (known by their fingerprint), can run. A script someone sneaks in through a name, a review or a link does nothing.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"; import { join } from "node:path"; import { fileURLToPath } from "node:url"; import { createHash } from "node:crypto";
 const app = fileURLToPath(new URL("../app/", import.meta.url)), v = readFileSync(join(app, "sw.js"), "utf8").match(/boot-v(\d+)/)[1]; let n = 0;
@@ -10,9 +10,9 @@ export function policy(html) {
     `connect-src 'self' ${ENGINE} https://raw.githubusercontent.com https://eu.i.posthog.com https://eu-assets.i.posthog.com data: blob:`, "manifest-src 'self'", "worker-src 'self'", "form-action 'self'", "base-uri 'none'", "object-src 'none'", "frame-src 'none'"].join("; ");
 }
 for (const f of readdirSync(app, { recursive: true })) { if (!String(f).endsWith(".html")) continue; const p = join(app, String(f)), s = readFileSync(p, "utf8"), up = "../".repeat(String(f).split(/[\\/]/).length - 1);
-  let t = s.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/g, "").replace(/<script defer src="[^"]*(?:safe|good)\.js[^"]*"><\/script>/g, "");
+  let t = s.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/g, "").replace(/<script defer src="[^"]*(?:safe|good|console)\.js[^"]*"><\/script>/g, "");
   if (!/<meta charset="utf-8">/i.test(t)) throw new Error("no charset line in " + f);
-  t = t.replace(/<meta charset="utf-8">/i, (m) => `${m}<meta http-equiv="Content-Security-Policy" content="@@CSP@@"><script defer src="${up}safe.js"></script><script defer src="${up}good.js"></script>`);
+  t = t.replace(/<meta charset="utf-8">/i, (m) => `${m}<meta http-equiv="Content-Security-Policy" content="@@CSP@@"><script defer src="${up}safe.js"></script><script defer src="${up}good.js"></script><script defer src="${up}console.js"></script>`);
   t = t.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)=")([^":?]+\.(?:js|css))(?:\?v=\d+)?"/g, `$1$2?v=${v}"`);
   t = t.replace("@@CSP@@", policy(t)); if (t !== s) { writeFileSync(p, t); n++; } }
 console.log(`stamped v${v}: ${n} pages`);

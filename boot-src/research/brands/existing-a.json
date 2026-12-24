@@ -74,6 +74,46 @@
   ]
  },
  {
+  "name": "Syzygy Living",
+  "url": "https://syzygyliving.com",
+  "category": "Home",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": null,
+  "founders": [
+   "Ankit Kumar"
+  ],
+  "makes": "Pitchers, candlesticks, bottle tools and desk pieces in ceramic and metal",
+  "story": "The Novah pitchers are three plain shapes that stand together, with a finish glazed on by hand in New Delhi.",
+  "craft": "Hand-moulded ceramic, cast brass",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "Exhibitor page (Maison & Objet)",
+    "href": "https://www.maison-objet.com/en/paris/exhibitors/january-2020/syzygy"
+   },
+   {
+    "fact": "city",
+    "title": "Novah pitcher (Bloomist)",
+    "href": "https://bloomist.com/products/off-white-novah-pitcher"
+   },
+   {
+    "fact": "story",
+    "title": "Syzygy website",
+    "href": "https://syzygyliving.com/"
+   },
+   {
+    "fact": "craft",
+    "title": "Syzygy website",
+    "href": "https://syzygyliving.com/"
+   }
+  ],
+  "flags": [
+   "same company as Ampor",
+   "no online shop of its own seen on 24 Dec 2026"
+  ]
+ },
+ {
   "name": "Anand Prakash",
   "url": "https://anandprakash.com",
   "category": "Stationery",
