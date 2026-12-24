@@ -31,7 +31,8 @@ const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KE
 // The database keeps a scrambled form of the email and of the code, never the code itself.
 const CODE_MIN = 10, TRIES = 5, PROOF_MIN = 30;
 const mailKey = (env, email) => hash("e|" + (env.PII_KEY || ""), email);
-export const canMail = (env) => !!(env.RESEND_KEY || env.BREVO_KEY || (env.EMAIL && env.EMAIL_ON === "1") || env.TEST_MAIL);
+// codes stay off until the engine also has the key that scrambles emails and phones, so nothing readable is ever stored
+export const canMail = (env) => !!(env.TEST_MAIL || (env.PII_KEY && (env.RESEND_KEY || env.BREVO_KEY || (env.EMAIL && env.EMAIL_ON === "1"))));
 async function mail(env, to, code) {
   const from = env.MAIL_FROM || "code@zeroingnow.com", name = "Zeroing", subject = `${code} is your sign-in code`;
   const text = `Your sign-in code is ${code}\n\nIt works for ${CODE_MIN} minutes, once. Nobody from Zeroing or Boot will ever ask you for it.\n\nIf you didn't ask for this, you can ignore it. Nothing has changed.\n\nZeroing`;
@@ -113,6 +114,7 @@ function mailOf(v) { const e = String(v || "").trim().toLowerCase(); return e.le
 // An email and a phone number, tidied. Indian numbers can be typed as 10 digits; others need their country code.
 export function contact(b) {
   const email = mailOf(b.email); if (!email) return { error: "Check your email address, e.g. name@example.com" };
+  if (b.nophone && !String(b.phone || "").trim()) return { email, phone: "" }; // someone who only shops can leave it out
   const raw = String(b.phone || "").trim(), d = raw.replace(/\D/g, ""), india = d.replace(/^(?:0091|91|0)(?=[6-9]\d{9}$)/, "");
   const phone = /^[6-9]\d{9}$/.test(india) && (!raw.startsWith("+") || d.startsWith("91")) ? "+91" + india : raw.startsWith("+") && !d.startsWith("91") && d.length >= 8 && d.length <= 15 ? "+" + d : "";
   return phone ? { email, phone } : { error: "Check your phone number. Indian numbers have 10 digits; for others, start with + and the country code." };
@@ -122,7 +124,7 @@ export async function create(env, req, b) {
   const kind = KINDS.has(b.kind) ? b.kind : "shopper", web = hostOf(b.site || "");
   if (b.agree !== true) return { error: "Tick the box to say you're 18 or older and have read what we keep." };
   if (kind === "brand" && (!tidy(b.name, 60) || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
-  const c = contact(b); if (c.error) return c;
+  const c = contact({ ...b, nophone: kind === "shopper" && b.app === "zeroing" }); if (c.error) return c;
   if (!(await bump(env, await ipKey(req, "new", env), 40))) return { error: "Too many new accounts from this connection today. Try again tomorrow." };
   const ok = canMail(env) ? await proven(env, c.email, b.proof) : false;
   if (canMail(env) && !ok) return { error: "Ask for a new code first, so we know the email is yours.", again: true };
@@ -147,7 +149,7 @@ export async function update(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
   const kind = b.kind === "brand" || a.kind === "brand" ? "brand" : KINDS.has(b.kind) ? b.kind : a.kind, name = tidy(b.name ?? a.name, 60), web = hostOf(b.site || a.site || "");
   if (kind === "brand" && (!name || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
-  let c = { email: a.email, phone: a.phone }; if (b.email !== undefined || b.phone !== undefined) { c = contact({ email: b.email ?? a.email, phone: b.phone ?? a.phone }); if (c.error) return c; }
+  let c = { email: a.email, phone: a.phone }; if (b.email !== undefined || b.phone !== undefined) { c = contact({ email: b.email ?? a.email, phone: b.phone ?? a.phone, nophone: a.kind === "shopper" && !a.phone && kind === "shopper" }); if (c.error) return c; }
   const moved = c.email !== a.email; let ver = a.verified || 0;
   if (moved && canMail(env)) { if (!(await proven(env, c.email, b.proof))) return { error: "We'll send a code to the new email first.", need: "code" }; ver = 1; } else if (moved) ver = 0;
   const news = b.news === undefined ? a.news || 0 : b.news === true ? 1 : 0;
@@ -164,6 +166,7 @@ export async function logout(env, b) {
 export async function remove(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
   await env.DB.prepare("DELETE FROM plists WHERE account=?").bind(a.id).run().catch(() => {}); // the table arrives with the first shared list
+  try { await env.DB.prepare("DELETE FROM yours WHERE account=?").bind(a.id).run(); } catch (e) { if (!/no such table/i.test(String(e?.message))) throw e; } // what they told the Zeroing app; the table arrives with the first answer
   for (const q of ["DELETE FROM replies WHERE account=?", "DELETE FROM replies WHERE ask IN (SELECT id FROM asks WHERE account=?)", "DELETE FROM asks WHERE account=?", "DELETE FROM marks WHERE account=?", "DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
   return { deleted: true };
 }

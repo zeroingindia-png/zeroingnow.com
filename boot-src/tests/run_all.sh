@@ -20,6 +20,7 @@ echo "== creators"; node --no-warnings tests/test_creators.mjs
 echo "== workshops"; node --no-warnings tests/test_workshops.mjs
 echo "== wants"; node --no-warnings tests/test_want.mjs
 echo "== tell us"; node --no-warnings tests/test_tell.mjs
+echo "== your things"; node --no-warnings tests/test_you.mjs
 echo "== how people type"; node --no-warnings tests/test_words.mjs
 echo "== attacks"; node --no-warnings tests/test_security.mjs
 echo "== copy"; node tests/test_copy.mjs
