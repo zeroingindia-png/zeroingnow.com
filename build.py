@@ -41,6 +41,9 @@ def slugify(t):
 HOME = load("home.json")
 PODCAST = load("podcast.json")
 COMMUNITY = load("community.json")
+# how many makers Boot has pages on, and how many of them have something on sale today: counted, never typed
+_boot = lambda f, k: json.load(open(os.path.join(ROOT, "public", "boot", f), encoding="utf-8"))[k]
+KNOWN, SHOWN = len(_boot("brands/brands.json", "brands")), len({i["brand"] for i in _boot("catalog.json", "items") if not i.get("gone")})
 SPOTIFY_SHOW = PODCAST.get("spotify_show", "")
 YOUTUBE_CHANNEL = PODCAST.get("youtube_channel", "")
 
@@ -52,7 +55,7 @@ for n, x in enumerate(load("brands.json")):
     d = {"slug": x.get("slug") or slugify(x["name"]), "name": x["name"], "colour": x.get("colour") or COLOURS[n % len(COLOURS)],
          "line": x.get("line", ""), "makes": x.get("makes", ""),
          "idea": [q.strip() for q in (x.get("about") or "").split("\n\n") if q.strip()],
-         "role": x.get("role") or "Community brand", "city": x.get("city", ""), "founder": x.get("founder", ""),
+         "role": x.get("role") or "Works with Zeroing", "city": x.get("city", ""), "founder": x.get("founder", ""),
          "sustainability": x.get("sustainability", ""), "nature": x.get("nature", ""), "culture": x.get("culture", ""), "site": (x.get("website") or "").strip(),
          "instagram": (x.get("instagram") or "").strip().lstrip("@"),
          "logo": mf(x["logo"]) if x.get("logo") else "",
@@ -416,7 +419,7 @@ def brand_main(b, P="../"):
     <ol class="lane-list">
 {cells}
     </ol>
-    <div class="actions" style="margin-top:28px"><a class="pill solid" href="../join.html">Making something in India? Apply to join</a><a class="pill line" href="../community.html">Meet the community</a></div>
+    <div class="actions" style="margin-top:28px"><a class="pill solid" href="../join.html">Making something in India? Apply to join</a><a class="pill line" href="../community.html">Meet the brands</a></div>
   </section>
 """
     chapters = ([("craft", b["craft_title"])] if b.get("craft") else []) + ([("films", "Films")] if b.get("films") else []) + [("about", about_title)] + ([("lane", "For the others")] if lane else []) + [("more", "Meet the others")]
@@ -467,7 +470,7 @@ def brand_main(b, P="../"):
     </div>
     <ul class="next-brands">
 {nxt}
-      <li><a href="../community.html"><span class="name">The whole community</span><span>Every brand, and what we have learned together</span></a></li>
+      <li><a href="../community.html"><span class="name">All our brands</span><span>Every brand, and what we have learned together</span></a></li>
     </ul>
   </section>
 """
@@ -737,11 +740,11 @@ def build():
             .replace("{BRANDS_TITLE}", T(H_.get("brands_title", ""))).replace("{BRANDS_TEXT}", E(H_.get("brands_text", "")))
             .replace("{HOME_LANE}", lane_html("")).replace("{HOME_BRANDS}", "\n".join(home_brand_row(b, "") for b in ON_HOME))
             .replace("{LISTEN_LATEST}", listen_buttons(p2))
-            .replace("{HOW_TITLE}", T(H_.get("how_title", ""))).replace("{HOW_TEXT}", E(H_.get("how_text", "")))
+            .replace("{MAKER_COUNT}", str(KNOWN)).replace("{HOW_TITLE}", T(H_.get("how_title", ""))).replace("{HOW_TEXT}", E(H_.get("how_text", "")))
             .replace("{PILLARS}", pillars).replace("{STEPS_TITLE}", E(H_.get("steps_title", ""))).replace("{STEPS}", steps)
             .replace("{FOCUS_TABLE}", focus_table("")))
     head, body = page("Zeroing",
-                      "Zeroing is a community of Indian brands and the people behind them, and home of the Independent Society podcast.",
+                      "Things made in India and the people who made them, and home of the Independent Society podcast.",
                       home, P="", H="")
     write("index.html", full_doc(head, body))
     with open(os.path.join(ROOT, "preview.html"), "w", encoding="utf-8") as f:
@@ -750,14 +753,14 @@ def build():
     # community
     cards = "\n".join(brand_card(b, "") for b in BRANDS)
     main = read("pages", "community.html").replace("{BRAND_CARDS}", cards).replace("{BRAND_COUNT}", str(len(BRANDS) + 3))
-    head, body = page("Zeroing Community",
+    head, body = page("The brands in Zeroing",
                       "The Indian brands in Zeroing, and what we learned from small business efforts around the world.",
                       main, P="", H="index.html", current="community")
     write("community.html", full_doc(head, body))
 
     # brands
     for b in BRANDS:
-        head, body = page(f"{b['name']} in Zeroing", f"{b['name']}: {b['makes']}. Part of the Zeroing community.",
+        head, body = page(f"{b['name']} in Zeroing", f"{b['name']}: {b['makes']}. Works with Zeroing.",
                           brand_main(b), P="../", H="../index.html", current="community")
         write(f"brands/{b['slug']}.html", full_doc(head, body))
 
@@ -771,7 +774,7 @@ def build():
     is_main = is_main.replace("  </section>\n", "  </section>\n" + localnav('Independent Society', [('why-show', 'Why it exists'), ('episodes', 'Episodes'), ('suggest', 'Suggest a guest')]), 1)
     simple = [
         ("independent-society.html", "Independent Society", "One person at a time, a long honest conversation about working life in India, seen from the inside.", is_main, "podcast"),
-        ("join.html", "Join Zeroing", "Apply to join Zeroing, a community of homegrown Indian brands.", read("pages", "join.html"), "join"),
+        ("join.html", "Join Zeroing", "Apply to join Zeroing, for homegrown Indian brands.", read("pages", "join.html"), "join"),
         ("shop.html", "Shop the brands","Buy straight from the homegrown Indian brands in Zeroing, and see how each one makes it.",
          (read("pages", "shop.html") if sum(1 for b in BRANDS if b["practices"]) >= 3 else __import__("re").sub(r'\s*<div class="pfilter".*?</div>', '', read("pages", "shop.html"), count=1, flags=__import__("re").S)).replace("{PRACTICE_NOTE}", "" if sum(1 for b in BRANDS if b["practices"]) >= 3 else '<p class="pnote">The list goes up once three brands have shared how they make things. Until then, here is how each line will be labelled.</p>').replace("{SHOP_CARDS}", shop_cards("")).replace("{PRACTICES}", practices_html(""))
          .replace("{AREA_CHIPS}", "" if sum(1 for b in BRANDS if b["practices"]) < 3 else "\n".join(f'      <button type="button" class="chip" aria-pressed="false" data-area="{a}">{a}</button>' for a in AREAS)), "shop"),
@@ -868,7 +871,7 @@ SEO = {
                    "Find things made in India and meet the maker, the place and the craft behind each one. An app, a free page checker, a podcast and a research lab."),
     "deeper.html": ("What a handloom sari page should tell you · Zeroing",
                     "One ₹2,999 handloom sari, seven layers down: the weavers, the town, the thread, the washing, the returns, and the one thing nobody has told us yet."),
-    "community.html": ("The Zeroing community · Homegrown brands from India",
+    "community.html": ("Homegrown Indian brands, side by side · Zeroing",
                        "Meet the homegrown Indian brands in Zeroing, what we learned from Dastkar, Fashion Revolution and others, and how brands here open doors for each other."),
     "shop.html": ("Shop homegrown Indian brands online · Zeroing",
                   "Face gels, sunglasses and handloom saris from Indso, Ampor and Vedi Kade. See who made each one, put it in one bag, and pay the brand in its own shop."),
@@ -967,7 +970,7 @@ def extra_ld(rel, html, url, title, desc):
     elif rel.startswith("brands/"):
         b = next((x for x in BRANDS if x["slug"] == rel[7:-5]), None)
         if b:
-            crumbs += [("Community", SITE + "community"), (b["name"], url)]
+            crumbs += [("Our brands", SITE + "community"), (b["name"], url)]
             brand = {"@type": "Brand", "name": b["name"], "description": b["line"], "url": url}
             if b.get("logo"):
                 brand["logo"] = SITE + "media/" + b["logo"].lstrip("/")   # b["logo"] is a bare file name after mf()
@@ -1129,20 +1132,23 @@ def share_tags():
         rel = os.path.relpath(full, OUT).replace(os.sep, "/")
         if rel.startswith(("media/", "lab/", "app/in/", "app/t/")) or rel == "404.html":
             continue
-        urls.append(SITE + _clean_path(rel))
+        own = _re.search(r'rel="canonical" href="([^"]+)"', open(full, encoding="utf-8").read())   # the address the page itself gives, so search engines see one address for one page
+        u = own.group(1) if own else SITE + _clean_path(rel)
+        if u not in urls:
+            urls.append(u)
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{_dt.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml", "boot/search/sitemap.xml", "boot/india/sitemap.xml")))
     lines = ["# Zeroing", "",
-             "> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,000 things from more than 180 Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
+             f"> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,000 things from {SHOWN} Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. There are pages on {KNOWN} brands. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
              "## Brands"]
     for b in BRANDS:
         site = f" Shop: {b['site']}." if b.get("site") else ""
         lines.append(f"- [{b['name']}]({SITE}brands/{b['slug']}): {b['line']}{site}")
     lines += ["", "## Pages",
               f"- [Home]({SITE}): what Zeroing is and why it exists",
-              f"- [Community]({SITE}community): the brands and what we learned from similar efforts",
+              f"- [Our brands]({SITE}community): the brands and what we learned from similar efforts",
               f"- [Shop the brands]({SITE}shop): buy from each brand on its own shop; practices labelled Founder says, Proof shared or Checked by Zeroing",
               f"- [Independent Society]({SITE}independent-society): the podcast, hosted by Anshul Kumar (Instagram @anzhuls), on Spotify and YouTube",
               f"- [Akanksha Sood Singh episode]({SITE}episodes/akanksha-sood-singh): wildlife filmmaker, two parts",
@@ -1155,6 +1161,8 @@ def share_tags():
               f"- [Startup money guide]({SITE}funding-guide): government and angel funding routes in India, common scams, and official places to check or complain",
               f"- [The Zeroing standard]({SITE}standards): eight questions Zeroing asks every brand, with a thin and a full answer to each; how its own three brands do today; and four Indian marks shoppers can check (Handloom Mark, Silk Mark, Hallmark, Craftmark)",
               f"- [Explore]({SITE}explore): shelves and brands from Boot's list of homegrown Indian picks, each read from the brand's own site",
+              f"- [Map of India]({SITE}boot/india/): tap a state, then a district, to see what it is known for, from the government's One District One Product list, and the makers we know there. In English and Hindi",
+              f"- [Names India protects]({SITE}boot/names/): protected names (GI tags) state by state, what a tag doesn't tell you, and thirty old things with room to grow. In English and [Hindi]({SITE}boot/names/hi.html)",
               f"- [Journal]({SITE}journal/): short, sourced notes from Zeroing and Boot",
               *[f"- [{p['title']}]({SITE}journal/{p['slug']}): {p['dek']}" for p in JOURNAL],
               f"- [Homegrown brands worth knowing]({SITE}brands-we-admire): seven Indian brands Zeroing admires but does not partner with (Phool, Malai, 11.11, Raw Mango, The Whole Truth, Blue Tokai, Paper Boat), each with sources",
