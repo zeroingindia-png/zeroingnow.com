@@ -13,7 +13,7 @@ Rules
 - Paraphrase. No copied sentences, no superlatives, no health claims, no "best", "first", "only".
 - At least one source per brand should be independent press, not the brand. If none, add flag "brand source only".
 - Closed, inactive or badly disputed brands: leave out, and list them with the reason in the final report.
-- The Zeroing 100 leaves out brands owned by a bigger company and brands Zeroing runs or works with (Indso, Ampor, Vedi Kade). They stay in the directory, labelled.
+- The Zeroing 100 leaves out brands owned by a bigger company and brands Zeroing runs or works with (Indso, Ampor, Syzygy Living, Vedi Kade). They stay in the directory, labelled.
 - Niche first: one named craft, art form, language, instrument, ingredient or place, done by people we can name.
 - "url" must be the brand's own site, seen in a search result or opened. Not a marketplace, press or social link.
 

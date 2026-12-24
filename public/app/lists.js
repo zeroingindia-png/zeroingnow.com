@@ -88,8 +88,12 @@ ${a.length ? `<section><h2>${T("Yours")}</h2><ul class="lgrid">${a.map((l) => co
     return { title: T("Checked by people"), html: `<section><h1 tabindex="-1" class="big">${T("Checked by people")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("Things people often check in Boot, whose pages say made in India. We have not met these makers yet.")}</p><div id="ck" style="margin-top:18px" aria-live="polite"><div class="grid" aria-hidden="true"><div class="ghost"></div><div class="ghost"></div></div></div></section>` }; };
 
   // ---------- big orders ----------
-  PAGE.bulk = () => { const l = L().makers.filter((m) => (m.trade || []).some((x) => x === "bulk" || x === "custom")).sort((a, b) => a.name.localeCompare(b.name));
-    return { title: T("Big orders"), html: `<section><h1 tabindex="-1" class="big">${T("Big orders")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("These makers take bulk or custom work. Write to them for a price.")}</p><ul class="list crafts">${l.map((m) => makerRow(m, [m.trade.includes("bulk") ? T("Bulk") : "", m.trade.includes("custom") ? T("Made to order") : ""], m.makes || "")).join("")}</ul></section>` }; };
+  PAGE.bulk = () => {
+    const by = (k) => L().makers.filter((m) => (m.trade || []).includes(k)).sort((a, b) => a.name.localeCompare(b.name)), many = by("bulk"), own = by("custom").filter((m) => !many.includes(m)), list = (l) => `<ul class="list crafts">${l.map((m) => makerRow(m, [], m.makes || "")).join("")}</ul>`;
+    const ask = [T("Hello, I found you on Zeroing."), T("What I need:"), T("How many:"), T("By when:"), T("Which city:"), T("Please tell me your price, the smallest order you take, and how long it needs.")].join("\n");
+    return { title: T("Big orders"), html: `<section><h1 tabindex="-1" class="big">${T("Big orders")}</h1><p class="sub" style="margin-top:12px;max-width:48ch">${T("For an office, a wedding or a shop. Open a maker, then write to them for a price.")}</p><details class="askw"><summary>${T("What to write")}</summary><p>${h(ask).replace(/\n/g, "<br>")}</p><button type="button" class="btn sml" data-copy="${h(ask)}" data-said="Copied">${T("Copy these words")}</button></details></section>
+<section><h2>${T("They take big orders")}</h2>${list(many)}</section>${own.length ? `<section><h2>${T("They make to order")}</h2>${list(own)}</section>` : ""}` };
+  };
 
   // ---------- side by side: up to three things, kept in the address so it can be sent to someone ----------
   PAGE.compare = (id) => {

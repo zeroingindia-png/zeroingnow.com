@@ -321,7 +321,7 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
     "Chumbak": ["Owned by G.O.A.T Brand Labs (India)", "https://apparelresources.com/business-news/retail/g-o-t-brand-labs-acquires-chumbak-along-four-d2c-brands/"],
     "Paul and Mike": ["Owned by Synthite (India)", "https://zeezest.com/food/paul-and-mike-founder-vikas-temani-in-an-interview-724"],
   };
-  const LINKED = { "Indso": "Run by Zeroing's founder", "Ampor": "Works with Zeroing", "Vedi Kade": "Works with Zeroing" };
+  const LINKED = { "Indso": "Run by Zeroing's founder", "Ampor": "Works with Zeroing", "Vedi Kade": "Works with Zeroing", "Syzygy Living": "Works with Zeroing" };
   // a number that looks random but is the same all day: used only to order equal matches fairly
   // no picture from the shop: a quiet card with the shelf's own small sign. We never show a made-up picture of a thing.
   const art = (cat) => { const g = icon(cat, 24).replace(/^<svg[^>]*>|<\/svg>$/g, ""), dark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme:dark)").matches; return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${dark ? "#2a2724" : "#ece6da"}"/><g transform="translate(43.2 43.2) scale(1.4)" fill="none" stroke="${dark ? "#8f877a" : "#857c6e"}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${g}</g></svg>`).replace(/'/g, "%27"); };

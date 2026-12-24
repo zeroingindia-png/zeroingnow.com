@@ -1,5 +1,30 @@
 // Hindi for the Zeroing app. Names of things, brands and people stay as written.
 window.ZHI = {
+  // big orders
+  "For an office, a wedding or a shop. Open a maker, then write to them for a price.": "दफ़्तर, शादी या दुकान के लिए। किसी बनाने वाले का पेज खोलिए और दाम के लिए लिखिए।",
+  "What to write": "क्या लिखें",
+  "Copy these words": "ये शब्द कॉपी करें",
+  "Copied": "कॉपी हो गया",
+  "They take big orders": "ये बड़े ऑर्डर लेते हैं",
+  "They make to order": "ये ऑर्डर पर बनाते हैं",
+  "Hello, I found you on Zeroing.": "नमस्ते, आप मुझे Zeroing पर मिले।",
+  "What I need:": "मुझे चाहिए:",
+  "How many:": "कितने:",
+  "By when:": "कब तक:",
+  "Which city:": "किस शहर में:",
+  "Please tell me your price, the smallest order you take, and how long it needs.": "कृपया दाम, सबसे छोटा ऑर्डर और कितना समय लगेगा, बताइए।",
+  // the promise card, saved and shared
+  "Opened this from another app? Choose “Open in browser” in its menu first, so your card can be saved.": "किसी और ऐप से खोला है? पहले उसके मेन्यू में “ब्राउज़र में खोलें” चुनिए, ताकि आपका कार्ड सहेजा जा सके।",
+  "Your promise is ready": "आपका वादा तैयार है",
+  "Save it, share it, or add your picture first.": "सहेजिए, भेजिए, या पहले अपनी तस्वीर लगाइए।",
+  "Save the picture": "तस्वीर सहेजें",
+  "Press and hold the picture, then choose “Save to Photos”.": "तस्वीर को दबाकर रखिए, फिर “Save to Photos” चुनिए।",
+  "It is in your downloads. If you can't find it, press and hold this picture to save it.": "यह आपके डाउनलोड में है। न मिले तो इस तस्वीर को दबाकर रखिए और सहेज लीजिए।",
+  "It is in your downloads. If you can't find it, right-click this picture to save it.": "यह आपके डाउनलोड में है। न मिले तो इस तस्वीर पर राइट-क्लिक करके सहेज लीजिए।",
+  "Save the picture, then add it to your message.": "तस्वीर सहेजिए, फिर अपने संदेश में जोड़िए।",
+  "The picture didn't come through. Try again.": "तस्वीर नहीं बन पाई। फिर कोशिश कीजिए।",
+  "Your picture is saved": "आपकी तस्वीर सहेज ली गई",
+  "Your card": "आपका कार्ड",
   // getting around
   "Today": "आज", "Look around": "देखें", "Makers": "बनाने वाले", "Saved": "सहेजे हुए", "Boot": "Boot", "More": "और", "Main": "मुख्य", "Go to the page": "पेज पर जाएँ", "Where are you?": "आप कहाँ हैं?",
   "A sari, tea, a gift under {p}": "साड़ी, चाय, {p} तक का तोहफ़ा", "Look for something": "कुछ ढूँढिए", "Clear the search": "खोज मिटाएँ", "How it works": "यह कैसे चलता है", "Get help": "मदद लें", "Privacy and terms": "निजता और शर्तें",
@@ -250,6 +275,7 @@ window.ZHIL = {
   "two-brothers-organic-farms": "पिता ने मना किया। उन्होंने फिर भी खेती की।",
   "ugaoo": "परदादा 1885 में बीज बेचते थे।",
   "under-the-mango-tree": "पहले मधुमक्खियाँ। शहद बाद में।",
+  "syzygy-living": "तीन जग, जो साथ रखें तो एक चित्र लगते हैं।",
   "upasana": "सूनामी के बाद कपड़े की एक छोटी गुड़िया आई।",
   "vahdam": "चाय, जिस पर पिता का नाम है।",
   "vedi-kade": "मद्रास चेक, साड़ी की तरह पहने।",
