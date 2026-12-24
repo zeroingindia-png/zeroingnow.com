@@ -1,0 +1,32 @@
+# Sign in with a code in the Zeroing app, on the real engine and a real database: new, returning on a second phone, wrong code, checkout, skip, sign out, delete, codes off, Hindi.
+import json, subprocess, sys, time, urllib.request
+from playwright.sync_api import sync_playwright
+E = "http://localhost:8795"; bad = []; ok = lambda c, m: bad.append(m) if not c else None; B = "http://127.0.0.1:8830/app/"
+srv = subprocess.Popen(["node", "--no-warnings", "tests/account_server.mjs"], cwd="/home/claude/zeroing-boot"); time.sleep(1.5); box = lambda: json.load(urllib.request.urlopen(E + "/test/box"))
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        def phone(w=390, h=844, hi=0):
+            c = b.new_context(viewport={"width": w, "height": h}, service_workers="block", timezone_id="Asia/Kolkata"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url or "localhost:8795" in r.request.url else (r.fulfill(body="ok") if "/cart/" in r.request.url else r.abort())); g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e)))
+            g.add_init_script("window.ZENGINE='http://localhost:8795';" + ("localStorage.setItem('z:lang','hi')" if hi else "")); g.goto(B); g.wait_for_selector("#view h1"); g.wait_for_timeout(700); return c, g
+        go = lambda g, h: (g.goto(B + h), g.wait_for_timeout(300)); wide = lambda g, n: ok(g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0, "sideways " + n)
+        for w, hgt, hi, who in ((390, 844, 0, "asha"), (320, 568, 1, "bina"), (1280, 800, 0, "chitra")):
+            m = who + "@example.in"; c, g = phone(w, hgt, hi)
+            go(g, "#/me"); ok(g.locator(".box.acct .btn.main").count() == 1, who + " no way in"); g.screenshot(path=f"/tmp/join-{who}-me.png"); go(g, "#/store"); g.locator(".grid [data-bag]").first.click(); go(g, "#/bag"); g.locator("[data-pay]").first.click(); g.wait_for_selector("#je"); ok("join" in g.url, who + " asked before paying"); wide(g, "mail"); g.screenshot(path=f"/tmp/join-{who}-1.png")
+            g.fill("#je", "nope"); g.click("[data-jf] .btn.main"); ok(g.locator("#jer").is_visible(), "bad email told"); g.fill("#je", m); g.click("[data-jf] .btn.main"); g.wait_for_selector("#jc"); wide(g, "code"); g.screenshot(path=f"/tmp/join-{who}-2.png"); code = box()[m]
+            g.locator("#jc").press_sequentially("000000" if code != "000000" else "111111"); g.wait_for_selector("#jer:not([hidden])"); ok(g.input_value("#jc") == "", "wrong code cleared"); g.locator("#jc").press_sequentially(code); g.wait_for_selector("#ja"); wide(g, "about")
+            g.fill("#jn", who.title()); g.click("[data-jc=shops][data-v=me]"); g.click("[data-jc=shops][data-v=home]"); g.locator("[data-jc=likes]").nth(1).click(); g.click("[data-jc=budget][data-v='2500']"); g.click("[data-jc=budget][data-v='1000']"); ok(g.locator("[data-jc=budget][aria-pressed=true]").count() == 1, "one budget"); g.fill("#jl", "brass lamp"); g.fill("#jt", "Pune"); g.screenshot(path=f"/tmp/join-{who}-3.png", full_page=True)
+            ok(not g.is_checked("#js") and not g.is_checked("#jw") and not g.is_checked("#ja"), "nothing ticked for them"); g.click("[data-jf] .btn.main"); g.wait_for_timeout(200); ok("join" in g.url, "needs 18+"); g.check("#js"); g.check("#ja"); g.click("[data-jf] .btn.main"); g.wait_for_selector("[data-pay]"); ok(g.locator("[data-pay]").count() == 1, "back at the bag")
+            go(g, "#/store"); g.locator(".grid [data-bag]").nth(2).click(); g.wait_for_timeout(2300); go(g, "#/me"); g.reload(); g.wait_for_selector(".box.acct h2"); g.wait_for_timeout(700); ok(who.title() in g.inner_text(".box.acct"), "name shows"); g.screenshot(path=f"/tmp/join-{who}-4.png")
+            c2, g2 = phone(); time.sleep(0); urllib.request.urlopen(E + "/test/box"); go(g2, "#/join"); g2.fill("#je", m); g2.click("[data-jf] .btn.main"); g2.wait_for_selector("#jc, #jer:not([hidden])"); again = box()[m]
+            if again == code: g2.locator("#jc").press_sequentially(again); g2.wait_for_selector("#jer:not([hidden])"); g2.wait_for_timeout(41000); go(g2, "#/me"); go(g2, "#/join"); g2.click("[data-j=mail]"); g2.fill("#je", m); g2.click("[data-jf] .btn.main"); g2.wait_for_selector("#jc"); again = box()[m]
+            g2.locator("#jc").press_sequentially(again); g2.wait_for_selector(".box.acct"); ok(g2.inner_text("#tabs .cnt") == "2", who + " bag came along"); go(g2, "#/join"); ok(g2.input_value("#jl") == "brass lamp", "answers came along"); g2.click("[data-j=out]"); g2.wait_for_selector(".box.acct .btn.main"); ok(g2.locator("#tabs .cnt").count() == 0, "shared phone keeps nothing"); c2.close()
+            go(g, "#/join"); g.click("[data-j=del]"); g.click("[data-j=del]"); g.wait_for_selector(".box.acct .btn.main"); c.close()
+        c, g = phone(); go(g, "#/store"); g.locator(".grid [data-bag]").first.click(); go(g, "#/bag"); g.locator("[data-pay]").first.click(); g.click("[data-j=skip]"); g.wait_for_selector("[data-pay]")
+        with c.expect_page() as pg: g.locator("[data-pay]").first.click()
+        ok("/cart/" in pg.value.url, "skip goes to checkout"); c.close()
+        urllib.request.urlopen(E + "/test/off"); c, g = phone(); go(g, "#/me"); ok(g.locator(".box.acct").count() == 0, "hidden while codes are off"); go(g, "#/store"); g.locator(".grid [data-bag]").first.click(); go(g, "#/bag")
+        with c.expect_page() as pg: g.locator("[data-pay]").first.click()
+        ok("/cart/" in pg.value.url, "checkout still works while codes are off"); go(g, "#/join"); ok(g.locator("#je").count() == 0, "says soon"); c.close()
+finally: srv.kill()
+print("\n".join(dict.fromkeys(bad)) or "sign in: ok"); sys.exit(bool(bad))

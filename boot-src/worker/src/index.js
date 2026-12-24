@@ -14,6 +14,7 @@ import * as workshops from "./workshops.js";
 import * as help from "./help.js";
 import { want, wants } from "./want.js";
 import { tell } from "./tell.js";
+import * as you from "./you.js";
 import * as lists from "./lists.js";
 import { RUN as SHOP } from "./shop.js";
 import { safeUrl, readBody, tooMany, pick, plainError, SAFE } from "./guard.js";
@@ -546,6 +547,11 @@ const worker = {
         case "/api/tell": { // the Zeroing app's "Tell us something"
           if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
           const r = await tell(env, req, body); return json(r, r.error ? 400 : 200);
+        }
+        case "/api/you/load": case "/api/you/save": { // what a signed-in person keeps with their account
+          if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+          if (await busy("you", 1500)) return json(SLOW, 429);
+          const r = await (pathname.endsWith("save") ? you.save : you.load)(env, body); return json(r, r.error ? 400 : 200);
         }
         case "/api/wants":
           return json(env.DB ? await wants(env) : { wants: [] });
