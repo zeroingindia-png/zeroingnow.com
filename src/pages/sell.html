@@ -16,13 +16,19 @@
   </section>
 
   <section class="field f-chuna" id="make">
-    <div class="case-head"><h2 class="display">Make your listing</h2><p>Fill in what you know. The label beside it is what a buyer will read. It stays on this device until you send it.</p></div>
+    <div class="case-head"><h2 class="display">Make your listing</h2><p>Paste a link from your own website and we fill in what the page says. Or write it yourself. A person at Zeroing looks at each one before it goes up.</p></div>
+    <div class="lk zform" id="lk">
+      <form id="lk-form" novalidate><label for="lk-url">Already on your website? Paste the link</label><div class="lk-row"><input id="lk-url" type="url" inputmode="url" maxlength="600" autocomplete="off" placeholder="yourbrand.in/products/blue-towel"><button class="pill solid" id="lk-go">Fill it in</button><button type="button" class="pill line" id="lk-many">Pick from my whole shop</button></div></form>
+      <p class="src" id="lk-ok" role="status"></p>
+      <div id="lk-pick" hidden><div class="lk-grid" id="lk-grid"></div><div class="actions"><button type="button" class="pill solid" id="lk-add">Add these</button><button type="button" class="pill line" id="lk-shut">Close</button></div></div>
+    </div>
     <div class="mk2">
       <form class="zform" id="mk-form" novalidate>
-        <div class="f wide"><label for="mk-pic">A picture</label><input id="mk-pic" type="file" accept="image/*"><small>One thing, in daylight, on a plain ground. The picture is not saved or sent from here.</small></div>
+        <div class="f wide"><span class="lb" id="pic-lb">Pictures, up to 8</span><div class="pics" id="mk-pics" role="group" aria-labelledby="pic-lb"></div><input id="mk-pic" type="file" accept="image/*" multiple hidden aria-label="Choose pictures"><small>The first one is the main picture. Daylight, plain ground, one close-up, one with a hand for size.</small></div>
         <div class="f wide"><label for="mk-name">What is it called?</label><input id="mk-name" name="name" maxlength="90" placeholder="Handloom cotton towel, blue stripe"><p class="mk-tip" id="tip-name" hidden></p></div>
         <div class="f"><label for="mk-brand">Your brand</label><input id="mk-brand" name="brand" maxlength="60" autocomplete="organization"></div>
         <div class="f"><label for="mk-price">Price, with tax, in ₹</label><input id="mk-price" name="price" maxlength="9" inputmode="numeric" placeholder="650"></div>
+        <div class="f wide"><label for="mk-cat">Where does it belong?</label><select id="mk-cat" name="cat"><option value="">Choose one</option></select></div>
         <div class="f"><label for="mk-who">Who made it?</label><input id="mk-who" name="who" maxlength="120" placeholder="Lakshmi and four weavers"><p class="mk-tip" id="tip-who" hidden></p></div>
         <div class="f"><label for="mk-town">In which town?</label><input id="mk-town" name="town" maxlength="80" placeholder="Chennimalai, Tamil Nadu"><p class="mk-tip" id="tip-town" hidden></p></div>
         <div class="f wide"><label for="mk-of">What is it made of?</label><textarea id="mk-of" name="of" maxlength="300" rows="2" placeholder="100% cotton, vat dyed"></textarea><p class="mk-tip" id="tip-of" hidden></p></div>
@@ -30,7 +36,7 @@
         <div class="f wide"><label for="mk-size">Size or weight</label><input id="mk-size" name="size" maxlength="120" placeholder="150 cm by 75 cm, 320 g"></div>
         <div class="f wide"><label for="mk-care">How do you look after it?</label><input id="mk-care" name="care" maxlength="200" placeholder="Wash cold. It gets softer."></div>
         <div class="f wide"><label for="mk-back">If it arrives faulty, what do you do?</label><textarea id="mk-back" name="back" maxlength="240" rows="2" placeholder="Send a photo within 7 days. We send another, or your money back."></textarea><p class="mk-tip" id="tip-back" hidden></p></div>
-        <div class="f wide"><label for="mk-link">Link to it in your shop <span class="opt">optional</span></label><input id="mk-link" name="link" type="url" maxlength="300" placeholder="https://"></div>
+        <div class="f wide"><label for="mk-link">Where can people buy it?</label><input id="mk-link" name="link" type="url" maxlength="300" placeholder="https://"><small>The page in your shop. No website? Your Instagram page is fine.</small></div>
       </form>
       <div class="mk-side">
         <article class="mk-tag" aria-label="What a buyer will read">
@@ -41,11 +47,19 @@
           <dl id="pv-rows"></dl>
         </article>
         <p class="mk-n" id="mk-n" role="status"></p>
-        <div class="actions"><a class="pill solid" id="mk-send" href="{P}contact.html">Email it to Zeroing</a><button type="button" class="pill line" id="mk-copy">Copy it</button><button type="button" class="pill line" id="mk-new">Start another</button></div>
+        <div class="actions"><button type="button" class="pill solid" id="mk-up">Send to Zeroing</button><button type="button" class="pill line" id="mk-keep">Save for later</button><button type="button" class="pill line" id="mk-new">Start another</button></div>
         <p class="src" id="mk-ok" role="status"></p>
+        <p class="src"><button type="button" class="tx" id="mk-copy">Copy the words</button> · <a id="mk-send" href="{P}contact.html">Send it by email</a></p>
         <p class="src">Not in Zeroing yet? <a href="{P}join.html#apply">Apply first</a>. We read every application and reply within 14 days.</p>
       </div>
     </div>
+  </section>
+
+  <section class="field f-chuna" id="things" hidden>
+    <div class="case-head"><h2 class="display">Your things</h2><p id="th-say"></p></div>
+    <div class="ths" id="th-list"></div>
+    <div class="prove" id="prove" hidden></div>
+    <div id="queue" hidden></div>
   </section>
 
   <section class="field f-genda" id="learn">
@@ -66,4 +80,6 @@
     <div class="case-head"><h2 class="display">See one that is already up</h2><p>Three brands went first. Open one, turn its label over, and use it as your pattern.</p></div>
     <div class="actions" style="margin-top:28px"><a class="pill solid" href="{P}app/#/t/vedi-kade-coastal-marigold-stripe-handloom-saree">A sari by Vedi Kade</a><a class="pill line" href="{P}app/#/store?c=Ampor">Ampor's shop</a><a class="pill line" href="{P}standards.html">The eight questions we ask</a></div>
   </section>
+  <script src="{P}boot/config.js" defer></script>
+  <script src="{P}boot/account.js" defer></script>
   <script src="{P}sell.js" defer></script>

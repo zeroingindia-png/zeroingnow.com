@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias reset opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+var zc=(function(){try{return localStorage.getItem('z:consent')}catch(e){return null}})(),zo={api_host:'https://eu.i.posthog.com',persistence:zc==='yes'?'localStorage+cookie':'memory',disable_session_recording:true,capture_pageview:true,capture_pageleave:true,autocapture:true};if(zc!=='yes')zo.cookieless_mode='always';
+posthog.init('phc_oZqJvbNp6U9eteNHGcXc5b6xcu9NYzqtTNdRsxyW6eSz',zo);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host&&window.posthog&&posthog.capture)posthog.capture('outbound_click',{url:a.href,host:a.host,page:location.pathname});},true);
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zeroing app: things made in India, and who made them</title>
@@ -28,6 +35,6 @@
 <footer class="wrap"><div class="foot" id="foot"></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-h"></dialog>
-<script defer src="../boot/guides-core.js"></script><script defer src="../boot/shelves.js"></script><script defer src="../boot/why.js"></script><script defer src="hi.js"></script><script defer src="lists.js"></script><script defer src="promise.js"></script><script defer src="store.js"></script><script defer src="join.js"></script><script defer src="../boot/console.js"></script><script defer src="app.js"></script><script defer src="../consent.js"></script>
+<script defer src="../boot/guides-core.js"></script><script defer src="../boot/shelves.js"></script><script defer src="../boot/why.js"></script><script defer src="hi.js"></script><script defer src="lists.js"></script><script defer src="gallery.js"></script><script defer src="promise.js"></script><script defer src="store.js"></script><script defer src="join.js"></script><script defer src="../boot/console.js"></script><script defer src="app.js"></script><script defer src="../consent.js"></script>
 </body>
 </html>

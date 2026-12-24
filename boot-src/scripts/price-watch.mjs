@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { parse } from "../worker/src/index.js";
 import { productCheck } from "../worker/src/product.js";
+import { pictures } from "../worker/src/pictures.js";
 import { readShop, shopFacts, listFor } from "../worker/src/pages.js";
 import { createRequire } from "node:module"; const why = createRequire(import.meta.url)("../app/why.js"); // what a page says it does, in its own words
 
@@ -12,6 +13,9 @@ const UA = "BootByZeroing/0.1 (+https://zeroingnow.com/boot/how.html; reads each
 const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // the date in India
 export const keyOf = (u) => { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); };
 const items = JSON.parse(readFileSync(new URL("../app/catalog.json", import.meta.url), "utf8")).items;
+// what makers added themselves and Zeroing has said yes to is read the same way, so its price stays right
+try { const have = new Set(items.map((i) => keyOf(i.url))), l = (await (await fetch("https://zeroing-boot.zeroingindia.workers.dev/api/listings/live", { signal: AbortSignal.timeout(15000) })).json()).listings || []; for (const x of l) if (x.url && /\/(products?|shop|item|p)\//.test(x.url) && !have.has(keyOf(x.url))) items.push({ url: x.url, category: x.cat, brand: x.brand }); } catch { /* the engine is resting: the catalogue alone today */ }
+const PICS = OUT.replace(/[^/]*$/, "pictures.json"), pics = existsSync(PICS) ? { ...JSON.parse(readFileSync(PICS, "utf8")).items } : {}; // up to eight pictures of each thing, from its own page
 const old = existsSync(IN) ? JSON.parse(readFileSync(IN, "utf8")) : { items: {} };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -45,7 +49,7 @@ async function read(url, cat, shop) {
   const av = [].concat(doc.products[0]?.offers || [], ...[].concat(doc.products[0]?.hasVariant || []).map((v) => v.offers || [])).flatMap((o) => (o.offers ? [].concat(o.offers) : [o])).map((o) => String(o.availability || "")).filter(Boolean), out = av.length > 0 && av.every((x) => /OutOfStock|SoldOut|Discontinued/i.test(x)); // sold out only when every size says so
   const G = p.gold, text = doc.text.length;
   const og = html.match(/<meta[^>]+property=["']og:description["'][^>]*>/i)?.[0].match(/content=["']([^"']*)["']/i)?.[1] || "", said = why.read(`${doc.products[0]?.name || ""}. ${doc.products[0]?.description || ""} ${og}`, cat).slice(0, 5); // the thing's own description only, never the shop's menus
-  return { said, list, out, q: G && text > 600 ? [G.met, G.of, { lot: 3, some: 2, little: 1 }[G.level], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
+  return { said, list, out, q: G && text > 600 ? [G.met, G.of, { lot: 3, some: 2, little: 1 }[G.level], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", shots: pictures(html, r.url, { first: p.product?.image, name: p.product?.name, products: doc.products }), many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
 }
 
 const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. q: how much the page tells you (things told, things a page like it should tell, 3 a lot / 2 some / 1 leaves a lot out, missing). i: the picture the page publishes for link previews. gone: page no longer there. o: 1 when the page says it is sold out. w: reasons the page itself gives (made by hand, no added sugar and so on), with its words. l: the full ingredient list found beside this product on the brand's ingredients page.", items: { ...old.items } };
@@ -69,6 +73,7 @@ await Promise.all(Array.from({ length: 6 }, async () => { let job; while ((job =
         delete rec.gone; if (r.out) rec.o = 1; else delete rec.o; if (r.many) rec.m = 1; else delete rec.m; // m: other sizes cost more
         const m = r.mrp > r.price ? r.mrp : 0;
         if (!last || last[1] !== r.price || last[2] !== m) { rec.p.push([today, r.price, m]); if (last && last[1] !== r.price) tally.changed++; }
+        if (r.shots?.length > 1) pics[k] = r.shots; else delete pics[k];
         if (r.img) rec.i = r.img; // the picture the shop itself publishes for link previews
         if (r.q) rec.q = r.q; // how much the page tells you: told, should tell, level, and what it leaves out
         if (r.said.length) rec.w = r.said; else delete rec.w;
@@ -84,5 +89,6 @@ await Promise.all(Array.from({ length: 6 }, async () => { let job; while ((job =
 } }));
 writeFileSync(OUT, "{" + `"updated":${JSON.stringify(out.updated)},"note":${JSON.stringify(out.note)},"items":{\n` + Object.keys(out.items).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(out.items[k])).join(",\n") + "\n}}\n");
 const S = { updated: today, note: "What each brand answers once for everything it sells, with the page of its own site that says it. Read once a week." }; writeFileSync(SHOPS, JSON.stringify(S).slice(0, -1) + ',"shops":{\n' + Object.keys(shops).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(shops[k])).join(",\n") + "\n}}\n");
+writeFileSync(PICS, `{"updated":${JSON.stringify(today)},"note":"Pictures of each thing on its own page, up to eight, in the shop's order. They belong to the brand and are shown from its own site.","items":{\n` + Object.keys(pics).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(pics[k])).join(",\n") + "\n}}\n");
 console.log(today, JSON.stringify(tally), JSON.stringify(failedHosts));
 if (tally.read < items.length * 0.2 && !LIMIT) process.exit(1); // something is badly wrong: fail loudly, keep yesterday's file

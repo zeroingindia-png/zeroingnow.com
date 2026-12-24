@@ -9,6 +9,7 @@ import { readShop, listFor } from "./pages.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
 import * as accounts from "./accounts.js";
+import * as listings from "./listings.js";
 import * as testpay from "./pay.js";
 import * as creators from "./creators.js";
 import * as workshops from "./workshops.js";
@@ -439,7 +440,7 @@ const worker = {
       return out === null || (Array.isArray(out) && !out.length) ? new Response(null, { status: 202, headers: CORS }) : json(out);
     }
     if (req.method !== "POST" && req.method !== "GET" && req.method !== "HEAD") return json({ error: "Not allowed." }, 405);
-    let body; try { body = await readBody(req, pathname === "/api/lens" ? 8_000_000 : 64_000); } catch (e) { const { status, ...x } = plainError(e); return json(x, status); }
+    let body; try { body = await readBody(req, pathname === "/api/lens" ? 8_000_000 : pathname === "/api/listings/photo" ? 900_000 : 64_000); } catch (e) { const { status, ...x } = plainError(e); return json(x, status); }
     const q = (k) => (Object.hasOwn(body, k) ? body[k] : undefined) ?? searchParams.get(k);
     const tool = pathname.replace(/^\/api\//, "");
     const busy = async (tag, max) => !INTERNAL.has(req) && (await tooMany(env, req, tag, max));
@@ -486,6 +487,18 @@ const worker = {
         const run = pick({ report: help.report, read: help.read, add: help.add, list: help.list, ask: help.ask, answer: help.answer, mark: help.mark, take: help.take, mine: help.mine, desk: help.desk }, pathname.slice(10));
         if (!run) return json({ error: "Not found" }, 404);
         const r = await run(env, body, req); return json(r, r.error ? 400 : 200);
+      }
+      if (pathname.startsWith("/api/shot/")) { // a maker's own picture
+        const s = env.DB && await listings.shot(env, pathname.slice(10)); if (!s) return json({ error: "Not found" }, 404);
+        return new Response(req.method === "HEAD" ? null : s.data, { headers: { ...SAFE, "content-type": s.type, "cache-control": "public, max-age=31536000, immutable", "access-control-allow-origin": "*", "cross-origin-resource-policy": "cross-origin" } });
+      }
+      if (pathname.startsWith("/api/listings/")) { // makers adding their own things
+        if (pathname === "/api/listings/live") return json(env.DB ? await listings.live(env) : { listings: [] });
+        if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+        const get = (u) => fetchText(u, ctx, true), proven = async (host) => { const owner = await ownerHash(body.key); return !!(host && owner && await env.DB.prepare("SELECT 1 ok FROM verify WHERE host=? AND owner=? AND verified=1").bind(host, owner).first()); };
+        const run = pick({ read: () => listings.read(env, body, req, get, parse), find: () => listings.find(env, body, req, get), photo: () => listings.photo(env, body, req, origin), save: () => listings.save(env, body, req, proven), mine: () => listings.mine(env, body, req, proven), remove: () => listings.remove(env, body), review: () => listings.review(env, body) }, pathname.slice(14));
+        if (!run) return json({ error: "Not found" }, 404); if (await busy("listings", 1200)) return json(SLOW, 429);
+        const r = await run(); return json(r, r.error ? 400 : 200);
       }
       if (pathname.startsWith("/api/lists/")) { // lists people share by name
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
