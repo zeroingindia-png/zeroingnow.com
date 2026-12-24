@@ -30,3 +30,10 @@ assert.equal((await post(H + "desk", { token: staff })).held.length, 1); await p
 await post(H + "take", { token: b, on: "ask", id: l[0].id }); assert.equal((await post(H + "list", {})).asks.length, 1, "only the owner"); await post("/api/account/delete", { token: b }); assert.equal(db.prepare("SELECT COUNT(*) n FROM replies").get().n, 0); await post("/api/account/delete", { token: a }); for (const x of ["asks", "marks"]) assert.equal(db.prepare(`SELECT COUNT(*) n FROM ${x} WHERE account NOT IN (SELECT id FROM accounts)`).get().n, 0);
 ip = 2; for (let i = 0; i < 8; i++) assert.ok((await post(H + "report", rep)).saved); assert.match((await post(H + "report", rep)).error, /one day/);
 console.log("help: ok");
+
+{ // the topic sent must be the English word the engine knows, whatever language the page is in
+  const { readFileSync } = await import("node:fs"); const { KINDS } = await import("../worker/src/help.js");
+  const page = readFileSync(new URL("../app/help.html", import.meta.url), "utf8"), seg = page.match(/<select id="r-k">([\s\S]*?)<\/select>/)[1];
+  const sent = [...seg.matchAll(/<option value="([^"]+)">/g)].map((m) => m[1]);
+  if (JSON.stringify(sent) !== JSON.stringify(KINDS)) throw new Error("help topics on the page and in the engine differ: " + sent); console.log("help topics match: ok");
+}
