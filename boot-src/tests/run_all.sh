@@ -27,6 +27,7 @@ echo "== copy"; node tests/test_copy.mjs
 echo "== reasons"; node tests/test_why.mjs
 echo "== test payments"; node tests/test_pay.mjs
 echo "== flaws once found"; node tests/test_flaws.mjs
+echo "== map of India"; node --no-warnings tests/test_map.mjs
 echo "== protected names"; node --no-warnings tests/test_names.mjs
 echo "== makers adding things"; node --no-warnings tests/test_listings.mjs
 echo "== hostile words"; python3 tests/test_hostile.py
