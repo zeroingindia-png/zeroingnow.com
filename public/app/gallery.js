@@ -7,7 +7,7 @@ window.ZGallery = (Z) => {
   const file = (u) => String(u).split("?")[0].split("/").pop().replace(/[_-]\d{2,4}x\d{0,4}(?=\.\w{3,4}$)/, "").toLowerCase();
   function shots(it) {
     const o = own(it), more = it.pics || P?.[key(it.url)] || [], out = [], seen = new Set();
-    for (const u of o?.img ? [o.img, ...more.slice(1)] : [it.image, ...more]) { if (!u || !/^(https:\/\/|own\/)/.test(u) || seen.has(file(u))) continue; seen.add(file(u)); out.push(u); if (out.length >= MOST) break; }
+    for (const u of o?.img ? [o.img, ...more.slice(1)] : [it.image, ...more]) { if (!u || !/^(https:\/\/|own\/)/.test(u) || /\/(null|undefined)?(\?|$)/.test(u) || seen.has(file(u))) continue; seen.add(file(u)); out.push(u); if (out.length >= MOST) break; }
     return out;
   }
   const small = (u, w) => (/^own\//.test(u) ? u : B.small(u, w) || u), lab = (k, n) => T("Picture {a} of {b}", { a: k + 1, b: n });

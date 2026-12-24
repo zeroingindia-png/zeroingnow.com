@@ -1,7 +1,7 @@
 // The pictures a product page shows of the product itself: up to eight, in the shop's own order.
 // Read from the page anyone can open. Never the shop's logo, payment signs, or pictures of other things it sells.
 export const MOST = 8;
-const NOT = /logo|favicon|icon|badge|payment|visa|mastercard|paypal|placeholder|no-?image|sprite|banner|loader|spinner|trust|size-?chart|\.(svg|gif)(\?|$)/i;
+const NOT = /logo|favicon|icon|badge|payment|visa|mastercard|paypal|placeholder|no-?image|sprite|banner|loader|spinner|trust|size-?chart|\.(svg|gif)(\?|$)|\/(null|undefined)?(\?|$)/i;
 const nice = (raw, base) => {
   const s = String(raw || "").replace(/\\u0026/g, "&").replace(/\\\//g, "/").replace(/&amp;/g, "&").trim(); if (!s || s.length > 600 || /[{}<>\s"']/.test(s) || /^data:/i.test(s)) return "";
   try { const u = new URL(s, base); if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) return ""; u.protocol = "https:"; return NOT.test(u.pathname) ? "" : u.href; } catch { return ""; }
