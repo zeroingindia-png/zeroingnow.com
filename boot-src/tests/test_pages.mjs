@@ -21,3 +21,8 @@ assert.equal(listFor("Turmeric Milk Gel with Saffron", I)[1], I[0].url); assert.
 assert.ok(isDurable("Enso Vintage Blush", "Frame width 140 mm. Warranty", "")); assert.ok(!isDurable("Morning Ritual", "Ingredients: oats. Net wt 200 g. Best before 6 months", "")); assert.ok(!isDurable("Rose clay soap", "", "Home")); assert.ok(isDurable("Mystic", "", "Accessories"));
 { const t = Date.now(); shopLinks("<a ".repeat(200000), url); shopLinks("<a href='/pages/contact'>".repeat(60000), url); assert.ok(Date.now() - t < 1500, "a hostile page can't stall it"); }
 console.log("brand pages: ok");
+{ // every Product a search engine reads has a price; without one Google reports the page as broken
+  const { readdirSync, readFileSync } = await import("node:fs"); const dir = new URL("../app/guides/", import.meta.url); let p = 0;
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) for (const m of readFileSync(new URL(f, dir), "utf8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) { const d = JSON.parse(m[1]); if (d["@type"] === "Product") { p++; if (!(+d.offers?.price > 0) || !d.name || !d.brand?.name) throw new Error("product without a price: " + f); } }
+  console.log("product data for search engines: ok,", p);
+}

@@ -2,6 +2,7 @@
 // (https://zeroingnow.com/standards.html). The page can only show what the brand says about itself,
 // so every result quotes its evidence and says what to ask the brand when the page cannot answer.
 
+import { GI_ALL } from "./gi.gen.js";
 import { goldStandard } from "./gold.js";
 
 const MARKETPLACES = /(^|\.)(amazon|flipkart|meesho|myntra|ajio|nykaa|snapdeal|tatacliq|jiomart|aliexpress|alibaba|temu|shein|etsy|indiamart)\./i;
@@ -288,6 +289,7 @@ const GI = [
   ["Araku Valley Arabica Coffee", /\baraku valley arabica\b/i],
   ["Malabar Pepper", /\bmalabar pepper\b/i],
 ];
+const ALL = GI_ALL.map((n) => [n, n.toLowerCase().replace(/ (of|from) (karnataka|kerala|bihar|assam|uttar pradesh|madhya pradesh|gujarat|odisha|rajasthan|tamil nadu|west bengal|india)$/, "").replace(/ (craft|products?|handicrafts?)$/, "")]).filter(([, k]) => k.includes(" ") && k.length >= 9);
 const HANDLOOM_MARK = /handloom mark|india handloom brand/i;
 
 export function giNames(text) {
@@ -295,8 +297,10 @@ export function giNames(text) {
   for (const [name, re] of GI) {
     const m = re.exec(text);
     if (m) out.push({ name, phrase: m[0], quote: snippet(text, m.index, m[0].length), check_at: GI_REGISTRY });
-    if (out.length >= 3) break;
+    if (out.length >= 3) return out;
   }
+  const low = text.toLowerCase(); // the rest of the register: the whole name, as it is written there
+  for (const [name, k] of ALL) { const i = low.indexOf(k); if (i === -1 || /[a-z0-9]/.test(low[i - 1] || "") || /[a-z0-9]/.test(low[i + k.length] || "") || out.some((o) => o.name === name || o.phrase.toLowerCase().includes(k) || k.includes(o.phrase.toLowerCase()))) continue; out.push({ name, phrase: text.slice(i, i + k.length), quote: snippet(text, i, k.length), check_at: GI_REGISTRY }); if (out.length >= 3) break; }
   return out;
 }
 
