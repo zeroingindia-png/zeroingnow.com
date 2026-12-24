@@ -545,6 +545,9 @@ def explore_main(P):
 
 # ---- Journal: short, sourced notes for Zeroing and Boot. Bodies live in src/journal/<slug>.html ----
 JOURNAL = [
+    {"slug": "rooted", "title": "Thirty makers keeping old work in daily use",
+     "dek": "A Maheshwari border, a pickle from Mithila, a harmonium from Kolkata. Thirty Indian makers whose work would not exist without the tradition and the place behind it.",
+     "date": "2026-12-24", "kicker": "Makers", "image": ("closer-stripe.webp", "A woman weaving a striped cloth on a loom outside her home"), "sources": []},
     {"slug": "thirty-day-price-rule", "title": "Sale or not? The 30-day lowest price rule",
      "dek": "From 1 January 2027, an online discount in India has to sit next to the lowest price of the last 30 days. What the rule says and how to check a sale.",
      "date": "2026-12-17", "kicker": "Buying online", "image": ("field-market.jpg", "A vegetable seller at his stall with a weighing scale"),
