@@ -2,7 +2,7 @@
 import json, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 E = "http://localhost:8795"; bad = []; ok = lambda c, m: bad.append(m) if not c else None; B = "http://127.0.0.1:8830/app/"
-srv = subprocess.Popen(["node", "--no-warnings", "tests/account_server.mjs"], cwd="/home/claude/zeroing-boot"); time.sleep(1.5); box = lambda: json.load(urllib.request.urlopen(E + "/test/box"))
+boot = subprocess.Popen(["python3", "tests/serve.py", "8798"], cwd="/home/claude/zeroing-boot"); srv = subprocess.Popen(["node", "--no-warnings", "tests/account_server.mjs"], cwd="/home/claude/zeroing-boot"); time.sleep(1.5); box = lambda: json.load(urllib.request.urlopen(E + "/test/box"))
 try:
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -28,5 +28,14 @@ try:
         urllib.request.urlopen(E + "/test/off"); c, g = phone(); go(g, "#/me"); ok(g.locator(".box.acct").count() == 0, "hidden while codes are off"); go(g, "#/store"); g.locator(".grid [data-bag]").first.click(); go(g, "#/bag")
         with c.expect_page() as pg: g.locator("[data-pay]").first.click()
         ok("/cart/" in pg.value.url, "checkout still works while codes are off"); go(g, "#/join"); ok(g.locator("#je").count() == 0, "says soon"); c.close()
-finally: srv.kill()
+        # an account from before codes began: it is asked to prove its email once, in the app and in Boot
+        for where in ("app/#/me", "boot/#more"):
+            urllib.request.urlopen(E + "/test/off"); m = f"old{len(where)}@example.in"; t = json.load(urllib.request.urlopen(urllib.request.Request(E + "/api/account/create", json.dumps({"kind": "shopper", "email": m, "phone": "9812345678", "agree": True}).encode(), {"content-type": "application/json"})))["token"]; urllib.request.urlopen(E + "/test/on")
+            c, g = phone(); g.add_init_script(f"if(!localStorage.getItem('boot:session'))localStorage.setItem('boot:session',{json.dumps(t)});Object.defineProperty(window,'BOOT_ENGINE',{{value:'http://localhost:8795',writable:false}})"); g.goto("http://127.0.0.1:8830/" + where if where[0] == "a" else "http://localhost:8798/#more"); g.reload(); g.wait_for_timeout(1500)
+            if where[0] == "a": ok("Check your email" in g.inner_text(".box.acct"), "app does not ask an old account for a code"); g.click(".box.acct a"); g.click("[data-j=prove]"); g.wait_for_selector("#jc"); g.locator("#jc").press_sequentially(box()[m]); g.wait_for_selector(".box.acct"); go(g, "#/join"); ok(g.locator("[data-j=prove]").count() == 0 and "Email checked" in g.inner_text("#view"), "app: still asks after the code")
+            else:
+                if g.locator("[data-ac=prove]").count() == 0: bad.append("Boot does not ask an old account for a code")
+                else: g.click('[data-tab="more"]'); g.click("[data-ac=prove]"); g.wait_for_selector("#ac-c"); g.locator("#ac-c").press_sequentially(box()[m]); g.wait_for_timeout(900); ok(g.locator("[data-ac=prove]").count() == 0, "Boot: still asks after the code")
+            c.close()
+finally: srv.kill(); boot.kill()
 print("\n".join(dict.fromkeys(bad)) or "sign in: ok"); sys.exit(bool(bad))

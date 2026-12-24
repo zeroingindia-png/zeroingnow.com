@@ -7,6 +7,6 @@ const page = readFileSync(new URL("./fixtures/page.html", import.meta.url), "utf
 globalThis.fetch = async () => new Response(page, { headers: { "content-type": "text/html" } });
 const box = {}; let on = true;
 http.createServer(async (q, s) => { let b = ""; for await (const c of q) b += c;
-  if (q.url === "/test/box") return s.end(JSON.stringify(box)); if (q.url === "/test/off") { on = false; return s.end("ok"); } // test only: what the email would say
+  if (q.url === "/test/box") return s.end(JSON.stringify(box)); if (q.url === "/test/off") { on = false; return s.end("ok"); } if (q.url === "/test/on") { on = true; return s.end("ok"); } // test only: what the email would say
   const r = await worker.fetch(new Request("http://localhost:8795" + q.url, { method: q.method, headers: { "content-type": "application/json" }, ...(q.method === "POST" ? { body: b } : {}) }), { DB, TEST_MAIL: on ? (to, c) => { box[to] = c; } : null }, {});
   s.writeHead(r.status, Object.fromEntries(r.headers)); s.end(Buffer.from(await r.arrayBuffer())); }).listen(8795);
