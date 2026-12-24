@@ -545,7 +545,22 @@ def explore_main(P):
 
 # ---- Journal: short, sourced notes for Zeroing and Boot. Bodies live in src/journal/<slug>.html ----
 JOURNAL = [
+    {"slug": "what-product-pages-leave-out", "title": "What 1,031 product pages leave out",
+     "seo": "Who made this? What 1,031 Indian product pages leave out",
+     "desc": "We read 1,031 product pages from 155 Indian makers. 94% say how to reach the brand. 3% name someone who made the thing. The full count, and what to ask.",
+     "dek": "We read product pages from 155 Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. Three in a hundred name someone who made the thing.",
+     "date": "2026-12-24", "kicker": "What we found", "image": ("closer-loom.webp", "A man weaving at a large handloom"),
+     "sources": [("The sari handwoven by Mr. N. Ganesh (Ethicus)", "https://ethicus.in/products/multicolour-colourburst-6400-colour-rainbow-organic-cotton-saree")]},
+    {"slug": "sustainable-brands-in-india", "title": "Sustainable brands in India: how to tell who means it",
+     "seo": "Sustainable brands in India: how to tell who means it",
+     "desc": "The word is easy to print. Five questions that test a green claim, what India's rules ask for, and 11 Indian makers who name exactly what they do.",
+     "dek": "The word is easy to print. Five questions that test a green claim, what India's rules now ask of brands, and eleven makers who name exactly what they do.",
+     "date": "2026-12-24", "kicker": "Buying well", "image": ("closer-line.webp", "A woman drawing leaves on cloth with a brush"),
+     "sources": [("Guidelines for Prevention and Regulation of Greenwashing or Misleading Environmental Claims, 2024 (KPMG in India)", "https://kpmg.com/in/en/insights/2024/12/firstnotes-guidelines-to-regulate-greenwashing-and-misleading-environmental-claims.html"),
+                 ("Greenwashing guidelines in India: what they mean (Grant Thornton Bharat)", "https://grantthornton.in/en/campaign/introduction-of-greenwashing-guidelines-in-india"),
+                 ("Combatting greenwashing in India (International Institute for Sustainable Development)", "https://www.iisd.org/publications/brief/combatting-greenwashing-india")]},
     {"slug": "ten-for-the-home", "title": "Ten small studios with one good idea for the home",
+     "seo": "Ten small Indian design studios for your home",
      "dek": "Lamps, cups, calendars and small ceramic animals. Ten design studios we found mostly through their ads on Instagram and Facebook, and what each one does.",
      "date": "2026-12-24", "kicker": "Design", "image": ("closer-clay.webp", "Two hands shaping wet clay on a spinning wheel"),
      "sources": [("Ads running in India on 24 December 2026 (Meta Ad Library)", "https://www.facebook.com/ads/library/"),
@@ -557,6 +572,8 @@ JOURNAL = [
                  ("The Janbo (its own page)", "https://thejanbo.com/pages/about-us"),
                  ("Wannas (Platform)", "https://www.platform-mag.com/design/cool-stationery-objects-and-the-studios-behind-them.html")]},
     {"slug": "next-thirty", "title": "The quiet thirty: makers you have probably not heard of",
+     "seo": "30 small handmade brands from India and South Asia",
+     "desc": "A mat signed by its weaver, pots from a village once down to five potters. Thirty small makers from India, Nepal, Bhutan, Bangladesh and Sri Lanka.",
      "dek": "A mat signed by its weaver, black pots from a village that was down to five potters, a palm leaf shop that began in a coding class. Makers from India, Nepal, Bhutan, Bangladesh and Sri Lanka.",
      "date": "2026-12-24", "kicker": "Makers", "image": ("closer-print.webp", "A printer pressing a carved wooden block onto flowered cloth"),
      "sources": [("Mizo Handloom (EastMojo)", "https://eastmojo.com/startups-entrepreneurs/2024/09/24/mizo-handloom-journey-of-an-aizawl-couple-empowering-local-weavers/"),
@@ -577,6 +594,8 @@ JOURNAL = [
                  ("Lumang Food and Products (The Star)", "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/04/08/young-bhutanese-entrepreneur-turns-local-crops-into-snacks"),
                  ("Jamdani and Nakshi Kantha (The Daily Star, Bangladesh)", "https://www.thedailystar.net/supplements-0/news/jamdani-and-nakshi-kantha-enter-global-conversations-through-design-4083271")]},
     {"slug": "rooted", "title": "Thirty makers keeping old work in daily use",
+     "seo": "30 Indian craft brands keeping old work in daily use",
+     "desc": "A Maheshwari border, a pickle from Mithila, a harmonium from Kolkata. Thirty Indian craft brands whose work comes from a tradition and a place.",
      "dek": "A Maheshwari border, a pickle from Mithila, a harmonium from Kolkata. Thirty Indian makers whose work would not exist without the tradition and the place behind it.",
      "date": "2026-12-24", "kicker": "Makers", "image": ("closer-stripe.webp", "A woman weaving a striped cloth on a loom outside her home"), "sources": []},
     {"slug": "thirty-day-price-rule", "title": "Sale or not? The 30-day lowest price rule",
@@ -751,6 +770,7 @@ def build():
         ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), "community"),
         ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from Indso's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
         ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
+        ("deeper.html", "One sari, seven layers down", "Everything one product page should tell you, one layer at a time.", read("pages", "deeper.html"), ""),
         ("contact.html", "Contact Zeroing", "Write to Zeroing.", read("pages", "contact.html"), ""),
         ("buying.html", "Delivery, returns and payments", "How buying through Zeroing works: who you pay, delivery, returns, refunds and what to do if something goes wrong.", read("pages", "buying.html"), ""),
         ("legal.html", "Zeroing Legal","Disclaimer, privacy notice, terms of use and grievances for Zeroing.", read("pages", "legal.html"), ""),
@@ -832,12 +852,14 @@ SITE = "https://zeroingnow.com/"
 
 
 SEO = {
-    "index.html": ("Zeroing India · Homegrown brands, podcast and research",
-                   "Homegrown, made-in-India brands together like stalls in one lane, with Independent Society, a podcast on working life in India, and a research lab."),
+    "index.html": ("Zeroing India · Things made in India, and who made them",
+                   "Find things made in India and meet the maker, the place and the craft behind each one. An app, a free page checker, a podcast and a research lab."),
+    "deeper.html": ("What a handloom sari page should tell you · Zeroing",
+                    "One ₹2,999 handloom sari, seven layers down: the weavers, the town, the thread, the washing, the returns, and the one thing nobody has told us yet."),
     "community.html": ("The Zeroing community · Homegrown brands from India",
                        "Meet the homegrown Indian brands in Zeroing, what we learned from Dastkar, Fashion Revolution and others, and how brands here open doors for each other."),
-    "shop.html": ("Shop homegrown Indian brands · Zeroing",
-                  "Buy straight from Indso, Ampor Eyewear and other homegrown Indian brands in Zeroing, on their own shops, and see how each one makes its products."),
+    "shop.html": ("Shop homegrown Indian brands online · Zeroing",
+                  "Face gels, sunglasses and handloom saris from Indso, Ampor and Vedi Kade. See who made each one, put it in one bag, and pay the brand in its own shop."),
     "independent-society.html": ("Independent Society · A podcast on working life in India",
                                  "Independent Society by Zeroing: one person at a time, a long honest conversation about working life in India, seen from the inside. Listen on Spotify."),
     "episodes/akanksha-sood-singh.html": ("Akanksha Sood Singh, wildlife filmmaker · Independent Society",
@@ -870,7 +892,7 @@ SEO = {
                            "Short, sourced notes from Zeroing and Boot: how to read an Indian product label, the 30-day lowest price rule, and why Zeroing exists."),
 }
 for _p in JOURNAL:
-    SEO[f"journal/{_p['slug']}.html"] = (_p["title"] + " · Zeroing Journal", _p["dek"])
+    SEO[f"journal/{_p['slug']}.html"] = (_p.get("seo", _p["title"]) + " · Zeroing", _p.get("desc", _p["dek"]))   # "seo" and "desc" are for search results: under about 62 and 156 characters
 
 
 def _clean_path(rel):
@@ -882,11 +904,13 @@ def _clean_path(rel):
 
 
 STUDY_TITLES = {
-    "the-other-details/roads.html": "Who dies on India's roads: 485 deaths a day, explained · The Other Details",
-    "the-other-details/medicine.html": "Why branded medicine costs more in India: Jan Aushadhi vs brand · The Other Details",
-    "the-other-details/ethanol.html": "Ethanol in Indian petrol: E20 mileage, water and the cost · The Other Details",
+    "the-other-details/roads.html": "Road deaths in India: 485 a day, explained · The Other Details",
+    "the-other-details/medicine.html": "Jan Aushadhi vs branded medicine prices · The Other Details",
+    "the-other-details/ethanol.html": "E20 petrol: mileage, water and the cost · The Other Details",
     "the-other-details/method.html": "How The Other Details checks data · Zeroing research lab",
-    "the-other-details/straw.html": "Punjab groundwater: why farms need a longer straw · The Other Details",
+    "the-other-details/straw.html": "Punjab's falling groundwater, explained · The Other Details",
+    "the-other-details/data-centres.html": "Data centres in India, and where they are · The Other Details",
+    "the-other-details/gold.html": "Gold in Indian homes, in numbers · The Other Details",
 }
 
 # Search snippets show about 155 characters; these keep each study's summary whole.
@@ -964,7 +988,9 @@ def extra_ld(rel, html, url, title, desc):
         if rel == "journal/index.html":
             out.append({"@type": "Blog", "name": "Zeroing Journal", "url": url, "publisher": org, "inLanguage": "en-IN",
                         "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": SITE + "journal/" + x["slug"], "datePublished": x["date"]} for x in JOURNAL]})
-    elif rel in ("playbooks.html", "funding-guide.html"):
+    elif rel in ("buying.html", "get-boot.html", "legal.html"):
+        crumbs += [(title.split(" · ")[0], url)]
+    elif rel in ("playbooks.html", "funding-guide.html", "deeper.html"):
         crumbs += [(title.split(" · ")[0], url)]
         out.append({"@type": "Article", "headline": title.split(" · ")[0][:110], "description": desc, "url": url,
                     "inLanguage": "en-IN", "author": org, "publisher": org, "isAccessibleForFree": True})
@@ -1019,7 +1045,7 @@ def share_tags():
             b = next((x for x in BRANDS if x["slug"] == rel[7:-5]), None)
             if b:
                 seo = (f"{b['name']}: {b['makes'] or b['line']} · Zeroing",
-                       f"{b['name']} is a homegrown Indian brand in the Zeroing community. {b['line']} See how it makes things and buy from its own shop.")
+                       f"{b['name']}: {b['line'].rstrip('.')}. See how it is made, and buy from the brand's own shop."[:158])
         if seo:
             html = _re.sub(r"<title>.*?</title>", "<title>" + E(seo[0]) + "</title>", html, count=1, flags=_re.S)
             html = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(seo[1]) + '">', html, count=1)
@@ -1053,7 +1079,7 @@ def share_tags():
             org = {"@type": "Organization", "@id": SITE + "#org", "name": "Zeroing",
                    "alternateName": ["Zeroing India", "zeroingnow", "Zeroing Now"], "url": SITE, "logo": SITE + "icon-512.png",
                    "description": "Zeroing is a New Delhi home for homegrown Indian brands, the Independent Society podcast and The Other Details research lab.",
-                   "email": "zeroingindia@gmail.com", "foundingLocation": {"@type": "Place", "name": "New Delhi, India"}, "areaServed": "IN",
+                   "email": "contact@zeroingnow.com", "foundingLocation": {"@type": "Place", "name": "New Delhi, India"}, "areaServed": "IN",
                    "founder": {"@type": "Person", "name": "Anshul Kumar", "sameAs": ["https://www.instagram.com/anzhuls/"]},
                    "brand": [{"@type": "Brand", "name": b["name"], "url": b.get("site") or b.get("website")} for b in BRANDS if (b.get("site") or b.get("website")) and b.get("show_on_home", True)],
                    "sameAs": [u for u in ["https://www.instagram.com/zeroingnow/", "https://www.instagram.com/theotherdetails/",
@@ -1061,8 +1087,10 @@ def share_tags():
                                           "https://github.com/zeroingindia-png"] if u]}
             faq = {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
-                    ("What is Zeroing?", "Zeroing is a community of homegrown, made-in-India brands based in New Delhi. The brands open doors for each other and each sells from its own shop."),
-                    ("Which brands are in Zeroing?", "Indso (botanical skincare), Ampor Eyewear, Vedi Kade (modern clothing with Tamil history in it) and Syzygy Living (design homeware), with three more brands that joined in 2026."),
+                    ("What is Zeroing?", "Zeroing is where things made in India meet the people who made them. Its free app shows over 1,000 things from Indian makers, each with a tag you can turn round to see who made it, where and from what. It is run by Zero India, New Delhi."),
+                    ("How do I buy something on Zeroing?", "Pick a thing, turn its tag, then buy it from the maker. You pay the brand in its own shop, and the brand packs and sends it. Zeroing takes no payment."),
+                    ("How can I check a product before I buy it?", "Paste its link into Boot, Zeroing's free tool. It reads the page and tells you what the seller has said about who made it, what it is made of, the price and returns, and what is missing."),
+                    ("Which brands work with Zeroing?", "Indso (botanical skincare), Ampor Eyewear, Vedi Kade (modern clothing with Tamil history in it) and Syzygy Living (design homeware), with three more brands that joined in 2026."),
                     ("What is Independent Society?", "Independent Society is Zeroing's podcast: one person at a time, a long honest conversation about working life in India. It is hosted by Anshul Kumar and is on Spotify and YouTube."),
                     ("What is The Other Details?", "The Other Details is the research lab of Zeroing. It traces every number it publishes to the page it was first printed on."),
                     ("How can a brand join Zeroing?", "A brand applies on the Join page, says what it makes and names one door it could open for another brand. Zeroing replies within 14 days.")]]}
@@ -1092,7 +1120,7 @@ def share_tags():
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml")))
     lines = ["# Zeroing", "",
-             "> Zeroing is a community of homegrown, made-in-India brands based in New Delhi. Brands stand together like stalls in one lane: they open doors for each other, share customers and suppliers, and each sells from its own shop. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
+             "> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,000 things from more than 180 Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
              "## Brands"]
     for b in BRANDS:
         site = f" Shop: {b['site']}." if b.get("site") else ""
@@ -1116,7 +1144,8 @@ def share_tags():
               *[f"- [{p['title']}]({SITE}journal/{p['slug']}): {p['dek']}" for p in JOURNAL],
               f"- [Homegrown brands worth knowing]({SITE}brands-we-admire): seven Indian brands Zeroing admires but does not partner with (Phool, Malai, 11.11, Raw Mango, The Whole Truth, Blue Tokai, Paper Boat), each with sources",
               f"- [Join]({SITE}join): how a brand applies",
-              f"- [Contact]({SITE}contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow",
+              f"- [One sari, seven layers]({SITE}deeper): everything one product page should tell you, and the part nobody has told us",
+              f"- [Contact]({SITE}contact): contact@zeroingnow.com, Instagram and YouTube @zeroingnow",
               "", "## Notes", "- Zeroing does not sell products itself and takes no payment.", "- Claims about how brands make things are labelled by how far they have been checked."]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(lines) + "\n")
 

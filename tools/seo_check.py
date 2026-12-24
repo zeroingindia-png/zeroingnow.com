@@ -1,0 +1,21 @@
+"""Search basics on every built page: one clear title and description of a length Google shows whole, a canonical address, a share picture, one main heading, words on the page, no two pages alike.
+    python3 build.py && python3 tools/seo_check.py
+Product guides and brand pages are made by Boot's scripts; they are checked for doubles and gaps, not for length."""
+import glob, html, os, re, sys, collections
+R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public"); bad, seen = [], collections.defaultdict(list); n = 0
+one = lambda p, s: html.unescape((re.search(p, s, re.S) or [None, ""])[1]).strip()
+for f in sorted(glob.glob(R + "/**/*.html", recursive=True)):
+    rel = os.path.relpath(f, R).replace(os.sep, "/"); s = open(f, encoding="utf-8").read()
+    if rel.startswith(("lab/", "media/", "app/t/", "app/craft/", "app/own/")) or 'content="noindex' in s or rel == "404.html" or "http-equiv=\"refresh\"" in s: continue
+    n += 1; made = rel.startswith(("boot/guides/", "boot/brands/")) and not rel.endswith("index.html"); t = one(r"<title>(.*?)</title>", s); d = one(r'<meta name="description" content="([^"]*)"', s); seen[t].append(rel)
+    if not t or not d: bad.append(f"{rel}: no title or description")
+    if not made:
+        if len(t) > 68: bad.append(f"{rel}: title {len(t)}: {t}")
+        if not 60 <= len(d) <= 162: bad.append(f"{rel}: description {len(d)}: {d[:70]}")
+    if 'rel="canonical"' not in s: bad.append(f"{rel}: no canonical")
+    if 'og:image' not in s: bad.append(f"{rel}: no share picture")
+    if not re.search(r"<h1\b", s) and not rel.startswith("app/"): bad.append(f"{rel}: no main heading")
+    if "application/ld+json" not in s: bad.append(f"{rel}: no structured data")
+for t, l in seen.items():
+    if len(l) > 1: bad.append(f"same title on {len(l)}: {l[:3]}: {t}")
+print(f"{n} pages"); print("\n".join(bad[:60]) or "seo: ok"); sys.exit(bool(bad))
