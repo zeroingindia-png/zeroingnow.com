@@ -21,4 +21,13 @@ with sync_playwright() as p:
     c=b.new_context(viewport={'width':390,'height':800},service_workers='block');c.add_init_script("localStorage.setItem('z:lang','hi')")
     for u in('app/#/map/jammu-and-kashmir/muzaffarabad','boot/india/jammu-and-kashmir.html?d=muzaffarabad'):
         g=c.new_page();g.goto(R+u);g.wait_for_selector('.im-pop[open]',timeout=15000);t=g.inner_text('.im-pop');assert 'जम्मू और कश्मीर' in t and 'मुज़फ़्फ़राबाद' in t; g.close()
+    # districts newer than the outline are found by name; Konaseema carries its whole name in the popup and its short one on the drawing; sugar never opens bamboo
+    for u in('app/#/map','boot/india/'):
+        c=b.new_context(viewport={'width':390,'height':800},service_workers='block');g=c.new_page();g.goto(R+u);g.wait_for_selector('[data-ready]',timeout=15000);assert 'made after 2022' in g.inner_text('#indiamap')
+        for q,k,parent in(('Maihar','satna','Satna'),('Meluri','phek','Phek')):
+            g.fill('.im-find input',q);g.wait_for_selector('.im-res button');g.keyboard.press('Enter');g.wait_for_selector('.im-pop[open]');t=g.inner_text('.im-pop');assert parent in t and f'{q} is now a district of its own' in t,t;g.keyboard.press('Escape')
+        g.fill('.im-find input','Konaseema');g.wait_for_selector('.im-res button');g.keyboard.press('Enter');g.wait_for_selector('.im-pop[open]');assert g.inner_text('.im-pop h2')=='Dr. B.R. Ambedkar Konaseema' and 'konaseema' in g.url;assert g.evaluate('document.documentElement.scrollWidth-innerWidth')<=0
+        g.keyboard.press('Escape');g.wait_for_timeout(900);l=g.evaluate("[...document.querySelectorAll('.im-svg .t text')].map(x=>x.textContent)");assert not any('Ambedkar' in x for x in l)
+        for q in('Bikaneri','Cane Sugar'): g.fill('.im-find input',q);g.wait_for_selector('.im-res button');g.locator('.im-res button').first.click();g.wait_for_selector('.im-pop[open]');assert not g.query_selector('.im-pr li:has(b:text-is("%s")) a'%('Bikaneri Namkeen' if q=='Bikaneri' else q));g.keyboard.press('Escape')
+        c.close()
 print('map: ok')
