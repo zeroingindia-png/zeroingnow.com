@@ -4,6 +4,7 @@
 
 Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
 
+- Boot only: every page ends with "Space for good", one non-profit or maker group a day and seven government helplines. Free, never paid. Rules in docs/SPACE-FOR-GOOD.md. It is not on the Zeroing app or website.
 - **Zeroing app** opens to everyone on 1 January 2027. Tabs: Home, Shop, Categories, Bag, You.
 - **Shop**: 25 things from Indso, Ampor and Vedi Kade. They go in one bag. Each brand has its own checkout, and packs and sends its own parcel. Zeroing takes no payment.
 - **Everything else** (about 1,000 things) opens in its maker's own shop.

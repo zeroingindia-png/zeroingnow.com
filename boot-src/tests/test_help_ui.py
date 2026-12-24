@@ -16,7 +16,7 @@ try:
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto("http://localhost:8798/help.html")
         tel = pg.evaluate("[...document.querySelectorAll('a[href^=tel]')].map(a=>a.getAttribute('href').slice(4))")
-        assert set(tel) == {"112", "1930", "1915", "1800112100", "14416", "181", "1098", "18002089988"}, tel
+        assert set(tel) == {"112", "1930", "1915", "1800112100", "14416", "181", "1098", "14567", "18002089988"}, tel
         for a in pg.evaluate("[...document.querySelectorAll('.hl small a')].map(a=>a.href)"):
             assert re.search(r"\.(gov|nic)\.in/", a), a
         pg.click("[data-side=brand]")

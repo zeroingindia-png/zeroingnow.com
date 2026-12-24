@@ -4,7 +4,7 @@ import { who } from "./accounts.js";
 import { tooMany } from "./guard.js";
 import { say, SIGN, tidy } from "./creators.js";
 
-export const KINDS = ["An order", "A brand's page", "Boot itself", "A creator or workshop deal", "My listing", "Something else"];
+export const KINDS = ["An order", "A brand's page", "Boot itself", "A creator or workshop deal", "My listing", "Space for a non-profit", "Something else"];
 export const TOPICS = ["Buying", "Selling", "Making", "Money and payments", "Labels and rules", "Shipping"];
 const now = () => new Date().toISOString(), hidden = "Leave out phone numbers, emails, addresses and strong language.";
 const newCode = () => "HELP-" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x % 31]).join("");

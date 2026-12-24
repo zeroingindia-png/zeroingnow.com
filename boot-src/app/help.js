@@ -6,7 +6,7 @@
   const post = async (p, b, signed) => { try { let r = await A.post("/api/help/" + p, b); if (signed && r.need === "account" && (await A.need("shopper"))) r = await A.post("/api/help/" + p, b); return r; } catch { return { error: OFF }; } };
   const care = (r) => `<div class="care" role="alert"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>${r.lines.map(([n, no]) => `<a href="tel:${no}"><span>${esc(n)}</span><b>${no}</b></a>`).join("")}</div>`;
   function side(w) { document.querySelectorAll("[data-side]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.side === w)); $("me").hidden = w !== "me"; $("brand").hidden = w !== "brand"; }
-  document.querySelectorAll("[data-side]").forEach((b) => (b.onclick = () => side(b.dataset.side))); if (location.hash === "#brand") side("brand");
+  document.querySelectorAll("[data-side]").forEach((b) => (b.onclick = () => side(b.dataset.side))); if (location.hash === "#brand") side("brand"); if (location.hash === "#space") { $("r-k").value = "Space for a non-profit"; $("rf").scrollIntoView(); }
 
   // a report, and the thread behind its code
   const saved = () => { try { return JSON.parse(localStorage.getItem("boot:help")) || []; } catch { return []; } }, keep = (c) => { try { localStorage.setItem("boot:help", JSON.stringify([c, ...saved().filter((x) => x !== c)].slice(0, 10))); } catch { /* storage off */ } };
