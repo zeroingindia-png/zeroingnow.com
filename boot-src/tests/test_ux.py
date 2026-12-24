@@ -49,11 +49,14 @@ with sync_playwright() as p:
     pg.click('.tabs [data-tab=find]'); pg.wait_for_timeout(300)
     for _ in range(2):
         pg.click('[data-k=cat] [data-v="Clothing"]'); pg.click('[data-k=cat] [data-v=""]')
-    pg.click("#openFilters"); pg.select_option("#budget", "4000"); pg.select_option("#budget", ""); pg.select_option("#budget", "4000"); pg.click("#clearFilters"); pg.click("#showN")
+    cheap = lambda: pg.locator('.siftd input[data-u^="-"]')
+    for _ in range(2):
+        pg.click("[data-sift]"); pg.wait_for_selector(".siftd[open]"); cheap().check(); top = cheap().get_attribute("data-u")[1:]; pg.click("[data-done]"); pg.wait_for_timeout(150); assert pg.locator(".bsift [aria-current]").count() == 1, "the choice shows"
+        pg.click(".bsift [aria-current]"); pg.wait_for_timeout(150); assert pg.locator(".bsift [aria-current]").count() == 0, "and comes off"
     assert pg.is_visible("#usual"), "usual choice should be offered"
-    assert "Clothing" in pg.inner_text("#usual") and "4,000" in pg.inner_text("#usual")
+    assert "Clothing" in pg.inner_text("#usual") and f"{int(top):,}" in pg.inner_text("#usual")
     pg.click("#usual"); pg.wait_for_timeout(200)
-    assert pg.get_attribute('[data-k=cat] [data-v="Clothing"]', "aria-pressed") == "true" and pg.input_value("#budget") == "4000"
+    assert pg.get_attribute('[data-k=cat] [data-v="Clothing"]', "aria-pressed") == "true" and pg.locator(".bsift [aria-current]").count() == 1
     pg.fill("#q", "saree handloom"); pg.wait_for_timeout(1900)
     fs = [e for e in events(pg) if e["event"] == "find_search"][-1]["props"]
     assert fs["has_query"] is True and fs["category"] == "Clothing", fs

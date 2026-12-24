@@ -190,6 +190,14 @@ function matches(it, q) {
   const hay = norm([it.brand, it.name, it.category, (it.tags || []).join(" "), it.why].join(" "));
   return norm(q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
+// Filters made from what is on the shelf (sift.js, shared with the Zeroing app). The craft notes come from the app's own files when they are there.
+let NEXTF = null, SIFTED = { sig: "", F: {} }; const XTRA = { crafts: [], of: {}, time: {} }, bare = (u) => String(u).replace(/^https?:\/\/(www\.)?/, "").split("?")[0], placeOf = {};
+const SI = window.ZSift?.({ hi: () => document.documentElement.classList.contains("hi"), h: esc, key: bare, state: (p) => String(p || "").split(", ").pop(), makerOf: (i) => ({ place: placeOf[i.brand] || "" }), sends: () => "", cost: (i) => i.price, show: rupees, away: () => false, Shelves: window.Shelves, BootCore: window.BootCore, L: () => ({ items: CAT, ...XTRA }), nm: (x) => esc(document.documentElement.classList.contains("hi") ? x.hi : x.name), SORTS: [["", "Sort"], ["low", "Price, low to high"], ["high", "Price, high to low"], ["brand", "Brand, A to Z"]], ask: (a, b) => "#sift:" + encodeURIComponent(JSON.stringify({ ...a, ...b })), go: (u) => siftTo(u), count: track });
+const siftTo = (u) => { const f = JSON.parse(decodeURIComponent(u.slice(6))); delete f.s; if (f.u && f.u !== SIFTED.F.u) bump("budgets", String(f.u)); SIFTED.F = Object.fromEntries(Object.entries(f).filter(([, v]) => v)); SHOWN = 24; showPicks(); findSearch(); };
+document.addEventListener("click", (e) => { const a = e.target.closest?.('a[href^="#sift:"]'); if (!a) return; e.preventDefault(); siftTo(a.getAttribute("href")); });
+document.addEventListener("change", (e) => { if (e.target.id !== "so") return; $("sort").value = e.target.value || "best"; fresh(); });
+fetch("brands/brands.json").then((r) => r.json()).then((d) => { for (const b of d.brands) placeOf[b.name] = b.place; }).catch(() => {});
+if (location.hostname.endsWith("zeroingnow.com") || location.port === "8830") Promise.all(["crafts", "facts"].map((f) => fetch(`../app/${f}.json`).then((r) => r.json()))).then(([c, f]) => { XTRA.crafts = c.items; for (const [id, l] of Object.entries(f.craft)) for (const u of l) (XTRA.of[u] ||= []).push(id); XTRA.time = f.time; if (CAT.length) showPicks(); }).catch(() => {});
 function showPicks() {
   const typed = $("q").value.trim(), W = window.ZWhy?.want(typed) || { on: false, rest: typed }, said = window.BootCore?.ask ? window.BootCore.ask(W.on ? W.rest : typed) : { text: W.rest, max: 0, gift: false }, q = said.text, who = F.for || (said.gift ? "gift" : "");
   GIVING = who === "gift";
@@ -204,9 +212,12 @@ function showPicks() {
   const by = { best: (a, b) => (rel.get(b) || 0) - (rel.get(a) || 0) || score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
-  for (const id of ["today", "z100", "mixes", "play", "guess", "hero"]) $(id)?.classList.toggle("off", !!(typed || F.cat || brand || F.only || F.tags.size || budget)); // once someone is looking for something, show results first
+  for (const id of ["today", "z100", "mixes", "play", "guess", "hero"]) $(id)?.classList.toggle("off", !!(typed || F.cat || brand || F.only || SIFTED.F && Object.keys(SIFTED.F).length || budget)); // once someone is looking for something, show results first
   if (/^(https?:\/\/|www\.)\S+$/i.test(typed) || /^[a-z0-9-]+\.(in|com|co\.in|shop|store|org)\/\S+$/i.test(typed)) { $("count").textContent = ""; $("picks").innerHTML = `<div class="card"><p><b>That's a link.</b> Boot can read the page for you.</p><button class="btn" type="button" data-check="${esc(/^https?:/i.test(typed) ? typed : "https://" + typed)}">Check this product</button></div>`; return; }
+  const sig = [F.cat, typed, F.only, brand].join("|"); if (sig !== SIFTED.sig) { SIFTED = { sig, F: NEXTF || {} }; } NEXTF = null; const SF = { ...SIFTED.F, s: sort === "best" ? "" : sort }, base = list; if (SI?.on(SF)) list = list.filter((i) => SI.fits(i, SF)); // filters belong to the shelf or search they were chosen on
+  $("bsift").innerHTML = SI && base.length > 3 ? SI.row(base, SF) : "";
   let relaxed = ""; const MK = window.BootMakers?.around({ cat: F.cat, q, brand, only: F.only }) || {};
+  if (!list.length && base.length && SI?.on(SF)) { $("count").textContent = ""; $("picks").innerHTML = SI.none(SF); return; }
   if (!list.length) {   // never a dead end: drop the strictest filter first and say so
     const base = (useTags, useFor, useBudget) => pool.filter((it) => (!F.cat || it.category === F.cat) && (!useFor || !who || it.tags.includes(who)) &&
       (!useTags || [...F.tags].every((t) => it.tags.includes(t))) && (!useBudget || !budget || (it.price != null && it.price <= budget)));
@@ -239,12 +250,9 @@ function showPicks() {
   const brands = new Set(CAT.map((i) => i.brand)).size;
   $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${window.BootMakers?.total() || brands}</b> brands · <b>${CAT.length}</b> products` : `<b>${list.length}</b> of ${CAT.length} picks`;
   drawUsual();
-  const nf = F.tags.size + (F.for ? 1 : 0) + (budget ? 1 : 0) + (sort !== "best" ? 1 : 0) + (brand ? 1 : 0);
-  $("fn").textContent = nf; $("fn").classList.toggle("hidden", !nf);
-  $("showN").textContent = list.length ? `Show ${list.length} pick${list.length === 1 ? "" : "s"}` : "Nothing matches yet";
 }
 // Find choices are counted coarsely, once things settle: category, sort, and only whether a search was typed.
-let ft; function findSearch() { clearTimeout(ft); ft = setTimeout(() => track("find_search", { category: F.cat || "all", sort: $("sort").value, has_query: !!$("q").value.trim(), budget: $("budget").value || "any" }), 1500); }
+let ft; function findSearch() { clearTimeout(ft); ft = setTimeout(() => track("find_search", { category: F.cat || "all", sort: $("sort").value, has_query: !!$("q").value.trim(), budget: SIFTED.F.u || "any" }), 1500); }
 function drawUsual() {
   const p = prefs(), [cat, n] = topOf(p.cats), [bud, bn] = topOf(p.budgets);
   const show = cat && n >= 2 && !F.cat;
@@ -255,7 +263,7 @@ const catName = (c) => (document.querySelector(`[data-k="cat"] [data-v="${window
 $("usual").addEventListener("click", () => {
   const c = $("usual").dataset.cat, bu = $("usual").dataset.budget;
   document.querySelectorAll('[data-k="cat"] button').forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === c)); F.cat = c;
-  if (bu) $("budget").value = bu;
+  if (bu) { NEXTF = { u: bu }; SIFTED.sig = ""; }
   SHOWN = 24; showPicks(); findSearch();
 });
 document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e) => {
@@ -271,9 +279,8 @@ document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e)
   showPicks(); findSearch();
 }));
 const fresh = () => { SHOWN = 24; showPicks(); findSearch(); };
-$("budget").addEventListener("change", () => { if ($("budget").value) bump("budgets", $("budget").value); fresh(); }); $("sort").addEventListener("change", () => { syncQs(); fresh(); });
-function syncQs() { document.querySelectorAll("#qsort button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === $("sort").value)); }
-$("qsort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("sort").value = b.dataset.s; syncQs(); fresh(); }); $("brand").addEventListener("change", fresh);
+$("budget").addEventListener("change", () => { if ($("budget").value) bump("budgets", $("budget").value); fresh(); }); $("sort").addEventListener("change", () => fresh());
+$("brand").addEventListener("change", fresh);
 $("tryq").addEventListener("click", (e) => { const b = e.target.closest("[data-try]"); if (!b) return; $("q").value = b.dataset.try; fresh(); $("count").scrollIntoView({ block: "center", behavior: "smooth" }); track("why_search", { word: b.dataset.try }); });
 $("shareq").addEventListener("click", async () => { const q = $("q").value.trim(), n = $("count").querySelector("b")?.textContent || "", url = "https://zeroingnow.com/boot/?q=" + encodeURIComponent(q), text = `${q}: ${n} things made in India, with the reason beside each one.`; track("search_shared", { why: !!WHYQ });
   if (navigator.share) { try { await navigator.share({ text, url }); } catch { /* closed */ } } else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener"); });
@@ -650,7 +657,7 @@ const over = () => { if (!history.state?.over) history.pushState({ over: 1 }, ""
 if (window.HTMLDialogElement) { const D = window.HTMLDialogElement.prototype, open = D.showModal;
   D.showModal = function () { open.call(this); over(); this.addEventListener("close", unover, { once: true }); }; }
 addEventListener("popstate", () => { if (history.state?.over) return; const d = [...document.querySelectorAll("dialog[open]")].pop();
-  if (d) { d.close(); return; } if ($("sheet-filters").classList.contains("on")) { sheet("sheet-filters", false); return; }
+  if (d) { d.close(); return; }
   const t = location.hash.slice(1) || homeTab(); if (TABS.includes(t) && !$("v-" + t).classList.contains("on")) go(t, false); });
 // a picture that can't load is asked for once more, then a drawn material takes its place
 document.addEventListener("error", (e) => { const i = e.target; if (i.tagName !== "IMG") return; if (i.dataset.sw || !i.closest(".ph,.pt,.cv,.now,.trk,.vs")) { i.style.visibility = "hidden"; return; }
@@ -662,14 +669,6 @@ function sheet(id, on) {
   if (on) $(id).querySelector("button")?.focus({ preventScroll: true });
   if (on) over(); else unover();
 }
-$("openFilters").addEventListener("click", () => sheet("sheet-filters", true));
-document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => sheet("sheet-filters", false)));
-$("scrim").addEventListener("click", () => sheet("sheet-filters", false));
-addEventListener("keydown", (e) => { if (e.key === "Escape" && $("sheet-filters").classList.contains("on")) { sheet("sheet-filters", false); } });
-$("clearFilters").addEventListener("click", () => {
-  F.tags.clear(); document.querySelectorAll('[data-k="tags"] button').forEach((b) => b.setAttribute("aria-pressed", "false"));
-  $("budget").value = ""; $("sort").value = "best"; $("brand").value = ""; SHOWN = 24; syncQs(); showPicks(); findSearch();
-});
 addEventListener("scroll", () => $("topbar").classList.toggle("scrolled", scrollY > 4), { passive: true });
 document.querySelector(".mark").addEventListener("click", (e) => { e.preventDefault(); go("product"); });
 // Where to open: a link's #tab wins; otherwise the tab this person uses most, once there is a habit; otherwise Check.

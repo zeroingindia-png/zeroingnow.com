@@ -34,9 +34,9 @@ try:
         pg.wait_for_timeout(450)
 
         # Back closes what is on top, then returns to the last tab, and never leaves Boot while there is somewhere to go
-        pg.click("#openFilters")
+        pg.click("[data-sift]"); pg.wait_for_selector(".siftd[open]")
         pg.go_back()
-        pg.wait_for_function("!document.querySelector('#sheet-filters.on')")
+        pg.wait_for_function("!document.querySelector('.siftd[open]')")
         pg.locator(".mx").first.click()
         pg.wait_for_selector("dialog[open]")
         pg.go_back()
