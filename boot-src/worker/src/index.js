@@ -4,6 +4,7 @@
 
 import { lens } from "./lens.js";
 import * as talk from "./talk.js";
+import * as khata from "./khata.js";
 import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency, appealAdd, badgeSvg, moderate } from "./reviews.js";
 import { productCheck, keepQuoted } from "./product.js";
 import { readShop, listFor } from "./pages.js";
@@ -500,6 +501,12 @@ const worker = {
         const run = pick({ read: () => listings.read(env, body, req, get, parse), find: () => listings.find(env, body, req, get), photo: () => listings.photo(env, body, req, origin), save: () => listings.save(env, body, req, proven), mine: () => listings.mine(env, body, req, proven), remove: () => listings.remove(env, body), review: () => listings.review(env, body) }, pathname.slice(14));
         if (!run) return json({ error: "Not found" }, 404); if (await busy("listings", 1200)) return json(SLOW, 429);
         const r = await run(); return json(r, r.error ? 400 : 200);
+      }
+      if (pathname.startsWith("/api/khata/")) { // pages of memory people choose to give
+        if (pathname === "/api/khata/live") return json(env.DB ? await khata.live(env, String(searchParams.get("section") || "")) : { pages: [] });
+        if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+        const run = pick({ give: khata.give, remove: khata.remove, review: khata.review }, pathname.slice(11)); if (!run) return json({ error: "Not found" }, 404); if (await busy("khata", 400)) return json(SLOW, 429);
+        const r = await run(env, body, req); return json(r, r.error ? 400 : 200);
       }
       if (pathname.startsWith("/api/lists/")) { // lists people share by name
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);

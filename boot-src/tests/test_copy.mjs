@@ -2,7 +2,7 @@
 // It cannot judge taste. It can catch what a second-language reader or a translation button would trip on.
 import { readFileSync, readdirSync } from "node:fs"; import assert from "node:assert";
 const dir = new URL("../app/", import.meta.url), pages = readdirSync(dir).filter((f) => f.endsWith(".html"));
-const strip = (h) => h.replace(/<(script|style|svg|template)[\s\S]*?<\/\1>/g, " ").replace(/<(br|\/p|\/li|\/h\d|\/td|\/th|\/tr|\/div|\/span|\/b|\/label|\/summary|\/a|\/button|\/option|\/small|\/dt|\/dd|\/blockquote)[^>]*>/g, "\n").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;|&#8209;/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ");
+const strip = (h) => h.replace(/<(script|style|svg|template|blockquote)[\s\S]*?<\/\1>/g, " ").replace(/<(br|\/p|\/li|\/h\d|\/td|\/th|\/tr|\/div|\/span|\/b|\/label|\/summary|\/a|\/button|\/option|\/small|\/dt|\/dd|\/blockquote)[^>]*>/g, "\n").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;|&#8209;/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ");
 const lines = {}; for (const p of pages) lines[p] = strip(readFileSync(new URL(p, dir), "utf8")).split("\n").map((s) => s.replace(/\s+/g, " ").trim()).filter((s) => /[a-z]{3}/i.test(s));
 // text the scripts write: sentences inside quotes
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".js") && !/i18n|sw\.js/.test(f))) { const t = readFileSync(new URL(f, dir), "utf8"); lines[f] = [...t.matchAll(/"([A-Z][^"\\<>{}]{18,300})"|>([A-Z][^<>{}"`$]{18,300})</g)].map((m) => (m[1] || m[2]).trim()).filter((s) => / /.test(s) && !/^[A-Z][a-z]+(, [A-Z])/.test(s)); }
