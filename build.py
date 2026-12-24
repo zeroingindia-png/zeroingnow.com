@@ -1029,9 +1029,10 @@ def share_tags():
         if rel.startswith(("media/", "app/in/")):  # app/in holds a sign-in note for a moment: nothing is added to it, no visitor counter either
             continue
         html = open(full, encoding="utf-8").read()
-        if "posthog.init" not in html and "<head>" in html and not rel.startswith("lab/"):
+        own_count = rel in ("app/index.html", "boot/index.html")  # the app and Boot count in their own, stricter way: no page address, no words, no automatic clicks
+        if "posthog.init" not in html and "<head>" in html and not own_count and not rel.startswith("lab/"):
             # pages built outside full_doc (The Other Details, made by research.py) get the same visitor count
-            html = html.replace("<head>", "<head>\n" + ANALYTICS, 1)
+            html = html.replace("<head>", "<head>\n" + (ANALYTICS.replace("autocapture:true", "autocapture:false") if rel.startswith(("boot/", "app/")) else ANALYTICS), 1)
             open(full, "w", encoding="utf-8").write(html)
         if 'property="og:title"' in html:
             continue

@@ -18,4 +18,6 @@ for f in sorted(glob.glob(R + "/**/*.html", recursive=True)):
     if "application/ld+json" not in s: bad.append(f"{rel}: no structured data")
 for t, l in seen.items():
     if len(l) > 1: bad.append(f"same title on {len(l)}: {l[:3]}: {t}")
+for rel in ("app/index.html", "boot/index.html"):  # these two count visits in their own stricter way; the site's general counter must not be added to them
+    if "posthog.init" in open("public/" + rel, encoding="utf-8").read(): bad.append(f"{rel}: the general counter was added")
 print(f"{n} pages"); print("\n".join(bad[:60]) or "seo: ok"); sys.exit(bool(bad))
