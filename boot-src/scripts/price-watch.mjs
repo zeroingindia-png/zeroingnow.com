@@ -41,11 +41,12 @@ async function read(url, cat, shop) {
   const all = offers(doc.products[0]); // the smallest pack or first option, the same one every day
   if (all.some((o) => o.cur && o.cur !== "INR") || (p.pricing.currency && p.pricing.currency !== "INR")) throw new Error("not INR");
   const price = all.length ? Math.min(...all.map((o) => o.price)) : p.pricing.price;
+  const av = [].concat(doc.products[0]?.offers || [], ...[].concat(doc.products[0]?.hasVariant || []).map((v) => v.offers || [])).flatMap((o) => (o.offers ? [].concat(o.offers) : [o])).map((o) => String(o.availability || "")).filter(Boolean), out = av.length > 0 && av.every((x) => /OutOfStock|SoldOut|Discontinued/i.test(x)); // sold out only when every size says so
   const G = p.gold, text = doc.text.length;
-  return { list, q: G && text > 600 ? [G.met, G.of, G.tier[0], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
+  return { list, out, q: G && text > 600 ? [G.met, G.of, G.tier[0], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
 }
 
-const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. q: the gold standard for the page (checks met, checks that apply, Gold/Silver/Bronze/None, missing). i: the picture the page publishes for link previews. gone: page no longer there. l: the full ingredient list found beside this product on the brand's ingredients page.", items: { ...old.items } };
+const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. q: the gold standard for the page (checks met, checks that apply, Gold/Silver/Bronze/None, missing). i: the picture the page publishes for link previews. gone: page no longer there. o: 1 when the page says it is sold out. l: the full ingredient list found beside this product on the brand's ingredients page.", items: { ...old.items } };
 const SHOPS = OUT.replace(/[^/]*$/, "shops.json"), shops = existsSync(SHOPS) ? { ...JSON.parse(readFileSync(SHOPS, "utf8")).shops } : {};
 const lanes = new Map(); // one shop at a time per host, with a pause, so no small brand's site feels it
 for (const it of items.slice(0, Number(LIMIT) || items.length)) { const h = new URL(it.url).hostname; if (!lanes.has(h)) lanes.set(h, []); lanes.get(h).push(it); }
@@ -63,7 +64,7 @@ await Promise.all(Array.from({ length: 6 }, async () => { let job; while ((job =
       if (r.price && last && r.price !== last[1]) { await wait(4000); const again = await read(it.url, it.category, shop); if (again.price !== r.price) throw new Error("unsteady"); } // a change is written only if two reads agree
       if (r.gone) { rec.gone = today; tally.gone++; }
       else if (r.price) {
-        delete rec.gone; if (r.many) rec.m = 1; else delete rec.m; // m: other sizes cost more
+        delete rec.gone; if (r.out) rec.o = 1; else delete rec.o; if (r.many) rec.m = 1; else delete rec.m; // m: other sizes cost more
         const m = r.mrp > r.price ? r.mrp : 0;
         if (!last || last[1] !== r.price || last[2] !== m) { rec.p.push([today, r.price, m]); if (last && last[1] !== r.price) tally.changed++; }
         if (r.img) rec.i = r.img; // the picture the shop itself publishes for link previews

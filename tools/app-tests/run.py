@@ -16,7 +16,7 @@ with sync_playwright() as p:
     for f in r["faults"][:40]: print(f"  {f['n']:>4} × {f['what']}   e.g. {f['eg']}")
     bad += r["faults"]; bad += errs; print("page errors:", errs[:5]); c.close()
     # the same pages on many screens
-    PAGES = ["#/", "#/find", "#/find?q=sari", "#/find?q=zzzz", "#/t/kumbhi-kagaz-water-hyacinth-journal", "#/t/indso-calm-skin-duo", "#/shop", "#/find?d=home&k=rugs", "#/craft", "#/craft/ajrakh", "#/time", "#/promise", "#/makers", "#/m/kumbhi-kagaz", "#/m/anahad-foundation", "#/from/Assam", "#/saved", "#/slow", "#/slow/kani", "#/how", "#/nowhere"]
+    PAGES = ["#/", "#/find", "#/find?q=sari", "#/find?q=zzzz", "#/t/kumbhi-kagaz-water-hyacinth-journal", "#/t/indso-calm-skin-duo-white-tea-gel-ashwagandha-gel", "#/store", "#/bag", "#/orders", "#/shop", "#/find?d=home&k=rugs", "#/craft", "#/craft/ajrakh", "#/time", "#/promise", "#/makers", "#/m/kumbhi-kagaz", "#/m/anahad-foundation", "#/from/Assam", "#/saved", "#/slow", "#/slow/kani", "#/how", "#/nowhere"]
     def screens(name, w, h, js="", **o):
         init = o.pop("init", ""); c = b.new_context(viewport={"width": w, "height": h}, service_workers="block", **o); quiet(c)
         if init: c.add_init_script(init)
