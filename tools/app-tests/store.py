@@ -13,12 +13,12 @@ with sync_playwright() as p:
             return r.abort()
         c.route("**/*", route); g.goto(B)
         if hi: g.evaluate("localStorage.setItem('z:lang','hi')")
-        g.goto(B + "#/store"); g.reload(); g.wait_for_selector(".grid .pc"); wide = lambda t: ok(g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0, f"{n} sideways {t}")
+        g.goto(B + "#/store"); g.reload(); g.wait_for_selector(".doors a"); wide = lambda t: ok(g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0, f"{n} sideways {t}"); wide("front"); ok(g.locator(".doors a").count() == 4, "four doors"); g.screenshot(path=f"/tmp/store-{n}-front.png", full_page=True); g.goto(B + "#/store?a=1"); g.wait_for_timeout(300)
         ok(g.locator(".grid .pc:not(.askc)").count() == 25, "25 things"); ok(g.locator(".grid [data-bag]").count() == 25, "every one can be added"); wide("shop")
         t = [x.bounding_box() for x in g.locator(".tabs a").all()]; ok(all(x["width"] >= 44 for x in t), "tabs narrow"); ok(g.evaluate("[...document.querySelectorAll('.tabs a span')].every(e=>e.scrollWidth<=e.parentElement.clientWidth+1)"), f"{n} tab words cut")
         prices = lambda: [int(re.sub(r"\D", "", x)) for x in g.locator(".grid .p b").all_inner_texts()]
         g.goto(B + "#/store?s=low"); g.wait_for_timeout(200); x = prices(); ok(x == sorted(x), "low order"); g.goto(B + "#/store?s=high"); g.wait_for_timeout(200); x = prices(); ok(x == sorted(x)[::-1], "high order")
-        g.goto(B + "#/store?c=Ampor"); g.wait_for_timeout(200); ok(g.locator(".grid .pc").count() == 10, "ten Ampor"); g.locator(".grid [data-bag]").nth(0).click(); g.locator(".grid [data-bag]").nth(2).click() if False else None
+        g.goto(B + "#/store?c=Ampor"); g.wait_for_timeout(200); ok(g.locator(".grid .pc").count() == 10, "ten Ampor"); ok(g.inner_text("h1") == "Ampor", "brand front"); g.locator(".grid [data-bag]").nth(0).click(); g.locator(".grid [data-bag]").nth(2).click() if False else None
         ok(g.inner_text("#tabs .cnt") == "1", "count 1"); ok(g.locator("#bag").is_visible(), "bag bar")
         for _ in range(7):
             x = g.locator('.grid [data-by="1"]').first

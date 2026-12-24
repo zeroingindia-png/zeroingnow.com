@@ -7,7 +7,7 @@ try:
     with sync_playwright() as p:
         b = p.chromium.launch()
         def phone(w=390, h=844, hi=0):
-            c = b.new_context(viewport={"width": w, "height": h}, service_workers="block", timezone_id="Asia/Kolkata"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url or "localhost:8795" in r.request.url else (r.fulfill(body="ok") if "/cart/" in r.request.url else r.abort())); g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e)))
+            c = b.new_context(viewport={"width": w, "height": h}, service_workers="block", timezone_id="Asia/Kolkata"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url or "localhost:879" in r.request.url else (r.fulfill(body="ok") if "/cart/" in r.request.url else r.abort())); g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e)))
             g.add_init_script("window.ZENGINE='http://localhost:8795';" + ("localStorage.setItem('z:lang','hi')" if hi else "")); g.goto(B); g.wait_for_selector("#view h1"); g.wait_for_timeout(700); return c, g
         go = lambda g, h: (g.goto(B + h), g.wait_for_timeout(300)); wide = lambda g, n: ok(g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0, "sideways " + n)
         for w, hgt, hi, who in ((390, 844, 0, "asha"), (320, 568, 1, "bina"), (1280, 800, 0, "chitra")):
@@ -37,5 +37,17 @@ try:
                 if g.locator("[data-ac=prove]").count() == 0: bad.append("Boot does not ask an old account for a code")
                 else: g.click('[data-tab="more"]'); g.click("[data-ac=prove]"); g.wait_for_selector("#ac-c"); g.locator("#ac-c").press_sequentially(box()[m]); g.wait_for_timeout(900); ok(g.locator("[data-ac=prove]").count() == 0, "Boot: still asks after the code")
             c.close()
+        # Continue with Google: there and back, new and returning, in the app and in Boot; a made-up answer does nothing
+        urllib.request.urlopen(E + "/test/google-on"); from urllib.parse import urlparse, parse_qs, quote
+        def goog(email, forged=False):
+            c, g = phone(); c.add_init_script("Object.defineProperty(window,'BOOT_ENGINE',{value:'http://localhost:8795',writable:false})")
+            def there(r):
+                q = {k: v[0] for k, v in parse_qs(urlparse(r.request.url).query).items()}; ok(q["response_type"] == "id_token" and q["scope"] == "openid email profile" and q["redirect_uri"].endswith("/app/in/"), "asks Google for too much or the wrong thing"); note = urllib.request.urlopen(f"{E}/test/google?nonce={quote(q['nonce'])}&email={quote(email)}").read().decode()
+                r.fulfill(status=302, headers={"location": q["redirect_uri"].replace("127.0.0.1:8830", "127.0.0.1:8830") + "#" + f"state={'wrong' if forged else quote(q['state'])}&id_token={note}"})
+            c.route("https://accounts.google.com/**", there); return c, g
+        c, g = goog("ravi@gmail.com"); go(g, "#/join"); g.wait_for_selector(".goog"); wide(g, "google"); g.screenshot(path="/tmp/join-google.png"); g.click(".goog"); g.wait_for_selector("#ja"); ok(g.input_value("#jn") == "Ravi", "name from Google"); ok("id_token" not in g.url, "note left in the address"); g.check("#ja"); g.click("[data-jf] .btn.main"); g.wait_for_selector(".box.acct"); ok("Ravi" in g.inner_text(".box.acct"), "Google makes an account"); c.close()
+        c, g = goog("ravi@gmail.com"); go(g, "#/join"); g.click(".goog"); g.wait_for_selector(".box.acct h2"); ok("Ravi" in g.inner_text(".box.acct"), "Google brings them back"); c.close()
+        c, g = goog("ravi@gmail.com", True); go(g, "#/join"); g.click(".goog"); g.wait_for_selector(".warnb"); ok(g.locator("#je").count() == 1, "a forged answer signs nobody in"); c.close()
+        c, g = goog("me@firm.in"); go(g, "#/join"); g.click(".goog"); g.wait_for_selector(".warnb"); ok(g.input_value("#je") == "me@firm.in", "an address Google can't vouch for goes to a code"); c.close()
 finally: srv.kill(); boot.kill()
 print("\n".join(dict.fromkeys(bad)) or "sign in: ok"); sys.exit(bool(bad))

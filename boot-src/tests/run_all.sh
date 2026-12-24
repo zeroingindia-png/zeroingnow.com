@@ -24,6 +24,8 @@ echo "== your things"; node --no-warnings tests/test_you.mjs
 echo "== how people type"; node --no-warnings tests/test_words.mjs
 echo "== attacks"; node --no-warnings tests/test_security.mjs
 echo "== copy"; node tests/test_copy.mjs
+echo "== reasons"; node tests/test_why.mjs
+echo "== test payments"; node tests/test_pay.mjs
 echo "== help desk"; node --no-warnings tests/test_help.mjs
 echo "== 100 simulated users"
 python3 tests/mock_engine.py & ME=$!; python3 tests/serve.py 8798 & HS=$!; sleep 2

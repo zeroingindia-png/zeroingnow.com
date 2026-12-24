@@ -80,14 +80,39 @@ export async function enter(env, req, b) {
   const proof = random(24);
   const won = await env.DB.prepare("UPDATE otps SET code = '', proof = ?, created = ? WHERE eh = ? AND code = ? RETURNING eh").bind(await hash("p", proof), t, eh, row.code).first(); // a code opens one door, once
   if (!won) return { error: "That code has run out. Ask for a new one.", again: true };
+  return letIn(env, eh, email, proof, b.change === true);
+}
+// The email is proven, by a code or by Google. Someone with an account goes in; someone new keeps the proof for the last step.
+async function letIn(env, eh, email, proof, change, extra = {}) {
   await backfill(env);
-  const a = b.change === true ? null : await opened(env, await env.DB.prepare("SELECT * FROM accounts WHERE eh IN (?, ?) ORDER BY verified DESC, seen DESC LIMIT 1").bind(eh, await hash("e|", email)).first()); // the second form is from before the engine had its key
-  if (!a) return { proof, isnew: true };
+  const a = change ? null : await opened(env, await env.DB.prepare("SELECT * FROM accounts WHERE eh IN (?, ?) ORDER BY verified DESC, seen DESC LIMIT 1").bind(eh, await hash("e|", email)).first()); // the second form is from before the engine had its key
+  if (!a) return { proof, isnew: true, ...extra };
   await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run();
   // the first proven sign-in ends any session opened before the email was proven, so nobody who typed your email can stay inside
   if (!a.verified) { await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(a.id).run(); }
   await env.DB.prepare("UPDATE accounts SET verified = 1, eh = ?, email = ?, phone = ? WHERE id = ?").bind(eh, await seal(env, a.email), await seal(env, a.phone), a.id).run(); // an account from before the engine had its key is scrambled now
   return { token: await open(env, a.id), account: view({ ...a, verified: 1 }) };
+}
+// "Continue with Google". Google hands the person a signed note saying whose email it is. We check the signature with Google's public keys,
+// that the note was written for us, just now, and for this very attempt. No password, no secret of ours, and nothing else is asked of Google.
+const GOOGLE = (env) => (/^[\w-]+\.apps\.googleusercontent\.com$/.test(env.GOOGLE_ID || "") && env.PII_KEY ? env.GOOGLE_ID : "");
+let gkeys = null, gkeysAt = 0;
+async function googleKey(kid) { for (let n = 0; n < 2; n++) { if (!gkeys || n || Date.now() - gkeysAt > 36e5) { const r = await fetch("https://www.googleapis.com/oauth2/v3/certs", { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("google keys " + r.status); gkeys = (await r.json()).keys || []; gkeysAt = Date.now(); } const k = gkeys.find((x) => x.kid === kid && x.kty === "RSA"); if (k) return crypto.subtle.importKey("jwk", { kty: k.kty, n: k.n, e: k.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]); } return null; }
+export async function google(env, req, b) {
+  const id = GOOGLE(env), no = { error: "Google sign-in didn't work this time. Use a code by email instead." }; if (!id) return no;
+  if (!(await bump(env, await ipKey(req, "google", env), 60))) return { error: "Too many tries from this connection today." };
+  const p = String(b.note || "").split("."), nonce = String(b.nonce || ""); if (p.length !== 3 || p.join("").length > 6000 || nonce.length < 16) return no;
+  let c; try {
+    const read = (x) => JSON.parse(new TextDecoder().decode(unb64u(x))), head = read(p[0]); if (head.alg !== "RS256") return no;
+    const key = await googleKey(head.kid); if (!key || !(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, unb64u(p[2]), enc.encode(p[0] + "." + p[1])))) return no; c = read(p[1]);
+  } catch { return no; }
+  const t = Date.now() / 1000; if (c.aud !== id || !["accounts.google.com", "https://accounts.google.com"].includes(c.iss) || !(c.exp > t) || !(c.iat < t + 300) || c.nonce !== nonce) return no;
+  const email = mailOf(c.email); if (!email || c.email_verified !== true) return no;
+  if (!/@gmail\.com$/.test(email) && !c.hd) return { error: "Google can't vouch for that address. Use a code by email instead.", email }; // Google's own advice: it is sure only of Gmail and Workspace addresses
+  if (!(await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO NOTHING RETURNING n").bind(today(), "g:" + (await hash("g", p[2])).slice(0, 30)).first())) return no; // each note opens the door once
+  const eh = await mailKey(env, email), proof = random(24);
+  await env.DB.prepare("INSERT INTO otps (eh, code, tries, created, proof) VALUES (?,'',0,?,?) ON CONFLICT(eh) DO UPDATE SET code = '', tries = 0, created = excluded.created, proof = excluded.proof").bind(eh, Date.now(), await hash("p", proof)).run();
+  return letIn(env, eh, email, proof, false, { email, name: tidy(c.given_name || c.name, 40) });
 }
 async function proven(env, email, proof) {
   if (!proof) return false; const eh = await mailKey(env, email);
@@ -140,9 +165,9 @@ export async function who(env, token) {
 
 export async function me(env, b) {
   const a = await who(env, b.token);
-  if (a) return { account: view(a), codes: canMail(env) };
+  if (a) return { account: view(a), codes: canMail(env), google: GOOGLE(env) };
   const n = b.device ? (await env.DB.prepare("SELECT n FROM freeuse WHERE device = ?").bind(await hash("d", b.device)).first())?.n || 0 : 0;
-  return { account: null, codes: canMail(env), ...(canMail(env) ? {} : { has: { lock: !!env.PII_KEY, mail: !!(env.RESEND_KEY || env.BREVO_KEY) } }), free_left: Math.max(0, FREE_CHECKS - n) };
+  return { account: null, codes: canMail(env), google: GOOGLE(env), ...(canMail(env) ? {} : { has: { lock: !!env.PII_KEY, mail: !!(env.RESEND_KEY || env.BREVO_KEY) } }), free_left: Math.max(0, FREE_CHECKS - n) };
 }
 
 export async function update(env, b) {

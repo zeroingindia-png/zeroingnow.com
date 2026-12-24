@@ -40,16 +40,19 @@
   const phoneOk = () => val("#ac-t2").replace(/\D/g, "").length >= 8 || (err("Check your phone number. Indian numbers have 10 digits; for others, start with + and the country code."), false);
   const onEnter = (id, fn) => dlg.querySelector(id).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); fn(); } });
   const intro = (kind) => (kind === "brand" ? "Brand tools need a brand account. It's free." : kind === "creator" || kind === "maker" ? "It's free. Brands see your public page, never these details." : "It's free, and checks stay free.");
+  // Continue with Google: a trip to Google's own page and back, with nothing of Google's running on ours
+  const toGoogle = (id, back) => { const r = (n) => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replace(/[+/=]/g, ""), w = { state: r(18), nonce: r(24), back }; try { sessionStorage.setItem("zeroing:g", JSON.stringify(w)); } catch { return false; } location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({ client_id: id, redirect_uri: location.origin + "/app/in/", response_type: "id_token", scope: "openid email profile", state: w.state, nonce: w.nonce, prompt: "select_account" }); return true; };
+  const fromGoogle = () => { try { const n = JSON.parse(sessionStorage.getItem("zeroing:gnote") || "null"); sessionStorage.removeItem("zeroing:gnote"); return n; } catch { return null; } };
   let sentTo = "";
 
   // Step one: an email. The same step signs you in or starts a new account.
   function startSheet(kind, why, email) {
     if (state.codes === false) return aboutSheet(kind, "", "", why); // no sender yet: an account starts with your details
-    sheet(`<h2 id="ac-t">Your email</h2><p>${esc(why || intro(kind))}</p>${mailField(email || sentTo)}<p class="hint">We'll send a six-digit code. There is no password.</p><button class="btn" type="button" id="ac-go">Send me a code</button>${kind === "shopper" ? '<button class="alt" type="button" id="ac-br">I run a brand</button>' : ""}`);
+    sheet(`<h2 id="ac-t">Your email</h2><p>${esc(why || intro(kind))}</p>${state.google ? `<button class="btn line goog" type="button" id="ac-g"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600l8-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><span>Continue with Google</span></button><p class="hint" style="text-align:center">or</p>` : ""}${mailField(email || sentTo)}<p class="hint">We'll send a six-digit code. There is no password.</p><button class="btn" type="button" id="ac-go">Send me a code</button>${kind === "shopper" ? '<button class="alt" type="button" id="ac-br">I run a brand</button>' : ""}`);
     const go = async () => { if (!mailOk()) return; const b = dlg.querySelector("#ac-go"), e = val("#ac-e"); busy(b, true); err(""); const r = await post("/api/account/code", { email: e });
       if (r.off) { state.codes = false; return aboutSheet(kind, e, "", why); } if (r.error && !r.wait) { err(r.error); return busy(b, false); }
       sentTo = e; codeSheet(e, (x) => { if (x.token) { signedIn(x); track("account_signed_in", {}); if (kind === "brand" && x.account.kind !== "brand") return upgradeSheet(); close(true); } else aboutSheet(kind, e, x.proof); }, () => startSheet(kind, why, e)); };
-    dlg.querySelector("#ac-go").onclick = go; onEnter("#ac-e", go); dlg.querySelector("#ac-e").focus();
+    dlg.querySelector("#ac-go").onclick = go; onEnter("#ac-e", go); if (state.google) dlg.querySelector("#ac-g").onclick = () => { try { sessionStorage.setItem("boot:kind", kind); } catch { /* fine */ } track("google_start", {}); if (!toGoogle(state.google, "/boot/#more")) err("Google sign-in didn't work this time. Use a code by email instead."); }; else dlg.querySelector("#ac-e").focus();
     const br = dlg.querySelector("#ac-br"); if (br) br.onclick = () => startSheet("brand", "", val("#ac-e"));
   }
   // Step two: the six numbers. Sends itself once all six are in.
@@ -123,5 +126,8 @@ ${proof ? "" : mailField(email)}${phoneField()}<p class="hint">Only to reach you
   // the Zeroing app sends people here to sign in, and gets them back afterwards
   const goBack = new URLSearchParams(location.search).get("signin") === "app";
   const back = async () => { if (!goBack) return; if (state.account || await need("account", "Lists you share with everyone carry a name, so sign in first. One account works in Boot and in Zeroing.")) location.href = "../app/#/lists"; };
-  if (API()) refresh().then(back); else draw();
+  async function withNote() { const n = fromGoogle(); if (!n) return; let kind = "shopper"; try { kind = sessionStorage.getItem("boot:kind") || kind; sessionStorage.removeItem("boot:kind"); } catch { /* fine */ }
+    const r = n.note ? await post("/api/account/google", { note: n.note, nonce: n.nonce }) : { error: "Google sign-in didn't work this time. Use a code by email instead." };
+    if (r.error) return startSheet(kind, r.error, r.email); if (r.token) { signedIn(r); track("account_signed_in", { google: true }); if (kind === "brand" && r.account.kind !== "brand") upgradeSheet(); return; } aboutSheet(kind, r.email, r.proof); const f = dlg.querySelector("#ac-n"); if (f && kind !== "brand") f.value = r.name || ""; }
+  if (API()) refresh().then(withNote).then(back); else draw();
 })();

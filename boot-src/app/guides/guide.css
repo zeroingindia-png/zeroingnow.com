@@ -91,3 +91,6 @@ body.wide main,body.wide .top,body.wide footer{max-width:1040px}
 #mb{display:block;width:100%;margin:16px 0}
 .only{font:italic 400 1.12rem/1.22 "Instrument Serif",Georgia,serif;color:var(--ink);margin:1px 0 3px}.blist .only+.m{-webkit-line-clamp:1;color:var(--sub);font-size:.84rem}
 .bpage .bstory{font-size:1.9rem;line-height:1.15;max-width:22ch}.bmore{margin:12px 0 0;max-width:56ch}.guide .by+.only{font-size:1.35rem;margin:6px 0 10px;max-width:30ch}
+/* why it is here */
+.minis.whys{grid-template-columns:repeat(auto-fill,minmax(min(168px,44%),1fr))}.mini .yw{display:block;margin-top:8px;padding-top:9px!important;border-top:1px solid var(--line);font-size:.92rem;line-height:1.35;font-weight:600}.yw q{display:block;margin-top:4px;font-weight:400;color:var(--sub)}.rail2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}.rail2 a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:inherit}.rail2 small{color:var(--sub)}
+main>.note+.minis{margin-top:16px}.bf+h2{margin-top:30px}

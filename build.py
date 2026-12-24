@@ -771,6 +771,7 @@ def build():
         ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from Indso's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
         ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
         ("deeper.html", "One sari, seven layers down", "Everything one product page should tell you, one layer at a time.", read("pages", "deeper.html"), ""),
+        ("sell.html", "Sell on Zeroing", "How selling works, a free listing maker, and eight short lessons for small makers.", read("pages", "sell.html"), "join"),
         ("contact.html", "Contact Zeroing", "Write to Zeroing.", read("pages", "contact.html"), ""),
         ("buying.html", "Delivery, returns and payments", "How buying through Zeroing works: who you pay, delivery, returns, refunds and what to do if something goes wrong.", read("pages", "buying.html"), ""),
         ("legal.html", "Zeroing Legal","Disclaimer, privacy notice, terms of use and grievances for Zeroing.", read("pages", "legal.html"), ""),
@@ -866,6 +867,8 @@ SEO = {
                                           "Wildlife filmmaker Akanksha Sood Singh in conversation with Anshul Kumar on Independent Society by Zeroing. Two parts, on Spotify."),
     "episodes/vijay-kumar-shukla.html": ("Vijay Kumar Shukla, retired CBI investigator · Independent Society",
                                          "Retired CBI investigator Vijay Kumar Shukla, coming soon on Independent Society by Zeroing: his cases on the public record, with sources."),
+    "sell.html": ("Sell what you make in India · Zeroing for makers",
+                  "List what you make, free. Try the listing maker, see who does what, and learn to take pictures, set a price, pack an order and handle a return."),
     "join.html": ("Join Zeroing · Apply as a homegrown Indian brand",
                   "Apply to bring your made-in-India brand into Zeroing. Tell us what you make and one door you could open for another brand. We reply within 14 days."),
     "standards.html": ("The Zeroing standard: 8 questions to ask any Indian brand",
@@ -963,7 +966,7 @@ def extra_ld(rel, html, url, title, desc):
         out.append({"@type": "Article", "headline": title.split(" · ")[0][:110], "description": desc, "url": url,
                     "inLanguage": "en-IN", "author": {"@type": "Organization", "name": "The Other Details", "url": SITE + "the-other-details/"},
                     "publisher": org, "isAccessibleForFree": True})
-    elif rel in ("community.html", "shop.html", "join.html", "independent-society.html", "the-other-details/index.html", "contact.html", "take-part.html", "standards.html"):
+    elif rel in ("community.html", "shop.html", "join.html", "sell.html", "independent-society.html", "the-other-details/index.html", "contact.html", "take-part.html", "standards.html"):
         crumbs += [(title.split(" · ")[0], url)]
     elif rel == "brands-we-admire.html":
         crumbs += [("The Zeroing standard", SITE + "standards"), ("Homegrown brands worth knowing", url)]
@@ -1023,7 +1026,7 @@ def share_tags():
     import glob, re as _re, datetime as _dt
     for full in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
         rel = os.path.relpath(full, OUT).replace(os.sep, "/")
-        if rel.startswith("media/"):
+        if rel.startswith(("media/", "app/in/")):  # app/in holds a sign-in note for a moment: nothing is added to it, no visitor counter either
             continue
         html = open(full, encoding="utf-8").read()
         if "posthog.init" not in html and "<head>" in html and not rel.startswith("lab/"):
@@ -1112,13 +1115,13 @@ def share_tags():
     urls = []
     for full in sorted(glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(full, OUT).replace(os.sep, "/")
-        if rel.startswith(("media/", "lab/")) or rel == "404.html":
+        if rel.startswith(("media/", "lab/", "app/in/", "app/t/")) or rel == "404.html":
             continue
         urls.append(SITE + _clean_path(rel))
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{_dt.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
-    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml")))
+    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml", "boot/search/sitemap.xml")))
     lines = ["# Zeroing", "",
              "> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,000 things from more than 180 Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
              "## Brands"]

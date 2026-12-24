@@ -1,0 +1,11 @@
+// Test payments: only with test keys, only with a signature made from our secret.
+import assert from "node:assert/strict"; import { createHmac } from "node:crypto"; import worker from "../worker/src/index.js"; import { payId, start, check } from "../worker/src/pay.js";
+const E = { RAZORPAY_ID: "rzp_test_abc123", RAZORPAY_SECRET: "s3cret" }, yes = async () => true, real = globalThis.fetch;
+assert.equal(payId({}), ""); assert.equal(payId({ ...E, RAZORPAY_ID: "rzp_live_abc123" }), "", "a live key never works here"); assert.equal(payId({ RAZORPAY_ID: "rzp_test_abc123" }), ""); assert.equal(payId(E), "rzp_test_abc123");
+assert.ok((await start({}, yes, { rupees: 10 })).off); for (const r of [0, -5, "x", 1e9, null]) assert.ok((await start(E, yes, { rupees: r })).error); assert.ok((await start(E, async () => false, { rupees: 10 })).error);
+let sent; globalThis.fetch = async (u, o) => { sent = [String(u), JSON.parse(o.body), o.headers.authorization]; return new Response(JSON.stringify({ id: "order_ABCdef123" })); };
+const o = await start(E, yes, { rupees: 2999.6 }); assert.deepEqual([o.key, o.order, o.amount], ["rzp_test_abc123", "order_ABCdef123", 299900]); assert.equal(sent[0], "https://api.razorpay.com/v1/orders"); assert.equal(sent[1].currency, "INR"); assert.equal(sent[2], "Basic " + btoa("rzp_test_abc123:s3cret")); assert.ok(!JSON.stringify(o).includes("s3cret"), "the secret stays here");
+globalThis.fetch = async () => new Response("{}", { status: 401 }); assert.match((await start(E, yes, { rupees: 5 })).error, /keys/); globalThis.fetch = async () => { throw new Error("down"); }; assert.match((await start(E, yes, { rupees: 5 })).error, /didn't answer/); globalThis.fetch = real;
+const sign = createHmac("sha256", "s3cret").update("order_ABCdef123|pay_XYZ789abc").digest("hex"), b = { order: "order_ABCdef123", payment: "pay_XYZ789abc", sign };
+assert.equal((await check(E, b)).paid, true); assert.equal((await check(E, { ...b, payment: "pay_XYZ789abd" })).paid, false); assert.equal((await check(E, { ...b, sign: "0".repeat(64) })).paid, false); assert.equal((await check({}, b)).paid, false); assert.equal((await check(E, {})).paid, false);
+const w = await worker.fetch(new Request("https://e.dev/api/testpay/state", { method: "POST", body: "{}" }), {}, {}); assert.deepEqual(await w.json(), { test: "" }); console.log("test payments: ok");

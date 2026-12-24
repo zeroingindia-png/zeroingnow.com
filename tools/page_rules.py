@@ -17,6 +17,8 @@ for f in sorted(PUBLIC.rglob("*.html")):
     if re.search(r"<[a-z][^>]*\son[a-z]+=[\"']", bare):     # a handler written inside a tag would be ignored by the rule: say so, loudly
         print(f"::warning file={f.name}::this page has an on…= handler inside a tag; move it to a script")
     rule = '<meta http-equiv="Content-Security-Policy" content="' + RULE.format(own="".join(" " + x for x in dict.fromkeys(own))) + '">'
+    if f.relative_to(PUBLIC).as_posix() == "app/index.html":  # the app's test checkout opens Razorpay's own payment page
+        rule = rule.replace("script-src 'self'", "script-src 'self' https://checkout.razorpay.com").replace("frame-src ", "frame-src https://api.razorpay.com https://checkout.razorpay.com ").replace("connect-src 'self'", "connect-src 'self' https://*.razorpay.com")
     t, k = re.subn(r'(<meta charset="?utf-8"?\s*/?>)', lambda m: m.group(1) + rule, t, count=1, flags=re.I)
     if not k:
         t, k = re.subn(r"(<head[^>]*>)", lambda m: m.group(1) + rule, t, count=1, flags=re.I)

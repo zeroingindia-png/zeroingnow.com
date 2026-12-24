@@ -168,10 +168,10 @@ function card(it, best) {
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
     ${(() => { const u = window.BootPrices?.picture(it.url); return u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="ph"><img src="${window.BootCore?.art(it.category)}" alt="" loading="lazy" decoding="async"></span>`; })()}
     <div class="row1"><span class="b">${esc(it.brand)}${window.BootCore && window.BootCore.ownerNote(it.brand) ? `<small class="own">${esc(window.BootCore.ownerNote(it.brand))}</small>` : ""}</span><span class="lab">${esc(it.category)}</span>${window.BootPrices ? window.BootPrices.saveBtn(it) : ""}</div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen && it.seen < NEWEST ? `<div class="note" style="margin-top:2px">Price from ${esc(day(it.seen))}</div>` : ""}</div>`;
+    <div class="n">${esc(it.name)}</div>${WHYQ && WHYQ.say(it) ? `<p class="yw" data-noi18n>${esc(WHYQ.say(it, document.documentElement.lang.startsWith("hi")))}${WHYQ.quote(it) ? `<q>${esc(WHYQ.quote(it))}</q>` : ""}</p>` : ""}<div class="w">${esc(it.why)}</div>${price}${it.gold && window.BootCore?.medal ? window.BootCore.medal(it.gold) : ""}${(() => { const l = window.BootPrices?.line(window.BootPrices.get(it.url)); return l ? `<p class="dropl">${esc(l)}</p>` : ""; })()}<div class="acts"><span class="go">Buy from ${esc(it.brand)} ↗</span><span class="more2"><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}</span></div>${it.seen && it.seen < NEWEST ? `<div class="note" style="margin-top:2px">Price from ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
-let SHOWN = 12, NEWEST = "", GIVING = false;
+let SHOWN = 12, NEWEST = "", GIVING = false, WHYQ = null;
 // whole rows only: round up to the number of columns on this screen
 const rows = (n) => { const w = $("picks").clientWidth || 360, c = innerWidth < 600 ? 2 : Math.max(2, Math.floor((w + 14) / 192)); return Math.ceil(n / c) * c; };
 function interleave(items) {
@@ -190,15 +190,16 @@ function matches(it, q) {
   return norm(q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
 function showPicks() {
-  const typed = $("q").value.trim(), said = window.BootCore?.ask ? window.BootCore.ask(typed) : { text: typed, max: 0, gift: false }, q = said.text, who = F.for || (said.gift ? "gift" : "");
+  const typed = $("q").value.trim(), W = window.ZWhy?.want(typed) || { on: false, rest: typed }, said = window.BootCore?.ask ? window.BootCore.ask(W.on ? W.rest : typed) : { text: W.rest, max: 0, gift: false }, q = said.text, who = F.for || (said.gift ? "gift" : "");
   GIVING = who === "gift";
   const budget = Number($("budget").value) || said.max || 0, sort = $("sort").value, brand = $("brand").value;
   const BP = window.BootPrices, moved = (it) => { const g = BP?.get(it.url); return g?.drop && BP.recent(g.drop) && !g.gone; };
   const C0 = window.BootCore, off = (it) => { const w = said.whom && C0?.forWhom(it); return w && w !== said.whom; }; // asked for men's: never show what says women's
-  const pool = CAT.filter((it) => matches(it, q) && !off(it) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(BP?.get(it.url)?.gone && F.only !== "saved"));
+  WHYQ = W.on ? W : null; const pool = CAT.filter((it) => (!W.on || W.fit(it)) && matches(it, q) && !off(it) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(BP?.get(it.url)?.gone && F.only !== "saved"));
   let list = pool.filter((it) => (!F.cat || it.category === F.cat) && (!who || it.tags.includes(who)) &&
     [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price <= budget)));
   const rel = new Map(q && window.BootCore ? pool.map((it) => [it, Math.round(window.BootCore.matchScore(it, q)) + (said.whom && C0.forWhom(it) === said.whom ? 3 : 0)]) : said.whom ? pool.map((it) => [it, C0.forWhom(it) === said.whom ? 1 : 0]) : []); // the closest words first, then an even spread of brands
+  if (W.on) for (const it of pool) rel.set(it, (rel.get(it) || 0) + Math.round(W.n(it) * 2)); // more reasons on its page, higher up
   const by = { best: (a, b) => (rel.get(b) || 0) - (rel.get(a) || 0) || score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
     brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
@@ -220,11 +221,14 @@ function showPicks() {
   list.sort(by);
   // one mixed list: brands interleaved so no shop dominates; price sorts keep strict price order
   if (sort === "best") { const g = new Map(); for (const it of list) { const k = rel.get(it) || 0; if (!g.has(k)) g.set(k, []); g.get(k).push(it); } list = [...g.values()].flatMap(interleave); }
+  if (W.on && list.length && list.length < 4 && !near) { const c = list[0].category; list = [...list, ...CAT.filter((it) => W.fit(it) && it.category === c && !list.includes(it) && (!budget || it.price <= budget)).sort((a, b) => W.n(b) - W.n(a)).slice(0, 8)]; } // few of exactly that: others of the same kind, for the same reason
   NEWEST = CAT.reduce((m, i) => (i.seen > m ? i.seen : m), "");
   let h = near ? `<p class="note near">${near === "close" ? `Nothing for all of "${esc(q)}", so here is what's closest.` : `We don't have "${esc(q)}" yet. Meanwhile, some good things from Indian brands.`}</p>` : "";
   if (!near && !relaxed && (said.max || said.gift) && list.length) h = `<p class="note near">${[said.gift ? "<span>Good to give</span>" : "", said.max ? `<span>Up to ${rupees(said.max)}</span>` : ""].filter(Boolean).join(" · ")}</p>` + h;
   if (relaxed) { const low = relaxed === "budget" && budget ? Math.min(...list.filter((i) => i.price).map((i) => i.price)) : 0; // say what is true, then what is closest
     h += low && low < Infinity ? `<p class="note near"><span>Nothing under ${rupees(budget)} here yet.</span> <span>The closest starts at ${rupees(low)}.</span></p>` : `<p class="note" style="margin-top:16px">Nothing matched every filter, so these are the closest picks. We relaxed: ${esc(relaxed)}.</p>`; if (low && sort === "best") list.sort((x, y) => (x.price ?? 1e9) - (y.price ?? 1e9)); }
+  if (W.on && list.length && !near) { const hi = document.documentElement.lang.startsWith("hi"); h = `<p class="note near" data-noi18n>${esc(W.head(hi))}</p>` + h; }
+  $("shareq").classList.toggle("hidden", !typed || !list.length || !!near); $("tryq").classList.toggle("hidden", !!typed);
   if (list.length) h += `<div class="grp">${list.slice(0, rows(SHOWN)).map((i) => card(i)).join("")}${list.length > rows(SHOWN) ? `<button class="btn line more-btn" type="button" id="more">Show ${Math.min(rows(SHOWN + 24), list.length) - rows(SHOWN)} more of ${list.length - rows(SHOWN)}</button>` : ""}<p class="note">Prices as shown on each brand's own website${NEWEST ? ` on ${day(NEWEST)}` : ""}, unless a card gives another date. Some of these brands work with Zeroing; we earn nothing from any sale. <a href="https://zeroingnow.com/brands-we-admire" target="_blank" rel="noopener">How we choose ↗</a></p></div>`;
   if (F.cat && !q && list.length) h = `<div id="catTop"></div>` + h;
   h = (MK.top || "") + h + (MK.end || ""); if (MK.middle && $("z100")) $("z100").innerHTML = MK.middle;
@@ -269,6 +273,9 @@ const fresh = () => { SHOWN = 24; showPicks(); findSearch(); };
 $("budget").addEventListener("change", () => { if ($("budget").value) bump("budgets", $("budget").value); fresh(); }); $("sort").addEventListener("change", () => { syncQs(); fresh(); });
 function syncQs() { document.querySelectorAll("#qsort button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === $("sort").value)); }
 $("qsort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("sort").value = b.dataset.s; syncQs(); fresh(); }); $("brand").addEventListener("change", fresh);
+$("tryq").addEventListener("click", (e) => { const b = e.target.closest("[data-try]"); if (!b) return; $("q").value = b.dataset.try; fresh(); $("count").scrollIntoView({ block: "center", behavior: "smooth" }); track("why_search", { word: b.dataset.try }); });
+$("shareq").addEventListener("click", async () => { const q = $("q").value.trim(), n = $("count").querySelector("b")?.textContent || "", url = "https://zeroingnow.com/boot/?q=" + encodeURIComponent(q), text = `${q}: ${n} things made in India, with the reason beside each one.`; track("search_shared", { why: !!WHYQ });
+  if (navigator.share) { try { await navigator.share({ text, url }); } catch { /* closed */ } } else open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener"); });
 let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(fresh, 180); });
 const only = (w) => { F.only = F.only === w ? "" : w; if (F.only) { F.cat = ""; document.querySelectorAll('[data-k="cat"] button').forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === "")); } drawOnly(); fresh(); };
 function drawOnly() { const n = window.BootPrices?.saves.all().length || 0; $("savedb").setAttribute("aria-pressed", F.only === "saved"); $("savedb").textContent = n ? `Saved ${n}` : "Saved"; $("sharel").classList.toggle("hidden", F.only !== "saved" || !n); $("dropsb").classList.toggle("hidden", F.only !== "drops"); }
@@ -684,6 +691,8 @@ if (sharedLink) {
   go("product", false);
   checkSource = "share";
   checkProduct(sharedLink);
+} else if (shared.get("q")) { // a search someone shared, or Boot used as a search engine in the browser
+  $("q").value = shared.get("q").slice(0, 120); go("find", false); showPicks(); track("search_opened", {}); setTimeout(() => $("count").scrollIntoView({ block: "center" }), 400);
 } else {
   go(TABS.includes(start) ? start : homeTab(), false);
 }
