@@ -244,6 +244,8 @@
     "Posted.": "पोस्ट हो गया।",
     "Paste your product link above first; the badge code appears here.": "पहले ऊपर अपना प्रोडक्ट लिंक पेस्ट करें; बैज कोड यहाँ आएगा।",
     "Copied. Paste it in a message to the brand": "कॉपी हो गया। इसे ब्रांड को संदेश में पेस्ट करें",
+    "That email already has its own account. Sign in with it, or use a different email here.": "इस ईमेल से पहले ही एक खाता है। उसी से साइन इन करें, या यहाँ दूसरा ईमेल दें।",
+    "Too short to help anyone. Say a little more.": "यह बहुत छोटा है। थोड़ा और बताइए।",
     "Say a little more, at least a sentence.": "थोड़ा और लिखें, कम से कम एक वाक्य।",
     "Rate at least four of the six things.": "छह में से कम से कम चार चीज़ों पर रेटिंग दें।",
     "Couldn't load reviews right now.": "अभी रिव्यू लोड नहीं हो सके।",

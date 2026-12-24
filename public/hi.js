@@ -567,7 +567,6 @@
     "and we will fix it.": "और हम उसे ठीक कर देंगे।",
     "Know a brand that belongs here?": "कोई ब्रांड जानते हैं जो यहाँ होना चाहिए?",
     "Tell us what it makes and what you can check about it. If you make something yourself, read the standard and apply to join Zeroing.": "बताइए वह क्या बनाता है और आप उसके बारे में क्या जाँच सकते हैं। अगर आप ख़ुद कुछ बनाते हैं, तो मानक पढ़िए और Zeroing से जुड़ने के लिए आवेदन कीजिए।",
-    "Suggest a brand": "ब्रांड सुझाएँ",
     // get boot
     "Before you pay, see what the page really says.": "पैसे देने से पहले देखिए, पेज असल में क्या कहता है।",
     "Paste a product link from any Indian shop. Boot shows what the page promises, what it leaves out and who is behind the thing, in the page's own words. Free, and no brand can pay to change it (": "किसी भी भारतीय दुकान का प्रोडक्ट लिंक पेस्ट करें। Boot पेज के ही शब्दों में दिखाता है कि पेज क्या वादा करता है, क्या छोड़ देता है और चीज़ के पीछे कौन है। मुफ़्त, और कोई ब्रांड पैसे देकर इसे नहीं बदल सकता (",

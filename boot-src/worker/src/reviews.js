@@ -64,19 +64,20 @@ const ROLES = ["shopper", "brand", "creator"];
 const ABUSE = ["fuck", "fucking", "shit", "bitch", "bastard", "asshole", "dick", "cunt", "motherfucker", "idiot", "moron", "stupid",
   "chutiya", "chutiye", "madarchod", "behenchod", "bhenchod", "bhosdi", "bhosdike", "gandu", "harami", "kutta", "kutti", "kamina", "randi", "saala", "saali", "lodu", "lavde", "lund"];
 // Held back entirely: threats and slurs that target people or groups.
-const HOLD = [/\b(kill|murder|rape|burn)\s+(you|him|her|them|the owner|the founder)\b/i, /\b(maar\s*dunga|jaan\s*se)\b/i,
+const HOLD = [/\b(kill|murder|rape)\s+(you|him|her|them|the owner|the founder)\b|\bburn\s+(him|her|the owner|the founder)\b/i, // "it will burn you" is a warning about a cream
+  /\b(maar\s*dunga|jaan\s*se)\b/i,
   /\b(chamar(?!\s*(studio|\.com|\.in))|bhangi|katua|mulla|nigger|faggot|tranny)\b/i];
 const PHONE = /(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/g;
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;
 const LINK = /https?:\/\/\S+|www\.\S+/gi;
 
-export function moderate(text) {
+export function moderate(text, cat = "") {
   let t = String(text || "").replace(/\s+/g, " ").trim().slice(0, 1500);
   const flags = [];
   if (HOLD.some((re) => re.test(t))) return { status: "held", text: t, flags: ["threat_or_slur"] };
   if (t.search(PHONE) >= 0 || t.search(EMAIL) >= 0) { flags.push("personal_details_removed"); t = t.replace(PHONE, "[number removed]").replace(EMAIL, "[email removed]"); }
   if (t.search(LINK) >= 0) { flags.push("link_removed"); t = t.replace(LINK, "[link removed]"); }
-  const re = new RegExp("\\b(" + ABUSE.join("|") + ")\\b", "gi");
+  const re = new RegExp("\\b(" + (cat === "Pets" ? ABUSE.filter((w) => !/^kutt|^bitch$/.test(w)) : ABUSE).join("|") + ")\\b", "gi"); // on the pets shelf a kutta is a dog
   if (re.test(t)) { flags.push("language_starred"); t = t.replace(re, (w) => w[0] + "*".repeat(w.length - 1)); }
   const letters = t.replace(/[^a-z]/gi, "");
   if (letters.length > 20 && letters.replace(/[^A-Z]/g, "").length / letters.length > 0.7) { t = t.toLowerCase(); flags.push("shouting_lowered"); }
@@ -109,8 +110,8 @@ export function trustScore(rows, cat = "Other") {
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
-async function hashIp(req) {
-  const ip = req.headers.get("cf-connecting-ip") || "0";
+async function hashIp(req, env) { // scrambled with the engine's secret, so the table can't be turned back into addresses
+  const ip = (env.PII_KEY || "") + "|" + (req.headers.get("cf-connecting-ip") || "0");
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|boot|" + today()));
   return [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -129,14 +130,16 @@ export async function reviewsList(env, item, cat) {
 
 export async function reviewAdd(env, b, req) {
   if (!env.DB) return { saved: false, note: "No database is connected." };
+  await env.DB.prepare("UPDATE reviews SET ip_hash = '' WHERE ip_hash != '' AND created < ?").bind(today()).run(); // the scrambled connection is only for today's limit
   const item = clean(b.item, 200), kind = KINDS.includes(b.kind) ? b.kind : "review", role = ROLES.includes(b.role) ? b.role : "shopper";
   if (!item) return { saved: false, error: "Say which product." };
   if (b.website) return { saved: true }; // a hidden field only bots fill in
-  const ip = await hashIp(req);
+  const ip = await hashIp(req, env);
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM reviews WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
   if ((n?.n || 0) >= 5) return { saved: false, error: "That's five posts today from this connection. Please come back tomorrow." };
-  const m = moderate(b.body);
-  const cat = catOf(b.cat);
+  const cat = catOf(b.cat), m = moderate(b.body, cat), who = moderate(clean(b.name, 40) + " ::::::::::::", cat); // the name is public too: a phone number, link or slur in it is dropped
+  if (m.flags.includes("too_short")) return { saved: false, error: "Too short to help anyone. Say a little more." };
+  const name = who.status === "held" || who.flags.some((f) => f !== "shouting_lowered") ? null : clean(b.name, 40) || null;
   let scores = null, stars = null;
   const ctx = {};
   for (const [k, , opts] of CONTEXT_BY_CAT[cat]) if (opts.includes(b.ctx?.[k])) ctx[k] = b.ctx[k];
@@ -151,10 +154,10 @@ export async function reviewAdd(env, b, req) {
   if (kind === "complaint") flags.push("complaint:" + (COMPLAINTS.includes(b.complaint) ? b.complaint : "other"));
   if (role === "brand") flags.push("says_they_are_the_brand_not_verified");
   await env.DB.prepare("INSERT INTO reviews (item, cat, ctx, kind, stars, scores, body, name, role, status, flags, ip_hash, created) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
-    .bind(item, cat, JSON.stringify(ctx), kind, stars, scores && JSON.stringify(scores), m.text, clean(b.name, 40) || null, role, m.status, JSON.stringify(flags), ip, new Date().toISOString()).run();
+    .bind(item, cat, JSON.stringify(ctx), kind, stars, scores && JSON.stringify(scores), m.text, name, role, m.status, JSON.stringify(flags), ip, new Date().toISOString()).run();
   return m.status === "shown"
     ? { saved: true, shown: true, flags, note: flags.length ? "Posted. We tidied it: " + flags.join(", ").replace(/_/g, " ") + "." : "Posted. Thank you." }
-    : { saved: true, shown: false, note: m.flags.includes("too_short") ? "Too short to help anyone. Say a little more." : "Held back: it reads as a threat or a slur. Say what went wrong with the product instead." };
+    : { saved: true, shown: false, note: "Held back: it reads as a threat or a slur. Say what went wrong with the product instead." };
 }
 
 export async function reviewHelpful(env, b, req) {
@@ -201,7 +204,7 @@ export async function suggestAdd(env, b, req) {
   const brand = clean(b.brand, 80), url = clean(b.url, 300), why = clean(b.why, 500);
   if (brand.length < 2) return { saved: false, error: "Name the brand." };
   if (url && !/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) return { saved: false, error: "That link doesn't look right." };
-  const ip = await hashIp(req);
+  const ip = await hashIp(req, env);
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM suggestions WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
   if ((n?.n || 0) >= 5) return { saved: false, error: "That's five suggestions today. Thank you, come back tomorrow." };
   await env.DB.prepare("INSERT INTO suggestions (brand, url, why, ip_hash, created) VALUES (?,?,?,?,?)").bind(brand, url, why, ip, new Date().toISOString()).run();
@@ -229,7 +232,7 @@ export async function appealAdd(env, b, req) {
   const url = clean(b.url, 300), what = clean(b.what, 1500), contact = clean(b.contact, 120);
   if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) return { saved: false, error: "Add the page link Boot read." };
   if (what.length < 20) return { saved: false, error: "Say what Boot got wrong, and where it is on the page." };
-  const ip = await hashIp(req);
+  const ip = await hashIp(req, env);
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM appeals WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
   if ((n?.n || 0) >= 5) return { saved: false, error: "That's five appeals today. Please come back tomorrow." };
   await env.DB.prepare("INSERT INTO appeals (url, what, contact, ip_hash, created) VALUES (?,?,?,?,?)").bind(url, what, contact, ip, new Date().toISOString()).run();

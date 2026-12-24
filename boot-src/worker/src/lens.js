@@ -37,7 +37,7 @@ export async function lens(env, body) {
   if (img.length > MAX) return { error: "That photo is too large. Boot shrinks photos before sending; try again or use a smaller one." };
   if (!/^[A-Za-z0-9+/=]+$/.test(img.slice(0, 200))) return { error: "That doesn't look like a photo." };
   if (!env.AI) return { error: "Photo reading isn't switched on for this engine." };
-  const bytes = Uint8Array.from(atob(img), (c) => c.charCodeAt(0));
+  let bytes; try { bytes = Uint8Array.from(atob(img), (c) => c.charCodeAt(0)); } catch { return { error: "That doesn't look like a photo." }; }
   const run = () => env.AI.run(LENS_MODEL, { image: [...bytes], prompt: PROMPT, max_tokens: 600 });
   let out;
   try { out = await run(); } catch (e) {
