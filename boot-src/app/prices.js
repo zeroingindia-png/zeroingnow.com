@@ -19,7 +19,7 @@
     const p = r.p, last = p[p.length - 1], prev = p.length > 1 ? p.slice(0, -1).reverse().find((x) => x[1] !== last[1]) : null, from = ago(30);
     let low = last[1]; p.forEach((x, i) => { const until = p[i + 1]?.[0] || "9999"; if (until > from) low = Math.min(low, x[1]); });
     const changed = prev ? p.find((x, i) => i && x[1] === last[1] && p[i - 1][1] === prev[1] && p.slice(i).every((y) => y[1] === last[1])) : null;
-    return { price: last[1], mrp: last[2] || null, seen: r.c, since: p[0][0], reads: r.n || 1, gone: r.gone || "", many: Boolean(r.m), low, points: p,
+    return { price: last[1], mrp: last[2] || null, seen: r.c, since: p[0][0], reads: r.n || 1, gone: r.gone || "", out: Boolean(r.o), many: Boolean(r.m), low, points: p,
       drop: prev && changed && last[1] < prev[1] ? { from: prev[1], on: changed[0] } : null, rise: prev && changed && last[1] > prev[1] ? { from: prev[1], on: changed[0] } : null };
   }
   // the picture the shop publishes for link previews, asked for at a small size where the shop's server allows it

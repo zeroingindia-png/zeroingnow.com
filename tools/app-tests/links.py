@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]; BASE = "http://127.0.0.1:883
 JS = """async () => { const Z = window.ZApp, L = Z.list, wait = () => new Promise((r) => setTimeout(r, 0)), seen = new Set(), files = new Set(), bad = [], errs = [];
  addEventListener('error', (e) => { if (e.message) errs.push(e.message); });
  const st = [...new Set(L.makers.map((m) => (m.place || '').split(',').pop().trim()).filter(Boolean))];
- const todo = ['#/', '#/shop', '#/find', '#/makers', '#/saved', '#/how', '#/craft', '#/crafts', '#/time', '#/slow', '#/promise', '#/you', '#/lists', '#/checked', '#/bulk', '#/compare', '#/me', '#/choose', '#/choose?who=women&u=1000', '#/compare/ampor-enso-mystic-merlot,ampor-levo-dusky-olive', '#/find?g=1',
+ const todo = ['#/', '#/store', '#/store?c=Ampor&s=low', '#/bag', '#/orders', '#/shop', '#/find', '#/makers', '#/saved', '#/how', '#/craft', '#/crafts', '#/time', '#/slow', '#/promise', '#/you', '#/lists', '#/checked', '#/bulk', '#/compare', '#/me', '#/choose', '#/choose?who=women&u=1000', '#/compare/ampor-enso-mystic-merlot,ampor-levo-dusky-olive', '#/find?g=1',
   ...L.items.map((i) => '#/t/' + i.gid), ...L.makers.map((m) => '#/m/' + m.id), ...L.crafts.map((c) => '#/craft/' + c.id), ...L.slow.map((c) => '#/slow/' + c.id)];
  let n = 0, wide = [], noalt = 0, empty = [];
  while (todo.length) { const u = todo.shift(), k = decodeURI(u); if (seen.has(k)) continue; seen.add(k); if (/^#\\/list\\/|^#\\/find\\?.*(&.*){2}|^#\\/compare\\/.*,|^#\\/choose\\?.*(&.*){2}|^#\\/choose\\?.*s=/.test(u)) continue; // these lead to more of themselves for ever: compare.py and choose.py sample them
