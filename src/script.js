@@ -300,7 +300,7 @@
 
 /* one-question pop-up: once per visitor, after a pause or some scrolling */
 (function(){var p=document.getElementById('zpop');if(!p)return;var k='zpop-seen',seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
-if(seen||/join|contact|legal/.test(location.pathname))return;var done=false;
+if(seen||/join|contact|legal|buying/.test(location.pathname))return;var done=false;
 function open(){if(done||document.getElementById('zconsent'))return;done=true;p.hidden=false;requestAnimationFrame(function(){p.classList.add('show')});try{localStorage.setItem(k,'1')}catch(e){}}
 function close(){p.classList.remove('show');setTimeout(function(){p.hidden=true},450)}
 setTimeout(open,30000);window.addEventListener('scroll',function s(){if(window.scrollY>document.body.scrollHeight*.45){open();window.removeEventListener('scroll',s)}},{passive:true});

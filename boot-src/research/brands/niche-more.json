@@ -1,0 +1,373 @@
+[
+ {
+  "name": "Nolwa",
+  "url": "https://nolwastudio.com/",
+  "category": "Home",
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "founded": null,
+  "founders": [
+   "Rohit Naag"
+  ],
+  "makes": "Design objects made with Bidri and Etikoppaka craft",
+  "story": "Rohit Naag's studio, its name short for 'new old ways', reworks Bidri metal inlay and Etikoppaka woodcraft into present-day objects.",
+  "craft": "Bidri, Etikoppaka woodcraft",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "Global Indian: Rohit Naag and studio Nolwa",
+    "href": "https://www.globalindian.com/story/cover-story/rohit-naag-reviving-centuries-old-crafts-at-award-winning-studio-nolwa/"
+   },
+   {
+    "fact": "city",
+    "title": "Global Indian: Rohit Naag and studio Nolwa",
+    "href": "https://www.globalindian.com/story/cover-story/rohit-naag-reviving-centuries-old-crafts-at-award-winning-studio-nolwa/"
+   },
+   {
+    "fact": "story",
+    "title": "Global Indian: Rohit Naag and studio Nolwa",
+    "href": "https://www.globalindian.com/story/cover-story/rohit-naag-reviving-centuries-old-crafts-at-award-winning-studio-nolwa/"
+   },
+   {
+    "fact": "craft",
+    "title": "Global Indian: Rohit Naag and studio Nolwa",
+    "href": "https://www.globalindian.com/story/cover-story/rohit-naag-reviving-centuries-old-crafts-at-award-winning-studio-nolwa/"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Bihart",
+  "url": "https://bihart.in",
+  "category": "Clothing",
+  "city": "Patna",
+  "state": "Bihar",
+  "founded": 2020,
+  "founders": [
+   "Sumati Jalan"
+  ],
+  "makes": "Zero-waste clothing using Bihar weaves and crafts",
+  "story": "Sumati Jalan started the Patna label to put Bihar's weaves and crafts into clothing designed to leave no waste.",
+  "craft": "Bihar weaves and crafts",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory company page: BiHART",
+    "href": "https://yourstory.com/companies/bihart"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory company page: BiHART",
+    "href": "https://yourstory.com/companies/bihart"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory company page: BiHART",
+    "href": "https://yourstory.com/companies/bihart"
+   },
+   {
+    "fact": "story",
+    "title": "The Better India: Sumati Jalan's zero-waste brand BiHART",
+    "href": "https://thebetterindia.com/314359/sumati-jalan-zero-waste-clothing-brand-bihart-revives-bihar-art-challenges-stereotypes"
+   },
+   {
+    "fact": "craft",
+    "title": "The Better India: Sumati Jalan's zero-waste brand BiHART",
+    "href": "https://thebetterindia.com/314359/sumati-jalan-zero-waste-clothing-brand-bihart-revives-bihar-art-challenges-stereotypes"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Rumals of Chamba",
+  "url": "https://www.rumalsofchamba.com/",
+  "category": "Art and culture",
+  "city": "Kullu",
+  "state": "Himachal Pradesh",
+  "founded": null,
+  "founders": [
+   "Rohini Arora"
+  ],
+  "makes": "Hand-embroidered Chamba rumals and custom textile pieces",
+  "story": "At a Bajaura, Kullu centre, women serve a paid apprenticeship while master embroiderers from Chamba guide the work; about 10 inches are stitched on an average day.",
+  "craft": "Chamba rumal embroidery",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "The Nod: Rumals of Chamba",
+    "href": "https://thenodmag.com/content/rumals-of-chamba-indian-pahari-textile-craft-revival-rohini-arora"
+   },
+   {
+    "fact": "city",
+    "title": "The Nod: Rumals of Chamba",
+    "href": "https://thenodmag.com/content/rumals-of-chamba-indian-pahari-textile-craft-revival-rohini-arora"
+   },
+   {
+    "fact": "story",
+    "title": "The Nod: Rumals of Chamba",
+    "href": "https://thenodmag.com/content/rumals-of-chamba-indian-pahari-textile-craft-revival-rohini-arora"
+   },
+   {
+    "fact": "craft",
+    "title": "The Nod: Rumals of Chamba",
+    "href": "https://thenodmag.com/content/rumals-of-chamba-indian-pahari-textile-craft-revival-rohini-arora"
+   }
+  ],
+  "flags": [
+   "founding year conflicts: own site says 2019, The Nod says formalised during the pandemic",
+   "founder is New Delhi-based; production centre is in Bajaura, Kullu"
+  ]
+ },
+ {
+  "name": "Kala Raksha",
+  "url": "https://www.kala-raksha.org/",
+  "category": "Accessories",
+  "city": "Sumrasar Sheikh",
+  "state": "Gujarat",
+  "founded": 1993,
+  "founders": [
+   "Prakash Bhanani",
+   "Dayaben Bhanani",
+   "Judy Frater"
+  ],
+  "makes": "Embroidered apparel, bags and fabric board games from Kutch",
+  "story": "Artisans, mostly women, carry Kutch embroidery into new designs, such as a board game worked in Jat embroidery on cotton.",
+  "craft": "Kutch embroidery",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Outlook Traveller: Kala Raksha",
+    "href": "https://www.outlooktraveller.com/experiences/heritage/how-this-kutch-non-profits-crafts-are-winning-hearts-everywhere"
+   },
+   {
+    "fact": "founders",
+    "title": "Outlook Traveller: Kala Raksha",
+    "href": "https://www.outlooktraveller.com/experiences/heritage/how-this-kutch-non-profits-crafts-are-winning-hearts-everywhere"
+   },
+   {
+    "fact": "story",
+    "title": "Outlook Traveller: Kala Raksha",
+    "href": "https://www.outlooktraveller.com/experiences/heritage/how-this-kutch-non-profits-crafts-are-winning-hearts-everywhere"
+   },
+   {
+    "fact": "craft",
+    "title": "Outlook Traveller: Kala Raksha",
+    "href": "https://www.outlooktraveller.com/experiences/heritage/how-this-kutch-non-profits-crafts-are-winning-hearts-everywhere"
+   },
+   {
+    "fact": "city",
+    "title": "Kala Raksha: the trust",
+    "href": "https://www.kala-raksha.org/trust.htm"
+   }
+  ],
+  "flags": [
+   "project began 1991; registered 1993"
+  ]
+ },
+ {
+  "name": "Shrujan",
+  "url": "https://shrujan.org/",
+  "category": "Clothing",
+  "city": "Bhuj",
+  "state": "Gujarat",
+  "founded": 1969,
+  "founders": [
+   "Chandaben Shroff"
+  ],
+  "makes": "Hand-embroidered textiles by women across Kutch",
+  "story": "Chandaben Shroff began by giving 30 saris to 30 women to embroider; the pieces sold at a Mumbai exhibition and more orders followed.",
+  "craft": "Kutch hand embroidery",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory: Shrujan",
+    "href": "https://yourstory.com/2016/04/shrujan"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory: Shrujan",
+    "href": "https://yourstory.com/2016/04/shrujan"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory: Shrujan",
+    "href": "https://yourstory.com/2016/04/shrujan"
+   },
+   {
+    "fact": "story",
+    "title": "YourStory: Shrujan",
+    "href": "https://yourstory.com/2016/04/shrujan"
+   },
+   {
+    "fact": "craft",
+    "title": "YourStory: Shrujan",
+    "href": "https://yourstory.com/2016/04/shrujan"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Maavni Designs",
+  "url": "https://maavni.com/",
+  "category": "Home",
+  "city": "Bhubaneswar",
+  "state": "Odisha",
+  "founded": 2019,
+  "founders": [
+   "Smaranika Mohapatra"
+  ],
+  "makes": "Home decor, apparel and accessories using Odisha crafts",
+  "story": "Smaranika Mohapatra left an IT career in Bengaluru to sell work by Odisha craftspeople, including pattachitra painters.",
+  "craft": "Pattachitra and Odisha handicrafts",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory Startup Bharat: Maavni Designs",
+    "href": "https://yourstory.com/2021/09/startup-bharat-bhubaneswar-based-ecommerce-startup"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory Startup Bharat: Maavni Designs",
+    "href": "https://yourstory.com/2021/09/startup-bharat-bhubaneswar-based-ecommerce-startup"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory Startup Bharat: Maavni Designs",
+    "href": "https://yourstory.com/2021/09/startup-bharat-bhubaneswar-based-ecommerce-startup"
+   },
+   {
+    "fact": "story",
+    "title": "YourStory Startup Bharat: Maavni Designs",
+    "href": "https://yourstory.com/2021/09/startup-bharat-bhubaneswar-based-ecommerce-startup"
+   },
+   {
+    "fact": "craft",
+    "title": "YourStory Startup Bharat: Maavni Designs",
+    "href": "https://yourstory.com/2021/09/startup-bharat-bhubaneswar-based-ecommerce-startup"
+   }
+  ],
+  "flags": []
+ },
+ {
+  "name": "Chitrika",
+  "url": "https://www.chitrika.org/",
+  "category": "Clothing",
+  "city": "",
+  "state": "Andhra Pradesh",
+  "founded": 2005,
+  "founders": [
+   "Vijaya Switha"
+  ],
+  "makes": "Handloom saris and textiles, many in hand-spun cotton",
+  "story": "Weavers in East Godavari, Srikakulam and Narayanpet work jamdani and interlocked borders, mostly on hand-spun and semi-khadi cotton.",
+  "craft": "Jamdani and Kuppadam handloom weaving",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "The Better India: Chitrika",
+    "href": "https://www.thebetterindia.com/214237/chitrika-artisans-sarees-jamdani-hand-spun-cotton-handloom-buy-online-lifestyle-char01/amp/"
+   },
+   {
+    "fact": "founders",
+    "title": "The Better India: Chitrika",
+    "href": "https://www.thebetterindia.com/214237/chitrika-artisans-sarees-jamdani-hand-spun-cotton-handloom-buy-online-lifestyle-char01/amp/"
+   },
+   {
+    "fact": "story",
+    "title": "The Better India: Chitrika",
+    "href": "https://www.thebetterindia.com/214237/chitrika-artisans-sarees-jamdani-hand-spun-cotton-handloom-buy-online-lifestyle-char01/amp/"
+   },
+   {
+    "fact": "craft",
+    "title": "The Better India: Chitrika",
+    "href": "https://www.thebetterindia.com/214237/chitrika-artisans-sarees-jamdani-hand-spun-cotton-handloom-buy-online-lifestyle-char01/amp/"
+   }
+  ],
+  "flags": [
+   "base city unclear; clusters are in Andhra Pradesh and Telangana"
+  ]
+ },
+ {
+  "name": "KashmirBox",
+  "url": "https://www.kashmirbox.com/",
+  "category": "Clothing",
+  "city": "Srinagar",
+  "state": "Jammu and Kashmir",
+  "founded": null,
+  "founders": [
+   "Muheet",
+   "Ishfaq"
+  ],
+  "makes": "Kashmiri products, including sozni-embroidered menswear",
+  "story": "Its AAGAZ menswear line, made with designer Yawar Abdal, puts sozni needlework on shirts and kurtas and ties the embroidery to artisan identification codes.",
+  "craft": "Sozni embroidery",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "Greater Kashmir: KashmirBox and Yawar Abdal unveil AAGAZ",
+    "href": "https://www.greaterkashmir.com/business/kashmirbox-yawar-abdal-unveil-aagaz-to-bring-kashmirs-sozni-heritage-to-contemporary-menswear-12744373"
+   },
+   {
+    "fact": "city",
+    "title": "Greater Kashmir: KashmirBox and Yawar Abdal unveil AAGAZ",
+    "href": "https://www.greaterkashmir.com/business/kashmirbox-yawar-abdal-unveil-aagaz-to-bring-kashmirs-sozni-heritage-to-contemporary-menswear-12744373"
+   },
+   {
+    "fact": "story",
+    "title": "Greater Kashmir: KashmirBox and Yawar Abdal unveil AAGAZ",
+    "href": "https://www.greaterkashmir.com/business/kashmirbox-yawar-abdal-unveil-aagaz-to-bring-kashmirs-sozni-heritage-to-contemporary-menswear-12744373"
+   },
+   {
+    "fact": "craft",
+    "title": "Greater Kashmir: KashmirBox and Yawar Abdal unveil AAGAZ",
+    "href": "https://www.greaterkashmir.com/business/kashmirbox-yawar-abdal-unveil-aagaz-to-bring-kashmirs-sozni-heritage-to-contemporary-menswear-12744373"
+   }
+  ],
+  "flags": [
+   "founders' surnames not given in source"
+  ]
+ },
+ {
+  "name": "Karghewale",
+  "url": "https://www.karghewale.com/",
+  "category": "Clothing",
+  "city": "Maheshwar",
+  "state": "Madhya Pradesh",
+  "founded": 2020,
+  "founders": [
+   "Nivedita Rai",
+   "Sourodip Ghosh"
+  ],
+  "makes": "Handloom saris, yardage and towels from Maheshwar and other weaves",
+  "story": "Nivedita Rai and Sourodip Ghosh began with handloom weaving in Maheshwar and have since added block print, shibori and embroidery.",
+  "craft": "Maheshwari handloom",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory: Karghewale",
+    "href": "https://yourstory.com/socialstory/2026/05/karghewale-creating-new-generation-of-artisan-entrepreneurs"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory: Karghewale",
+    "href": "https://yourstory.com/socialstory/2026/05/karghewale-creating-new-generation-of-artisan-entrepreneurs"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory: Karghewale",
+    "href": "https://yourstory.com/socialstory/2026/05/karghewale-creating-new-generation-of-artisan-entrepreneurs"
+   },
+   {
+    "fact": "story",
+    "title": "YourStory: Karghewale",
+    "href": "https://yourstory.com/socialstory/2026/05/karghewale-creating-new-generation-of-artisan-entrepreneurs"
+   },
+   {
+    "fact": "craft",
+    "title": "YourStory: Karghewale",
+    "href": "https://yourstory.com/socialstory/2026/05/karghewale-creating-new-generation-of-artisan-entrepreneurs"
+   }
+  ],
+  "flags": []
+ }
+]

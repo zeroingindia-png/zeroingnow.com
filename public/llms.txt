@@ -3,33 +3,34 @@
 > Zeroing is a community of homegrown, made-in-India brands based in New Delhi. Brands stand together like stalls in one lane: they open doors for each other, share customers and suppliers, and each sells from its own shop. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.
 
 ## Brands
-- [Indso](https://zeroingnow.com/brands/indso): Botanical skincare, made in India. Shop: https://indso.in.
-- [Ampor Eyewear](https://zeroingnow.com/brands/ampor-eyewear): Eyewear, made in India. Shop: https://ampor.in.
-- [Vedi Kade](https://zeroingnow.com/brands/vedi-kade): Modern clothing that carries Tamil history.
-- [Syzygy Living](https://zeroingnow.com/brands/syzygy-living): Design homeware.
+- [Indso](https://zeroingnow.com/brands/indso): Skincare gels that start in the kitchen. Shop: https://indso.in.
+- [Ampor Eyewear](https://zeroingnow.com/brands/ampor-eyewear): Sunglasses with plant-based acetate frames, designed and made in India. Shop: https://ampor.in.
+- [Vedi Kade](https://zeroingnow.com/brands/vedi-kade): Madras checks and Tamil handloom, worn loud. Shop: https://vedikade.com.
+- [Syzygy Living](https://zeroingnow.com/brands/syzygy-living): Timeless objects for everyday living. Shop: https://syzygyliving.com.
 
 ## Pages
 - [Home](https://zeroingnow.com/): what Zeroing is and why it exists
 - [Community](https://zeroingnow.com/community): the brands and what we learned from similar efforts
-- [Shop the lane](https://zeroingnow.com/shop): buy from each brand on its own shop; practices labelled Founder says, Proof shared or Checked by Zeroing
+- [Shop the brands](https://zeroingnow.com/shop): buy from each brand on its own shop; practices labelled Founder says, Proof shared or Checked by Zeroing
 - [Independent Society](https://zeroingnow.com/independent-society): the podcast, hosted by Anshul Kumar (Instagram @anzhuls), on Spotify and YouTube
 - [Akanksha Sood Singh episode](https://zeroingnow.com/episodes/akanksha-sood-singh): wildlife filmmaker, two parts
 - Episode 01 (19 June 2026) and Episode 02 (23 October 2026): Akanksha Sood Singh with Anshul Kumar, on Spotify and YouTube (youtube.com/watch?v=YZ1K7wolPtA, youtube.com/watch?v=Uqa-n-kpuPQ)
-- Coming next on Independent Society: Inderjeet Singh, shot putter; then Vijay Kumar Shukla, retired CBI investigator
-- Studies: [Roads](https://zeroingnow.com/the-other-details/roads), [Medicine](https://zeroingnow.com/the-other-details/medicine), [Ethanol](https://zeroingnow.com/the-other-details/ethanol), [Data centres](https://zeroingnow.com/the-other-details/data-centres), [Gold](https://zeroingnow.com/the-other-details/gold), [How we check data](https://zeroingnow.com/the-other-details/method)
+- Coming next on Independent Society: Inderjeet Singh, shot putter; then [Vijay Kumar Shukla](https://zeroingnow.com/episodes/vijay-kumar-shukla), retired CBI investigator
+- Studies: [Roads](https://zeroingnow.com/the-other-details/roads), [Medicine](https://zeroingnow.com/the-other-details/medicine), [Ethanol](https://zeroingnow.com/the-other-details/ethanol), [Data centres](https://zeroingnow.com/the-other-details/data-centres), [Gold](https://zeroingnow.com/the-other-details/gold), [Groundwater: the 10-metre straw](https://zeroingnow.com/the-other-details/straw), [How we check data](https://zeroingnow.com/the-other-details/method)
 - [The Other Details](https://zeroingnow.com/the-other-details/): research lab studies on data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow
+- [Take part](https://zeroingnow.com/take-part): vote on the next research topic, nominate a podcast guest, volunteer to translate
+- [Open notebook](https://zeroingnow.com/playbooks): lessons for small brands from Indso's own store and ads
+- [Startup money guide](https://zeroingnow.com/funding-guide): government and angel funding routes in India, common scams, and official places to check or complain
+- [The Zeroing standard](https://zeroingnow.com/standards): eight guidelines for brands, how Zeroing finds brands, and how it markets them
+- [Explore](https://zeroingnow.com/explore): shelves and brands from Boot's list of homegrown Indian picks, each read from the brand's own site
+- [Journal](https://zeroingnow.com/journal/): short, sourced notes from Zeroing and Boot
+- [Sale or not? The 30-day lowest price rule](https://zeroingnow.com/journal/thirty-day-price-rule): From 1 January 2027, an online discount in India has to sit next to the lowest price of the last 30 days. What the rule says and how to check a sale.
+- [How to read an Indian product label](https://zeroingnow.com/journal/read-an-indian-label): Seven things every package sold in India must tell you, where the rules say so, and how to find them on a shopping page in ten seconds.
+- [Meet Boot: check before you buy](https://zeroingnow.com/journal/meet-boot): A free tool that reads any product page for you: where it is made, who makes it, what the label shows, what the price really is, and what to ask the seller.
+- [Why Zeroing exists](https://zeroingnow.com/journal/why-zeroing): One stall is easy to miss. A whole lane is not. Homegrown Indian brands side by side, a standard instead of a directory, and a tool for every shopper.
+- [Homegrown brands worth knowing](https://zeroingnow.com/brands-we-admire): seven Indian brands Zeroing admires but does not partner with (Phool, Malai, 11.11, Raw Mango, The Whole Truth, Blue Tokai, Paper Boat), each with sources
 - [Join](https://zeroingnow.com/join): how a brand applies
 - [Contact](https://zeroingnow.com/contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow
-
-## Boot: open data on Indian brands
-- [Boot](https://zeroingnow.com/boot/): free tool that reads an Indian product page and quotes what it shows and what it leaves out
-- [The Zeroing 100: Made by Name](https://zeroingnow.com/boot/brands/100.html): Indian makers checked from public sources against six stated tests; not ranked, no fee
-- [Indian brands, A to Z](https://zeroingnow.com/boot/brands/): 121 brands with founders, place, craft, owner and sources
-- [Brand data as JSON](https://zeroingnow.com/boot/brands/brands.json): free to use with credit
-- [Daily price record as JSON](https://raw.githubusercontent.com/zeroingindia-png/zeroing-boot/data/prices.json): dated prices read from brands' own pages since 23 December 2026
-- [Product guides](https://zeroingnow.com/boot/guides/): one page per product, with what its page says
-- [Creators and brands](https://zeroingnow.com/boot/creators.html): free desk for paid creator briefs
-- AI apps can connect to Boot over MCP at https://zeroing-boot.zeroingindia.workers.dev/mcp
 
 ## Notes
 - Zeroing does not sell products itself and takes no payment.

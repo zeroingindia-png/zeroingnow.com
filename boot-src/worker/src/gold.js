@@ -1,8 +1,9 @@
-// The Zeroing gold standard for a product page: 36 plain yes-or-no checks, the same for every brand.
-// 24 essentials decide the medal. 12 more ("goes further") show who tells a shopper what most pages leave out; Gold needs half of them.
+// How much a product page tells a shopper: 36 plain yes-or-no questions, the same for every brand.
+// One grade comes out: the share answered, in three words (guides-core.js, level). 24 are essentials; 12 ("goes further") are what most pages leave out.
 // It measures what a brand tells a shopper before they pay: on the product page, or one tap away on its own policy, contact
 // and about pages. An answer found one tap away counts, and carries the address it came from. It says nothing about how good the product is.
 // A check that doesn't apply to this kind of product is left out of the count. Every yes carries the page's own words.
+import core from "../../app/guides-core.js";
 const at = (text, re) => { const m = re.exec(text); if (!m) return ""; const s = Math.max(0, m.index - 30), e = Math.min(text.length, m.index + m[0].length + 70); return (s ? "…" : "") + text.slice(s, e).replace(/\s+/g, " ").replace(s && /\S/.test(text[s - 1]) ? /^\S+\s/ : /^/, "").trim() + (e < text.length ? "…" : ""); };
 export const GROUPS = ["Who made it", "What it is", "Using it", "Honest claims", "The price", "After you pay"];
 // what a brand may answer once for everything it sells. Anything about this one product must be on its own page.
@@ -69,7 +70,7 @@ export function goldStandard({ text, body, f, label, pricing, g, durable, shop =
   far(5, "where", "Where it is delivered", /(across|pan|all over|anywhere in|throughout|within)[- ]india|(ship|deliver)[a-z]* (worldwide|internationally|abroad|globally|to \d+)|international (shipping|orders|delivery)|\bpin ?codes?\b|serviceable/i, "Say where you deliver, in India and abroad.");
   far(5, "faq", "Questions answered before you buy", /(\bfaqs?\b|frequently asked questions?|questions? (and|&) answers?)[^?]{4,160}\?|\b(how|what|can|does|is|will|are) [a-z' ,\-]{8,90}\?[^?]{10,400}\b(how|what|can|does|is|will|are) [a-z' ,\-]{8,90}\?/i, "Answer the three questions buyers ask most.");
   all.forEach((x, i) => { if (i >= extra) x.more = true; });
-  const count = all.filter((x) => x.met !== null), met = count.filter((x) => x.met).length, core = count.filter((x) => !x.more), more = count.filter((x) => x.more), coreMet = core.filter((x) => x.met).length, moreMet = more.filter((x) => x.met).length, pct = core.length ? coreMet / core.length : 0, must = ["maker", "origin", "bold", "price", "full_list"].filter((k) => all.find((x) => x.key === k)?.met === false);
-  const tier = by("origin").status === "fails" ? "None" : pct >= 0.9 && !must.length && moreMet * 2 >= more.length ? "Gold" : pct >= 0.75 ? "Silver" : pct >= 0.55 ? "Bronze" : "None";
-  return { met, of: count.length, tier, must, core: [coreMet, core.length], more: [moreMet, more.length], checks: all };
+  const count = all.filter((x) => x.met !== null), met = count.filter((x) => x.met).length, ess = count.filter((x) => !x.more), more = count.filter((x) => x.more), coreMet = ess.filter((x) => x.met).length, moreMet = more.filter((x) => x.met).length, must = ["maker", "origin", "bold", "price", "full_list"].filter((k) => all.find((x) => x.key === k)?.met === false);
+  const l = core.level(met, count.length);
+  return { met, of: count.length, level: l.key, says: l.says, must, core: [coreMet, ess.length], more: [moreMet, more.length], checks: all };
 }

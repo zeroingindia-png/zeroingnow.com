@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iUYuwLupsO1GOrvLXqdWXymL/0oBDF1djOk2+3LN+d8=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-jYcRJxAzG/N1DJ3ZnW3tl3vqJsLCiCZDZWJfzu/lL6U=' 'sha256-NbC08x4jEs4GVlyrlDPK/VWM6lodqz6pYm7+6gpy8dk=' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://formsubmit.co https://eu.i.posthog.com https://eu-assets.i.posthog.com https://zeroing-boot.zeroingindia.workers.dev https://raw.githubusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="I_2Pg3-2TY7JPOtMuB0WfO8n1XlkgRyKxHc2pVj1v-s">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias reset opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+var zc=(function(){try{return localStorage.getItem('z:consent')}catch(e){return null}})(),zo={api_host:'https://eu.i.posthog.com',persistence:zc==='yes'?'localStorage+cookie':'memory',disable_session_recording:true,capture_pageview:true,capture_pageleave:true,autocapture:true};if(zc!=='yes')zo.cookieless_mode='always';
+posthog.init('phc_oZqJvbNp6U9eteNHGcXc5b6xcu9NYzqtTNdRsxyW6eSz',zo);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host&&window.posthog&&posthog.capture)posthog.capture('outbound_click',{url:a.href,host:a.host,page:location.pathname});},true);
+</script>
 <title>Page not found · Zeroing</title>
 <link rel="canonical" href="https://zeroingnow.com/404">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zeroing"><meta property="og:locale" content="en_IN">
@@ -175,6 +181,14 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .tile-text p { color: var(--ink-2); }
 .tile-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 4px; }
 
+/* films: vertical brand films, tap to play */
+.films { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
+.films-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 32px var(--pad-r) 8px var(--pad-l); scrollbar-width: thin; max-width: var(--wrap); margin: 0 auto; box-sizing: content-box; }
+.film-item { flex: none; width: clamp(240px, 26vw, 340px); scroll-snap-align: start; display: grid; gap: 12px; margin: 0; }
+.film-frame { aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #1a1714; }
+.film-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-item figcaption { display: grid; gap: 4px; }
+.film-item figcaption span { color: var(--ink-2); font-size: .95em; }
 /* craft strip: a plain horizontal row of photographs */
 .craft { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
 .craft-head { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad-r) 0 var(--pad-l); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 16px 48px; align-items: end; box-sizing: content-box; }
@@ -400,6 +414,12 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .zform .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .zform button[disabled] { opacity: .6; cursor: progress; }
 .zform .status { font-weight: 600; }
+.zform .choices { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.zform .choices legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.zform .choice { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 12px 16px; border: 1px solid rgba(27,26,24,.28); border-radius: 10px; background: #fffdf9; font-weight: 500; cursor: pointer; transition: border-color .2s, background .2s; }
+.zform .choice:hover { border-color: var(--ink); }
+.zform .choice:has(input:checked) { border-color: var(--sindoor); background: #fff6ef; }
+.zform .choice input { width: 18px; height: 18px; flex: none; accent-color: var(--sindoor); margin: 0; }
 .contact-top h1 { font-size: var(--h1); }
 .copy { margin-left: 8px; border: 1px solid var(--line); background: none; font: inherit; font-size: 0.78rem; font-weight: 600; border-radius: 999px; padding: 1px 10px; cursor: pointer; }
 .copy:hover { border-color: var(--ink); }
@@ -412,7 +432,8 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .join .pill.solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .join .pill.solid:hover { background: var(--sindoor); border-color: var(--sindoor); color: #fff; }
 .join-row { display: grid; gap: 22px; margin-top: 20px; }
-.foot { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(246,242,234,.18); display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 28px; }
+.foot { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(246,242,234,.18); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 28px; }
+.foot .letter { grid-column: 1 / -1; max-width: 560px; }
 .foot h3 { font-family: var(--font); font-size: var(--small); font-weight: 600; color: rgba(246,242,234,.6); margin-bottom: 10px; letter-spacing: 0; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .foot ul a { text-decoration: none; color: var(--paper); }
@@ -461,18 +482,21 @@ img.pending { opacity: 0; } img { transition: opacity 500ms; }
   .cases li { grid-template-rows: none; }
   .hero2-frames { grid-template-columns: 1fr 1fr; }
   .hero2-frames figure:nth-child(2) { grid-column: 1 / -1; order: -1; }
-  .foot { grid-template-columns: 1fr 1fr; }
+  .foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .letter { grid-column: 1 / -1; }
   .zform { grid-template-columns: 1fr; }
   .gallery .photo, .gallery .photo.w, .gallery .photo.h, .gallery .photo.t { grid-column: span 12; aspect-ratio: 4 / 3; }
   .highlights a { grid-template-columns: 4rem minmax(0, 1fr); }
   .hl-play { display: none; }
   .brand-hero .hero-photo { order: -1; aspect-ratio: 4 / 3; }
+  /* portrait brand photos: a squarer frame, cropped from near the top so faces stay whole */
+  .brand-hero .hero-photo:not(.logo):not(.word) { aspect-ratio: 1 / 1; }
+  .brand-hero .hero-photo:not(.logo):not(.word) img { object-position: 50% 12%; }
 }
 @media (max-width: 520px) {
   .head .pill { display: none; }
   .stepper { grid-template-columns: 1fr; }
-  .foot { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr 1fr; }
   .facts-list div { grid-template-columns: 1fr; gap: 2px; }
   .ln-title { display: none; }
 }
@@ -932,7 +956,6 @@ main { counter-reset: zsec; }
 .ls:hover img{transform:scale(1.05)}
 .ls::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,18,16,.5))}
 .ls figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font-weight:600;font-size:.95rem}
-.stock-credit{max-width:var(--wrap);margin:12px auto 0;font-size:.78rem;color:var(--ink-2)}
 @media (max-width:760px){.lane-strip{grid-template-columns:1fr 1fr;height:auto}.ls-a{grid-column:1/3;aspect-ratio:16/10}.ls-b,.ls-c{aspect-ratio:3/4}}
 
 /* brand showcase */
@@ -971,7 +994,6 @@ main { counter-reset: zsec; }
 .ls{border-radius:0}
 .ls img,.sc-img img,.hb img{filter:saturate(.82) sepia(.14) contrast(.96)}
 .ls::after{background:linear-gradient(180deg,rgba(245,240,231,.0) 55%,rgba(30,27,24,.55))}
-.stock-credit{max-width:var(--wrap);margin:14px auto 0}
 .sc-img{border-radius:6px;background:var(--paper-2)}
 .sc-word .sc-img img{background:var(--paper-2);filter:none;mix-blend-mode:multiply}
 .sc-more .sc-img img{filter:invert(1) brightness(2)}
@@ -985,6 +1007,24 @@ main { counter-reset: zsec; }
 .sc-word .sc-img,.sc-more .sc-img{aspect-ratio:1/1}
 @media (max-width:760px){.lane-strip{height:auto}.ls-a{aspect-ratio:16/10}.ls-b,.ls-c{aspect-ratio:3/4}.hf-bg{object-position:78% 30%}}
 .pnote{margin-top:6px;padding:12px 16px;border-left:3px solid var(--sindoor);background:#fffdf9;border-radius:6px;font-size:1rem!important;color:var(--ink)!important}
+
+/* full-bleed heroes on inner pages */
+.hero-full .pill.solid{background:#f5f0e7;color:#24211d;border-color:#f5f0e7}
+.hero-full .pill.line{color:#f5f0e7;border-color:rgba(245,240,231,.55);background:transparent}
+.hero-full .pill.line:hover{border-color:#f5f0e7}
+.hero-full .pill.spotify:hover{color:#f5f0e7;border-color:#f5f0e7}
+.hf-pod .hf-bg{object-position:50% 60%}
+.hf-pod .lane-title{max-width:none}
+.hf-pod::before{background:linear-gradient(0deg,rgba(30,27,24,.94) 0%,rgba(30,27,24,.6) 38%,rgba(30,27,24,.05) 72%)}
+.hf-pod .hf-bg{object-position:45% 55%}
+/* brand page: what the brand does for the lane */
+.lane-list{list-style:none;max-width:var(--wrap);margin:36px auto 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.lane-list li{padding-top:16px;border-top:1px solid var(--ink);display:grid;gap:6px;align-content:start}
+.lane-list .lane-n{font-family:var(--font-display);font-weight:700;font-size:2.2rem;line-height:1;color:var(--sindoor);letter-spacing:-.03em}
+.lane-list b{font-size:1.15rem;color:var(--ink)}
+.lane-list p{margin:0;color:var(--ink-2);line-height:1.55}
+#lane .actions{max-width:var(--wrap);margin-left:auto;margin-right:auto}
+#top.f-haldi .hero-photo img{object-position:68% 45%}
 
 /* ---------- logos: optical sizing ----------
    Brand marks run from 4:1 to 8:1. Equal width or equal height makes the long ones whisper and the
@@ -1000,6 +1040,208 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 .board img{max-height:calc(40px * var(--k,1))}
 .brand-hero .hero-photo.logo img,.brand-card .card-img.logo img{width:calc(100% * var(--s,1));max-height:none}
 .sc-word .sc-img img{width:calc(76% * var(--s,1));max-height:none}
+
+/* hero loop: a 12 s silent film of the lane, portrait on phones */
+.hero-full .hf-video{object-position:50% 50%;filter:saturate(.85) sepia(.12) contrast(.97) brightness(.9)}
+@media (max-width:760px){.hero-full .hf-video{object-position:50% 50%}}
+@media (max-width:760px){.hero-full:has(.hf-video)::before{background:linear-gradient(0deg,rgba(30,27,24,.94) 8%,rgba(30,27,24,.74) 52%,rgba(30,27,24,.5) 100%)}}
+
+/* brand hero: silent looping film */
+.brand-hero .hero-photo.hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* guest page without a cleared portrait: initials on the porthole */
+.porthole .vks-inside { display: grid; place-items: center; background: var(--ink); }
+.porthole .vks-ini { font-family: var(--font-serif); font-size: clamp(4rem, 12vw, 9rem); color: var(--paper); letter-spacing: .02em; line-height: 1; }
+.vks-lede { margin: 0; }
+.vks-cases .rs-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 900px) { .vks-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Community film on the home page */
+.community-film { background: #0b0c10; padding: 0; margin: 0; }
+.community-film .cf-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0c10; }
+@media (max-width: 760px) {
+  .community-film .cf-video { aspect-ratio: 9 / 16; width: min(100%, calc(92svh * 9 / 16)); height: auto; margin: 0 auto; }
+}
+
+/* Comfortable tap targets on phones (about 44 px), without moving the layout */
+.sc-out { display: inline-block; padding-block: 11px; margin-block: -5px -11px; }
+.bname { display: inline-block; padding-block: 10px; margin-block: -10px; }
+/* Independent Society: the gift video as a wide band above the title, so nothing covers the hand-over */
+.hf-pod{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0}
+.hf-pod .hf-bg{position:relative;inset:auto;height:auto;aspect-ratio:2/1;max-height:60vh;object-position:50% 38%;z-index:0;filter:none}
+.hf-pod::before{display:none}
+.hf-pod .hf-inner{width:auto;padding-top:36px;padding-bottom:56px}
+@media (max-width:760px){.hf-pod .hf-bg{aspect-ratio:3/2;object-position:50% 40%}.hf-pod .hf-inner{padding-top:28px;padding-bottom:44px}}
+
+/* ---------- 14 explore and journal ---------- */
+.shelves { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); max-width: var(--wrap); }
+.shelves li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.shelf { display: grid; gap: 6px; align-content: start; height: 100%; padding: 28px 24px 24px; text-decoration: none; transition: background-color 200ms var(--ease); }
+.shelf-ico { color: var(--ink); margin-bottom: 18px; transition: color 200ms var(--ease), transform 300ms var(--ease); }
+.shelf-name { font-family: var(--font-display); font-variation-settings: "opsz" 64, "wdth" 96; font-weight: 700; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.1; }
+.shelf-what { color: var(--ink-2); font-size: var(--small); line-height: 1.45; }
+.shelf-n > span + span::before { content: " · "; }
+.shelf-n { margin-top: 14px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
+.shelf:hover { background: var(--paper-2); }
+.shelf:hover .shelf-ico { color: var(--sindoor); transform: translateY(-2px); }
+.shelf:hover .shelf-name { color: var(--sindoor); }
+
+.brand-wall { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 32px; max-width: var(--wrap); }
+.brand-wall li { border-top: 1px solid var(--line); }
+.bw { display: block; padding: 13px 0 15px; min-height: 44px; text-decoration: none; }
+.bw-name, .bw-n { display: block; line-height: 1.35; }
+.bw-name { font-family: var(--font-display); font-variation-settings: "opsz" 32, "wdth" 96; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em; }
+.bw-n { font-size: 0.86rem; color: var(--ink-2); }
+.bw:hover .bw-name { color: var(--sindoor); }
+
+.next-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); max-width: var(--wrap); }
+.ns { display: grid; gap: 12px; align-content: start; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); text-decoration: none; border: 1px solid var(--line); transition: border-color 200ms var(--ease); }
+.ns-boot { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ns-boot .ns-kick, .ns-boot .ns-text { color: #cfc8bc; }
+.ns-title { font-family: var(--font-display); font-variation-settings: "opsz" 64, "wdth" 96; font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.08; }
+.ns-boot .ns-title em { color: #f2b8ae; }
+.ns-text { color: var(--ink-2); max-width: 30em; }
+.ns-go { margin-top: 8px; font-weight: 600; }
+.ns:hover { border-color: var(--sindoor); }
+.ns:hover .ns-go { color: var(--sindoor); }
+.ns-boot:hover .ns-go { color: #f2b8ae; }
+
+.jlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px); max-width: var(--wrap); }
+.jcard { display: grid; gap: 10px; text-decoration: none; }
+.jfig { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
+.jfig img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.jfig-boot { display: grid; place-items: center; align-content: center; gap: 18px; background: var(--ink); }
+.jfig-boot img { width: clamp(72px, 12vw, 140px); height: auto; border-radius: 22%; object-fit: contain; }
+.jfig-word { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.8rem); color: var(--paper); }
+.jcard .jk { margin-top: 8px; }
+.jt { font-family: var(--font-display); font-variation-settings: "opsz" 64, "wdth" 96; font-weight: 700; font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+.jd { color: var(--ink-2); max-width: 34em; }
+.jcard:hover .jt { color: var(--sindoor); }
+.jcard:hover .jfig img { transform: scale(1.02); }
+
+.post-head { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(28px, 4vw, 48px); display: grid; gap: 18px; }
+.post-head .kicker a { color: inherit; }
+.post-head h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); max-width: 16em; }
+.post-meta { display: flex; gap: 18px; font-family: var(--font-mono); font-size: 0.78rem; }
+.post-fig { padding: 0 var(--pad-r) 0 var(--pad-l); max-width: calc(var(--wrap) + var(--pad-l) + var(--pad-r)); }
+.post-fig .jfig { aspect-ratio: 21 / 9; }
+.post-body { padding: clamp(36px, 5vw, 64px) var(--pad-r) clamp(56px, 8vw, 112px) var(--pad-l); max-width: calc(42rem + var(--pad-l) + var(--pad-r)); }
+.post-body > * + * { margin-top: 1.1em; }
+.post-body h2 { margin-top: 2em; font-family: var(--font-display); font-variation-settings: "opsz" 48, "wdth" 96; font-weight: 700; font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.015em; line-height: 1.15; }
+.post-body p, .post-body li { max-width: 40em; }
+.post-body ul, .post-body ol { padding-left: 1.2em; }
+.post-body li + li { margin-top: 0.6em; }
+.post-body li::marker { color: var(--sindoor); }
+.post-body a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.post-body .pill { text-decoration: none; }
+.post-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.2em !important; }
+.post-note { margin-top: 2em !important; padding-top: 1em; border-top: 1px solid var(--line); font-size: var(--small); color: var(--ink-2); }
+.post-sources { margin-top: 2.4em; padding-top: 1.2em; border-top: 1px solid var(--line); }
+.post-sources h2 { margin-top: 0; font-size: 1.05rem; }
+.post-sources ol { margin: 0.8em 0 0; font-size: var(--small); color: var(--ink-2); }
+.post-sources a { overflow-wrap: anywhere; }
+.jmore { list-style: none; margin: 28px 0 0; padding: 0; max-width: var(--wrap); }
+.jmore li { border-top: 1px solid var(--line); }
+.jmore a { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; text-decoration: none; }
+.jmore .jt { font-size: 1.3rem; }
+.jmore a:hover .jt { color: var(--sindoor); }
+@media (max-width: 760px) {
+  .next-strip, .jlist { grid-template-columns: 1fr; }
+  .shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf { padding: 20px 16px; }
+  .shelf-ico { width: 44px; height: 44px; margin-bottom: 10px; }
+  .shelf-name { font-size: 1.2rem; }
+  .brand-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+  .bw { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .post-fig .jfig { aspect-ratio: 4 / 3; }
+  .jmore a { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .shelf-ico, .jfig img { transition: none; } }
+
+/* ---------- 14 quiet (Dec 2026): calmer type, one accent used sparingly, tighter rhythm ---------- */
+:root {
+  --h1: clamp(2.3rem, 4.8vw, 4.1rem);
+  --h2: clamp(1.7rem, 2.8vw, 2.5rem);
+  --lede: clamp(1.1rem, 1.4vw, 1.28rem);
+  --sec-y: clamp(56px, 7vw, 112px);
+  --grain: none; --grain-lt: none;
+  --line: rgba(36, 33, 29, 0.10);
+}
+h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
+.case-head::before, .why-head::before, .how-head::before, .brands-head::before { width: 18px; height: 2px; background: var(--ink-2); opacity: .5; }
+.home-sec :is(.why-head, .how-head, .brands-head)::before { content: ""; width: 18px; height: 2px; padding: 0; background: var(--ink-2); }
+.hero3 .kicker { color: var(--ink-2); letter-spacing: .06em; }
+.idea-eg { gap: 32px; margin-top: 36px; }
+.idea-eg li { border-top: 1px solid var(--line); }
+.idea-eg .n { font-family: var(--font-mono); font-weight: 500; font-size: .8rem; letter-spacing: .08em; color: var(--ink-2); margin-bottom: 12px; }
+.facts .fig { color: var(--ink); font-weight: 600; }
+.stepper .dot, .track li::before { color: var(--ink-2); }
+.track ol.plain li::before { background: var(--ink-2); }
+.stepper li::before { border-color: var(--ink-2); }
+.join .watermark, .amb-awning { display: none; }
+.new { background: var(--paper-2); color: var(--ink); font-weight: 600; }
+/* one gentle card for the device question and the welcome note, never both at once */
+.zpop { background: rgba(250, 247, 241, .97); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(36, 33, 29, .16); border-radius: 22px; }
+.zpop h2 { color: var(--ink); font-size: 1.5rem; font-weight: 600; }
+.zpop-sub, .zpop-k { opacity: 1; color: var(--ink-2); }
+.zpop-x { background: var(--paper-2); color: var(--ink); }
+.zpop-opts a { background: #fff; border-color: var(--line); color: var(--ink); }
+.zpop-opts a:hover, .zpop-opts a:focus-visible { background: var(--paper-2); }
+
+/* the app's door on the home page, from 1 January 2027 */
+.app-door { display: grid; gap: 30px; align-items: center; }
+.app-door .ad-say { display: grid; gap: 16px; justify-items: start; }
+.app-door .ad-say > * { max-width: 34rem; }
+.app-door .ad-boot { font-size: 0.95rem; opacity: 0.8; }
+.app-door .ad-pic img { width: 100%; height: auto; border-radius: 26px; display: block; }
+@media (min-width: 900px) { .app-door { grid-template-columns: 0.9fr 1.1fr; gap: 56px; } }
+
+/* look closer: real hands beside drawn materials, one small detail each */
+.closer-head { display: grid; gap: 14px; margin-bottom: 28px; }
+.closer-head p { max-width: 34rem; }
+.closer-wall { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(250px, 70vw, 330px); }
+.closer-wall .cw-a img { object-position: 50% 100%; }
+.closer-wall a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 18px; color: #fff; text-decoration: none; background: var(--ink); }
+.closer-wall img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .4s var(--ease, ease); }
+.closer-wall a::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(22, 18, 14, .86) 78%); }
+.closer-wall span { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 15px; display: grid; gap: 5px; }
+.closer-wall b { font: italic 400 clamp(1.3rem, 5.4vw, 1.7rem)/1.06 var(--font-serif); letter-spacing: -.01em; text-wrap: balance; }
+.closer-wall i { display: none; font-style: normal; font-size: .95rem; }
+.closer-wall small { font-size: .8rem; opacity: .86; }
+.closer-wall a:hover img, .closer-wall a:focus-visible img { filter: brightness(1.12); }
+.closer-wall .cw-a, .closer-wall .cw-f { grid-column: span 2; }
+.closer-wall .cw-a b, .closer-wall .cw-f b { font-size: clamp(1.8rem, 7.4vw, 2.5rem); }
+.closer-wall .cw-a i, .closer-wall .cw-f i { display: block; }
+.closer-foot { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; margin-top: 20px; }
+.closer-foot p { font-size: .92rem; color: var(--ink-2); max-width: 34rem; }
+@media (min-width: 900px) {
+  .closer-wall { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(300px, 29vw, 400px); gap: 14px; }
+  .closer-wall .cw-a { grid-column: span 6; } .closer-wall .cw-b, .closer-wall .cw-c, .closer-wall .cw-d, .closer-wall .cw-e { grid-column: span 3; } .closer-wall .cw-f { grid-column: span 6; }
+  .closer-wall span { left: 22px; right: 22px; bottom: 20px; }
+}
+/* Boot on the home page: four things pages say, counted */
+.boot-door { display: grid; gap: 34px; align-items: center; }
+.boot-door .bd-small { font-size: .95rem; color: var(--ink-2); }
+.bd-count { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 3vw, 34px); }
+.bd-count figcaption { font: italic 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.08 var(--font-serif); text-wrap: balance; }
+.bd-count ul { list-style: none; margin: 22px 0 16px; padding: 0; display: grid; gap: 17px; }
+.bd-count li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 2px 12px; align-items: baseline; }
+.bd-count li b { font: 650 1.35rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bd-count li i { grid-column: 1 / -1; height: 7px; margin-top: 6px; border-radius: 9px; background: linear-gradient(var(--neel), var(--neel)) 0 / var(--w) 100% no-repeat var(--paper-2); }
+.bd-count > p { font-size: .84rem; color: var(--ink-2); }
+@media (min-width: 900px) { .boot-door { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
+/* the two apps, on the Get Boot page */
+.ta { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 18px; }
+.ta li { display: grid; overflow: hidden; border-radius: 26px; background: #fff; border: 1px solid var(--line); }
+.ta img { width: 100%; height: auto; aspect-ratio: 720 / 760; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); }
+.ta li > div { padding: clamp(20px, 2.6vw, 32px); display: grid; gap: 12px; justify-items: start; align-content: start; }
+.ta h3 { font: 650 clamp(1.6rem, 2.4vw, 2rem)/1.05 var(--font-display); }
+.ta small { font-size: .85rem; color: var(--ink-2); }
+.ta-web { display: inline-block; padding: 10px 0; }
+.ta-note { margin-top: 24px; display: grid; gap: 10px 40px; font-size: .97rem; }
+.ta-note code { overflow-wrap: anywhere; }
+@media (min-width: 760px) { .ta { grid-template-columns: 1fr 1fr; } .ta-note { grid-template-columns: 1fr 1fr; } .ta-note details { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -1012,10 +1254,13 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 <header class="head" id="head">
   <a class="mark" href="/#top" aria-label="Zeroing, home"><svg class="logo" viewBox="0 0 1373 1002" aria-hidden="true"><path fill-rule="evenodd" d="M365.7 1000.9C243.6 990.8 133.8 925.9 66.5 824.0C29.7 768.4 8.5 707.8 1.9 639.5C0.2 621.9 0.4 583.4 2.4 565.0C4.0 549.5 7.6 527.7 10.8 513.9L12.5 506.5L160.1 506.2L307.7 506.0L438.6 374.2C510.6 301.8 598.7 213.0 634.5 177.0C706.4 104.6 710.1 100.9 727.9 86.8C782.0 43.5 849.4 14.4 918.5 4.6C954.1 -0.5 996.7 -0.5 1032.5 4.6C1089.1 12.6 1147.6 35.0 1196.0 67.3C1273.8 119.3 1331.4 197.8 1356.9 287.0C1377.2 357.8 1377.9 428.2 1359.2 501.5L1357.4 508.5L1205.2 509.0L1053.0 509.5L871.3 692.6C771.3 793.4 682.5 882.5 674.0 890.6C641.3 921.8 611.0 942.9 571.5 962.1C525.8 984.3 480.5 996.6 428.5 1001.0C414.7 1002.1 380.1 1002.1 365.7 1000.9ZM423.0 732.6C448.8 727.0 468.8 716.4 489.2 697.4C495.0 692.0 539.6 647.5 588.2 598.5L676.5 509.5L493.0 509.2L309.6 509.0L304.7 513.7C302.0 516.4 297.0 522.2 293.6 526.8C268.8 559.7 261.2 604.2 273.6 643.5C283.3 674.0 305.1 701.3 332.7 717.4C345.8 725.0 362.5 730.9 378.5 733.6C388.8 735.3 412.9 734.8 423.0 732.6ZM1057.0 500.3C1079.9 475.2 1092.8 436.0 1089.1 402.5C1082.6 344.7 1044.4 301.1 987.6 286.9C975.7 283.9 951.5 283.2 937.9 285.5C918.9 288.7 899.0 296.8 883.2 308.0C878.5 311.3 860.6 328.6 832.8 356.8C809.0 380.8 765.9 424.2 737.1 453.2L684.5 506.0L868.2 506.0L1051.8 506.0L1057.0 500.3Z"/></svg><span>Zeroing</span></a>
   <div class="nav">
+    <!--app--><a href="/app/" title="Zeroing, the app: one thing, one name">The app</a><!--/app-->
     <a href="/community">Community</a>
+    <a href="/explore">Explore</a>
     <a href="/shop">Shop</a>
     <a href="/independent-society">Podcast</a>
     <a href="/the-other-details/" title="The Other Details, our research lab">Research</a>
+    <a href="/get-boot" title="Boot: before you pay, see what the page really says">Boot</a>
     <a class="pill" href="/join"><span>Join</span></a>
     <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="overlay">Menu</button>
   </div>
@@ -1027,10 +1272,16 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
     <button class="menu-btn" id="menu-close" type="button" style="display:inline-flex">Close</button>
   </div>
   <nav aria-label="Main">
+    <!--app--><a href="/app/">Open the app</a><!--/app-->
     <a href="/community">Community</a>
-    <a href="/shop">Shop the lane</a>
+    <a href="/standards">The Zeroing standard</a>
+    <a href="/take-part">Take part</a>
+    <a href="/explore">Explore: shelves and brands</a>
+    <a href="/shop">Shop the brands</a>
     <a href="/independent-society">Podcast: Independent Society</a>
     <a href="/the-other-details/">Research: The Other Details</a>
+    <a href="/get-boot">Boot: check before you buy</a>
+    <a href="/journal/">Journal</a>
     <a href="/join">Join</a>
     <a href="/contact">Contact</a>
   </nav>
@@ -1049,7 +1300,7 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
     <p class="lede">The link may be old or mistyped. Start from one of these.</p>
     <div class="actions">
       <a class="pill solid" href="/">Home</a>
-      <a class="pill line" href="/shop">Shop the lane</a>
+      <a class="pill line" href="/shop">Shop the brands</a>
       <a class="pill line" href="/independent-society">The podcast</a>
       <a class="pill line" href="/the-other-details/">The Other Details</a>
     </div>
@@ -1075,9 +1326,11 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
         <label class="consent" for="letter-consent"><input type="checkbox" id="letter-consent" name="consent" required> <span>I agree that Zeroing can email me about new episodes. I can unsubscribe at any time.</span></label>
         <p class="status" id="letter-status" role="status"></p>
       </form>
-      <div><h3>Independent Society</h3><ul><li><a href="/independent-society">All episodes</a></li><li><a href="/episodes/akanksha-sood-singh">Latest conversation</a></li><li><a href="/independent-society#suggest">Suggest a guest</a></li></ul></div>
-      <div><h3>Community</h3><ul><li><a href="/community">Brands</a></li><li><a href="/shop">Shop the lane</a></li><li><a href="/community#learned">What we learned</a></li><li><a href="/the-other-details/">The Other Details</a></li><li><a href="/the-other-details/#lead">Send us a detail</a></li><li><a href="/join">Join</a></li></ul></div>
-      <div><h3>Zeroing</h3><ul><li><a href="/#why">Why Zeroing exists</a></li><li><a href="/#how">How we work</a></li><li><a href="/contact">Contact</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdItIxYCVZ8LFwe6JZj-SaRhk6agmh1VfiQ19riKHPT9JnqQQ/viewform" target="_blank" rel="noopener">Creators: collaborate</a></li><li><a href="https://www.youtube.com/@zeroingnow" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/anzhuls/" target="_blank" rel="noopener">Follow the founder</a></li><li><a href="/legal">Disclaimer, privacy and terms</a></li><li><a href="/legal#grievance">Grievances</a></li></ul></div>
+      <div><h3>Shop</h3><ul><!--app--><li><a href="/app/">The Zeroing app</a></li><!--/app--><li><a href="/shop">Shop the brands</a></li><li><a href="/explore">Explore by shelf</a></li><li><a href="/community">Our brands</a></li><li><a href="/brands-we-admire">Brands worth knowing</a></li><li><a href="/boot/brands/100">The Zeroing 100</a></li><li><a href="/boot/">Check a product with Boot</a></li></ul></div>
+      <div><h3>Help and policies</h3><ul><li><a href="/buying#delivery">Delivery</a></li><li><a href="/buying#returns">Returns and refunds</a></li><li><a href="/buying#pay">Ways to pay</a></li><li><a href="/boot/help">Help and helplines</a></li><li><a href="/boot/help#report">Report a problem</a></li><li><a href="/legal#privacy">Privacy</a></li><li><a href="/legal#terms">Terms of use</a></li><li><a href="/legal#disclaimer">Disclaimer</a></li><li><a href="/legal#grievance">Grievance officer</a></li><li><a href="/contact">Contact</a></li></ul></div>
+      <div><h3>Watch and read</h3><ul><li><a href="/independent-society">Independent Society</a></li><li><a href="/independent-society#suggest">Suggest a guest</a></li><li><a href="/the-other-details/">The Other Details</a></li><li><a href="/the-other-details/#lead">Send us a detail</a></li><li><a href="/journal/">Journal</a></li><li><a href="https://www.youtube.com/@zeroingnow" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/zeroingnow/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h3>Work with us</h3><ul><li><a href="/join">List your brand</a></li><li><a href="/standards">The Zeroing standard</a></li><li><a href="/boot/#check">Check your own page</a></li><li><a href="/boot/workshops">Workshops</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdItIxYCVZ8LFwe6JZj-SaRhk6agmh1VfiQ19riKHPT9JnqQQ/viewform" target="_blank" rel="noopener">Creators</a></li><li><a href="/playbooks">What we learned</a></li><li><a href="/funding-guide">Startup money guide</a></li><li><a href="/take-part">Take part</a></li></ul></div>
+      <div><h3>Zeroing</h3><ul><li><a href="/#why">Why Zeroing exists</a></li><li><a href="/#how">How we work</a></li><li><a href="/get-boot">Get Boot</a></li><li><a href="/boot/how">How Boot works and earns</a></li></ul></div>
     </footer>
     <div class="signoff narrow">
       <span>&copy; 2026 Zeroing. Instagram @zeroingnow and @theotherdetails. New Delhi.</span>
@@ -1086,14 +1339,16 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
     <svg class="watermark" viewBox="0 0 1373 1002" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M365.7 1000.9C243.6 990.8 133.8 925.9 66.5 824.0C29.7 768.4 8.5 707.8 1.9 639.5C0.2 621.9 0.4 583.4 2.4 565.0C4.0 549.5 7.6 527.7 10.8 513.9L12.5 506.5L160.1 506.2L307.7 506.0L438.6 374.2C510.6 301.8 598.7 213.0 634.5 177.0C706.4 104.6 710.1 100.9 727.9 86.8C782.0 43.5 849.4 14.4 918.5 4.6C954.1 -0.5 996.7 -0.5 1032.5 4.6C1089.1 12.6 1147.6 35.0 1196.0 67.3C1273.8 119.3 1331.4 197.8 1356.9 287.0C1377.2 357.8 1377.9 428.2 1359.2 501.5L1357.4 508.5L1205.2 509.0L1053.0 509.5L871.3 692.6C771.3 793.4 682.5 882.5 674.0 890.6C641.3 921.8 611.0 942.9 571.5 962.1C525.8 984.3 480.5 996.6 428.5 1001.0C414.7 1002.1 380.1 1002.1 365.7 1000.9ZM423.0 732.6C448.8 727.0 468.8 716.4 489.2 697.4C495.0 692.0 539.6 647.5 588.2 598.5L676.5 509.5L493.0 509.2L309.6 509.0L304.7 513.7C302.0 516.4 297.0 522.2 293.6 526.8C268.8 559.7 261.2 604.2 273.6 643.5C283.3 674.0 305.1 701.3 332.7 717.4C345.8 725.0 362.5 730.9 378.5 733.6C388.8 735.3 412.9 734.8 423.0 732.6ZM1057.0 500.3C1079.9 475.2 1092.8 436.0 1089.1 402.5C1082.6 344.7 1044.4 301.1 987.6 286.9C975.7 283.9 951.5 283.2 937.9 285.5C918.9 288.7 899.0 296.8 883.2 308.0C878.5 311.3 860.6 328.6 832.8 356.8C809.0 380.8 765.9 424.2 737.1 453.2L684.5 506.0L868.2 506.0L1051.8 506.0L1057.0 500.3Z"/></svg>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/hi.js" defer></script>
+  <script src="/consent.js" defer></script>
 
   <div class="zpop" id="zpop" role="dialog" aria-modal="false" aria-labelledby="zpop-q" hidden>
     <div class="zpop-top"><span class="zpop-mark"><svg viewBox="0 0 1373 1002" aria-hidden="true"><path fill-rule="evenodd" d="M365.7 1000.9C243.6 990.8 133.8 925.9 66.5 824.0C29.7 768.4 8.5 707.8 1.9 639.5C0.2 621.9 0.4 583.4 2.4 565.0C4.0 549.5 7.6 527.7 10.8 513.9L12.5 506.5L160.1 506.2L307.7 506.0L438.6 374.2C510.6 301.8 598.7 213.0 634.5 177.0C706.4 104.6 710.1 100.9 727.9 86.8C782.0 43.5 849.4 14.4 918.5 4.6C954.1 -0.5 996.7 -0.5 1032.5 4.6C1089.1 12.6 1147.6 35.0 1196.0 67.3C1273.8 119.3 1331.4 197.8 1356.9 287.0C1377.2 357.8 1377.9 428.2 1359.2 501.5L1357.4 508.5L1205.2 509.0L1053.0 509.5L871.3 692.6C771.3 793.4 682.5 882.5 674.0 890.6C641.3 921.8 611.0 942.9 571.5 962.1C525.8 984.3 480.5 996.6 428.5 1001.0C414.7 1002.1 380.1 1002.1 365.7 1000.9ZM423.0 732.6C448.8 727.0 468.8 716.4 489.2 697.4C495.0 692.0 539.6 647.5 588.2 598.5L676.5 509.5L493.0 509.2L309.6 509.0L304.7 513.7C302.0 516.4 297.0 522.2 293.6 526.8C268.8 559.7 261.2 604.2 273.6 643.5C283.3 674.0 305.1 701.3 332.7 717.4C345.8 725.0 362.5 730.9 378.5 733.6C388.8 735.3 412.9 734.8 423.0 732.6ZM1057.0 500.3C1079.9 475.2 1092.8 436.0 1089.1 402.5C1082.6 344.7 1044.4 301.1 987.6 286.9C975.7 283.9 951.5 283.2 937.9 285.5C918.9 288.7 899.0 296.8 883.2 308.0C878.5 311.3 860.6 328.6 832.8 356.8C809.0 380.8 765.9 424.2 737.1 453.2L684.5 506.0L868.2 506.0L1051.8 506.0L1057.0 500.3Z"/></svg></span><span class="zpop-k">Zeroing</span><button class="zpop-x" type="button" aria-label="Close">&times;</button></div>
-    <h2 id="zpop-q">What brings you<br>to the lane?</h2>
+    <h2 id="zpop-q">What brings you<br>to Zeroing?</h2>
     <p class="zpop-sub">Pick one. We will take you straight there.</p>
     <div class="zpop-opts">
       <a href="/join" data-a="make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-2-5H6z"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg><b>I make something in India</b><span>Take a stall &#8594;</span></a>
-      <a href="/shop" data-a="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>I buy homegrown</b><span>Shop the lane &#8594;</span></a>
+      <!--noapp--><a href="/shop" data-a="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>I buy homegrown</b><span>Shop the brands &#8594;</span></a><!--/noapp--><!--app--><a href="/app/" data-a="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>I buy homegrown</b><span>Open the app &#8594;</span></a><!--/app-->
       <a href="/independent-society" data-a="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><b>I came for the stories</b><span>Independent Society &#8594;</span></a>
       <a href="/the-other-details/" data-a="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg><b>I came for the numbers</b><span>The Other Details &#8594;</span></a>
     </div>
@@ -1327,26 +1582,51 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
     if (!isNaN(d) && (Date.now() - d) / 864e5 < 30) el.insertAdjacentHTML('beforeend', ' <span class="new">New</span>');
   });
 
-  // every form on the site posts to /api/submit, which stores it in the Zeroing database
+  // every form on the site is emailed to the Zeroing inbox through FormSubmit
   var DONE = {
     join: 'Thank you. Your application is in. We will write back within 14 days.',
     guest: 'Thank you. We will look into their work and reach out ourselves.',
     contact: 'Thank you. Your message is in and we will reply by email.',
     details: 'Thank you. Your answer is saved, and it may become a lead for our research.',
     newsletter: 'You are on the list. One letter when a new conversation goes on record.',
-    practices: 'Thank you. We will read it, check with you, and add it to the list.'
+    practices: 'Thank you. We will read it, check with you, and add it to the list.',
+    vote: 'Thank you. Your vote is counted. We post the result on The Other Details Instagram.',
+    translate: 'Thank you. We will email you the first subtitles to read.'
   };
+  // Form analytics in PostHog: which form, on which page, and how it ended. Never the answers, names or emails.
+  var track = function (event, form, extra) {
+    try {
+      if (!window.posthog || !posthog.capture) return;
+      var props = { form: form.dataset.form, page: location.pathname };
+      for (var k in extra || {}) props[k] = extra[k];
+      posthog.capture(event, props);
+    } catch (err) { /* analytics must never break a form */ }
+  };
+  // Named clicks (e.g. the Boot APK download on Get Boot): the event name and page only, never who clicked.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-track]');
+    if (!a) return;
+    try {
+      if (!window.posthog || !posthog.capture) return;
+      var props = { page: location.pathname };
+      if (a.dataset.trackKind) props.kind = a.dataset.trackKind;
+      posthog.capture(a.dataset.track, props);
+    } catch (err) { /* analytics must never break a link */ }
+  }, true);
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var status = form.querySelector('.status');
     var button = form.querySelector('button[type="submit"]');
+    var started = false;
+    form.addEventListener('focusin', function () { if (!started) { started = true; track('form_started', form); } });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
       if (bad) {
-        status.textContent = bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
+        status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
           'Fill in ' + ((form.querySelector('label[for="' + bad.id + '"]') || {}).textContent || 'every required field').trim().toLowerCase() + '.';
         bad.focus();
+        track('form_blocked', form, { field: bad.name || bad.type });
         return;
       }
       var data = { form: form.dataset.form };
@@ -1365,14 +1645,13 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
           .then(function (r) { return r.json(); }).then(function (j) { return { ok: j && (j.success === true || j.success === 'true') }; });
       };
       if (data.company_website) { status.textContent = DONE[form.dataset.form] || 'Thank you.'; button.disabled = false; return; }
-      fetch('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok && r.status !== 400) throw new Error('no api'); return r.json(); })
-        .catch(function () { return viaMail(); })
+      // GitHub Pages has no form server, so entries go straight to the inbox by email
+      viaMail()
         .then(function (res) {
-          if (res.ok) { form.reset(); status.textContent = DONE[form.dataset.form] || 'Thank you. It is in.'; }
-          else { status.textContent = res.error || 'That did not go through. Try again, or email zeroingindia@gmail.com.'; }
+          if (res.ok) { form.reset(); status.textContent = DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
+          else { status.textContent = res.error || 'That did not go through. Try again, or email zeroingindia@gmail.com.'; track('form_failed', form, { reason: 'rejected' }); }
         })
-        .catch(function () { status.textContent = 'That did not go through. Check your connection and try again, or email zeroingindia@gmail.com.'; })
+        .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email zeroingindia@gmail.com.'; })
         .then(function () { button.disabled = false; });
     });
   });
@@ -1380,10 +1659,10 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 
 /* one-question pop-up: once per visitor, after a pause or some scrolling */
 (function(){var p=document.getElementById('zpop');if(!p)return;var k='zpop-seen',seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
-if(seen||/join|contact|legal/.test(location.pathname))return;var done=false;
-function open(){if(done)return;done=true;p.hidden=false;requestAnimationFrame(function(){p.classList.add('show')});try{localStorage.setItem(k,'1')}catch(e){}}
+if(seen||/join|contact|legal|buying/.test(location.pathname))return;var done=false;
+function open(){if(done||document.getElementById('zconsent'))return;done=true;p.hidden=false;requestAnimationFrame(function(){p.classList.add('show')});try{localStorage.setItem(k,'1')}catch(e){}}
 function close(){p.classList.remove('show');setTimeout(function(){p.hidden=true},450)}
-setTimeout(open,15000);window.addEventListener('scroll',function s(){if(window.scrollY>document.body.scrollHeight*.45){open();window.removeEventListener('scroll',s)}},{passive:true});
+setTimeout(open,30000);window.addEventListener('scroll',function s(){if(window.scrollY>document.body.scrollHeight*.45){open();window.removeEventListener('scroll',s)}},{passive:true});
 p.querySelector('.zpop-x').addEventListener('click',close);p.querySelector('.zpop-later').addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
 </body>

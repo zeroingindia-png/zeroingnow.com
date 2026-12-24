@@ -1,0 +1,1024 @@
+[
+ {
+  "name": "Bangalore Watch Company",
+  "url": "https://www.bangalorewatchco.in/",
+  "category": "Accessories",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "founded": 2018,
+  "founders": [],
+  "makes": "Automatic watches designed and assembled in Bengaluru",
+  "story": "It was started in 2018 in Bengaluru, long the home of Indian watchmaking, with watches that tell stories about India today.",
+  "craft": "Watchmaking",
+  "sources": [
+   {
+    "fact": "makes, story, founded, city",
+    "title": "Bangalore Watch Company: their own page (brand source only)",
+    "href": "https://www.bangalorewatchco.in/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Jaipur Watch Company",
+  "url": "https://jaipur.watch/",
+  "category": "Accessories",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "founded": 2013,
+  "founders": [
+   "Gaurav Mehta"
+  ],
+  "makes": "Watches with old coins, stamps and hand-painted dials",
+  "story": "Gaurav Mehta collected Indian coins and sorted them by the history behind them. Then he put one inside a watch.",
+  "craft": "Coin and hand-painted dials",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Jaipur Watch Company: their own page (brand source only)",
+    "href": "https://jaipur.watch/pages/faqs"
+   }
+  ]
+ },
+ {
+  "name": "Eina Ahluwalia",
+  "url": "https://www.einaahluwalia.com/",
+  "category": "Accessories",
+  "city": "Kolkata",
+  "state": "West Bengal",
+  "founded": null,
+  "founders": [
+   "Eina Ahluwalia"
+  ],
+  "makes": "Jewellery with words, symbols and stories",
+  "story": "Her pieces carry verses, blades, shells and reminders, and are made to be worn like a charm.",
+  "craft": "Jewellery",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Eina Ahluwalia: their own page (brand source only)",
+    "href": "https://www.einaahluwalia.com/"
+   }
+  ]
+ },
+ {
+  "name": "Zariin",
+  "url": "https://zariin.com/",
+  "category": "Accessories",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2010,
+  "founders": [
+   "Mamta Gupta",
+   "Vidhi Gupta"
+  ],
+  "makes": "Gemstone jewellery",
+  "story": "Sisters Mamta and Vidhi Gupta founded it in 2010 to give Indian craftsmanship a new, everyday shape.",
+  "craft": "Gemstone jewellery",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Zariin: their own page (brand source only)",
+    "href": "https://zariin.com/"
+   }
+  ]
+ },
+ {
+  "name": "Shop Lune",
+  "url": "https://shoplune.com/",
+  "category": "Accessories",
+  "city": "",
+  "state": "Goa",
+  "founded": 2012,
+  "founders": [],
+  "makes": "Everyday jewellery in silver, brass and gold tone",
+  "story": "It has shops in Goa and in a fishing village inside Bandra, Mumbai.",
+  "craft": "Jewellery",
+  "sources": [
+   {
+    "fact": "makes, story, founded",
+    "title": "Shop Lune: their own page (brand source only)",
+    "href": "https://shoplune.com/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "Aadyaa",
+  "url": "https://aadyaa.com/",
+  "category": "Accessories",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": 2013,
+  "founders": [
+   "Sayalee Marathe"
+  ],
+  "makes": "Handmade 92.5 silver jewellery, much of it Maharashtrian",
+  "story": "Sayalee Marathe began with beads at home in 2013. Her first studio in Pune was 180 square feet.",
+  "craft": "Silver jewellery",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Aadyaa: their own page (brand source only)",
+    "href": "https://aadyaa.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Quirksmith",
+  "url": "https://quirksmith.com/",
+  "category": "Accessories",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "founded": null,
+  "founders": [
+   "Divya Batra",
+   "Pragya Batra"
+  ],
+  "makes": "Silver jewellery with poetry on it",
+  "story": "Two sisters started it as a side project. Many of the rings and pendants carry a line of Hindi or Urdu.",
+  "craft": "925 silver",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Quirksmith: their own page (brand source only)",
+    "href": "https://quirksmith.com/pages/about-us-new"
+   }
+  ]
+ },
+ {
+  "name": "Oorjaa",
+  "url": "https://www.oorjaa.in/",
+  "category": "Home",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "founded": 1998,
+  "founders": [
+   "Jenny Pinto"
+  ],
+  "makes": "Lamps from handmade paper, cork and quarry dust",
+  "story": "Jenny Pinto began in 1998 with handmade paper from plant fibre, and slowly the paper became lamps.",
+  "craft": "Handmade paper lighting",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Oorjaa: their own page (brand source only)",
+    "href": "https://www.oorjaa.in/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Mianzi",
+  "url": "https://www.mianzi.in/",
+  "category": "Home",
+  "city": "Greater Noida",
+  "state": "Uttar Pradesh",
+  "founded": null,
+  "founders": [
+   "Shashank Gautam",
+   "Ananta Varshney",
+   "Sugandha Varshney"
+  ],
+  "makes": "Bamboo lamps, stools and trays",
+  "story": "Shashank Gautam used to visit his grandfather's rickshaw repair shop as a child, and learnt there how simple things are put together.",
+  "craft": "Bamboo",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Mianzi: their own page (brand source only)",
+    "href": "https://www.mianzi.in/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "Curators of Clay",
+  "url": "https://www.curatorsofclay.com/",
+  "category": "Home",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Bhairavi",
+   "Rohit"
+  ],
+  "makes": "Stoneware bowls, glazed and fired in their own kilns",
+  "story": "Every piece is made by one of the two, from mixing the clay to firing it with their own glazes.",
+  "craft": "Studio pottery",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Curators of Clay: their own page (brand source only)",
+    "href": "https://www.curatorsofclay.com/about"
+   }
+  ]
+ },
+ {
+  "name": "Obeetee",
+  "url": "https://www.obeetee.in/",
+  "category": "Home",
+  "city": "Mirzapur",
+  "state": "Uttar Pradesh",
+  "founded": 1920,
+  "founders": [],
+  "makes": "Hand-knotted and hand-tufted carpets",
+  "story": "Its weavers work as their families have for generations. One carpet passes through many hands before it is rolled.",
+  "craft": "Hand-knotted carpets",
+  "sources": [
+   {
+    "fact": "makes, story, founded, city",
+    "title": "Obeetee: their own page (brand source only)",
+    "href": "https://www.obeetee.in/"
+   }
+  ]
+ },
+ {
+  "name": "Hands Carpets",
+  "url": "https://handscarpets.com/",
+  "category": "Home",
+  "city": "Bhadohi",
+  "state": "Uttar Pradesh",
+  "founded": 1881,
+  "founders": [],
+  "makes": "Hand-knotted carpets, made to order",
+  "story": "The Patodia family took over in the 1980s. The weaving is done around Bhadohi, near Varanasi.",
+  "craft": "Hand-knotted carpets",
+  "sources": [
+   {
+    "fact": "makes, story, founded, city",
+    "title": "Hands Carpets: their own page (brand source only)",
+    "href": "https://handscarpets.com/"
+   }
+  ]
+ },
+ {
+  "name": "Neytt",
+  "url": "https://neytt.com/",
+  "category": "Home",
+  "city": "Cherthala",
+  "state": "Kerala",
+  "founded": 1917,
+  "founders": [
+   "Velayudhan Santosh"
+  ],
+  "makes": "Rugs and mats from coir, jute and sisal",
+  "story": "The family began in Alleppey in 1917. The founder's grandfather started it with coir.",
+  "craft": "Coir and jute weaving",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Neytt: their own page (brand source only)",
+    "href": "https://neytt.com/about-us/"
+   }
+  ]
+ },
+ {
+  "name": "Soma",
+  "url": "https://somashop.com/",
+  "category": "Home",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "founded": 1984,
+  "founders": [],
+  "makes": "Hand block printed quilts, bed linen and clothing",
+  "story": "Soma has printed cotton by hand in Jaipur since 1984.",
+  "craft": "Hand block printing",
+  "sources": [
+   {
+    "fact": "makes, story, founded, city",
+    "title": "Soma: their own page (brand source only)",
+    "href": "https://somashop.com/"
+   }
+  ]
+ },
+ {
+  "name": "Purkal Stree Shakti",
+  "url": "https://purkalstreeshakti.com/",
+  "category": "Home",
+  "city": "Dehradun",
+  "state": "Uttarakhand",
+  "founded": 2003,
+  "founders": [],
+  "makes": "Patchwork and applique quilts sewn by women",
+  "story": "About fifty women sew the quilts, thirty at the workshop near Dehradun and the rest in their own villages.",
+  "craft": "Patchwork quilting",
+  "sources": [
+   {
+    "fact": "makes, story, founded, city",
+    "title": "Purkal Stree Shakti: their own page (brand source only)",
+    "href": "https://purkalstreeshakti.com/"
+   }
+  ]
+ },
+ {
+  "name": "Metaphor Racha",
+  "url": "https://metaphorracha.com/",
+  "category": "Clothing",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "founded": null,
+  "founders": [],
+  "makes": "Khadi sarees, stoles and quilted bedspreads",
+  "story": "It works with spinners and weavers in Karnataka, and keeps to cloth that is both spun and woven by hand.",
+  "craft": "Handspun, handwoven khadi",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "Metaphor Racha: their own page (brand source only)",
+    "href": "https://metaphorracha.com/"
+   }
+  ]
+ },
+ {
+  "name": "Ranga Pens",
+  "url": "https://rangapens.com/",
+  "category": "Stationery",
+  "city": "Thiruvallur",
+  "state": "Tamil Nadu",
+  "founded": 1970,
+  "founders": [
+   "M. S. Pandurangan"
+  ],
+  "makes": "Handmade fountain pens in ebonite and acrylic",
+  "story": "M. S. Pandurangan has turned pens by hand in Thiruvallur, near Chennai, since 1970.",
+  "craft": "Hand-turned ebonite pens",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Ranga Pens: their own page (brand source only)",
+    "href": "https://rangapens.com/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Magna Carta",
+  "url": "https://magnacartapens.com/",
+  "category": "Stationery",
+  "city": "",
+  "state": "",
+  "founded": 1988,
+  "founders": [
+   "Hiren Kanakhara"
+  ],
+  "makes": "Fountain pens in copper, resin and ebonite",
+  "story": "The Kanakhara family's work with pens began in western India in 1988. Hiren runs the making himself.",
+  "craft": "Fountain pens",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders",
+    "title": "Magna Carta: their own page (brand source only)",
+    "href": "https://magnacartapens.com/"
+   }
+  ]
+ },
+ {
+  "name": "Blaft",
+  "url": "https://www.blaft.com/",
+  "category": "Stationery",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "founded": null,
+  "founders": [],
+  "makes": "Pulp fiction, folk tales and ghosts, translated",
+  "story": "A small Chennai press for crime novels, folk tales and ghosts, many of them translated.",
+  "craft": "Independent publishing",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "Blaft: their own page (brand source only)",
+    "href": "https://www.blaft.com/"
+   }
+  ]
+ },
+ {
+  "name": "Karadi Tales",
+  "url": "https://www.karaditales.com/",
+  "category": "Stationery",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "founded": 1996,
+  "founders": [
+   "Shobha Viswanath",
+   "Narayan Parasuram"
+  ],
+  "makes": "Picture books and audio stories for children",
+  "story": "Writers, teachers and musicians started it in 1996 so that Indian children could hear their own stories.",
+  "craft": "Children's publishing",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Karadi Tales: their own page (brand source only)",
+    "href": "https://www.karaditales.com/"
+   }
+  ]
+ },
+ {
+  "name": "Pakrashi & Co",
+  "url": "https://pakrashi-harmonium.com/",
+  "category": "Music and sport",
+  "city": "Kolkata",
+  "state": "West Bengal",
+  "founded": 1922,
+  "founders": [],
+  "makes": "Harmoniums, tablas and stringed instruments",
+  "story": "The Kolkata shop has built harmoniums since 1922, and still makes them for the concert stage.",
+  "craft": "Harmonium making",
+  "sources": [
+   {
+    "fact": "makes, story, founded, city",
+    "title": "Pakrashi & Co: their own page (brand source only)",
+    "href": "https://pakrashi-harmonium.com/"
+   }
+  ]
+ },
+ {
+  "name": "SG",
+  "url": "https://shop.teamsg.in/",
+  "category": "Music and sport",
+  "city": "Meerut",
+  "state": "Uttar Pradesh",
+  "founded": 1931,
+  "founders": [],
+  "makes": "Cricket bats, balls and pads",
+  "story": "Sanspareils Greenlands has made cricket gear since 1931. These bats are cut from Kashmir willow.",
+  "craft": "Cricket bats",
+  "sources": [
+   {
+    "fact": "makes, story, founded, city",
+    "title": "SG: their own page (brand source only)",
+    "href": "https://shop.teamsg.in/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Proyog",
+  "url": "https://proyog.com/",
+  "category": "Music and sport",
+  "city": "",
+  "state": "",
+  "founded": null,
+  "founders": [],
+  "makes": "Yoga mats in natural rubber, cotton and jute",
+  "story": "The mats are natural rubber with cotton or jute, and the bands are wood.",
+  "craft": "Natural rubber and jute mats",
+  "sources": [
+   {
+    "fact": "makes, story",
+    "title": "Proyog: their own page (brand source only)",
+    "href": "https://proyog.com/"
+   }
+  ]
+ },
+ {
+  "name": "Dogsee Chew",
+  "url": "https://dogseechew.in/",
+  "category": "Pets",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "founded": null,
+  "founders": [],
+  "makes": "Hard milk chews for dogs",
+  "story": "The milk comes from Himalayan farming families. It is dried into hard chews for dogs.",
+  "craft": "Himalayan milk chews",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "Dogsee Chew: their own page (brand source only)",
+    "href": "https://dogseechew.in/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Mutt Of Course",
+  "url": "https://muttofcourse.com/",
+  "category": "Pets",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2018,
+  "founders": [
+   "Sakshi"
+  ],
+  "makes": "Harnesses, beds and leashes for dogs",
+  "story": "Sakshi started it in 2018. The things are designed and made in India.",
+  "craft": "Pet clothing and gear",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Mutt Of Course: their own page (brand source only)",
+    "href": "https://muttofcourse.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Ugaoo",
+  "url": "https://www.ugaoo.com/",
+  "category": "Garden",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Siddhant Bhalinge"
+  ],
+  "makes": "Plants, seeds and pots",
+  "story": "Siddhant Bhalinge's family has sold seeds since 1885. The plants grow on a farm in Talegaon, outside Pune.",
+  "craft": "Plants from Talegaon",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Ugaoo: their own page (brand source only)",
+    "href": "https://www.ugaoo.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "AllThatGrows",
+  "url": "https://www.allthatgrows.in/",
+  "category": "Garden",
+  "city": "",
+  "state": "Chandigarh",
+  "founded": null,
+  "founders": [],
+  "makes": "Vegetable, herb and flower seeds",
+  "story": "Vegetable, herb and flower seeds for balconies and kitchen gardens.",
+  "craft": "Open-pollinated and heirloom seeds",
+  "sources": [
+   {
+    "fact": "makes, story",
+    "title": "AllThatGrows: their own page (brand source only)",
+    "href": "https://www.allthatgrows.in/"
+   }
+  ]
+ },
+ {
+  "name": "Saathi",
+  "url": "https://saathipads.com/",
+  "category": "Wellness",
+  "city": "Ahmedabad",
+  "state": "Gujarat",
+  "founded": 2015,
+  "founders": [
+   "Kristin Kagetsu",
+   "Tarun Bothra",
+   "Grace Kane"
+  ],
+  "makes": "Pads from banana and bamboo fibre",
+  "story": "Three graduates of MIT and Nirma University started it in 2015 to make a pad that goes back to the soil.",
+  "craft": "Banana fibre",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Saathi: their own page (brand source only)",
+    "href": "https://saathipads.com/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "Boondh",
+  "url": "https://boondh.co/",
+  "category": "Wellness",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "founded": null,
+  "founders": [
+   "Bharti Kannan",
+   "Sonal Jain"
+  ],
+  "makes": "Menstrual cups and cloth pads",
+  "story": "Bharti Kannan began it when she saw how little was being said about periods. Sonal Jain joined after they met through a couch surfer.",
+  "craft": "Cups and cloth pads",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Boondh: their own page (brand source only)",
+    "href": "https://boondh.co/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "Koparo",
+  "url": "https://koparoclean.com/",
+  "category": "Cleaning",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": null,
+  "founders": [
+   "Simran Khara"
+  ],
+  "makes": "Home cleaning liquids and wipes",
+  "story": "Simran Khara wanted to know what was in the things she cleaned her home with, so she started learning.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Koparo: their own page (brand source only)",
+    "href": "https://koparoclean.com/"
+   }
+  ]
+ },
+ {
+  "name": "Beco",
+  "url": "https://www.letsbeco.com/",
+  "category": "Cleaning",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Aditya",
+   "Anuj",
+   "Akshay"
+  ],
+  "makes": "Bamboo tissues and plant-based cleaners",
+  "story": "Aditya, Anuj and Akshay found it at a beach clean-up, and started from there.",
+  "craft": "Bamboo",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Beco: their own page (brand source only)",
+    "href": "https://www.letsbeco.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Heelium",
+  "url": "https://heelium.in/",
+  "category": "Clothing",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Siddharth Jain",
+   "Prateek Sharma"
+  ],
+  "makes": "Socks, towels and vests in bamboo viscose",
+  "story": "Siddharth Jain and Prateek Sharma make socks, towels and vests from bamboo viscose.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Heelium: their own page (brand source only)",
+    "href": "https://heelium.in/pages/about-heelium"
+   }
+  ]
+ },
+ {
+  "name": "Bummer",
+  "url": "https://bummer.in/",
+  "category": "Clothing",
+  "city": "Ahmedabad",
+  "state": "Gujarat",
+  "founded": null,
+  "founders": [],
+  "makes": "Printed underwear and vests",
+  "story": "Printed trunks and plain cotton vests from Ahmedabad.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "Bummer: their own page (brand source only)",
+    "href": "https://bummer.in/"
+   }
+  ]
+ },
+ {
+  "name": "Sootisyahi",
+  "url": "https://www.sootisyahi.com/",
+  "category": "Clothing",
+  "city": "",
+  "state": "Rajasthan",
+  "founded": null,
+  "founders": [],
+  "makes": "Hand block printed nightwear, kurtas and tops",
+  "story": "Its name joins two words: the cloth, and the colour pressed into it by hand.",
+  "craft": "Hand block printing",
+  "sources": [
+   {
+    "fact": "makes, story",
+    "title": "Sootisyahi: their own page (brand source only)",
+    "href": "https://www.sootisyahi.com/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "Nino Bambino",
+  "url": "https://ninobambino.in/",
+  "category": "Toys and kids",
+  "city": "Noida",
+  "state": "Uttar Pradesh",
+  "founded": null,
+  "founders": [],
+  "makes": "Organic cotton clothes for babies",
+  "story": "Organic cotton for babies and children up to five.",
+  "craft": "Organic cotton",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "Nino Bambino: their own page (brand source only)",
+    "href": "https://ninobambino.in/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Masilo",
+  "url": "https://masilo.in/",
+  "category": "Toys and kids",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Eisha Maskara Sheth"
+  ],
+  "makes": "Muslin swaddles, towels and cot sets",
+  "story": "Eisha Maskara Sheth is a graphic designer who grew up in a family of cloth makers.",
+  "craft": "Organic muslin",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Masilo: their own page (brand source only)",
+    "href": "https://masilo.in/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "SuperBottoms",
+  "url": "https://superbottoms.com/",
+  "category": "Toys and kids",
+  "city": "Thane",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [],
+  "makes": "Cloth nappies and training pants",
+  "story": "Washable nappies in cloth, meant to be used about 300 times.",
+  "craft": "Cloth nappies",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "SuperBottoms: their own page (brand source only)",
+    "href": "https://superbottoms.com/"
+   }
+  ]
+ },
+ {
+  "name": "Luma World",
+  "url": "https://lumaworld.in/",
+  "category": "Toys and kids",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Sameer Musale",
+   "Venkat Iyer",
+   "Tejasvi Bongirwar"
+  ],
+  "makes": "Board games and flashcards",
+  "story": "Board games and flashcards for families, designed in Mumbai.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Luma World: their own page (brand source only)",
+    "href": "https://lumaworld.in/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Chalk and Chuckles",
+  "url": "https://chalkandchuckles.com/",
+  "category": "Toys and kids",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": null,
+  "founders": [
+   "Pallavi",
+   "Prachi"
+  ],
+  "makes": "Games and puzzles for children",
+  "story": "Pallavi and Prachi make the games at their factory in Kundli, Haryana.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Chalk and Chuckles: their own page (brand source only)",
+    "href": "https://chalkandchuckles.com/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "Chappers",
+  "url": "https://chappers.in/",
+  "category": "Accessories",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": 2014,
+  "founders": [
+   "Harshwardhan Patwardhan"
+  ],
+  "makes": "Kolhapuri-based sandals for city feet",
+  "story": "Harshwardhan Patwardhan wore them as a student in England, came home, and went to Kolhapur to learn how they are made.",
+  "craft": "Kolhapuri sandal making",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Chappers: their own page (brand source only)",
+    "href": "https://chappers.in/pages/chappers-story"
+   }
+  ]
+ },
+ {
+  "name": "Dorje Teas",
+  "url": "https://dorjeteas.com/",
+  "category": "Food",
+  "city": "Darjeeling",
+  "state": "West Bengal",
+  "founded": null,
+  "founders": [],
+  "makes": "Whole leaf tea from one Darjeeling garden",
+  "story": "Selim Hill was planted in the 1870s and was close to failing. The family gave the next generation one try, and they sold it straight to drinkers.",
+  "craft": "Darjeeling tea, Selim Hill",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "Dorje Teas: their own page (brand source only)",
+    "href": "https://dorjeteas.com/pages/our-story"
+   }
+  ]
+ },
+ {
+  "name": "OOO Farms",
+  "url": "https://ooofarms.com/",
+  "category": "Food",
+  "city": "",
+  "state": "",
+  "founded": null,
+  "founders": [],
+  "makes": "Native rice, wheat, millets and pulses",
+  "story": "Farming families in tribal hamlets grow these, and save the native seed.",
+  "craft": "Indigenous seed",
+  "sources": [
+   {
+    "fact": "makes, story",
+    "title": "OOO Farms: their own page (brand source only)",
+    "href": "https://ooofarms.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Under the Mango Tree",
+  "url": "https://www.utmt.in/",
+  "category": "Food",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Vijaya Pastala"
+  ],
+  "makes": "Honey from single flowers and forests",
+  "story": "Vijaya Pastala asked what would happen if small farmers kept bee boxes. The crops did better, and there was honey.",
+  "craft": "Beekeeping with small farmers",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Under the Mango Tree: their own page (brand source only)",
+    "href": "https://www.utmt.in/"
+   }
+  ]
+ },
+ {
+  "name": "Bhuira",
+  "url": "https://www.bhuirajams.com/",
+  "category": "Food",
+  "city": "Bhuira",
+  "state": "Himachal Pradesh",
+  "founded": 1999,
+  "founders": [
+   "Linnet Mushran"
+  ],
+  "makes": "Jams, jellies, marmalade and chutney",
+  "story": "Linnet Mushran started making jam in Bhuira in 1999, from the fruit around her. The women of the village run the factory.",
+  "craft": "Fruit preserves",
+  "sources": [
+   {
+    "fact": "makes, story, founded, founders, city",
+    "title": "Bhuira: their own page (brand source only)",
+    "href": "https://www.bhuirajams.com/"
+   }
+  ]
+ },
+ {
+  "name": "Isak",
+  "url": "https://www.isakfragrances.com/",
+  "category": "Hair and body",
+  "city": "Lucknow",
+  "state": "Uttar Pradesh",
+  "founded": null,
+  "founders": [
+   "Vidushi Vijayvergiya"
+  ],
+  "makes": "Perfumes and attars",
+  "story": "The family's perfume story goes back to Lucknow in the 1850s. Vidushi Vijayvergiya runs it now.",
+  "craft": "Perfumery, Lucknow",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Isak: their own page (brand source only)",
+    "href": "https://www.isakfragrances.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Naso Profumi",
+  "url": "https://www.nasoprofumi.com/",
+  "category": "Hair and body",
+  "city": "Lucknow",
+  "state": "Uttar Pradesh",
+  "founded": null,
+  "founders": [],
+  "makes": "Perfume, attar and room scent",
+  "story": "The family has made attar for generations. These are the same notes, in a spray.",
+  "craft": "Attar and perfumery",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "Naso Profumi: their own page (brand source only)",
+    "href": "https://www.nasoprofumi.com/"
+   }
+  ]
+ },
+ {
+  "name": "Gulab Singh Johrimal",
+  "url": "https://gulabsinghjohrimal.co.in/",
+  "category": "Hair and body",
+  "city": "",
+  "state": "Delhi",
+  "founded": 1816,
+  "founders": [],
+  "makes": "Attars and perfume oils",
+  "story": "Lala Gulab Singh opened the shop in Old Delhi with his son. The eighth generation runs it today.",
+  "craft": "Attar",
+  "sources": [
+   {
+    "fact": "makes, story, founded",
+    "title": "Gulab Singh Johrimal: their own page (brand source only)",
+    "href": "https://gulabsinghjohrimal.co.in/"
+   }
+  ]
+ },
+ {
+  "name": "Bombay Perfumery",
+  "url": "https://www.bombayperfumery.com/",
+  "category": "Hair and body",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "founded": null,
+  "founders": [
+   "Manan Gandhi"
+  ],
+  "makes": "Perfumes and candles",
+  "story": "The family has worked in Indian fragrance for over 40 years.",
+  "craft": "Perfumery",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "Bombay Perfumery: their own page (brand source only)",
+    "href": "https://www.bombayperfumery.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "The Indus Valley",
+  "url": "https://www.theindusvalley.in/",
+  "category": "Home",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "founded": null,
+  "founders": [
+   "Jagadeesh Kumar",
+   "Madhumitha Udaykumar"
+  ],
+  "makes": "Iron, steel and wooden cookware",
+  "story": "Pans, tawas and kadais in iron, steel and wood, from Chennai.",
+  "craft": "Cast iron",
+  "sources": [
+   {
+    "fact": "makes, story, founders, city",
+    "title": "The Indus Valley: their own page (brand source only)",
+    "href": "https://www.theindusvalley.in/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "21 Fools",
+  "url": "https://21fools.com/",
+  "category": "Accessories",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "founded": null,
+  "founders": [],
+  "makes": "Bags and pouches in naturally dyed cloth",
+  "story": "Bags, pouches and card keepers in cloth dyed indigo and rust with natural colour.",
+  "craft": "Natural dyes",
+  "sources": [
+   {
+    "fact": "makes, story, city",
+    "title": "21 Fools: their own page (brand source only)",
+    "href": "https://21fools.com/"
+   }
+  ]
+ }
+]

@@ -1,0 +1,133 @@
+[
+ {
+  "name": "Sadhna",
+  "url": "https://www.sadhna.org",
+  "category": "Clothing",
+  "city": "Udaipur",
+  "state": "Rajasthan",
+  "founded": 1988,
+  "founders": [],
+  "makes": "Hand-stitched clothing and home textiles",
+  "story": "Around 700 women from rural and tribal Udaipur and Rajsamand stitch the range; they are also its co-owners.",
+  "craft": "Hand embroidery and applique, southern Rajasthan",
+  "sources": [
+   {
+    "fact": "founded, city",
+    "title": "Kuoni: Meet the women of Sadhna",
+    "href": "https://alfredand.kuoni.co.uk/ideas/meet-the-women-of-sadhna-an-inspiring-social-enterprise/"
+   },
+   {
+    "fact": "story",
+    "title": "Deccan Herald: A stitch in time",
+    "href": "https://www.deccanherald.com/features/a-stitch-time-2247425"
+   },
+   {
+    "fact": "story",
+    "title": "Idealist: Sadhna profile",
+    "href": "https://www.idealist.org/en/nonprofit/82343ec5c3bf4c54921e04fabb0311c6-sadhna-a-womens-handicraft-enterprise-udaipur"
+   },
+   {
+    "fact": "site",
+    "title": "WFTO member page",
+    "href": "https://wfto.com/members/sadhna/"
+   }
+  ],
+  "flags": [
+   "began under the NGO Seva Mandir; one shop page gives 2004 for the enterprise",
+   "online checkout not confirmed"
+  ]
+ },
+ {
+  "name": "Ka-Sha",
+  "url": "https://ka-sha.com",
+  "category": "Clothing",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "founded": 2012,
+  "founders": [
+   "Karishma Shahani Khan"
+  ],
+  "makes": "Layered handcrafted clothing",
+  "story": "Its sister line, Heart to Haat, turns the main label's cutting waste into rugs and cushion covers.",
+  "craft": "Handloom cotton, natural dyes and applique",
+  "sources": [
+   {
+    "fact": "city, founders",
+    "title": "FDCI: Ka-Sha by Karishma Shahani",
+    "href": "https://fdci.org/?p=65076"
+   },
+   {
+    "fact": "founded",
+    "title": "Pernia's Pop-Up Shop designer page",
+    "href": "https://perniaspopupshop.com/designers/ka-sha"
+   },
+   {
+    "fact": "story",
+    "title": "FDCI: Ka-Sha completes ten years",
+    "href": "https://fdci.org/?p=72986"
+   }
+  ],
+  "flags": [
+   "site address taken from the brand's email domain, not opened"
+  ]
+ },
+ {
+  "name": "Vedi Kade",
+  "url": "https://vedikade.com",
+  "category": "Clothing",
+  "city": "",
+  "state": "",
+  "founded": null,
+  "founders": [],
+  "makes": "Sarees, skirts and dresses in handloom and checks",
+  "story": "",
+  "craft": "Madras checks and Tamil handloom",
+  "sources": [
+   {
+    "fact": "craft",
+    "title": "Vedi Kade shop",
+    "href": "https://vedikade.com/products/stormy-dusk-chedi-butta-handloom-saree"
+   }
+  ],
+  "flags": [
+   "brand source only",
+   "works with Zeroing"
+  ]
+ },
+ {
+  "name": "Coco Leni",
+  "url": "https://cocoleni.com",
+  "category": "Accessories",
+  "city": "",
+  "state": "Goa",
+  "founded": null,
+  "founders": [
+   "Arjun Sagar",
+   "Matthias Haase"
+  ],
+  "makes": "Handmade spectacles and sunglasses",
+  "story": "The brand began in Germany and moved to Goa in 2015, where local women now make the frames by hand.",
+  "craft": "Bio-acetate frames shaped by hand",
+  "sources": [
+   {
+    "fact": "story, founders",
+    "title": "YourStory: Goa-based eyewear brand Coco Leni",
+    "href": "https://yourstory.com/weekender/goa-luxury-sustainable-eyewear-brand-coco-leni-lifestyle"
+   },
+   {
+    "fact": "story",
+    "title": "Homegrown: From Goa, with love",
+    "href": "https://homegrown.co.in/homegrown-supply/from-goa-with-love-coco-leni-eyewear-embodies-craftsmanship-community-conservation"
+   },
+   {
+    "fact": "craft",
+    "title": "Gomantak Times: Coco Leni's vision",
+    "href": "https://www.gomantaktimes.com/news/business/goas-coco-leni-has-a-sustainable-vision-for-a-greener-future"
+   }
+  ],
+  "flags": [
+   "began in Germany; included by ZI, 23 Dec 2026, because it is made in Goa by local women",
+   "founding year differs by source: 1946 workshop, 2013 brand name"
+  ]
+ }
+]
