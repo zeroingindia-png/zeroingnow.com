@@ -1,5 +1,9 @@
 // Hindi for the Zeroing app. Names of things, brands and people stay as written.
 window.ZHI = {
+  // on from a thing
+  "Also from {b}": "{b} से और",
+  "Like this": "ऐसा ही",
+  "Keep looking": "और देखें",
   // big orders
   "A big order, from Zeroing": "Zeroing से एक बड़ा ऑर्डर",
   "For an office, a wedding or a shop. Open a maker, then write to them for a price.": "दफ़्तर, शादी या दुकान के लिए। किसी बनाने वाले का पेज खोलिए और दाम के लिए लिखिए।",

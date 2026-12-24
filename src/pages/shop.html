@@ -1,9 +1,16 @@
   <section class="sec shop-hero" id="top">
     <div class="case-head">
       <h1 class="display">Shop homegrown.</h1>
-      <p class="lede">Every button opens the brand's own shop. You pay the brand directly. Zeroing sells nothing and takes no payment.</p>
+      <p class="lede">Tap a thing to see who made it, then put it in your bag. You pay the brand, in its own shop. Zeroing takes no payment.</p>
+      <div class="actions"><a class="pill solid" href="{P}app/#/store">Open the shop</a><a class="pill line" href="#shop">Meet the brands</a></div>
     </div>
   </section>
+
+  <section class="things" data-things="shop" aria-labelledby="th-h">
+    <div class="th-head"><h2 class="display" id="th-h">Tap one. Turn its tag.</h2></div>
+    <ul tabindex="0" aria-label="Things from our brands"></ul>
+  </section>
+  <script src="{P}things.js" defer></script>
 
   <section class="sec" id="shop">
 {SHOP_CARDS}
@@ -31,6 +38,7 @@
   <section class="sec form-field" id="share">
     <div class="form-wrap">
       <div class="case-head"><h2 class="display">A brand in Zeroing? Tell us how you make it.</h2><p>Write what you already do and what you will do next. Leave a box empty if it does not apply. We publish it as "Founder says" until you share proof.</p></div>
+      <details class="fold"><summary>Open the form</summary>
       <form class="zform" data-form="practices" novalidate>
         <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="f"><label for="p-brand">Your brand's name</label><input id="p-brand" name="brand" required maxlength="120" autocomplete="organization"></div>
@@ -45,6 +53,6 @@
         <label class="consent wide" for="p-declare"><input type="checkbox" id="p-declare" name="declaration" value="yes" required> <span>I confirm that what I have written is true, and I can show proof if asked.</span></label>
         <label class="consent wide" for="p-consent"><input type="checkbox" id="p-consent" name="consent" required> <span>I agree that Zeroing can keep these details, publish the practices I describe on this page, and write to me about them, as set out in the <a href="{P}legal.html#privacy">privacy notice</a>.</span></label>
         <div class="wide submit-row"><button class="pill solid" type="submit">Send</button><p class="status" role="status"></p></div>
-      </form>
+      </form></details>
     </div>
   </section>

@@ -66,6 +66,7 @@ const page = (title, desc, url, body, { wide = false, ld = null } = {}) => `<!do
 ${top("../", '<a class="all" href="./">All brands</a>')}<main>${body}</main>
 <footer><p>Facts come from the public sources linked on each page. No brand pays to be listed, and the order is A to Z. <a href="https://zeroingnow.com/standards">Read the standard</a> · <a href="../#check">Is this your brand? Tell us what to fix</a></p></footer>${tabs("../")}</body></html>`;
 
+const HAS = new Set(JSON.parse(readFileSync(join(root, "app/catalog.json"), "utf8")).items.filter((i) => !i.gone).map((i) => i.brand)); // makers with things to look at in the app
 const card = (b, w, sub = b.makes) => `<li><a href="${b.id}.html">${photo(b, 400)}<span class="w">${esc(w)}</span><b>${esc(b.name)}</b><span class="only">${esc(ONLY[b.id] || "")}</span><span class="m">${esc(sub)}</span></a></li>`;
 for (const b of brands) {
   const url = SITE + b.id + ".html";
@@ -77,7 +78,7 @@ for (const b of brands) {
   const turn = (a) => { const k = brands.indexOf(b); return a.length ? [...a.slice(k % a.length), ...a.slice(0, k % a.length)] : a; }; // a different neighbour on every page, so nobody is always first
   const more = [...turn(near).slice(0, 3), ...turn(kin)].slice(0, 6);
   const body = `<article class="guide bpage">${photo(b, 1000, "bhero")}<p class="crumb"><span>${esc([b.category, place(b)].filter(Boolean).join(" · "))}</span></p><h1>${esc(b.name)}</h1>
-<p class="bstory">${esc(ONLY[b.id] || b.makes)}</p>${b.story ? `<p class="bmore">${esc(b.story)}</p>` : ""}<div class="act"><a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener">Visit their site ↗</a><button type="button" class="btn line fol" data-follow="${esc(b.name)}" aria-pressed="false">Follow ${esc(b.name)}</button></div><p class="note">You buy from the brand on its own site. Boot takes no cut.</p><script src="../prices.js" defer></script>
+<p class="bstory">${esc(ONLY[b.id] || b.makes)}</p>${b.story ? `<p class="bmore">${esc(b.story)}</p>` : ""}<div class="act"><a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener">Visit their site ↗</a><button type="button" class="btn line fol" data-follow="${esc(b.name)}" aria-pressed="false">Follow ${esc(b.name)}</button>${HAS.has(b.name) ? `<a class="btn line" href="https://zeroingnow.com/app/#/m/${b.id}">See what they make</a>` : ""}</div><p class="note">You buy from the brand on its own site. Boot takes no cut.</p><script src="../prices.js" defer></script>
 ${b.items.length ? `<section><h2>What they make</h2><ul class="minis">${b.items.slice(0, 6).map((i) => miniCard(i, (c) => `../guides/${c.gid}.html`)).join("")}</ul></section>` : ""}
 <section><h2>The basics</h2><dl class="kv">${rows.filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${rows.some(([, v]) => !v) ? `<p class="note">Not confirmed yet: ${rows.filter(([, v]) => !v).map(([k]) => ({ "Founded by": "founders", Started: "starting year", Where: "town" })[k] || k.toLowerCase()).join(", ")}.</p>` : ""}</section>${own}
 ${terms(b)}${buyers(b)}
