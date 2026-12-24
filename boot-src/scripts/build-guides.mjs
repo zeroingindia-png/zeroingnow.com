@@ -47,7 +47,7 @@ const index = cats.map((c) => {
 }).join("\n");
 // two different counts: every brand we have read about, and the products still on sale today
 const MAKERS = JSON.parse(readFileSync(join(root, "app/brands/brands.json"), "utf8")).brands.length, LIVE = catalog.filter((i) => !i.gone).length;
-writeFileSync(join(out, "index.html"), head("Product guides · Boot", `${MAKERS} homegrown Indian brands to explore, and plain guides to ${LIVE} of their products: what each is, who makes it, the price, what the label should show and what to ask.`, SITE) +
+writeFileSync(join(out, "index.html"), head("Guides to things made in India, with prices · Boot", `Plain guides to ${LIVE} things from Indian makers: what each one is, who makes it, today's price, what the label should show, and what to ask.`, SITE, `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Product guides", url: SITE, inLanguage: "en-IN", publisher: { "@type": "Organization", name: "Zeroing", url: "https://zeroingnow.com/" } })}</script>`) +
   `${hero("../", 3, "Good things, explained.", `${MAKERS} Indian brands to explore, and ${LIVE} of their products explained: what each is, today's price and what to ask.`)}
 <form class="bf" id="gf" role="search"><input type="search" id="gq" placeholder="Search a product or brand" aria-label="Search guides" autocomplete="off"></form>
 <nav class="rail" aria-label="Kinds">${cats.map((c) => `<a href="#${esc(core.slug(c))}">${icon(c, 18)} ${esc(c)}</a>`).join("")}</nav><p class="lede" id="gn" role="status" hidden></p>
