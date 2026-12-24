@@ -74,9 +74,11 @@ jobs:
       - name: Ping IndexNow with the sitemap's pages
         run: |
           sleep 30
-          urls=$(for m in sitemap.xml boot/guides/sitemap.xml boot/brands/sitemap.xml boot/search/sitemap.xml; do curl -fsSL "https://zeroingnow.com/$m"; done | grep -o '<loc>[^<]*' | sed 's/<loc>//' | sort -u | head -9000 | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
-          body=$(python3 -c "import json,sys;print(json.dumps({'host':'zeroingnow.com','key':'260309877177dfd9312db44570f87965','keyLocation':'https://zeroingnow.com/260309877177dfd9312db44570f87965.txt','urlList':json.loads(sys.argv[1])}))" "$urls")
-          curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' -d "$body"
+          # everything goes through files: the list is too long for a command line
+          for m in sitemap.xml boot/guides/sitemap.xml boot/brands/sitemap.xml boot/search/sitemap.xml; do curl -fsSL "https://zeroingnow.com/$m" || true; done | grep -o '<loc>[^<]*' | sed 's/<loc>//' | sort -u | head -9000 > urls.txt
+          python3 -c "import json;k='260309877177dfd9312db44570f87965';h='zeroingnow.com';json.dump({'host':h,'key':k,'keyLocation':f'https://{h}/{k}.txt','urlList':open('urls.txt').read().split()},open('body.json','w'))"
+          wc -l urls.txt
+          curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' --data-binary @body.json
   site-check:
     # A bot opens every page as a phone and a laptop after each publish and reports anything broken
     needs: deploy
