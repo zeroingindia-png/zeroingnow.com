@@ -45,6 +45,9 @@ try {
   if (r.result === "success" && r.base_code === "INR") { const next = Object.fromEntries(Object.keys(own.rates).map((c) => [c, r.rates[c]])); if (Object.entries(next).every(([c, v]) => v > 0 && v / own.rates[c] < 2 && v / own.rates[c] > .5)) { own.rates = next; own.ratesOn = r.time_last_update_utc; writeFileSync(join(APP, "own.json"), JSON.stringify(own)); console.log("app: rates of", r.time_last_update_utc); } }
 } catch (e) { console.log("app: kept the last rates,", e.message); }
 
+// every file the app loads carries the day's version, so a phone never mixes yesterday's file with today's
+{ const f = join(APP, "index.html"), v = (readFileSync(join(APP, "sw.js"), "utf8").match(/zeroing-v(\d+)/) || [0, "0"])[1] + "-" + Date.now().toString(36); writeFileSync(f, readFileSync(f, "utf8").replace(/(<script defer src="[^"?]+\.js|<link rel="stylesheet" href="app\.css)(\?v=[^"]*)?"/g, `$1?v=${v}"`)); }
+
 // 3. the doors. Anything between <!--app--> and <!--/app--> on the website waits for the day.
 const pages = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (/[\\/](boot|app|graphify-out)$/.test(p) ? [] : pages(p)) : f.endsWith(".html") ? [p] : []; }); let doors = 0;
 for (const p of pages(PUBLIC)) { const t = readFileSync(p, "utf8"), u = open ? t.replace(/\s*<!--noapp-->[\s\S]*?<!--\/noapp-->/g, "").replace(/<!--\/?app-->/g, "").replace("&copy; 2026 Zeroing", "&copy; 2026 to 2027 Zeroing") : t.replace(/\s*<!--app-->[\s\S]*?<!--\/app-->/g, "").replace(/<!--\/?noapp-->/g, ""); if (u !== t) { writeFileSync(p, u); doors++; } }

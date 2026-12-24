@@ -38,7 +38,8 @@
 
   // ---------- the list ----------
   let L = null, rates = {}, broken = false;
-  const grab = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
+  const VER = (() => { try { return new URL(document.querySelector('script[src*="app.js"]').src).search; } catch { return ""; } })(); // the same version on the lists as on the app itself
+  const grab = (u) => fetch(u + VER).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
   const key = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); } catch { return ""; } };
   const state = (p) => { const s = String(p || "").split(",").pop().trim(); return s === "New Delhi" ? "Delhi" : s; };
   async function load() {
@@ -372,7 +373,7 @@ ${keepBox()}` };
     try { await load(); broken = false; } catch (e) { broken = true; view.innerHTML = `<div class="empty"><h1 tabindex="-1">${T("The list didn't arrive")}</h1><p>${T("Your internet may have dropped. Try again.")}</p><button type="button" class="btn main" data-act="again">${T("Try again")}</button></div>`; frame("home"); console.warn("zeroing:", e.message); return; }
     draw(); if (args.has("keep") && !here()) setTimeout(() => sheet(`<h2 id="sheet-h">${T("Keep it on your phone")}</h2><p style="margin:10px 0 14px">${installer ? T("It opens like an app, and it takes almost no space.") : howKeep()}</p>${installer ? `<button type="button" class="btn main" data-act="install">${T("Add Zeroing")}</button>` : ""}`), 900);
     const later = window.requestIdleCallback || ((f) => setTimeout(f, 600));
-    later(() => { if (!window.BootPrices) { const s = document.createElement("script"); s.src = BOOT + "prices.js"; document.head.append(s); } startCounting(); if ("serviceWorker" in navigator && !window.ZNative && (location.protocol === "https:" || location.hostname === "127.0.0.1")) navigator.serviceWorker.register("sw.js").catch(() => {}); });
+    later(() => { if (!window.BootPrices) { const s = document.createElement("script"); s.src = BOOT + "prices.js" + VER; document.head.append(s); } startCounting(); if ("serviceWorker" in navigator && !window.ZNative && (location.protocol === "https:" || location.hostname === "127.0.0.1")) navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
   window.ZApp = { go, draw, hear, parse, get list() { return L; }, get to() { return to; }, set to(v) { to = v; }, get hi() { return hi; }, set hi(v) { hi = v; }, nice, near, shop, sends, makerOf, cost, key };
   start();

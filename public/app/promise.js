@@ -31,7 +31,7 @@ window.ZPromise = (Z) => {
   let st = null, pad = null, how = "write", from = null, editing = false, im = null, photo = null, keepPic = true;
   const KEY = "zeroing:promise", PIC = "zeroing:promisepic", opts = () => ({ post: false, paper: 0, name: "", place: "", lay: "behind", px: .5, py: .35, z: 1, ...(promised()?.o || {}) }), put = (more) => { const p = promised(); return !!p && disk.set(KEY, { ...p, ...more }); };
   const setO = (more) => put({ o: { ...opts(), ...more } });
-  const ready = () => (window.ZWrite ? Promise.resolve(true) : new Promise((ok) => { const s = document.createElement("script"); s.src = "write.js"; s.onload = () => ok(true); s.onerror = () => { toast(T("Your internet may have dropped. Try again.")); ok(false); }; document.head.append(s); }));
+  const ready = () => (window.ZWrite ? Promise.resolve(true) : new Promise((ok) => { const s = document.createElement("script"); s.src = "write.js" + (() => { try { return new URL(document.querySelector('script[src*="app.js"]').src).search; } catch { return ""; } })(); s.onload = () => ok(true); s.onerror = () => { toast(T("Your internet may have dropped. Try again.")); ok(false); }; document.head.append(s); }));
   const three = () => { const n = disk.get("zeroing:ideas", 0) || 0; return [0, 1, 2].map((k) => (n * 3 + k) % IDEAS.length); };
   const ideas = () => three().map((i) => `<li><button type="button" data-idea="${i}">${h(plain(say(i)))}</button></li>`).join("");
   const dots = (name, list, colors, on) => `<div class="inks" role="group" aria-label="${T(name)}">${list.map((n, i) => `<button type="button" data-${name === "Ink" ? "pink" : "paper"}="${i}" aria-pressed="${i === on}" aria-label="${T(n)}" style="--c:${colors[i]}"></button>`).join("")}</div>`;
