@@ -230,7 +230,7 @@
     guest: 'Thank you. We will look into their work and reach out ourselves.',
     contact: 'Thank you. Your message is in and we will reply by email.',
     details: 'Thank you. Your answer is saved, and it may become a lead for our research.',
-    newsletter: 'You are on the list. One letter when a new conversation goes on record.',
+    newsletter: 'You are on the list. One letter when a new issue or a new conversation is out.',
     practices: 'Thank you. We will read it, check with you, and add it to the list.',
     vote: 'Thank you. Your vote is counted. We post the result on The Other Details Instagram.',
     translate: 'Thank you. We will email you the first subtitles to read.'

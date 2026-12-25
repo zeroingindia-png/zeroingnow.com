@@ -1244,3 +1244,6 @@ dialog.ac{--bg:var(--paper);--card:#fffdf9;--sub:var(--ink-2);--fill:var(--paper
 .post .thirty,.thirty{list-style:none;padding:0;margin-left:0}.thirty li{border-top:1px solid var(--line);padding:14px 0;margin:0}article .thirty li em,.thirty li em{font:inherit;color:var(--ink-2)}.thirty .gap{display:block;color:var(--ink-2);font-size:.96em;margin-top:4px}
 
 
+
+/* the magazine's door on the front page */
+.mag-door{display:grid;gap:28px;align-items:center}@media(min-width:760px){.mag-door{grid-template-columns:minmax(0,300px) 1fr;gap:64px}}.mag-door p{max-width:44ch;margin:16px 0 0}.mag-cv{position:relative;display:block;max-width:300px;border-radius:6px;overflow:hidden;box-shadow:0 34px 60px -36px rgba(36,33,29,.75)}.mag-cv img{display:block;width:100%;height:auto}.mag-cv span{position:absolute;left:18px;right:18px;top:18px;font:400 3.1rem/.88 var(--font-serif);color:#f7f1e6;text-shadow:0 1px 18px rgba(0,0,0,.5)}
