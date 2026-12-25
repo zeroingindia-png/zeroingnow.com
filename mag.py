@@ -55,11 +55,18 @@ def shawl():
     return svg(504, y - 20, b, "45 tests a day two years ago, 170 now, 500 wanted") + '<p class="mg-note" style="margin-top:14px">One dot is one piece tested in a day at the Srinagar centre.</p>'
 
 
-V = {f.__name__: f for f in (roads, medicine, petrol, gold, water, cloud, was, shawl)}
+def salt():
+    X = lambda i: 34 + i * 58 + (24 if i > 4 else 0)
+    b = "".join(f'<circle cx="{X(i)}" cy="36" r="24" fill="{"#2f7f78" if i < 5 else "#a92c22"}"/>' for i in range(8))
+    return svg(500, 118, b + f'<text x="10" y="98" class="lb" style="font-weight:600;fill:#2f7f78">5 is enough</text><text x="{X(5) - 24}" y="98" class="lb" style="font-weight:600;fill:#a92c22">3 on top</text>', "Eight dots, five green and three red. One dot is one gram of salt") + cap("One dot is one gram of salt. One adult in India, one day, on average.")
+
+
+V = {f.__name__: f for f in (salt, roads, medicine, petrol, gold, water, cloud, was, shawl)}
 PICK = {
     "issue-2": [("Smartivity", "Build a telescope, 8x"), ("Upside Down Labs", "Muscle BioAmp BisCute"), ("Millet Amma", "Five millet flours"), ("Torchit", "Telescopic white cane"), ("Daily Dump", "Metal hand rake"), ("Royal Chess Mall", "Travel chess")],
     "issue-3": [("Rare Planet", "Qutub Minar postcard"), ("Yali Dream Creations", "Rakshak: Crackdown"), ("Phool", "KVT Sandalwood"), ("Magic Needles", "Beginner's knitting kit"), ("Farm Didi", "Avakaya"), ("Magic Needles", "Metallic yarn, light gold")],
     "issue-4": [("Himalayan Haat", "Himalayan rosemary"), ("Two Brothers Organic Farms", "Sugarcane Jaggery"), ("Anveshan", "Desi cow ghee"), ("Anveshan", "Cold-pressed black sesame"), ("Pure & Sure", "Organic toor dal"), ("Conscious Food", "Sprouted ragi flour")],
+    "issue-6": [("The Indus Valley", "100% Pure Sheet Iron Kadai"), ("MittiCool", "Clay Cooker, 3"), ("P-TAL", "Brass Patili"), ("Ellementry", "Erebus Marble Mortar"), ("Studio Coppre", "Bawarchi Brass Ladle"), ("Himalayan Haat", "Himalayan Tejpatta")],
     "issue-5": [("Trawoc", "Stealth 40 L"), ("Tripole", "Soft flask, 500"), ("Runway Nagaland", "Naga Traditional Men's Stole"), ("The Burlap People", "Shaak Shobji"), ("The Postbox", "Auray phone sling"), ("Tripole", "Packing organisers")]}
 rupee = lambda n: "₹" + re.sub(r"(?<=\d)(?=(\d\d)*\d{3}$)", ",", str(int(n))) if n >= 1000 else f"₹{int(n)}"
 

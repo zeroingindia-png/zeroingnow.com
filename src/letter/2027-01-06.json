@@ -1,0 +1,59 @@
+{
+ "date": "2027-01-06",
+ "approved": false,
+ "subject": "What is it cooked in?",
+ "preview": "Three extra grams, one tired pan, and a tawa made of clay. Two minutes.",
+ "hello": [
+  "Good morning.",
+  "The year is five days old and the kitchen has already done most of the work. This one is about the pots."
+ ],
+ "number": {
+  "kicker": "One number",
+  "title": "8 grams, not 5",
+  "bars": [
+   [
+    "Salt an adult in India eats in a day, on average",
+    8,
+    "8 g",
+    "#a92c22"
+   ],
+   [
+    "What the World Health Organization says is enough",
+    5,
+    "5 g",
+    "#2f7f78"
+   ]
+  ],
+  "text": [
+   "Five grams is a little less than a teaspoon, and it counts everything: the dal, the achar, the biscuit with tea.",
+   "The easiest change is to take the salt, the achar and the papad off the table. Cook as you always do. Whoever really wants more will get up and fetch it. The number is from a national survey of 10,659 adults, published in 2023."
+  ]
+ },
+ "useful": {
+  "kicker": "One useful thing",
+  "title": "Look at your non-stick pan",
+  "text": [
+   "India's National Institute of Nutrition says a non-stick pan is a risk above 170°C, or once its coating is worn. So never leave it empty on the flame, don't fry in it, and let it go when it is scratched.",
+   "And one for the brass in your loft: if the inside isn't silver, don't cook in it until somebody puts new tin on it."
+  ]
+ },
+ "thing": {
+  "kicker": "One thing made here",
+  "title": "A cooker made of clay, from Wankaner",
+  "text": [
+   "As a boy Mansukhbhai Prajapati worked at a tea stall, and later in a factory. He wanted to make his own tawa, out of clay. Today his workshop in Wankaner, Gujarat, makes a clay cooker too. It holds 3 litres and is ₹1,999 on their page this week.",
+   "They didn't pay to be here. Nobody can."
+  ],
+  "link": [
+   "See the cooker",
+   "THING:MittiCool|Clay Cooker, 3 Litres"
+  ]
+ },
+ "question": {
+  "kicker": "One question",
+  "title": "What is the oldest thing in your kitchen?",
+  "text": [
+   "Press reply and tell us in a line, with a photograph if you like. A person reads every one, and the best few go in the kitchen issue on 15 January, with your first name if you say yes."
+  ]
+ }
+}
