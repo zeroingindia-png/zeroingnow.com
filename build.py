@@ -990,7 +990,7 @@ SEO = {
     "magazine/issue-4.html": ("How to read a food label in India · The Other Details, issue 4", "The front of a packet sells. The back has to tell you. Words with a legal meaning, what happened to ORS drinks, and the warning signs that are coming."),
     "magazine/issue-5.html": ("Before you travel in India: safety and shawls · The Other Details", "Why a heated room can kill, what not to bring back from the Andamans, how to check a real pashmina, and seven photographs of the islands."),
     "letter/index.html": ("The Wednesday letter · Zeroing", "One number, one useful thing, one thing made in India and one question. A two-minute email every Wednesday. We don't track who opens it."),
-    "magazine/issue-1.html": ("Few hands left: Indian crafts, counted · The Other Details, issue 1", "Rogan has one family. Patola has three to five. Six Indian crafts counted, how the Udupi sari came back, and how to read a price tag in one minute."),
+    "magazine/issue-1.html": ("Few hands left: Indian crafts, counted · The Other Details", "Rogan has one family. Patola has three to five. Six Indian crafts counted, how the Udupi sari came back, and how to read a price tag in one minute."),
 }
 for _p in JOURNAL:
     SEO[f"journal/{_p['slug']}.html"] = (_p.get("seo", _p["title"]) + " · Zeroing", _p.get("desc", _p["dek"]))   # "seo" and "desc" are for search results: under about 62 and 156 characters

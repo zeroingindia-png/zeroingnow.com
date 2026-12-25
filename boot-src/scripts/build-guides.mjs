@@ -18,7 +18,9 @@ const out = join(root, "app/guides");
 if (existsSync(out)) rmSync(out, { recursive: true });
 mkdirSync(out, { recursive: true });
 
-const head = (title, desc, canonical, extra = "") => `<!doctype html>
+// search results cut a title near 62 letters and a description near 158: finish the thought before that
+const fit = (d, n) => { if (d.length <= n) return d; const k = d.slice(0, n + 1), e = k.lastIndexOf(". "); return e > n * 0.55 ? k.slice(0, e + 1) : k.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, "") + "…"; };
+const head = (title, desc, canonical, extra = "", _ = (title = title.length > 65 ? fit(title.replace(/ · Boot guide$/, ""), 64) : title, desc = fit(desc, 160))) => `<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(canonical)}">
 <meta name="theme-color" content="#f7f4ee"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="../reviews.css"><link rel="stylesheet" href="../talk.css">
@@ -39,7 +41,7 @@ for (const it of catalog) {
   if (it.why) ld.description = it.why;
   if (it.price != null) ld.offers = { "@type": "Offer", price: String(it.price), priceCurrency: "INR", url: it.url, seller: { "@type": "Organization", name: it.brand }, itemCondition: "https://schema.org/NewCondition", ...(it.out ? { availability: "https://schema.org/OutOfStock" } : {}) };
   else { ld["@type"] = "WebPage"; ld.about = { "@type": "Thing", name: it.name }; delete ld.brand; delete ld.category; } // Google calls a Product with no price an error, so a thing we have no price for is only a page about it
-  const desc = `${it.name} by ${it.brand}${it.price != null ? `, ${rupees(it.price)}` : ""}: what it is, who makes it, the price, what to check on the label and questions to ask. Plus similar picks from other Indian brands.`;
+  const desc = `${it.name} by ${it.brand}${it.price != null ? `, ${rupees(it.price)}` : ""}: who makes it, what to check on the label and what to ask before you buy. With similar picks from Indian makers.`;
   const extra = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>${extraImg}`;
   writeFileSync(join(out, it.gid + ".html"), head(`${it.name} by ${it.brand} · Boot guide`, desc, SITE + it.gid + ".html", extra) + guideHtml(m, { link, live }).replace(/<p class="by">.*?<\/p>/, (x) => x + (ONLY[core.slug(it.brand)] ? `<p class="only">${esc(ONLY[core.slug(it.brand)])}</p>` : "")) + `<section class="prb" data-price-record="${esc(it.url)}" hidden></section><script src="../prices.js" defer></script><section class="rv" data-reviews="guide:${it.gid}" data-cat="${esc(it.category)}" data-name="${esc(it.name)}" data-brand="${esc(it.brand)}"></section><script src="../config.js"></script><script src="../talk.js" defer></script><script src="../reviews.js" defer></script>${LANG}` + foot);
 }
