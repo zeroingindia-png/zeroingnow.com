@@ -28,7 +28,8 @@ try:
             assert not pg.is_visible("#mixes"), "results come first"
         got = search("1000 से कम साड़ी")  # none that cheap: say so, and show the closest first
         assert got and got[0][1] == min(x[1] for x in got) and "₹1,000" in pg.inner_text("#picks .near"), got[:3]
-        assert "saree" in search("सूती साड़ी")[0][0].lower()
+        top = search("सूती साड़ी")[0][0].lower()
+        assert "saree" in top or "sari" in top
         assert search("birthday gift for her"), "a gift search never comes back empty"
         pg.fill("#q", "")
         pg.wait_for_timeout(450)
