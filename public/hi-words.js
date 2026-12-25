@@ -3,8 +3,8 @@
 (() => {
   const HI = {
     // delivery, returns and payments
-    "We haven't found how long Indso takes. Ask before you buy. Postage, if any, shows at checkout.": "Indso कितने दिन लेता है, यह हमें नहीं मिला। लेने से पहले पूछ लें। डाक ख़र्च, अगर हो, भुगतान के समय दिखेगा।",
-    "We haven't found how long Ampor takes. Ask before you buy. Free postage in India. No cash on delivery.": "Ampor कितने दिन लेता है, यह हमें नहीं मिला। लेने से पहले पूछ लें। भारत में डाक मुफ़्त। कैश ऑन डिलीवरी नहीं।",
+    "Reaches you in 5 to 7 days. Postage, if any, shows at checkout.": "5 से 7 दिन में पहुँचता है। डाक ख़र्च, अगर हो, भुगतान के समय दिखेगा।",
+    "Reaches you in 5 to 7 days. Free postage in India. No cash on delivery.": "5 से 7 दिन में पहुँचता है। भारत में डाक मुफ़्त। कैश ऑन डिलीवरी नहीं।",
     "Leaves in 1 to 3 working days and reaches you in 7 to 10.": "1 से 3 कार्य दिवस में निकलता है और 7 से 10 में पहुँचता है।",
     "Opened or used products can't go back. If it arrives damaged, wrong or out of date, write within 7 days. Ask before you buy.": "खुला या इस्तेमाल किया सामान वापस नहीं होता। टूटा, ग़लत या पुरानी तारीख़ का आए, तो 7 दिन के भीतर लिखें। लेने से पहले पूछ लें।",
     "Within 14 days of delivery, if it is unused and complete.": "पहुँचने के 14 दिन के भीतर, अगर इस्तेमाल न किया हो और सब कुछ साथ हो।",
