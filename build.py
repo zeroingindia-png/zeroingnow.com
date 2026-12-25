@@ -1130,7 +1130,7 @@ def share_tags():
     urls = []
     for full in sorted(glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(full, OUT).replace(os.sep, "/")
-        if rel.startswith(("media/", "lab/", "app/in/", "app/t/")) or rel == "404.html":
+        if rel.startswith(("media/", "lab/", "app/in/", "app/t/")) or rel in ("404.html", "boot/desk.html"):
             continue
         own = _re.search(r'rel="canonical" href="([^"]+)"', open(full, encoding="utf-8").read())   # the address the page itself gives, so search engines see one address for one page
         u = own.group(1) if own else SITE + _clean_path(rel)
