@@ -32,17 +32,28 @@ export async function readBody(req, max = 64_000, list = false) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
 
+// Which connection this is. On IPv6 one home or one phone line holds a whole block of addresses, so the block counts, not each address in it.
+export const ipOf = (req) => { const ip = req?.headers.get("cf-connecting-ip") || "0"; if (!ip.includes(":")) return ip; const [a, b = ""] = ip.split("::"), h = a ? a.split(":") : [], t = b ? b.split(":") : []; return [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t].slice(0, 4).map((x) => x.toLowerCase().replace(/^0+(?=.)/, "")).join(":"); };
+
 // How many times one connection may do one thing in a day. The connection is scrambled with a secret when the engine has one,
 // so the table cannot be turned back into addresses. True means: stop.
 export async function tooMany(env, req, tag, max) {
   if (!env.DB) return false;
   try {
-    const day = new Date().toISOString().slice(0, 10), raw = [req?.headers.get("cf-connecting-ip") || "0", tag, day, env.PII_KEY || ""].join("|");
+    const day = new Date().toISOString().slice(0, 10), raw = [ipOf(req), tag, day, env.PII_KEY || ""].join("|");
     const key = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)))].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
     const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(day, key).first();
     return (row?.n || 0) > max;
   } catch { return false; }
 }
+
+// Shared sites, where a link leads to someone's page and not to one thing, and nobody can prove the site is theirs.
+export const social = (host) => /(^|\.)(instagram\.com|facebook\.com|fb\.com|threads\.(net|com)|youtube\.com|youtu\.be|pinterest\.(com|in)|twitter\.com|x\.com|wa\.me|whatsapp\.com|t\.me|linktr\.ee)$/.test(String(host || "").toLowerCase());
+// "@name", or a link to an Instagram page: the name, or nothing
+export function instaOf(raw) { const m = /^(?:@|(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/@?)([a-z0-9._]{2,30})\/?(?:[?#].*)?$/i.exec(String(raw || "").trim()); return m && !/^(p|reel|reels|stories|explore|accounts|direct|tv)$/i.test(m[1]) ? m[1].toLowerCase() : ""; }
+// New columns on a table the live database already has. Asked once each time the engine starts; a column that is there is left alone.
+let grown = null, done = new Set();
+export async function grow(DB, table, cols) { if (grown !== DB) { grown = DB; done = new Set(); } if (done.has(table)) return; for (const c of cols) try { await DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${c}`).run(); } catch (e) { if (!/duplicate column/i.test(String(e?.message))) throw e; } done.add(table); }
 
 export const SAFE = { "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "content-security-policy": "default-src 'none'; frame-ancestors 'none'", "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=()" };
 

@@ -1,0 +1,10 @@
+// Filters read from an address someone typed, shortened or kept from last year: nothing in it may break the shelf, and nothing we don't know may empty it.
+import assert from "node:assert/strict"; import { createRequire } from "node:module"; import { readFileSync } from "node:fs"; const need = createRequire(import.meta.url);
+globalThis.window = globalThis; globalThis.document = { addEventListener() {} }; const core = need("../app/guides-core.js"), Shelves = need("../app/shelves.js"), why = need("../app/why.js"); window.ZWhy = why; need("../app/sift.js");
+const items = core.assignIds(JSON.parse(readFileSync(new URL("../app/catalog.json", import.meta.url), "utf8")).items).filter((i) => !i.gone); let asked = null;
+const make = (hi) => window.ZSift({ hi: () => hi, h: String, key: (u) => u, state: () => "", makerOf: () => ({}), sends: () => "", cost: (i) => i.price, show: (n) => "₹" + n, away: () => false, Shelves, BootCore: core, L: () => ({ items, crafts: [], of: {}, time: {} }), nm: (x) => x?.name || "", SORTS: [["", "Sort"]], ask: (F, m) => { asked = { ...F, ...m }; return "#"; }, go() {}, count() {} });
+for (const hi of [false, true]) { const S = make(hi), all = items.length, n = (F) => items.filter((i) => S.fits(i, F)).length;
+  for (const F of [{ z: "teal" }, { i: "basil" }, { x: "sale" }, { h: "__proto__" }, { y: "constructor" }, { m: "plutonium" }, { b: "nobody-here" }, { u: "abc" }, { f: "1e999" }, { u: "-5" }, { u: "NaN", f: "<b>" }]) { const at = JSON.stringify(F) + (hi ? " in Hindi" : ""); let row; assert.doesNotThrow(() => { row = S.row(items, F); }, at); assert.doesNotMatch(row, /NaN|undefined|Infinity|null/, at); assert.equal(n(F), all, at + " is as good as not said"); assert.equal(S.on(F), false, at); }
+  const red = n({ z: "red" }); assert.ok(red > 0 && red < all); assert.equal(n({ z: "red,teal" }), red); assert.equal(n({ z: "red", i: "basil" }), red); assert.equal(S.active({ z: "red", i: "basil", u: "abc" }).length, 1);
+  assert.ok(n({ u: "500" }) < all && n({ u: "500", f: "200" }) < n({ u: "500" })); assert.match(S.row(items, { u: "500" }), hi ? /₹500 तक/ : /Under ₹500/); }
+console.log("filters from any address: ok");

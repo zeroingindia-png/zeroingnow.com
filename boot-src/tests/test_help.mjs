@@ -28,7 +28,7 @@ for (const x of [a, d]) await post(H + "mark", { token: x, on: "reply", id: rid,
 assert.equal((await post(H + "desk", { token: staff })).held.length, 1); await post(H + "desk", { token: staff, table: "replies", id: rid, status: "live" }); assert.equal((await post(H + "list", {})).asks[0].answers.length, 1);
 // your words are yours to take back, and leave with your account
 await post(H + "take", { token: b, on: "ask", id: l[0].id }); assert.equal((await post(H + "list", {})).asks.length, 1, "only the owner"); await post("/api/account/delete", { token: b }); assert.equal(db.prepare("SELECT COUNT(*) n FROM replies").get().n, 0); await post("/api/account/delete", { token: a }); for (const x of ["asks", "marks"]) assert.equal(db.prepare(`SELECT COUNT(*) n FROM ${x} WHERE account NOT IN (SELECT id FROM accounts)`).get().n, 0);
-ip = 2; for (let i = 0; i < 8; i++) assert.ok((await post(H + "report", rep)).saved); assert.match((await post(H + "report", rep)).error, /one day/);
+ip = 2; for (let i = 0; i < 30; i++) assert.ok((await post(H + "report", rep)).saved); assert.match((await post(H + "report", rep)).error, /one day/);
 console.log("help: ok");
 
 { // the topic sent must be the English word the engine knows, whatever language the page is in

@@ -43,7 +43,7 @@
   "for": "for-me",
   "cat": "Accessories",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "2000",
   "wants": [
@@ -79,7 +79,6 @@
   "for": "gift",
   "cat": "Home",
   "tags": [
-   "indian-weather",
    "handloom"
   ],
   "budget": "",
@@ -99,7 +98,7 @@
   "cat": "Clothing",
   "tags": [
    "handloom",
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -231,8 +230,8 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "unisex",
-   "indian-weather"
+   "upcycled",
+   "handloom"
   ],
   "budget": "",
   "wants": [
@@ -250,7 +249,7 @@
   "for": "for-me",
   "cat": "Accessories",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -268,7 +267,7 @@
   "for": "for-me",
   "cat": "Home",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "600",
   "wants": [
@@ -327,7 +326,7 @@
    "plus sizes",
    "Bengali interface"
   ],
-  "results": 12,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -354,7 +353,7 @@
   "for": "for-me",
   "cat": "Home",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
@@ -372,8 +371,8 @@
   "for": "",
   "cat": "Food",
   "tags": [
-   "indian-weather",
-   "unisex"
+   "handloom",
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -444,7 +443,7 @@
    "fragrance-free for sensitive skin",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 24,
+  "results": 10,
   "zeroing": 0,
   "best": []
  },
@@ -497,7 +496,7 @@
    "Tamil interface",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 5,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -515,7 +514,7 @@
    "men's grooming",
    "plus sizes"
   ],
-  "results": 24,
+  "results": 13,
   "zeroing": 0,
   "best": []
  },
@@ -527,7 +526,7 @@
   "cat": "",
   "tags": [
    "upcycled",
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "2000",
   "wants": [
@@ -552,7 +551,7 @@
    "vegan only",
    "compare two products"
   ],
-  "results": 24,
+  "results": 10,
   "zeroing": 0,
   "best": []
  },
@@ -568,7 +567,7 @@
    "plus sizes",
    "wedding return gifts in bulk"
   ],
-  "results": 24,
+  "results": 10,
   "zeroing": 0,
   "best": []
  },
@@ -579,8 +578,7 @@
   "for": "gift",
   "cat": "Accessories",
   "tags": [
-   "made-in-india",
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "2000",
   "wants": [
@@ -614,14 +612,14 @@
   "for": "for-me",
   "cat": "Skincare",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
    "plus sizes",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 8,
+  "results": 13,
   "zeroing": 0,
   "best": []
  },
@@ -650,8 +648,8 @@
   "for": "",
   "cat": "",
   "tags": [
-   "ingredients-listed",
-   "unisex"
+   "made-in-india",
+   "upcycled"
   ],
   "budget": "600",
   "wants": [
@@ -721,14 +719,14 @@
   "for": "gift",
   "cat": "Skincare",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "2000",
   "wants": [
    "wedding return gifts in bulk",
    "fragrance-free for sensitive skin"
   ],
-  "results": 8,
+  "results": 10,
   "zeroing": 0,
   "best": []
  },
@@ -760,7 +758,7 @@
    "pay cash on delivery",
    "kids"
   ],
-  "results": 24,
+  "results": 13,
   "zeroing": 0,
   "best": []
  },
@@ -778,7 +776,7 @@
    "Tamil interface",
    "fragrance-free for sensitive skin"
   ],
-  "results": 24,
+  "results": 10,
   "zeroing": 0,
   "best": []
  },
@@ -796,7 +794,7 @@
    "festival gifting (Diwali, Eid, Christmas, Onam)",
    "Bengali interface"
   ],
-  "results": 24,
+  "results": 10,
   "zeroing": 0,
   "best": []
  },
@@ -823,7 +821,7 @@
   "for": "for-me",
   "cat": "Clothing",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
@@ -841,7 +839,7 @@
   "for": "gift",
   "cat": "Home",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "600",
   "wants": [
@@ -859,7 +857,7 @@
   "for": "for-me",
   "cat": "Clothing",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "2000",
   "wants": [
@@ -942,7 +940,7 @@
   "cat": "Home",
   "tags": [
    "made-in-india",
-   "indian-weather"
+   "handloom"
   ],
   "budget": "600",
   "wants": [
@@ -960,7 +958,7 @@
   "for": "",
   "cat": "Accessories",
   "tags": [
-   "indian-weather"
+   "handloom"
   ],
   "budget": "",
   "wants": [
@@ -979,7 +977,7 @@
   "for": "",
   "cat": "Accessories",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -1070,7 +1068,7 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -1106,7 +1104,7 @@
   "for": "",
   "cat": "Home",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -1142,7 +1140,7 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [
@@ -1178,7 +1176,7 @@
   "for": "",
   "cat": "Clothing",
   "tags": [
-   "ingredients-listed"
+   "made-in-india"
   ],
   "budget": "",
   "wants": [
@@ -1216,7 +1214,7 @@
   "for": "",
   "cat": "Skincare",
   "tags": [
-   "unisex"
+   "upcycled"
   ],
   "budget": "",
   "wants": [

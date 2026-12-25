@@ -1,7 +1,7 @@
 // Reviews, ratings, complaints and the first-visit form.
 // House rules: hard criticism stays up; abuse is starred out; threats, slurs and other people's personal details are held back.
 // Nothing here identifies a person: no accounts, no raw IP. A daily salted hash only limits how many posts one connection can make.
-import { tooMany } from "./guard.js";
+import { ipOf, tooMany } from "./guard.js";
 
 // The strict scoring system: six things per category, 1 to 5 each, weights summing to 1.
 // Each category is judged on what matters to the people who buy it.
@@ -111,7 +111,7 @@ export function trustScore(rows, cat = "Other") {
 
 const today = () => new Date().toISOString().slice(0, 10);
 async function hashIp(req, env) { // scrambled with the engine's secret, so the table can't be turned back into addresses
-  const ip = (env.PII_KEY || "") + "|" + (req.headers.get("cf-connecting-ip") || "0");
+  const ip = (env.PII_KEY || "") + "|" + ipOf(req);
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|boot|" + today()));
   return [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -222,7 +222,7 @@ export async function transparency(env) {
   const app = await q("SELECT status, COUNT(*) n FROM appeals GROUP BY status");
   const sum = (rows) => rows.reduce((o, r) => { o[r.status] = (o[r.status] || 0) + r.n; o[r.kind] = (o[r.kind] || 0) + r.n; o.total = (o.total || 0) + r.n; return o; }, {});
   return { all_time: sum(all), last_30_days: sum(month), suggestions: Object.fromEntries(sug.map((r) => [r.status, r.n])), appeals: Object.fromEntries(app.map((r) => [r.status, r.n])),
-    paid_removals: 0, note: "Shown = live. Held = threats, slurs or personal details, kept back. No brand can pay to remove or hide anything, so paid removals is always 0." };
+    paid_removals: 0, note: "Shown = live. Held = threats, slurs or personal details, kept back. Hidden = taken down by a person at Zeroing, who writes down why. No brand can pay to remove or hide anything, so paid removals is always 0." };
 }
 
 // Brands can appeal a reading. A person reviews each one within 7 days; outcomes are counted publicly.

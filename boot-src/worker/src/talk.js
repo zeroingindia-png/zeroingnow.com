@@ -4,7 +4,7 @@ import { tooMany } from "./guard.js"; import { moderate } from "./reviews.js";
 const TABLES = ["CREATE TABLE IF NOT EXISTS talk (id INTEGER PRIMARY KEY AUTOINCREMENT, review INTEGER NOT NULL, body TEXT NOT NULL, name TEXT, own TEXT, status TEXT NOT NULL DEFAULT 'shown', reports INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL)",
   "CREATE INDEX IF NOT EXISTS talk_review ON talk(review, status)", "CREATE TABLE IF NOT EXISTS owns (review INTEGER PRIMARY KEY, own TEXT NOT NULL)",
   "CREATE TABLE IF NOT EXISTS tells (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, email TEXT, page TEXT, country TEXT, created TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)"];
-let made = null; const ready = (env) => (made === env.DB ? null : TABLES.reduce((a, t) => a.then(() => env.DB.prepare(t).run()), Promise.resolve()).then(() => { made = env.DB; }));
+let made = null; export const ready = (env) => (made === env.DB ? null : TABLES.reduce((a, t) => a.then(() => env.DB.prepare(t).run()), Promise.resolve()).then(() => { made = env.DB; }));
 const id = (v) => (Number.isSafeInteger(Number(v)) && Number(v) > 0 ? Number(v) : 0), clean = (s, n) => (typeof s === "string" ? s.replace(/[<>\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");
 const lock = async (own) => { const k = typeof own === "string" && /^[a-f0-9]{32}$/.test(own) ? own : ""; if (!k) return null; const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("own|" + k)); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); };
 
