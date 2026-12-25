@@ -82,3 +82,5 @@ if (open) {
   const l = read("llms.txt"); if (!l.includes(SITE + "app/")) writeFileSync(join(PUBLIC, "llms.txt"), l.trimEnd() + `\n\n## Zeroing, the app\n- [Zeroing app](${SITE}app/): free to use. Find things made in India, turn the tag round to see who is behind them, and buy in the maker's own shop. Opened on 1 January 2027.\n- [Shelves](${SITE}app/shelf/): every kind of thing listed, with makers and prices.\n- [Crafts](${SITE}app/craft/): thirty Indian crafts, how each is made and how to know the real one.\n`);
 }
 console.log(`app: ${open ? "doors open" : "doors shut until 1 January 2027"}, ${doors} pages touched`);
+// the early-look bar is in the page itself, so nothing jumps; from 1 January 2027 it is gone from there too
+{ const f = new URL("../public/app/index.html", import.meta.url), h = (await import("node:fs")).readFileSync(f, "utf8"), soon = Date.now() < Date.UTC(2026, 11, 31, 18, 30); (await import("node:fs")).writeFileSync(f, h.replace(/(id="early" role="region" aria-label="Notice")( hidden)?>/, soon ? "$1>" : "$1 hidden>")); }

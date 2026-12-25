@@ -2,8 +2,8 @@
 @font-face{font-family:"Anek Latin";src:url(../boot/fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url(../boot/fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(../boot/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
-@font-face{font-family:Hind;src:url(../boot/fonts/hind-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+20B9}
-@font-face{font-family:Hind;src:url(../boot/fonts/hind-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+20B9}
+@font-face{font-family:Hind;src:url(../boot/fonts/hind-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}@font-face{font-family:Hind;src:url(../boot/fonts/rupee-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:Hind;src:url(../boot/fonts/hind-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}@font-face{font-family:Hind;src:url(../boot/fonts/rupee-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+20B9}
 :root{color-scheme:light;--bg:#f6f2ea;--card:#fffdf9;--ink:#24211d;--sub:#625c53;--line:#e2dacb;--edge:#b9ae9b;--fill:#ece5d8;--blue:#2b4170;--on:#fbf9f5;--wash:#e6ebf5;--warn:#7a4310;--warnbg:#faecd8;--veil:rgba(246,242,234,.95);--r:18px;
 --head:"Bricolage Grotesque","Anek Latin",Hind,system-ui,sans-serif;--text:"Anek Latin",Hind,system-ui,sans-serif;--serif:"Instrument Serif",Hind,Georgia,serif}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171614;--card:#211f1c;--ink:#ece7dd;--sub:#b9b2a5;--line:#3a362f;--edge:#6b6458;--fill:#2b2824;--blue:#a9bdec;--on:#14171f;--wash:#232a3a;--warn:#f0c48c;--warnbg:#33271a;--veil:rgba(23,22,20,.95)}}
@@ -193,3 +193,8 @@ details.more{border:0;padding:0}details.more summary{padding:0;font-size:1rem}de
 .gin{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px}.gin li{border-top:1px solid var(--line);padding:11px 0;display:grid;gap:1px}.gin b{font-weight:600}.nxt{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 32px}.nxt li{border-top:1px solid var(--line);padding:18px 0 20px;display:grid;gap:6px;align-content:start}.nxt h3{font-size:1.2rem;margin:0}.nxt .idea{display:grid;gap:0}.nxt .lnk{justify-self:start}
 .pw{position:relative}.pw .pickr{width:100%;padding-right:84px}.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-width:68px;min-height:44px;border:0;background:none;color:var(--sub);font:inherit;font-size:.92rem;cursor:pointer}
 .gin li.pic{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}.gin li.pic img{width:64px;height:64px;border-radius:12px;object-fit:cover;display:block}.nxt li>img{width:100%;height:auto;aspect-ratio:1.7;object-fit:cover;border-radius:16px;display:block;margin-bottom:12px}
+
+/* nothing jumps while the app wakes */
+.tabs:empty{min-height:63px}.foot:empty{display:none}@media(min-width:900px){.tabs:empty{min-height:46px}}
+
+#view>section:nth-of-type(n+5){content-visibility:auto;contain-intrinsic-size:auto 420px}[data-act=lang]{font-family:"Anek Latin",system-ui,sans-serif}

@@ -67,6 +67,6 @@ ${form ? editor() : `<section class="mesec"><div class="mh"><h2>My shopping plan
     read(); const i = plans.findIndex((x) => x.id === form.id); if (i > -1) plans[i] = form; else plans = [{ ...form, id: "p" + Date.now().toString(36), at: new Date().toISOString().slice(0, 10) }, ...plans].slice(0, 30); track("plan", { step: "made", budget: !!form.max, date: !!form.by }); form = null; store(); });
   ["boot:prices", "boot:catalog", "boot:saves"].forEach((x) => addEventListener(x, () => { if (!form && !edit) draw(); }));
   document.querySelector('.tabs [data-tab="more"]')?.addEventListener("click", () => { if (!form && !edit) draw(); });
-  fetch("brands/brands.json").then((r) => r.json()).then((d) => { place = Object.fromEntries(d.brands.map((b) => [b.name, b.place])); if (!form && !edit) draw(); }).catch(() => { /* state match is a bonus */ });
+  (window.BRANDS ??= fetch("brands/brands.json").then((r) => r.json())).then((d) => { place = Object.fromEntries(d.brands.map((b) => [b.name, b.place])); if (!form && !edit) draw(); }).catch(() => { /* state match is a bonus */ });
   window.BootPlans = { fits, draw }; draw();
 })();

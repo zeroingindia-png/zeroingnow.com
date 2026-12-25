@@ -118,3 +118,4 @@ writeFileSync(join(out, "brands.json"), JSON.stringify({ note: "Free to use with
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "100.html", ...brands.map((b) => b.id + ".html")].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`all six tests: ${brands.filter(passes).length}`); for (const b of brands) if (!OWNERS[b.name] && !LINKED[b.name] && !passes(b)) console.log("  not yet:", b.name, "→", missing(b).join("; "));
 console.log(`brands: ${brands.length} pages (${brands.filter((b) => !OWNERS[b.name] && !LINKED[b.name]).length} eligible for the Zeroing 100), ${states.length} states`);
+{ const f = join(root, "app/index.html"), h = readFileSync(f, "utf8"); writeFileSync(f, h.replace(/(id="dirn">)\d+( Indian brands)/, `$1${brands.length}$2`)); } // Boot's front page says how many there are

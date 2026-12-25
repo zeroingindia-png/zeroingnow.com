@@ -543,10 +543,10 @@
     if (l === "hi") { walk(document.body); observe(); } window.dispatchEvent(new Event("boot:lang")); }
   window.BootI18n = { t: (s) => (lang === "hi" && tr(s)) || s, lang: () => lang, set };
   const css = document.createElement("style");
-  css.textContent = `@font-face{font-family:Hind;src:url(${AT}fonts/hind-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
-@font-face{font-family:Hind;src:url(${AT}fonts/hind-600.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+  css.textContent = `@font-face{font-family:Hind;src:url(${AT}fonts/hind-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+25CC,U+A830-A839,U+A8E0-A8FF}@font-face{font-family:Hind;src:url(${AT}fonts/rupee-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:Hind;src:url(${AT}fonts/hind-600.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+25CC,U+A830-A839,U+A8E0-A8FF}@font-face{font-family:Hind;src:url(${AT}fonts/rupee-600.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+20B9}
 html.hi body,html.hi button,html.hi input,html.hi select,html.hi textarea{font-family:"General Sans",Hind,system-ui,sans-serif}html.hi h1,html.hi h2,html.hi h3{font-family:Satoshi,Hind,system-ui,sans-serif;line-height:1.3}html.hi body{line-height:1.6}
-.langbtn{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font:600 .88rem/1 "Anek Latin",Hind,sans-serif;cursor:pointer;margin-right:8px}`;
+.langbtn{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font:600 .88rem/1 "Anek Latin",system-ui,sans-serif;cursor:pointer;margin-right:8px}`;
   document.head.appendChild(css);
   const start = () => { const hdr = document.querySelector("header .zmark") || document.querySelector("header a:last-of-type");
     if (hdr && !document.getElementById("langbtn")) { const b = document.createElement("button"); b.id = "langbtn"; b.type = "button"; b.className = "langbtn"; b.dataset.noi18n = "";
