@@ -30,7 +30,7 @@ Rules are written for lawyers. Then they land on the rest of us, on a Tuesday, a
 - 1 July 2027 Filter by country Online shops that sell imported things must let you sort by where they are from. This was due in July 2026. In April it was moved by a year.
 
 ### What "was ₹1,999" will have to mean
- From 1 January, the earlier price is the lowest one in the 30 days before the sale. Not the highest. Not one from last year.
+ From 1 January, the earlier price an online shop shows has to be the lowest one in the 30 days before the sale. Not the highest. Not one from last year.
  The old tag would say ₹800 off . The honest one says ₹200 off .
 
 The prices are made up to show the rule. The rule is real.
