@@ -21,3 +21,10 @@
     e.preventDefault(); if (box) shut(false); open(u);
   });
 })();
+// Moving between Zeroing and Boot should feel like one app: the other one's first page is fetched quietly once this one has settled, and any page of ours starts loading the moment a finger touches its link.
+(() => {
+  const c = navigator.connection || {}; if (c.saveData || /2g/.test(c.effectiveType || "")) return; const had = new Set();
+  const warm = (href) => { let u; try { u = new URL(href, location.href); } catch { return; } u.hash = ""; if (u.origin !== location.origin || had.has(u.href) || u.pathname === location.pathname || /\.(apk|pdf|zip|csv|xml|txt|jpg|png|mp4)$/i.test(u.pathname)) return; had.add(u.href); const l = document.createElement("link"); l.rel = "prefetch"; l.href = u.href; document.head.appendChild(l); };
+  addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => warm(location.pathname.startsWith("/app/") ? "/boot/" : "/app/")), 3500));
+  addEventListener("pointerdown", (e) => { const a = e.target.closest?.("a[href]"); if (a) warm(a.href); }, { passive: true });
+})();

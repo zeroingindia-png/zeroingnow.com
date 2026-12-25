@@ -7,6 +7,6 @@
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", sweep) : sweep();
   if (window.top !== window.self) {
     let same = false; try { same = window.top.location.origin === location.origin; } catch { /* another site */ }
-    if (!same) { const a = document.createElement("a"); a.href = location.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open Boot in its own window"; a.style.cssText = "display:block;padding:40px 24px;font:600 18px/1.5 system-ui;color:#24211d;background:#f7f4ee"; document.body.replaceChildren(a); }
+    if (!same) { const a = document.createElement("a"); a.href = location.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open Boot in its own window"; a.style.cssText = "display:block;padding:40px 24px;font:600 18px/1.5 system-ui;color:#24211d;background:#f7f4ee"; const swap = () => { document.body.replaceChildren(a); document.documentElement.style.visibility = ""; }; if (document.readyState === "complete") swap(); else { document.documentElement.style.visibility = "hidden"; addEventListener("DOMContentLoaded", swap); } /* hidden at once, swapped when the page's own scripts have run */ }
   }
 })();

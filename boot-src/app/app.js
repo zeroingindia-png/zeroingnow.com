@@ -199,7 +199,7 @@ const SI = window.ZSift?.({ hi: () => document.documentElement.classList.contain
 const siftTo = (u) => { const f = JSON.parse(decodeURIComponent(u.slice(6))); delete f.s; if (f.u && f.u !== SIFTED.F.u) bump("budgets", String(f.u)); SIFTED.F = Object.fromEntries(Object.entries(f).filter(([, v]) => v)); SHOWN = 24; showPicks(); findSearch(); };
 document.addEventListener("click", (e) => { const a = e.target.closest?.('a[href^="#sift:"]'); if (!a) return; e.preventDefault(); siftTo(a.getAttribute("href")); });
 document.addEventListener("change", (e) => { if (e.target.id !== "so") return; $("sort").value = e.target.value || "best"; fresh(); });
-fetch("brands/brands.json").then((r) => r.json()).then((d) => { for (const b of d.brands) placeOf[b.name] = b.place; PLACES = d.brands.length; if (CAT.length && SIFTED.F.p) showPicks(); }).catch(() => {});
+(window.BRANDS ??= fetch("brands/brands.json").then((r) => r.json())).then((d) => { for (const b of d.brands) placeOf[b.name] = b.place; PLACES = d.brands.length; if (CAT.length && SIFTED.F.p) showPicks(); }).catch(() => {});
 if (location.hostname.endsWith("zeroingnow.com") || location.port === "8830") Promise.all(["crafts", "facts"].map((f) => fetch(`../app/${f}.json`).then((r) => r.json()))).then(([c, f]) => { XTRA.crafts = c.items; for (const [id, l] of Object.entries(f.craft)) for (const u of l) (XTRA.of[u] ||= []).push(id); XTRA.time = f.time; if (CAT.length) showPicks(); }).catch(() => {});
 function showPicks() {
   if (!$("q")) return; // another site framed us, and safe.js took the page away
@@ -219,7 +219,7 @@ function showPicks() {
   for (const id of ["today", "z100", "mixes", "play", "guess", "hero"]) $(id)?.classList.toggle("off", !!(typed || F.cat || brand || F.only || SIFTED.F && Object.keys(SIFTED.F).length || budget)); // once someone is looking for something, show results first
   if (/^(https?:\/\/|www\.)\S+$/i.test(typed) || /^[a-z0-9-]+\.(in|com|co\.in|shop|store|org)\/\S+$/i.test(typed)) { $("count").textContent = ""; $("picks").innerHTML = `<div class="card"><p><b>That's a link.</b> Boot can read the page for you.</p><button class="btn" type="button" data-check="${esc(/^https?:/i.test(typed) ? typed : "https://" + typed)}">Check this product</button></div>`; return; }
   const sig = [F.cat, typed, F.only, brand].join("|"); if (sig !== SIFTED.sig) { SIFTED = { sig, F: NEXTF || {} }; } NEXTF = null; const SF = { ...SIFTED.F, s: sort === "best" ? "" : sort }, base = list; if (SI?.on(SF)) list = list.filter((i) => SI.fits(i, SF)); // filters belong to the shelf or search they were chosen on
-  $("bsift").innerHTML = SI && base.length > 3 ? SI.row(base, SF) : "";
+  const fill = () => { $("bsift").innerHTML = SI && base.length > 3 ? SI.row(base, SF) : ""; }; if (showPicks.woke || typed) { showPicks.woke = true; fill(); } else { showPicks.woke = fill; (window.requestIdleCallback || setTimeout)(() => { if (showPicks.woke === fill) { showPicks.woke = true; fill(); } }, { timeout: 1500 }); } // counting every filter can wait until the first things are on the screen
   let relaxed = ""; const MK = window.BootMakers?.around({ cat: F.cat, q, brand, only: F.only }) || {};
   if (!list.length && base.length && SI?.on(SF)) { $("count").textContent = ""; $("picks").innerHTML = SI.none(SF); return; }
   if (!list.length) {   // never a dead end: drop the strictest filter first and say so
@@ -315,7 +315,7 @@ $("picks").addEventListener("click", (e) => {
   const c = e.target.closest("[data-check]");
   if (c) { e.preventDefault(); go("product"); checkSource = "find"; checkProduct(c.dataset.check); }
 });
-fetch("catalog.json").then((r) => r.json()).then((d) => {
+fetch("catalog.json").then((r) => r.json()).then((d) => { if (!$("q")) return; // another site framed us, and safe.js took the page away
   CAT = d.items;
   if (window.BootCore) { window.BootCore.assignIds(CAT); // then a fresh, even order each day: ties never favour whoever is first in the file
     const d0 = Math.floor(Date.now() / 864e5), at = new Map(CAT.map((i) => [i, window.BootCore.mix(i.brand + i.name, d0)])); CAT.sort((a, b) => at.get(a) - at.get(b)); }

@@ -66,6 +66,6 @@ ${adding ? `<div class="addl"><p>Add to a list</p>${lists().map((l) => `<button 
   // someone opened a shared list
   const q = new URLSearchParams(location.search), of = q.get("of"); let shared = !!of; const tryShared = () => { if (!shared || pool().length < 40) return; shared = false; const items = of.split(".").slice(0, 60).map((g) => pool().find((i) => i.gid === g)).filter(Boolean); if (items.length) open({ id: "shared", name: (q.get("list") || "A list for you").slice(0, 40), items }); };
   const go = () => { all = []; draw(); tryShared(); }; ["boot:prices", "boot:catalog"].forEach((x) => addEventListener(x, go)); addEventListener("boot:me", mine);
-  fetch("brands/brands.json").then((r) => r.json()).then((d) => { place = Object.fromEntries(d.brands.map((b) => [b.name, b.place])); only = Object.fromEntries(d.brands.map((b) => [b.name, b.only || ""])); go(); }).catch(() => { /* the state mix is a bonus */ });
+  (window.BRANDS ??= fetch("brands/brands.json").then((r) => r.json())).then((d) => { place = Object.fromEntries(d.brands.map((b) => [b.name, b.place])); only = Object.fromEntries(d.brands.map((b) => [b.name, b.only || ""])); go(); }).catch(() => { /* the state mix is a bonus */ });
   window.BootMixes = { mixes, open }; go();
 })();

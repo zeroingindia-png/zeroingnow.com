@@ -26,7 +26,7 @@ button.tc{cursor:pointer}.tc ul{list-style:none;margin:0;padding:0;display:grid;
     if (Date.now() >= Date.UTC(2026, 11, 31, 18, 30)) cards.unshift(`<a class="tc" href="../app/"><span class="k">New: the Zeroing app</span><b class="ser" lang="en">Want something made here?</b><p>Boot checks a page. Zeroing is where you find the thing, and who made it.</p><em>Open Zeroing</em></a>`); // from 1 January 2027
     box.innerHTML = `<h2>Today</h2><div class="td">${cards.join("")}</div>`;
   }
-  fetch("brands/brands.json").then((r) => r.json()).then((d) => { brands = d.brands.filter((x) => x.story && !x.owner && !x.linked); draw(); }).catch(() => {});
+  (window.BRANDS ??= fetch("brands/brands.json").then((r) => r.json())).then((d) => { brands = d.brands.filter((x) => x.story && !x.owner && !x.linked); draw(); }).catch(() => {});
   ["boot:prices", "boot:catalog", "boot:saves", "boot:shorts"].forEach((e) => addEventListener(e, draw));
   box.addEventListener("click", (e) => { if (e.target.closest("[data-shorts]")) window.BootShorts.open(); });
   draw();

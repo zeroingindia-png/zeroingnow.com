@@ -55,7 +55,7 @@
   const nb = (x) => String(x || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   const brandHit = (a, b) => { const A = nb(a), B = nb(b); return B.length >= 3 && (A === B || (" " + A + " ").includes(" " + B + " ")); };
   const KINDS = ["Skincare", "Hair and body", "Clothing", "Accessories", "Food", "Home", "Stationery"];
-  let brands = null; const dir = async () => (brands ??= await fetch("brands/brands.json").then((r) => r.json()).then((d) => d.brands).catch(() => []));
+  let brands = null; const dir = async () => (brands ??= await (window.BRANDS ??= fetch("brands/brands.json").then((r) => r.json())).then((d) => d.brands).catch(() => []));
   const list = () => (typeof CAT !== "undefined" ? CAT : window.CAT || []);
   const tile = (it) => `<li><a href="${it.gid ? "guides/" + esc(it.gid) + ".html" : esc(it.url)}"><b>${esc(it.name)}</b><small>${esc(it.brand)}${window.BootCore?.ownerNote(it.brand) ? ` (${esc(window.BootCore.ownerNote(it.brand))})` : ""}${it.price ? " · " + (it.price_max ? "From " : "") + "₹" + Number(it.price).toLocaleString("en-IN") : ""}</small></a></li>`;
   // equal matches are put in a fresh order every day, so no brand, ours least of all, sits on top by accident

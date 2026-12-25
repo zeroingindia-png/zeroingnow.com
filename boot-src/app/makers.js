@@ -19,5 +19,5 @@
     return z.length ? { middle: `<section class="mk"><h2>The Zeroing 100</h2><p>${z.length} Indian makers, each with a name, a place and a craft. Three for today.</p><ul>${pick.map(row).join("")}</ul><a class="mka" href="brands/100.html">See all ${z.length}</a></section>` } : {};
   }
   window.BootMakers = { around, total: () => all.length };
-  fetch("brands/brands.json").then((r) => r.json()).then((d) => { all = d.brands; window.dispatchEvent(new Event("boot:makers")); }).catch(() => {});
+  (window.BRANDS ??= fetch("brands/brands.json").then((r) => r.json())).then((d) => { all = d.brands; window.dispatchEvent(new Event("boot:makers")); }).catch(() => {});
 })();

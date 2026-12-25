@@ -1,9 +1,9 @@
   <section class="hero-full" id="top">
-    <video class="hf-bg hf-video" autoplay muted loop playsinline preload="auto" poster="{P}media/hero-loop-poster.jpg" aria-hidden="true" tabindex="-1">
+    <video class="hf-bg hf-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
       <source src="{P}media/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="{P}media/hero-loop-desktop.mp4" type="video/mp4">
     </video>
-    <script>(function(){var v=document.currentScript.previousElementSibling;if(innerWidth<=760)v.poster=v.poster.replace('poster.jpg','poster-m.jpg');if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})()</script>
+    <script>(function(){var v=document.currentScript.previousElementSibling,c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''))return;addEventListener('load',function(){setTimeout(function(){v.preload='auto';v.muted=true;v.load();var p=v.play();if(p)p.catch(function(){})},600)})})()</script>
     <div class="hf-inner">
       <p class="kicker">{HERO_TITLE}</p>
       <h1 class="display lane-title"><span class="b1">Someone made this.</span> <span class="b2">Meet them.</span></h1>
