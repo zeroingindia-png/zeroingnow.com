@@ -877,7 +877,7 @@ main { counter-reset: zsec; }
 .d-4{background:radial-gradient(120% 120% at 30% 20%,#e5ebe2,#c5d3c4)}
 .d-next .ini{font-family:var(--font-display);font-weight:700;font-size:2.4rem;letter-spacing:-.02em;color:var(--ink)}
 .d-next .num{color:var(--ink-2);text-shadow:none;font-size:1.4rem;left:50%;bottom:12%;transform:translateX(-50%)}
-.copy-note{display:block;margin-top:8px;max-width:70ch;opacity:.7;font-size:.8rem;line-height:1.5}
+.copy-note{display:block;margin-top:8px;max-width:70ch;opacity:.85;font-size:.8rem;line-height:1.5}
 .signoff{flex-wrap:wrap}.signoff .copy-note{flex-basis:100%}
 .rec-card li b.txt{font-family:var(--font);font-weight:600;letter-spacing:0}
 

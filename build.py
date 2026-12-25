@@ -143,7 +143,7 @@ def full_doc(head, body):
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<meta name="google-site-verification" content="I_2Pg3-2TY7JPOtMuB0WfO8n1XlkgRyKxHc2pVj1v-s">\n'
-            + ANALYTICS + head + "\n</head>\n<body>\n" + body + "</body>\n</html>\n")
+            + counter(body) + head + "\n</head>\n<body>\n" + body + "</body>\n</html>\n")
 
 
 # Visitor counts with PostHog. Cookieless by default: nothing is stored on the visitor's device, IPs are anonymised,
@@ -154,9 +154,16 @@ ANALYTICS = """<script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias reset opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 var zc=(function(){try{return localStorage.getItem('z:consent')}catch(e){return null}})(),zo={api_host:'https://eu.i.posthog.com',persistence:zc==='yes'?'localStorage+cookie':'memory',disable_session_recording:true,capture_pageview:true,capture_pageleave:true,autocapture:true};if(zc!=='yes')zo.cookieless_mode='always';
 posthog.init('phc_oZqJvbNp6U9eteNHGcXc5b6xcu9NYzqtTNdRsxyW6eSz',zo);
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host&&window.posthog&&posthog.capture)posthog.capture('outbound_click',{url:a.href,host:a.host,page:location.pathname});},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host&&window.posthog&&posthog.capture)posthog.capture('outbound_click',{url:a.origin+a.pathname,host:a.host,page:location.pathname});},true);
 </script>
 """
+
+
+def counter(html):
+    """The visit counter for one page. Where people write to us (any form but the newsletter's one line) no click is noted by itself: a link there can hold their words.
+    A click out to a shop is counted by its address only, never what follows the ?, because a shared message sits there."""
+    import re as _re
+    return ANALYTICS.replace("autocapture:true", "autocapture:false") if _re.search(r'<form(?![^>]*data-form="newsletter")|<textarea', html) else ANALYTICS
 
 
 def write(path, text):
@@ -1046,7 +1053,7 @@ def share_tags():
         own_count = rel in ("app/index.html", "boot/index.html")  # the app and Boot count in their own, stricter way: no page address, no words, no automatic clicks
         if "posthog.init" not in html and "<head>" in html and not own_count and not rel.startswith("lab/"):
             # pages built outside full_doc (The Other Details, made by research.py) get the same visitor count
-            html = html.replace("<head>", "<head>\n" + (ANALYTICS.replace("autocapture:true", "autocapture:false") if rel.startswith(("boot/", "app/")) else ANALYTICS), 1)
+            html = html.replace("<head>", "<head>\n" + (ANALYTICS.replace("autocapture:true", "autocapture:false") if rel.startswith(("boot/", "app/")) else counter(html)), 1)
             open(full, "w", encoding="utf-8").write(html)
         if 'property="og:title"' in html:
             continue
