@@ -6,10 +6,10 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for w in (320, 390, 820, 1280):
         c = b.new_context(viewport={"width": w, "height": 900}, service_workers="block"); g = c.new_page(); g.on("pageerror", lambda e: bad.append(f"{w} {e}")); g.goto(B); g.wait_for_selector("#mk-n"); tag = lambda: g.inner_text(".mk-tag")
-        ok("0 of 9" in g.inner_text("#mk-n"), "starts empty"); g.fill("#mk-name", "Premium quality towel"); ok("material" in g.inner_text("#tip-name"), "thin word missed"); g.fill("#mk-name", "Cotton <b>towel</b>"); ok(not g.is_visible("#tip-name") and "<b>" in tag(), "clean name or html")
+        ok("0 of 11" in g.inner_text("#mk-n"), "starts empty"); g.fill("#mk-name", "Premium quality towel"); ok("material" in g.inner_text("#tip-name"), "thin word missed"); g.fill("#mk-name", "Cotton <b>towel</b>"); ok(not g.is_visible("#tip-name") and "<b>" in tag(), "clean name or html")
         g.fill("#mk-town", "India"); ok("Which town" in g.inner_text("#tip-town"), "India is not a town"); g.fill("#mk-town", "Chennimalai"); g.fill("#mk-who", "artisans"); ok(g.is_visible("#tip-who"), "artisans"); g.fill("#mk-who", "Lakshmi")
         g.fill("#mk-price", "1,25,000"); ok("₹1,25,000" in tag(), "price " + tag()[:80]); g.fill("#mk-back", "No returns"); ok(g.is_visible("#tip-back"), "no returns"); g.fill("#mk-back", "Send a photo. We replace it.")
-        for k, t in (("of", "Cotton"), ("how", "Woven"), ("size", "1 m"), ("care", "Wash cold")): g.fill("#mk-" + k, t)
+        for k, t in (("of", "Cotton"), ("how", "Woven"), ("size", "1 m"), ("care", "Wash cold"), ("reach", "@lakshmi"), ("from", "Erode")): g.fill("#mk-" + k, t)
         ok("full label" in g.inner_text("#mk-n"), g.inner_text("#mk-n")); u = urllib.parse.unquote(g.get_attribute("#mk-send", "href")); ok(u.startswith("mailto:") and "Lakshmi" in u and "Wash cold" in u, "mail")
         g.set_input_files("#mk-pic", "public/media/closer-loom.webp"); g.wait_for_timeout(1500); ok(g.evaluate("document.querySelector('#mk-im img')?.naturalWidth>0"), "picture")
         g.reload(); g.wait_for_timeout(300); ok(g.input_value("#mk-who") == "Lakshmi", "draft lost"); g.click("#mk-new"); ok(g.input_value("#mk-who") == "" and g.inner_text("#mk-new") == "Undo", "start another"); g.click("#mk-new"); ok(g.input_value("#mk-who") == "Lakshmi", "undo")

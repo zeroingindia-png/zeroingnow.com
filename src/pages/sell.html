@@ -11,7 +11,7 @@
     <div class="case-head"><h2 class="display">Who does what</h2><p>Listing is free. This is how it works today.</p></div>
     <div class="swho">
       <div><h3>You</h3><ul><li>Make it, and set the price</li><li>Take the payment, in your own shop</li><li>Pack it, bill it and send it</li><li>Answer the buyer, and take returns</li></ul></div>
-      <div><h3>Zeroing</h3><ul><li>Shows your work, with your name on it</li><li>Sends the buyer to your own shop</li><li>Reads your price again every day, so ours matches</li><li>Writes to you if a buyer tells us something went wrong</li></ul></div>
+      <div><h3>Zeroing</h3><ul><li>Shows your work, with your name on it</li><li>Sends the buyer to your own shop</li><li>Reads the price on your shop's page every day, so ours matches. If your link is not a shop page, we show the price you gave us, with its date</li><li>Writes to you if a buyer tells us something went wrong</li></ul></div>
     </div>
   </section>
 
@@ -28,14 +28,18 @@
         <div class="f wide"><label for="mk-name">What is it called?</label><input id="mk-name" name="name" maxlength="90" placeholder="Handloom cotton towel, blue stripe"><p class="mk-tip" id="tip-name" hidden></p></div>
         <div class="f"><label for="mk-brand">Your brand</label><input id="mk-brand" name="brand" maxlength="60" autocomplete="organization"></div>
         <div class="f"><label for="mk-price">Price, with tax, in ₹</label><input id="mk-price" name="price" maxlength="9" inputmode="numeric" placeholder="650"></div>
-        <div class="f wide"><label for="mk-cat">Where does it belong?</label><select id="mk-cat" name="cat"><option value="">Choose one</option></select></div>
+        <div class="f"><label for="mk-mrp">MRP in ₹ <span class="opt">(optional)</span></label><input id="mk-mrp" name="mrp" maxlength="9" inputmode="numeric"><small>Only if one is printed on the pack.</small></div>
+        <div class="f"><label for="mk-cat">Where does it belong?</label><select id="mk-cat" name="cat"><option value="">Choose one</option></select></div>
         <div class="f"><label for="mk-who">Who made it?</label><input id="mk-who" name="who" maxlength="120" placeholder="Lakshmi and four weavers"><p class="mk-tip" id="tip-who" hidden></p></div>
         <div class="f"><label for="mk-town">In which town?</label><input id="mk-town" name="town" maxlength="80" placeholder="Chennimalai, Tamil Nadu"><p class="mk-tip" id="tip-town" hidden></p></div>
         <div class="f wide"><label for="mk-of">What is it made of?</label><textarea id="mk-of" name="of" maxlength="300" rows="2" placeholder="100% cotton, vat dyed"></textarea><p class="mk-tip" id="tip-of" hidden></p></div>
         <div class="f wide"><label for="mk-how">How is it made?</label><textarea id="mk-how" name="how" maxlength="300" rows="2" placeholder="Woven on a pit loom. One towel takes about two hours."></textarea><p class="mk-tip" id="tip-how" hidden></p></div>
-        <div class="f wide"><label for="mk-size">Size or weight</label><input id="mk-size" name="size" maxlength="120" placeholder="150 cm by 75 cm, 320 g"></div>
+        <div class="f wide"><label for="mk-size">What size is it, or how much is in the pack?</label><input id="mk-size" name="size" maxlength="120" placeholder="150 cm by 75 cm, 320 g"></div>
         <div class="f wide"><label for="mk-care">How do you look after it?</label><input id="mk-care" name="care" maxlength="200" placeholder="Wash cold. It gets softer."></div>
         <div class="f wide"><label for="mk-back">If it arrives faulty, what do you do?</label><textarea id="mk-back" name="back" maxlength="240" rows="2" placeholder="Send a photo within 7 days. We send another, or your money back."></textarea><p class="mk-tip" id="tip-back" hidden></p></div>
+        <div class="f"><label for="mk-reach">How can a buyer write to you?</label><input id="mk-reach" name="reach" maxlength="120" autocapitalize="none" spellcheck="false" placeholder="@yourbrand"><small>An email, a phone number or Instagram, whichever you like. Buyers see it.</small></div>
+        <div class="f"><label for="mk-from">Which town do you send it from?</label><input id="mk-from" name="from" maxlength="80" placeholder="Erode, Tamil Nadu"></div>
+        <div class="f"><label for="mk-country">Country of origin</label><input id="mk-country" name="country" maxlength="40" value="India" autocomplete="off"></div>
         <div class="f wide"><label for="mk-link">Where can people buy it?</label><input id="mk-link" name="link" type="url" maxlength="300" placeholder="https://"><small>The page in your shop. No website? Your Instagram page is fine.</small></div>
       </form>
       <div class="mk-side">
@@ -49,7 +53,7 @@
         <p class="mk-n" id="mk-n" role="status"></p>
         <div class="actions"><button type="button" class="pill solid" id="mk-up">Send to Zeroing</button><button type="button" class="pill line" id="mk-keep">Save for later</button><button type="button" class="pill line" id="mk-new">Start another</button></div>
         <p class="src" id="mk-ok" role="status"></p>
-        <p class="src"><button type="button" class="tx" id="mk-copy">Copy the words</button> · <a id="mk-send" href="{P}contact.html">Send it by email</a></p>
+        <p class="src"><button type="button" class="tx" id="mk-copy">Copy the words</button> · <a id="mk-send" class="ph-no-capture" href="{P}contact.html">Send it by email</a></p>
         <p class="src">Not in Zeroing yet? <a href="{P}join.html#apply">Apply first</a>. We read every application and reply within 14 days.</p>
       </div>
     </div>

@@ -38,12 +38,12 @@ window.ZGallery = (Z) => {
   // ---------- things makers added themselves, after a person at Zeroing said yes ----------
   async function theirs() {
     let l = []; try { l = (await (await fetch(ENGINE + "/api/listings/live", { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined })).json()).listings || []; } catch { return; } // the shelves are complete without them
-    const have = new Map(L().items.map((i) => [key(i.url), i])); let n = 0;
+    const have = new Map(L().items.map((i) => [key(i.url), i])), known = new Map(Object.keys(L().by).map((b) => [b.toLowerCase(), b])), shared = /(^|\.)(instagram|facebook|youtube|pinterest|threads|linktr)\.[a-z]+$/i; let n = 0;
     for (const x of Array.isArray(l) ? l : []) {
       if (!x?.name || !x.url || !/^https?:\/\//.test(x.url) || !/^[a-z0-9]{14}$/.test(x.id || "")) continue;
-      const pics = (Array.isArray(x.pics) ? x.pics : []).filter((u) => /^https:\/\//.test(u)), facts = { name: x.name, kind: x.cat, img: "", made_of: x.of, by: x.who || x.brand, at: x.town || "", how: x.how, size: x.size, care: x.care, back: x.back, warn: [], good: [], told: true }, old = have.get(key(x.url));
-      if (old) { old.pics = pics; old.facts ||= own(old) ? null : facts; continue; } // already on the shelves: the maker's own words and pictures join it
-      const it = { gid: "by-" + x.id, brand: x.brand || "", name: x.name, category: x.cat || "Home", price: Number(x.price) || null, url: x.url, image: pics[0] || "", pics, facts, tags: ["made-in-india"], why: "", seen: x.updated || "", added: x.updated || "" };
+      const pics = (Array.isArray(x.pics) ? x.pics : []).filter((u) => /^https:\/\//.test(u)), facts = { name: x.name, kind: x.cat, img: "", made_of: x.of, by: x.who || x.brand, at: x.town || "", how: x.how, size: x.size, care: x.care, back: x.back, country: x.country || "", warn: [], good: [], told: true }, sell = { reach: /^(@[\w.]+|\+\d+|[^\s@<>"]+@[^\s@<>"]+)$/.test(x.reach || "") ? x.reach : "", from: x.from || "" }, old = have.get(key(x.url)), brand = known.get(String(x.brand || "").toLowerCase()) || x.brand || "";
+      if (old) { old.pics = pics; old.facts ||= own(old) ? null : facts; old.sell = sell; old.soldout = !!x.out; continue; } // already on the shelves: the maker's own words and pictures join it
+      const it = { gid: "by-" + x.id, brand, name: x.name, category: x.cat || "Home", price: Number(x.price) || null, mrp: Number(x.mrp) || null, given: x.priced || x.updated || "", sell, soldout: !!x.out, ...(shared.test(new URL(x.url).hostname) ? { sk: "by-" + x.id } : {}), url: x.url, image: pics[0] || "", pics, facts, tags: /^(india|भारत)?$/i.test(x.country || "") ? ["made-in-india"] : [], why: "", seen: x.updated || "", added: x.added || x.updated || "" };
       L().by[it.brand] ??= { name: it.brand, place: x.town || "", founders: [], category: it.category, makes: "" }; L().items.push(it); L().id[it.gid] = it; (L().from[it.brand] ??= []).push(it); window.Shelves.shelfOf(it); n++;
     }
     if (n) { const p = parse().name; if (["home", "find", "shop"].includes(p) && scrollY < 200 || (p === "t" && !view.querySelector(".pd"))) draw({ keep: true }); }
