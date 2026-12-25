@@ -98,7 +98,16 @@
 
   // ---------- pieces ----------
   // the map of India, one file shared with Boot; asked for only when it is opened
-  let MAP = null; function mapOn(s, d) { const el = $("indiamap"); if (!el) return; const put = () => { if (!el.isConnected) return; MAP?.gone(); MAP = window.IndiaMap(el, { hi, base: BOOT + "india/", state: s, district: d, thing: (g) => "#/t/" + g, maker: (m) => "#/m/" + m, search: (w) => ask({ q: w }), sell: "../sell.html", names: (id, n) => "#/names/" + encodeURIComponent(n), track: count, moved: (a, b) => { const u = "#/map" + (a ? "/" + a : "") + (b ? "/" + b : ""); if (el.isConnected && location.hash !== u && /^#\/map/.test(location.hash)) history.replaceState(null, "", u); } }); };
+  // Every step on it (a state, a district) is a step for the phone's Back button. aim: where the map is being taken by the address, so its own small moves on the way there are not steps.
+  let MAP = null, aim = null; const mapAt = (a, b) => "#/map" + (a ? "/" + a : "") + (b ? "/" + b : ""); for (const t of ["pointerdown", "keydown"]) addEventListener(t, () => { aim = null; }, true);
+  function moved(el, a, b, how) {
+    const u = mapAt(a, b), now = location.hash; if (!el.isConnected || !/^#\/map/.test(now)) return; if (aim) { if (u === aim) aim = null; return; } if (u === now) return;
+    if (how !== "push" && now.startsWith(u + "/")) { if (history.state?.up) return history.back(); history.replaceState({ k }, "", u); }
+    else if (how === "push" || (!how && u.startsWith(now + "/"))) { k = String(Math.random()); history.pushState({ k, up: 1 }, "", u); }
+    else history.replaceState(history.state, "", u);
+    at = u; }
+  const mapTo = (s, d) => { aim = mapAt(s, d); if (!d) MAP.close(); Promise.resolve(MAP.open(s || "", d || "")).catch(() => {}); };
+  function mapOn(s, d) { const el = $("indiamap"); if (!el) return; const put = () => { if (!el.isConnected) return; MAP?.gone(); aim = mapAt(s, d); MAP = window.IndiaMap(el, { hi, base: BOOT + "india/", state: s, district: d, thing: (g) => "#/t/" + g, maker: (m) => "#/m/" + m, search: (w) => ask({ q: w }), sell: "../sell.html", names: (id, n) => "#/names/" + encodeURIComponent(n), track: count, moved: (a, b, how) => moved(el, a, b, how) }); };
     if (window.IndiaMap) return put(); const l = document.createElement("link"); l.rel = "stylesheet"; l.href = BOOT + "india/map.css"; document.head.append(l); const j = document.createElement("script"); j.src = BOOT + "india/map.js"; j.onload = put; j.onerror = () => { el.textContent = T("Your internet may have dropped. Try again."); }; document.head.append(j); }
   let G = null, N = null, SI = null; const SORTS = [["", "Sort"], ["low", "Lowest price first"], ["high", "Highest price first"], ["slow", "Longest to make first"], ["told", "Pages that tell you most"]]; // the pictures of one thing (gallery.js); protected names (names.js)
   let S = null; // the shop: things you can put in the bag here (store.js)
@@ -309,8 +318,8 @@ ${keepBox()}` };
   const KIN = { jewellery: ["earring", "necklace", "bangle"], jewelry: ["earring", "necklace", "bangle"], ornament: ["earring", "necklace"], ring: ["earring"], bedsheet: ["duvet", "quilt", "cushion"], bedding: ["duvet", "quilt", "cushion"], blanket: ["quilt", "duvet"], kolhapuri: ["sandal"], heel: ["sandal", "shoe"], sweater: ["jacket", "shawl"], cardigan: ["jacket"], makeup: ["lip", "kajal"], lipstick: ["lip"], sweet: ["chocolate"], cooky: ["snack"], biscuit: ["snack"], decor: ["vase", "lamp", "candle"], kitchen: ["cookware", "bowl", "plate"], crockery: ["plate", "bowl", "mug"], dress: ["kurta"], coat: ["jacket"], purse: ["wallet", "bag"], handbag: ["bag"], backpack: ["bag"], planter: ["vase"], idol: ["brass"], statue: ["brass"], ayurveda: ["skincare", "oil"], ayurvedic: ["skincare", "oil"], essential: ["oil"], moisturizer: ["cream"], facial: ["skincare"] };
 
   // ---------- moving about ----------
-  let shown = 24, at = "", first = true; const spot = new Map();
-  const parse = () => { const [path, qs] = location.hash.replace(/^#\/?/, "").split("?"), [name, ...rest] = path.split("/"); let id = ""; try { id = decodeURIComponent(rest.join("/")); } catch { id = ""; } return { name: name || "home", id, F: Object.fromEntries([...new URLSearchParams(qs || "")].map(([k, v]) => [k, v.slice(0, 200)]).filter(([k, v]) => v && ["who", "q", "c", "d", "k", "m", "w", "u", "p", "g", "a", "s", "l", "next", "h", "i", "j", "y", "z", "x", "b", "f"].includes(k))) }; };
+  let shown = 24, at = "", first = true; const spot = new Map(), grew = new Map(); // where each page was scrolled to, and how much of its list was open
+  const parse = () => { const [path, qs] = location.hash.replace(/^#\/?/, "").split("?"), [name, ...rest] = path.split("/"); let id = ""; try { id = decodeURIComponent(rest.join("/")); } catch { id = ""; } return { name: name || "home", id, F: Object.fromEntries([...new URLSearchParams(qs || "")].map(([k, v]) => [k, v.slice(0, 200)]).filter(([k, v]) => v && (!/^[uf]$/.test(k) || (Number(v) > 0 && isFinite(v))) && ["who", "q", "c", "d", "k", "m", "w", "u", "p", "g", "a", "s", "l", "next", "h", "i", "j", "y", "z", "x", "b", "f"].includes(k))) }; };
   const TABS = [["home", "#/", "Home", I.home], ["store", "#/store", "Shop", I.hands], ["shop", "#/shop", "Categories", I.look], ["bag", "#/bag", "Bag", I.bag], ["me", "#/me", "You", I.me]];
   // the end of every page: where everything is, and every promise in writing
   function foot() {
@@ -339,8 +348,8 @@ ${keepBox()}` };
     const e = $("early"), soon = Date.now() < OPENS && !args.has("open"); e.hidden = !soon; if (soon) e.textContent = T("An early look. Zeroing opens for everyone on 1 January.");
     document.documentElement.lang = hi ? "hi" : "en";
   }
-  let eye = null; function draw({ keep = false, back = null } = {}) { WHYQ = null;
-    const { name, id, F } = parse(), here = location.hash; if (here.split("?")[0] !== at.split("?")[0]) shown = 24; if (!L) return; at = here;
+  let eye = null; function draw({ keep = false, back = null, more = 0 } = {}) { WHYQ = null;
+    const { name, id, F } = parse(), here = location.hash; if (back != null) shown = more || 24; else if (here.split("?")[0] !== at.split("?")[0]) shown = 24; if (!L) return; at = here; if (name !== "map" && MAP) { MAP.gone(); MAP = null; }
     const page = Object.hasOwn(PAGE, name) && name !== "lost" ? PAGE[name](id, F) : PAGE.lost();
     frame(name); view.innerHTML = page.html; document.title = page.title + " · Zeroing"; if (name === "find" || document.activeElement !== $("q")) $("q").value = name === "find" ? F.q || "" : ""; $("clr").hidden = !$("q").value;
     if (name === "home" && window.BootPrices) $("drops").innerHTML = drops();
@@ -353,8 +362,12 @@ ${keepBox()}` };
   }
   history.scrollRestoration = "manual"; let k = history.state?.k || String(Math.random()); history.replaceState({ k }, ""); let hush = 0;
   addEventListener("scroll", () => { if (!hush) hush = setTimeout(() => { hush = 0; spot.set(k, scrollY); }, 120); }, { passive: true });
-  addEventListener("popstate", (e) => { const known = e.state?.k; k = known || String(Math.random()); if (!known) history.replaceState({ k }, ""); if (location.hash === "#view") return; const keep = !known && stay; stay = false; draw(known ? { back: spot.get(k) || 0 } : { keep }); });
-  let stay = false; const go = (u, keep = false) => { if (u === location.hash) return draw({ keep }); stay = keep; location.hash = u; };
+  // A pop-up is a step of its own: Back closes it and nothing else. The map's own pop-up is a step too, kept by moved() above.
+  const ups = () => [...document.querySelectorAll("dialog[open]:not(.im-pop)")]; let mute = 0;
+  new MutationObserver((l) => { if (!l.some((m) => m.target.tagName === "DIALOG" && !m.target.matches(".im-pop"))) return; if (ups().length) { if (!history.state?.over) history.pushState({ k, over: 1 }, ""); } else if (history.state?.over) { mute++; history.back(); } }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  addEventListener("popstate", (e) => { if (mute) { mute--; return; } const open = ups(), known = e.state?.k; for (const d of open) d.close(); if (known && known === k && (open.length || e.state.over)) return; k = known || String(Math.random()); if (!known) history.replaceState({ k }, ""); if (location.hash === "#view") return; const keep = !known && stay, p = parse(); stay = false; if (p.name === "map" && /^#\/map/.test(at) && MAP && $("indiamap")) { at = location.hash; return mapTo(...p.id.split("/")); } draw(known ? { back: spot.get(k) || 0, more: grew.get(k) } : { keep }); });
+  let stay = false; const go = (u, keep = false) => { if (history.state?.over) for (const d of ups()) d.close(); if (u === location.hash) return draw({ keep }); if (history.state?.over) { k = String(Math.random()); history.replaceState({ k }, "", u); return draw({ keep }); } stay = keep; location.hash = u; }; // a page chosen in a pop-up takes the pop-up's place
+  document.addEventListener("click", (e) => { const a = e.target.closest?.("dialog:not(.im-pop) a[href^='#/']"); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(a.getAttribute("href")); } });
 
   // ---------- doing things ----------
   let tt; function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 3200); }
@@ -391,7 +404,7 @@ ${keepBox()}` };
     if (d.copy) { navigator.clipboard?.writeText(d.copy).then(() => toast(T(d.said || "Link copied")), () => toast(d.copy)); return; }
     if (d.buy) return count("buy", { id: d.buy, brand: L.id[d.buy]?.brand, to }); if (d.visit) return count("visit", { id: d.visit, to });
     if ("keep" in d && b.tagName === "A" && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const y = scrollY; go(b.getAttribute("href"), true); scrollTo(0, Math.min(y, scrollY)); const same = [...view.querySelectorAll("[data-keep]")].find((x) => x.textContent === b.textContent); same?.focus({ preventScroll: true }); same?.scrollIntoView({ block: "nearest", inline: "nearest" }); return; }
-    if (d.act === "more") { const n = shown; shown += 24; draw({ keep: true }); view.querySelectorAll(".grid .pc a, .list .mk")[n]?.focus({ preventScroll: true }); return; }
+    if (d.act === "more") { const n = shown; shown += 24; grew.set(k, shown); draw({ keep: true }); view.querySelectorAll(".grid .pc a, .list .mk")[n]?.focus({ preventScroll: true }); return; }
     if (d.act === "line") { skip++; $("line").innerHTML = lineCard(); $("line").querySelector("button")?.focus({ preventScroll: true }); return; }
     if (d.act === "close") return $("sheet").close?.();
     if (d.act === "lang") { hi = !hi; word.set("z:lang", hi ? "hi" : "en"); count("lang", { hi }); if (hi && !window.ZHI) return; return draw({ keep: true }); }
