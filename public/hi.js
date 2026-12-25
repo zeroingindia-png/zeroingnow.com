@@ -466,7 +466,7 @@
     "Write to us": "हमें लिखें",
     "Join as a brand, suggest a guest, ask as press, or work with us. We reply by email.": "ब्रांड के रूप में जुड़ें, मेहमान सुझाएँ, प्रेस की तरह पूछें, या हमारे साथ काम करें। हम ईमेल से जवाब देते हैं।",
     "Based in": "यहाँ से",
-    "New Delhi, India": "नई दिल्ली, भारत",
+    "New Delhi, India": "नई दिल्ली, भारत", "Registered address": "पंजीकृत पता", "124-GF/AK-III, Indirapuram, Ghaziabad 201014, Uttar Pradesh, India": "124-GF/AK-III, इंदिरापुरम, ग़ाज़ियाबाद 201014, उत्तर प्रदेश, भारत", "Zero India. 124-GF/AK-III, Indirapuram, Ghaziabad 201014, Uttar Pradesh, India": "Zero India. 124-GF/AK-III, इंदिरापुरम, ग़ाज़ियाबाद 201014, उत्तर प्रदेश, भारत",
     "A short Google Form for creators who want to work with Zeroing.": "Zeroing के साथ काम करना चाहने वाले क्रिएटरों के लिए एक छोटा Google Form।",
     "Why you are writing": "आप क्यों लिख रहे हैं",
     "Joining as a brand": "ब्रांड के रूप में जुड़ना",

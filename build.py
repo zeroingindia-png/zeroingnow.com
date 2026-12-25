@@ -1104,7 +1104,7 @@ def share_tags():
             org = {"@type": "Organization", "@id": SITE + "#org", "name": "Zeroing",
                    "alternateName": ["Zeroing India", "zeroingnow", "Zeroing Now"], "url": SITE, "logo": SITE + "icon-512.png",
                    "description": "Zeroing is a New Delhi home for homegrown Indian brands, the Independent Society podcast and The Other Details research lab.",
-                   "email": "contact@zeroingnow.com", "foundingLocation": {"@type": "Place", "name": "New Delhi, India"}, "areaServed": "IN",
+                   "email": "contact@zeroingnow.com", "foundingLocation": {"@type": "Place", "name": "New Delhi, India"}, "legalName": "Zero India", "address": {"@type": "PostalAddress", "streetAddress": "124-GF/AK-III, Indirapuram", "addressLocality": "Ghaziabad", "addressRegion": "Uttar Pradesh", "postalCode": "201014", "addressCountry": "IN"}, "areaServed": "IN",
                    "founder": {"@type": "Person", "name": "Anshul Kumar", "sameAs": ["https://www.instagram.com/anzhuls/"]},
                    "brand": [{"@type": "Brand", "name": b["name"], "url": b.get("site") or b.get("website")} for b in BRANDS if (b.get("site") or b.get("website")) and b.get("show_on_home", True)],
                    "sameAs": [u for u in ["https://www.instagram.com/zeroingnow/", "https://www.instagram.com/theotherdetails/",
