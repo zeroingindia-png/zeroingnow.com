@@ -1,13 +1,19 @@
 // Hindi for the Zeroing app. Names of things, brands and people stay as written.
 window.ZHI = {
-  // things makers add, and prices with their first day
-  "Price given by the maker on {d}.": "दाम बनाने वाले ने {d} को बताया।",
-  "This is the lowest since {d}": "{d} से अब तक यह सबसे कम दाम है",
-  "Lowest since {d}: {p}.": "{d} से अब तक सबसे कम: {p}।",
-  "Sold by {b}, {t}.": "बेचने वाले: {b}, {t}।",
-  "Write to them:": "इन्हें लिखें:",
-  "Country of origin": "मूल देश",
-  "Deleting also removes what you listed, and the messages you sent with this email. Reviews and comments stay. Take those down from the phone you wrote them on.": "हटाने पर आपकी लिस्टिंग और इस ईमेल से भेजे संदेश भी हट जाते हैं। रिव्यू और कमेंट रहते हैं। उन्हें उसी फ़ोन से हटाएँ जिससे लिखे थे।",
+  // delivery and returns, one line for each brand
+  "Opened or used products can't go back. If it arrives damaged, wrong or out of date, write within 7 days.": "खुला या इस्तेमाल किया सामान वापस नहीं होता। टूटा, ग़लत या पुरानी तारीख़ का आए, तो 7 दिन के भीतर लिखें।",
+  "We haven't found how long Indso takes. Ask before you buy. Postage, if any, shows at checkout.": "Indso कितने दिन लेता है, यह हमें नहीं मिला। लेने से पहले पूछ लें। डाक ख़र्च, अगर हो, भुगतान के समय दिखेगा।",
+  "Within 14 days of delivery, if it is unused and complete.": "पहुँचने के 14 दिन के भीतर, अगर इस्तेमाल न किया हो और सब कुछ साथ हो।",
+  "We haven't found how long Ampor takes. Ask before you buy. Free postage in India. No cash on delivery.": "Ampor कितने दिन लेता है, यह हमें नहीं मिला। लेने से पहले पूछ लें। भारत में डाक मुफ़्त। कैश ऑन डिलीवरी नहीं।",
+  "Within 10 days of delivery, if it is damaged, faulty or not what you ordered. Clothes with sizes: one exchange for another size, if they have it. Not for a change of mind.": "पहुँचने के 10 दिन के भीतर, अगर टूटा, ख़राब या ग़लत सामान आए। नाप वाले कपड़े: एक बार दूसरा नाप, अगर उनके पास हो। मन बदलने पर नहीं।",
+  "Leaves in 1 to 3 working days and reaches you in 7 to 10.": "1 से 3 कार्य दिवस में निकलता है और 7 से 10 में पहुँचता है।",
+  "Ask before you buy.": "लेने से पहले पूछ लें।", "A question, from Zeroing": "Zeroing से एक सवाल", "A question about {n}, from Zeroing": "{n} के बारे में एक सवाल, Zeroing से",
+  // where a thing comes from
+  "Maker's town": "बनाने वाले का शहर", "Where": "कहाँ",
+  "It is made in India. Their page doesn't print the words “Country of origin”.": "यह भारत में बना है। उनके पेज पर “Country of origin” शब्द नहीं लिखे हैं।",
+  // when a search lands beside what was asked
+  "Nothing here is called “{q}”. These make good gifts.": "यहाँ “{q}” नाम की कोई चीज़ नहीं है। ये अच्छे तोहफ़े हैं।",
+  "Looking for an order or a return?": "ऑर्डर या वापसी की मदद चाहिए?", "Price given by the maker on {d}.": "दाम बनाने वाले ने {d} को बताया।", "This is the lowest since {d}": "{d} से अब तक यह सबसे कम दाम है", "Lowest since {d}: {p}.": "{d} से अब तक सबसे कम: {p}।", "Sold by {b}, {t}.": "बेचने वाले: {b}, {t}।", "Write to them:": "इन्हें लिखें:", "Country of origin": "मूल देश", "Deleting also removes what you listed, and the messages you sent with this email. Reviews and comments stay. Take those down from the phone you wrote them on.": "हटाने पर आपकी लिस्टिंग और इस ईमेल से भेजे संदेश भी हट जाते हैं। रिव्यू और कमेंट रहते हैं। उन्हें उसी फ़ोन से हटाएँ जिससे लिखे थे।",
   // on from a thing
   "Also from {b}": "{b} से और",
   "Like this": "ऐसा ही",
