@@ -252,7 +252,10 @@
    ],
    "warn": [],
    "vid": "68806162382961",
-   "made": "cotton"
+   "made": "cotton",
+   "more": [
+    "own/stormy-dusk-close.webp"
+   ]
   },
   "vedikade.com/products/saturated-sunset": {
    "name": "Saturated Sunset sari, Chedi butta",
@@ -275,7 +278,10 @@
    ],
    "warn": [],
    "vid": "68806851231857",
-   "made": "cotton"
+   "made": "cotton",
+   "more": [
+    "own/saturated-sunset-close.webp"
+   ]
   },
   "vedikade.com/products/coastal-marigold-stripe-handloom-saree": {
    "name": "Coastal Marigold sari, Manamedu stripe",
@@ -298,7 +304,10 @@
    ],
    "warn": [],
    "vid": "71197398368369",
-   "made": "cotton"
+   "made": "cotton",
+   "more": [
+    "own/coastal-marigold-close.webp"
+   ]
   },
   "vedikade.com/products/sakura-canopy-check-handloom-saree": {
    "name": "Sakura Canopy sari, Manamedu check",
@@ -321,7 +330,10 @@
    ],
    "warn": [],
    "vid": "71197445095537",
-   "made": "cotton"
+   "made": "cotton",
+   "more": [
+    "own/sakura-canopy-close.webp"
+   ]
   },
   "indso.in/products/turmeric-milk-gel-with-saffron-honey": {
    "name": "Turmeric Milk Gel",
@@ -386,7 +398,12 @@
     "Test a little on your wrist first.",
     "Not for use in pregnancy or while breastfeeding: it has salicylic acid."
    ],
-   "vid": "47641065980159"
+   "vid": "47641065980159",
+   "more": [
+    "own/orange-1.webp",
+    "own/orange-2.webp",
+    "own/orange-3.webp"
+   ]
   },
   "indso.in/products/black-lotus-night-gel-with-retinol": {
    "name": "Black Lotus Night Gel",
@@ -452,7 +469,11 @@
     "Not for use in pregnancy or while breastfeeding: it has salicylic acid.",
     "Test it on your wrist for a day first."
    ],
-   "vid": "47641065881855"
+   "vid": "47641065881855",
+   "more": [
+    "own/tropical-1.webp",
+    "own/tropical-2.webp"
+   ]
   },
   "indso.in/products/white-tea-gel-with-goji-berry-extract-for-acne-oily-skin": {
    "name": "White Tea Gel",
@@ -474,7 +495,11 @@
     "Test a little on your wrist first.",
     "Pregnant? Ask your doctor first. It has willow bark, which is close to salicylic acid."
    ],
-   "vid": "47641066078463"
+   "vid": "47641066078463",
+   "more": [
+    "own/tea-1.webp",
+    "own/tea-2.webp"
+   ]
   },
   "indso.in/products/ashwagandha-gel-with-niacinamide-hyaluronic-acid": {
    "name": "Ashwagandha Gel",

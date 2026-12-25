@@ -17,3 +17,16 @@ label.nch{padding-right:32px;cursor:pointer}label.nch::after{content:"";position
 /* near you, makers you follow, what we know about a maker */
 .near .hd+.nkn{margin:4px 0 14px}.nkn{max-width:26ch}.nearf{display:grid;gap:8px;margin-top:10px;max-width:34rem}.nearf .row{margin:0}.nearf .pickr{flex:1 1 11rem;min-height:50px}
 .tru{display:grid;gap:20px 40px;margin:14px 0 16px}@media(min-width:680px){.tru{grid-template-columns:1fr 1fr}}.tru h3{font-size:1.05rem}.tru ul{list-style:none;padding:0;margin:8px 0 0}.tru li{padding:10px 0;border-top:1px solid var(--line)}
+
+/* guess the district, and the record of a thing */
+.dly{display:grid;gap:14px;max-width:46rem}.dch{display:grid;gap:10px}@media(min-width:560px){.dch{grid-template-columns:1fr 1fr}}.dch button{display:grid;gap:2px;text-align:left;min-height:64px;padding:12px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.dch b{font:640 1.1rem/1.25 var(--head)}.dch span{color:var(--sub);font-size:.95rem}.dch button.ok{border-color:var(--blue);background:var(--wash)}.dch button.no{opacity:.6;text-decoration:line-through}.dch button:disabled{cursor:default}
+.dans{display:grid;gap:10px;margin-top:6px}.ddots{font-size:1.7rem;letter-spacing:.28em;color:var(--blue)}.dls{list-style:none;padding:0;margin:0 0 14px}.dls a{display:grid;grid-template-columns:1.6rem auto 1fr;gap:4px 10px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.dls .dd{color:var(--blue)}.dls .sub{text-align:right}
+.rcd{max-width:46rem}.rcd h2{font-size:1.3rem;margin:30px 0 6px}.rcd h3{font-size:1.05rem;margin:18px 0 4px}.rcp{margin-top:18px;max-width:20rem}.rcp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:var(--fill)}.rpts,.rsrc{list-style:none;padding:0;margin:0}.rpts li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);max-width:22rem}.rsrc li{padding:9px 0;border-top:1px solid var(--line)}.rcd .row{margin-top:26px}
+@media print{header.top,.tabs,footer,#bag,.early,.noprint,.toast{display:none!important}body{background:#fff;color:#000;padding:0}.rcd a{color:#000}}
+/* few hands left */
+.fewl{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+.fewb{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;background:var(--card);border-radius:20px;padding:12px;height:100%;color:inherit;text-decoration:none}.fewb img{width:104px;height:104px;object-fit:cover;border-radius:12px}.fewb>span{display:grid;gap:3px}.fewb b{font-size:1.06rem}
+.fw{max-width:42ch;line-height:1.45}.fewb .fw{font-size:.94rem;margin-top:3px}
+.fewg,.fewn{display:grid;gap:32px 20px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}.fewg li,.fewn li{display:grid;gap:6px;align-content:start}.fewg .im{display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;margin-bottom:8px}.fewg .im img{width:100%;height:100%;object-fit:cover}.fewg h3 a{color:inherit}
+.fewn li{border-top:1px solid var(--line);padding-top:16px}.few1 q{font-size:clamp(1.4rem,1.1rem + 1.4vw,2.1rem);line-height:1.2;max-width:30ch}
+.why2 fieldset{border:0;padding:0;margin:0}.why2 legend{font-weight:600;margin-bottom:10px}.also{margin-top:22px}
