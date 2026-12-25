@@ -39,9 +39,9 @@ with sync_playwright() as p:
     # no internet after the first visit; no list at all; a very slow start
     c = b.new_context(viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.goto(URL + "?nointake"); pg.wait_for_function("window.ZApp && ZApp.list"); pg.evaluate("navigator.serviceWorker.ready.then(() => 1)"); pg.wait_for_timeout(2500); c.set_offline(True); pg.goto(URL + "#/find?q=tea"); pg.reload(); pg.wait_for_timeout(1500)
     if not pg.evaluate("document.querySelectorAll('.grid .pc').length"): bad.append("offline after a first visit: nothing shows")
-    c.close(); c = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); c.route("**/catalog.json", lambda r: r.abort()); pg = c.new_page(); pg.goto(URL); pg.wait_for_timeout(1200)
+    c.close(); c = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); c.route("**/catalog.json*", lambda r: r.abort()); pg = c.new_page(); pg.goto(URL); pg.wait_for_timeout(1200)
     if "didn't arrive" not in pg.inner_text("#view"): bad.append("no list: no plain message")
-    c.unroute("**/catalog.json"); pg.click("[data-act=again]"); pg.wait_for_timeout(1500)
+    c.unroute("**/catalog.json*"); pg.click("[data-act=again]"); pg.wait_for_timeout(1500)
     if not pg.query_selector(".today"): bad.append("no list: trying again does not work")
     c.close(); b.close()
 if srv: srv.terminate()
