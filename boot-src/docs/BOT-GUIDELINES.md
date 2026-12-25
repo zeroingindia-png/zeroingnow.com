@@ -191,3 +191,14 @@ Every word a person reads also follows [COPY.md](COPY.md): twelve rules, and eig
 98. Every bot reports its five lowest-scoring guidelines and what it changed.
 99. A failure found twice becomes an automated test.
 100. When a guideline and a user's interest conflict, the user's honest interest wins, and the guideline is rewritten.
+
+## What buyers say, in numbers
+- We never write a review, invent an example of one, or copy a buyer's words from another shop. Those words belong to the person who wrote them.
+- A thing's page may show the score on the maker's own page, how many reviews it comes from, the day we read it, and a link to read them there. The daily price run collects it (`v` in prices.json) from the page's product data. Under five reviews is not a score.
+- It never mixes with reviews left on Zeroing, and it is never used to sort or rank.
+- Brands that work with Zeroing never get this line. We have a stake in them.
+
+## Open to search and AI tools
+- `open_data.py` in the site makes `feed.xml`, `magazine/counts` with `crafts.csv` and `crafts.json`, the question lines in `llms.txt`, and `llms-full.txt`. All of it is made from the magazine, the journal and the app's own craft list, on every publish. Nothing to update by hand.
+- Each Wednesday: add the week's craft, publish, then check that the feed and the counts page show it.
+- Reddit: we write the post, a person posts it from their own account and says they run Zeroing. No automatic posting, no second accounts, no asking for votes.

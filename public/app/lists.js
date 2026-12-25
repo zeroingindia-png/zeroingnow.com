@@ -2,7 +2,7 @@
 // Your choices and your own lists stay on this phone. A list goes to everyone only when you sign in and share it by name.
 window.ZMore = (Z) => {
   "use strict";
-  const { PAGE, T, h, disk, L, ask, card, rail, oneEach, stir, reach, cost, key, state, makerOf, makerRow, nice, pic, rs, show, sheet, share, toast, count, draw, go, ENGINE, HOME, BOOT, svg, I, sends, away, Shelves, similar, rec, there, outLink, lacks, seen, forWhom, mix, dayNo, PLAIN } = Z;
+  const { PAGE, T, h, disk, L, ask, card, rail, oneEach, stir, reach, cost, key, state, makerOf, makerRow, nice, pic, rs, show, sheet, share, toast, count, draw, go, ENGINE, HOME, BOOT, svg, I, sends, away, Shelves, similar, rec, there, outLink, lacks, seen, forWhom, mix, dayNo, day, PLAIN } = Z;
   const words = (i) => [i.name, i.why, makerOf(i).craft, makerOf(i).makes].join(" ").toLowerCase(), made = (i) => Shelves.madeOf(i) || [];
   const post = (path, body = {}) => fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, token: (() => { try { return localStorage.getItem("boot:session") || undefined; } catch { return undefined; } })() }) }).then((r) => r.json()).catch(() => ({ error: T("Your internet may have dropped. Try again.") }));
   const signed = () => { try { return !!localStorage.getItem("boot:session"); } catch { return false; } };
@@ -155,7 +155,10 @@ ${seenN > 2 ? rail(T("You were looking at"), "", seen(), "") : ""}
   // ---------- small doors to these pages, on the pages people already use ----------
   const wrap = (name, fn) => { const was = PAGE[name]; PAGE[name] = (...a) => { const p = was(...a); try { p.html = fn(p.html, ...a) || p.html; } catch (e) { console.warn("zeroing:", e.message); } return p; }; };
   const after = (html, n, add) => { let i = -1; for (let k = 0; k < n; k++) { i = html.indexOf("</section>", i + 1); if (i < 0) return html + add; } return html.slice(0, i + 10) + add + html.slice(i + 10); };
-  wrap("t", (html, id) => { const it = L().id[id]; return it ? after(html, 1, `<section data-rv="${h(it.gid)}" data-cat="${h(it.category || "Other")}"><h2>${T("What buyers say")}</h2><div class="rvb"><p class="sub">${T("Looking…")}</p></div></section>`) : html; });
+  // the score on the maker's own page, as it stands there on the day we read it. Never for brands that work with Zeroing.
+  const heard = (it) => { const v = rec(it)?.heard, m = makerOf(it); return v && !it.zeroing && !m.linked ? `<div class="heard"><p><b class="num">${v[0]}</b> <span>${T("out of 5 on {b}'s own page, from {n} reviews", { b: h(it.brand), n: Number(v[1]).toLocaleString("en-IN") })}</span></p><p class="sub sm">${T("Read on {d}. We didn't collect these.", { d: day(v[2]) })} <a href="${h(it.url)}" target="_blank" rel="noopener" data-heard>${T("Read them there")}</a></p></div>` : ""; };
+  addEventListener("boot:prices", () => document.querySelectorAll("[data-heard-for]").forEach((b) => { const it = L()?.id?.[b.dataset.heardFor]; if (it) b.innerHTML = heard(it); })); // the record can arrive after the page
+  wrap("t", (html, id) => { const it = L().id[id]; return it ? after(html, 1, `<section data-rv="${h(it.gid)}" data-cat="${h(it.category || "Other")}"><h2>${T("What buyers say")}</h2><div data-heard-for="${h(id)}">${heard(it)}</div><div class="rvb"><p class="sub">${T("Looking…")}</p></div></section>`) : html; });
   wrap("home", (html) => after(html, 1, `<section class="helpc"><div><h2>${T("Not sure what to get?")}</h2><p class="sub">${T("Say who it is for. We'll show you three.")}</p></div><div class="chips wrapc">${WHO.map(([k, t]) => `<a class="chip" href="#/choose?who=${k}">${T(t)}</a>`).join("")}</div></section>`));
   const door = (u, a, n) => `<li><a class="brick" href="${u}"><img src="ph/${a}.webp" alt="" loading="lazy" decoding="async"><b>${n}</b></a></li>`;
   wrap("home", (html) => { const p = picks(), pr = /<section class="line prc"><q>([^<]*)<\/q>(?:(?!<\/section>).)*href="#\/promise"(?:(?!<\/section>).)*<\/section>/s.exec(html);

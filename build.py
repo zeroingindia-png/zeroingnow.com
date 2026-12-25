@@ -751,7 +751,7 @@ def magazine_index(P="../"):
     lab = [("data-centres", "Where does the internet live, and what does it drink?"), ("gold", "Why do Indian families keep their gold?"), ("straw", "Why does Punjab keep digging for water?"), ("roads", "Who dies on India's roads, at what hour, and why?"), ("medicine", "Why does the same medicine cost so much more?"), ("ethanol", "What is in your petrol now, and who pays for it?")]
     cards = "\n".join(f'      <li><a class="jcard" href="{P}journal/{p["slug"]}">{journal_figure(p, P)}<span class="jk narrow">{E(p["kicker"])}</span><span class="jt">{E(p["title"])}</span><span class="jd">{E(p["dek"])}</span></a></li>' for p in JOURNAL)
     return f"""  <section class="mg-rack" id="top"><a class="mg-front" href="{i["slug"]}"><img src="{i["cover"]}" alt="{E(i["alt"])}" width="1200" height="1560" fetchpriority="high"><span class="mg-mast"><img class="tod-lg" src="img/tod-white.webp" alt="" width="1200" height="185"><small>Issue {i["n"]}</small></span></a>
-    <div><h1><img class="tod-lg" src="img/tod-ink.webp" alt="The Other Details" width="1200" height="185"></h1><p class="lede">A magazine about the things around us, who makes them, and what the page doesn't say. Every second Friday. Free to read.</p><h2>{E(i["title"])}</h2><p>{E(i["dek"])}</p><p class="mg-row"><a class="pill solid" href="{i["slug"]}">Read issue {i["n"]}</a><a class="pill line" href="{i["slug"]}#write">Write for us</a></p></div></section>
+    <div><h1><img class="tod-lg" src="img/tod-ink.webp" alt="The Other Details" width="1200" height="185"></h1><p class="lede">A magazine about the things around us, who makes them, and what the page doesn't say. Every second Friday. Free to read.</p><h2>{E(i["title"])}</h2><p>{E(i["dek"])}</p><p class="mg-row"><a class="pill solid" href="{i["slug"]}">Read issue {i["n"]}</a><a class="pill line" href="{i["slug"]}#write">Write for us</a></p><p><a href="counts" style="text-decoration:underline;text-underline-offset:4px">How many people still make it? The full list, free to download</a></p></div></section>
   {f'<section class="field f-chuna auto"><div class="case-head"><h2 class="display">Past issues</h2></div><ul class="mg-pasts">{past}</ul></section>' if past else ""}
   <section class="mg-paper"><div class="mg-wide"><h2>Long studies</h2><p class="mg-dek">From our research lab. Every number is traced to the report it came from.</p><ul class="mg-lab">{"".join(f'<li><a href="{P}the-other-details/{u}">{E(t)}</a></li>' for u, t in lab)}</ul></div></section>
   <section class="field f-chuna auto" id="articles"><div class="case-head"><h2 class="display">Articles</h2></div><ul class="jlist">
@@ -871,6 +871,8 @@ def build():
     for i in ISSUES:
         head, body = page(f'{i["title"]} · The Other Details, issue {i["n"]}', i["dek"], mg_css + magazine_issue(i), P="../", H="../index.html", current="magazine")
         write(f'magazine/{i["slug"]}.html', full_doc(head, body))
+    import open_data
+    open_data.write_all(ROOT, OUT, SITE, JOURNAL, ISSUES, EPISODES, page, full_doc, mg_css)
 
     # the episode
     parts = "\n".join(
@@ -1162,6 +1164,7 @@ def share_tags():
             title = STUDY_TITLES[rel]
             html = _re.sub(r"<title>.*?</title>", "<title>" + E(title) + "</title>", html, count=1, flags=_re.S)
         tags = (f'\n<link rel="canonical" href="{url}">'
+                f'\n<link rel="alternate" type="application/rss+xml" title="The Other Details, by Zeroing" href="{SITE}feed.xml">'
                 f'\n<meta property="og:type" content="website"><meta property="og:site_name" content="Zeroing"><meta property="og:locale" content="en_IN">'
                 f'\n<meta property="og:url" content="{url}"><meta property="og:title" content="{title}">'
                 f'\n<meta property="og:description" content="{desc}"><meta property="og:image" content="{image}">'
@@ -1220,6 +1223,8 @@ def share_tags():
     for b in BRANDS:
         site = f" Shop: {b['site']}." if b.get("site") else ""
         lines.append(f"- [{b['name']}]({SITE}brands/{b['slug']}): {b['line']}{site}")
+    import open_data
+    lines += open_data.llms(OUT, SITE, JOURNAL, ISSUES, len(open_data.crafts(ROOT)))
     lines += ["", "## Pages",
               f"- [Home]({SITE}): what Zeroing is and why it exists",
               f"- [Our brands]({SITE}community): the brands and what we learned from similar efforts",

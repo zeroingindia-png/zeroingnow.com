@@ -22,7 +22,7 @@
     const changed = prev ? p.find((x, i) => i && x[1] === last[1] && p[i - 1][1] === prev[1] && p.slice(i).every((y) => y[1] === last[1])) : null;
     // A fall counts only when the price is below every price recorded before it, by more than a rounding. The old price we name is the lowest of those, never the highest.
     let k = p.length - 1; while (k > 0 && p[k - 1][1] === last[1]) k--; const floor = Math.min(...p.slice(0, k).map((x) => x[1]).filter((n) => n > 0)), cut = k > 0 && last[1] > 0 && last[1] < floor * .97 ? { from: floor, on: p[k][0] } : null;
-    return { price: last[1], mrp: last[2] || null, seen: r.c, since: p[0][0], reads: r.n || 1, gone: r.gone || "", out: Boolean(r.o), many: Boolean(r.m), low, full: p[0][0] <= from, points: p,
+    return { price: last[1], mrp: last[2] || null, seen: r.c, since: p[0][0], reads: r.n || 1, heard: r.v || null, gone: r.gone || "", out: Boolean(r.o), many: Boolean(r.m), low, full: p[0][0] <= from, points: p,
       drop: cut, rise: prev && changed && last[1] > prev[1] ? { from: prev[1], on: changed[0] } : null };
   }
   // the picture the shop publishes for link previews, asked for at a small size where the shop's server allows it
