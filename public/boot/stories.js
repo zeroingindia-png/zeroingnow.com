@@ -68,7 +68,7 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
       d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); }
     d.innerHTML = `<div class="in"><button class="x" type="button" aria-label="Close">×</button>
 <p class="by"><span data-noi18n>${esc(s.brand)}</span> · <span>${esc(s.cat)}</span></p>
-<h3 id="srd-t">${esc(s.product)}</h3><p class="by">${s.price ? inr(s.price) : ""}${s.mrp && s.mrp > (s.price || 0) ? ` <s>${inr(s.mrp)}</s>` : ""}</p>
+<h3 id="srd-t">${esc(s.product)}</h3><p class="by">${s.price ? inr(s.price) : ""}${s.mrp && s.mrp > (s.price || 0) ? ` · MRP ${inr(s.mrp)}` : ""}</p>
 <p class="sr-g" style="margin:14px 0 2px;font-size:1.1rem">${core.bars(grade(s).n)}<b>${grade(s).says}</b></p><p class="sr-meta"><span>${things(s)}</span> · <span>read ${esc(day(s.seen))}</span></p>
 <p class="sr-heart" style="margin-top:12px">${esc(s.heart)}</p>
 <div class="q">“${esc(s.quote)}”<br><small>From the brand's own page, ${esc(day(s.checked))}.</small></div>
