@@ -1,0 +1,7 @@
+// What a shopper means: the kind of thing, the budget, the material and the colour, in English and Hindi.
+import { createRequire } from "node:module"; import assert from "node:assert"; const need = createRequire(import.meta.url), S = need("../app/shelves.js"), C = need("../app/guides-core.js"), like = (w) => C.expandQuery(w)[0] || [];
+for (const [q, at, rest] of [["cotton sari", "sarees", "cotton"], ["सूती साड़ी", "sarees", "सूती"], ["red saree", "sarees", "red"], ["jhumke", "jewellery", ""], ["garbage bag", "bags", "garbage"], ["coffee mug", "cups", "coffee"], ["face cream", "creams", ""], ["cup", "cups", ""]]) { const k = S.kindFor(q, like); assert.equal(k?.at[1], at, q); assert.equal(k.rest.join(" ").normalize("NFC"), rest.normalize("NFC"), q); }
+for (const q of ["khadi", "block print", "indigo", ""]) assert.equal(S.kindFor(q, like), null, q);
+for (const q of ["3000", "₹3,000", "sari under 3000", "साड़ी 3000 से कम", "साड़ी 3000 तक", "sari 3000 tak"]) assert.equal(C.ask(q).max, 3000, q);
+const sari = { name: "Coastal Marigold saree", brand: "Vedi Kade", category: "Clothing", why: "", tags: [], made: "cotton" }, blouse = { name: "Ivory Cotton Blouse", brand: "Chidiyaa", category: "Clothing", why: "Hand printed saris", tags: [] };
+assert(C.matchScore(sari, "cotton sari", true) > 0); assert.equal(C.matchScore(blouse, "cotton sari", true), 0); assert(S.madeOf(sari).includes("cotton")); assert(C.matchScore({ name: "Khadi stole", brand: "", category: "" }, "खादी") > 0); console.log("kinds of thing: ok");

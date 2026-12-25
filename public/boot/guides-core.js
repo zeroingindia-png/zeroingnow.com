@@ -13,7 +13,7 @@
   const SYN = [
     ["kurta", "kurti", "कुर्ता", "कुर्ती", "kurtha"], ["saree", "sari", "साड़ी", "saari"], ["dupatta", "stole", "दुपट्टा", "chunni", "odhni"], ["pyjama", "pajama", "पजामा", "pyjamas"],
     ["lehenga", "लहंगा", "lehnga"], ["salwar", "सलवार", "shalwar"], ["jhola", "tote", "bag", "बैग", "झोला"], ["sling", "crossbody"], ["wallet", "purse"],
-    ["sunglass", "shade", "चश्मा", "eyewear"], ["earring", "झुमका", "झुमके", "jhumka", "jhumki"], ["necklace", "हार", "haar"], ["bangle", "चूड़ी", "कड़ा", "kada", "chudi"],
+    ["sunglass", "shade", "चश्मा", "eyewear"], ["earring", "झुमका", "झुमके", "झुमकी", "jhumka", "jhumki", "jhumke"], ["necklace", "हार", "haar"], ["bangle", "चूड़ी", "कड़ा", "kada", "chudi"],
     ["ghee", "घी", "ghi"], ["chai", "tea", "चाय"], ["coffee", "kaapi", "कॉफी", "कॉफ़ी", "kapi"], ["haldi", "turmeric", "हल्दी"], ["honey", "शहद", "shahad"], ["jaggery", "गुड़", "gur", "gud"],
     ["achaar", "अचार", "achar", "pickle"], ["masala", "मसाला", "spice"], ["atta", "आटा", "flour"], ["namkeen", "नमकीन", "snack", "chip"], ["mithai", "मिठाई", "sweet"],
     ["chocolate", "चॉकलेट", "choco", "cacao", "cocoa"], ["millet", "ragi", "bajra", "jowar"], ["muesli", "granola"],
@@ -23,8 +23,9 @@
     ["dhurrie", "durrie", "rug", "carpet"], ["chadar", "चादर", "bedsheet", "bedcover"], ["cushion", "pillow"], ["towel", "तौलिया", "gamcha"],
     ["notebook", "कॉपी", "डायरी", "journal", "diary"], ["gift", "तोहफ़ा", "उपहार", "गिफ्ट", "present", "tohfa"], ["cotton", "सूती", "sooti", "suti", "mul", "mulmul"], ["silk", "रेशम", "रेशमी", "सिल्क", "resham"], ["wool", "ऊनी", "ऊन", "woollen", "woolen"], ["brass", "पीतल", "pital"], ["copper", "तांबा", "tamba"], ["shirt", "शर्ट", "कमीज़"], ["perfume", "इत्र", "attar", "ittar"], ["leather", "चमड़ा"], ["toy", "खिलौना", "खिलौने", "khilona", "khilone"], ["doll", "गुड़िया", "gudiya"], ["shoe", "जूते", "जूता", "joote", "juta", "footwear", "loafer", "sneaker", "slip-on"], ["sandal", "सैंडल", "सैंडिल", "चप्पल", "chappal", "slipper", "slide", "flip"], ["jutti", "जूती", "mojari"],
     ["cookware", "बर्तन", "bartan", "patili", "kadai", "tawa", "utensil"], ["clay", "मिट्टी", "mitti", "earthen", "terracotta"], ["bamboo", "बांस", "बाँस", "baans"], ["basket", "टोकरी", "tokri"], ["curtain", "पर्दा", "पर्दे", "parda"], ["chair", "कुर्सी", "kursi"], ["quilt", "रजाई", "razai"],
-    ["painting", "पेंटिंग", "चित्र", "chitra", "artwork"], ["trip", "यात्रा", "yatra", "tour", "travel", "journey"], ["pad", "पैड", "napkin", "menstrual", "period"], ["shawl", "शॉल", "shaal", "pashmina"], ["paper", "काग़ज़", "कागज", "kagaz"], ["coconut", "नारियल", "nariyal"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block", "ब्लॉक"], ["print", "printed", "प्रिंट", "छपाई"],
-  ].map((g) => g.map(stem));
+    ["painting", "पेंटिंग", "चित्र", "chitra", "artwork"], ["trip", "यात्रा", "yatra", "tour", "travel", "journey"], ["pad", "पैड", "napkin", "menstrual", "period"], ["shawl", "शॉल", "shaal", "pashmina"], ["paper", "काग़ज़", "कागज", "kagaz"], ["coconut", "नारियल", "nariyal"], ["handloom", "हथकरघा", "handwoven"], ["blockprint", "block", "ब्लॉक"], ["print", "printed", "प्रिंट", "छपाई"], ["khadi", "खादी"],
+    ["red", "लाल", "lal"], ["blue", "नीला", "नीली", "neela", "neeli"], ["green", "हरा", "हरी"], ["yellow", "पीला", "पीली"], ["pink", "गुलाबी", "gulabi"], ["black", "काला", "काली"], ["white", "सफ़ेद", "सफेद", "safed"], ["orange", "नारंगी"], ["purple", "बैंगनी"], ["brown", "भूरा", "भूरी"],
+  ].map((g) => g.map((w) => stem(norm(w))));
   const SYN_OF = new Map();
   for (const g of SYN) for (const w of g) SYN_OF.set(w, g);
 
@@ -58,6 +59,7 @@
     t = t.replace(/(?:under|below|less than|within|upto|up to|max(?:imum)?|budget(?: of)?)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?)\s*(k\b)?(?:\s*(?:rs|rupees?|\/-))?/i, (m, n, k) => { max = num(n, k); return " "; });
     if (!max) t = t.replace(/(?:₹|rs\.?\s*)?([\d,]+)\s*(k\b)?\s*(?:रुपये|रुपए|रु\.?|rs|rupees?)?\s*(?:से कम|के अंदर|के अन्दर|के नीचे|तक|se kam|ke andar|tak)/i, (m, n, k) => { max = num(n, k); return " "; });
     if (!max) t = t.replace(/(?:₹|\brs\.?)\s*([\d,]{2,})/i, (m, n) => { max = num(n); return " "; });
+    if (!max && /^₹?\s*[\d,]{3,7}$/.test(t)) { max = num(t.replace("₹", "")); t = ""; } // only a number: that is what they want to spend
     if (!max) t = t.replace(/(\S\s+)(\d{1,2},?\d{3}|[1-9]\d\d)$/, (m, a, n) => { const v = num(n); if (v < 100 || (v % 50 && v % 100 !== 99)) return m; max = v; return a; }); // "gift 500", "sari 3000": a round number at the end is what they want to spend
     t = t.replace(/(^|\s)(?:for\s+)?(?:an?\s+)?\d{1,2}(?:\s*(?:-|to)\s*\d{1,2})?\s*-?\s*(?:years?|yrs?|months?|साल|महीने)(?:\s*-?\s*olds?|\s*के)?(?=\s|$)/gi, () => { whom = "kids"; return " "; }); // "for a 3 year old" says who, not what
     for (const [k, re] of WHOM) { re.lastIndex = 0; const u = ` ${t} `.replace(re, " "); if (u.trim() !== t.trim() && (u.trim() || whom)) { whom ||= k; t = u.trim(); } }
@@ -71,7 +73,7 @@
   function expandQuery(q) {
     return tokens(q).map((w) => { const g = SYN_OF.get(w); return g ? [...new Set([w, ...g])] : [w]; });
   }
-  const FIELDS = [["name", 3], ["brand", 3], ["category", 2], ["why", 1], ["price_note", 1], ["tags", 1]];
+  const FIELDS = [["name", 3], ["brand", 3], ["category", 2], ["why", 1], ["price_note", 1], ["tags", 1], ["made", 2]]; // "made": what we know it is made of when the name doesn't say, set by whoever holds the facts
   function fieldWords(it) {
     if (it.__fw) return it.__fw;
     const fw = FIELDS.map(([k, wt]) => [k === "tags" ? (it.tags || []).flatMap((t) => tokens(t.replace(/-/g, " "))) : tokens(it[k]), wt, k]);
@@ -87,13 +89,15 @@
     return KNOWN.get(k);
   }
   // 0 = no match. Exact word beats prefix beats a typo; a word in the name or brand beats one in the description.
-  function matchScore(it, q) {
+  // named = true asks only the thing itself (name, maker, kind, material), never the lines written about its maker.
+  function matchScore(it, q, named = false) {
     const groups = Array.isArray(q) ? q : expandQuery(q);
     if (!groups.length) return 1;
     let total = 0;
     for (const alts of groups) {
       let best = 0; const sure = known(alts);
       for (const [ws, wt, field] of fieldWords(it)) {
+        if (named && wt < 2) continue;
         for (const w of ws) alts.forEach((a, ai) => {
           const s = (w === a ? 3 : (a.length >= (field === "brand" ? 5 : 3) && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && (a.length > 5 || a[0] === w[0]) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
           if (s * wt > best) best = s * wt;

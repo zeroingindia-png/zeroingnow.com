@@ -39,6 +39,7 @@ export async function noteChecked(env, req, r) {
   if (p.marketplace || !p.name || !p.price || (p.currency && p.currency !== "INR") || !/^https:\/\//.test(p.image || "") || u.protocol !== "https:" || NEVER.test(p.name + " " + u.pathname.replace(/[-_/]/g, " "))) return false;
   if (r.verdict?.key === "no_fit" || !g?.checks.find((c) => c.key === "origin")?.met || g.met / g.of < .25) return false; // the page itself must say India, and say something
   const k = u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); if (k.length > 220 || (await shelfUrls()).has(k)) return false; // already on the shelves
+  const m = moderate(`${p.name} ${p.brand || ""} ::::::::::::`); if (m.status === "held" || m.flags.some((f) => f !== "shouting_lowered")) return false; // the page's own words go in front of everyone, so abuse, numbers and links in them keep it out
   if (await tooMany(env, req, "chk:" + k, 1)) return false; // one connection counts once a day for one thing
   await env.DB.prepare(CHECKED).run();
   await env.DB.prepare("INSERT INTO checked (k, url, name, brand, price, image, told, first, last) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(k) DO UPDATE SET n = n + 1, name = excluded.name, price = excluded.price, image = excluded.image, told = excluded.told, last = excluded.last")

@@ -5,7 +5,7 @@
   const { esc, inr } = P, day = Math.floor((Date.now() + 5.5 * 3600e3) / 864e5), get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* full */ } };
   const track = (e, p) => { try { window.posthog && window.posthog.capture(e, p); } catch { /* fine */ } };
   const h = $("hero"); if (h) { h.style.setProperty("--ph", `url("hero/h${day % 6}.webp")`); h.style.setProperty("--fy", [42, 40, 7, 1, 62, 48][day % 6] + "%"); } // --fy: how far down each photo its face or hands are
-  const img = (it) => P.picture(it.url), items = () => (window.BootCatalog?.() || []).filter((i) => img(i) && !P.get(i.url)?.gone);
+  const img = (it) => P.picture(it.url), items = () => (window.BootCatalog?.() || []).filter((i) => !i.gone && img(i) && !P.get(i.url)?.gone);
   const pic = (it) => `<img src="${esc(img(it))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 
   // ---- this or that ----
@@ -48,7 +48,7 @@ ${done ? `<p class="gr" role="status"><b>${S.said === Q.a ? "You knew." : "It's 
 // ---- check and brand screens: three real things to open, and what the seven checks mean ----
 (() => {
   const $ = (i) => document.getElementById(i), P = window.BootPrices, C = window.BootCore; if (!P || !C) return; const { esc, inr } = P;
-  const samples = () => { const box = $("samp"); if (!box || box.children.length) return; const day = Math.floor((Date.now() + 5.5 * 3600e3) / 864e5), seen = new Set(), a = (window.BootCatalog?.() || []).filter((i) => i.gid && P.picture(i.url) && !P.get(i.url)?.gone).map((i) => [C.mix(i.url, day + 7), i]).sort((x, y) => x[0] - y[0]).map((x) => x[1]).filter((i) => !seen.has(i.category) && seen.add(i.category)).slice(0, 6); if (a.length < 3) return;
+  const samples = () => { const box = $("samp"); if (!box || box.children.length) return; const day = Math.floor((Date.now() + 5.5 * 3600e3) / 864e5), seen = new Set(), a = (window.BootCatalog?.() || []).filter((i) => i.gid && !i.gone && P.picture(i.url) && !P.get(i.url)?.gone).map((i) => [C.mix(i.url, day + 7), i]).sort((x, y) => x[0] - y[0]).map((x) => x[1]).filter((i) => !seen.has(i.category) && seen.add(i.category)).slice(0, 6); if (a.length < 3) return;
     box.innerHTML = a.map((i) => `<a class="pt" href="guides/${esc(i.gid)}.html"><img src="${esc(P.picture(i.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><b>${esc(i.name)}</b><span>${esc(i.brand)}${i.price ? " · " + inr(i.price) : ""}</span></a>`).join(""); $("samples").hidden = false; };
   addEventListener("boot:prices", samples); addEventListener("boot:catalog", samples); samples();
   const S = { Origin: "Who made it, and in which town?", Honesty: "Is each big claim backed by something?", Craft: "How is it made, and by whose hands?", Design: "Does it say why it is shaped this way?", Culture: "Is the tradition it borrows from named?", Sustainability: "What is it made of, and what happens after?", Price: "The full price, the size and the delivery: can you see them all?" };

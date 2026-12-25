@@ -13,7 +13,7 @@
   g("go").addEventListener("click", async () => {
     const P = window.BootPrices, r = g("r"); let u = g("u").value.trim(); if (!u) { r.innerHTML = "<p>Paste a product link first.</p>"; g("u").focus(); return; } if (!/^https?:/i.test(u)) u = "https://" + u;
     r.innerHTML = "<p>Looking…</p>"; await P?.ready; const k = P?.get(u); track("sale_lookup", { hit: Boolean(k) });
-    if (k && !k.gone) { g("n").value = k.price; g("l").value = k.low; g("w").value = k.mrp || k.price; sum(); r.innerHTML = `<p><b>Found it in Boot's record.</b></p><p>The numbers above are filled in. Boot has watched this price since ${P.day(k.since)}.</p>`; g("n").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" }); return; }
+    if (k && !k.gone) { g("n").value = k.price; g("l").value = k.low; g("w").value = k.mrp || k.price; sum(); r.innerHTML = `<p><b>Found it in Boot's record.</b></p><p>The numbers above are filled in. Boot has watched this price since ${P.date(k.since)}.${k.full ? "" : " That is less than 30 days, so ask the shop for its lowest too."}</p>`; g("n").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" }); return; }
     r.innerHTML = `<p>Boot isn't watching this price yet, so it can't tell you last month's.</p><p>It can still read the page for you.</p>`; const a = document.createElement("a"); a.className = "cta"; a.textContent = "Check this product"; a.href = "./?url=" + encodeURIComponent(u); r.append(a);
   });
   g("cp").addEventListener("click", () => navigator.clipboard.writeText(g("q").textContent).then(() => { g("cm").textContent = "Copied."; }, () => { g("cm").textContent = "Select the text above and copy it."; }));

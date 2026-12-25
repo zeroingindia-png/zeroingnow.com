@@ -13,7 +13,7 @@ button.tc{cursor:pointer}.tc ul{list-style:none;margin:0;padding:0;display:grid;
   let brands = [];
   const name = (t) => (t.length > 34 ? t.slice(0, 32).trim() + "…" : t);
   function draw() {
-    const cards = [], items = window.BootCatalog?.() || [];
+    const cards = [], items = (window.BootCatalog?.() || []).filter((i) => !i.gone);
     const moves = items.map((it) => ({ it, g: P.get(it.url) })).filter((x) => x.g?.drop && P.recent(x.g.drop) && !x.g.gone).sort((a, b) => b.g.drop.on.localeCompare(a.g.drop.on) || b.g.drop.from / b.g.price - a.g.drop.from / a.g.price);
     const mine = moves.filter((x) => P.saves.has(x.it.url) || P.follows.has(x.it.brand)), show = mine.length ? mine : moves;
     if (show.length) cards.push(`<button type="button" class="tc" data-drops><span class="k">${mine.length ? "Things you follow" : "Price drops"}</span><b>${show.length === 1 ? "1 price came down" : show.length + " prices came down"}</b><ul>${show.slice(0, 3).map((x) => `<li>${esc(name(x.it.name))}<span>${inr(x.g.price)}</span></li>`).join("")}</ul><em>See ${show.length === 1 ? "it" : "them all"}</em></button>`);

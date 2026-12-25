@@ -110,10 +110,20 @@
   const dept = (id) => DEPTS.find((d) => d.id === id), shelf = (d, s) => dept(d)?.shelves.find((x) => x.id === s);
   // What it is made of, as people say it
   const STUFF = [["cotton", "Cotton", "सूती", /\b(cotton|khadi|mul|mulmul|denim)\b/], ["silk", "Silk", "रेशम", /\b(silk|chanderi|banarasi|matka|tussar|eri|mashru)\b/], ["linen", "Linen", "लिनन", /\blinen\b/], ["wool", "Wool and cashmere", "ऊन", /\b(wool|woollen|woolen|cashmere|pashmina)\b/], ["leather", "Leather", "चमड़ा", /\bleather\b/], ["brass", "Brass, copper and bronze", "पीतल, ताँबा और काँसा", /\b(brass|copper|kansa|bronze|bell ?metal)\b/], ["silver", "Silver", "चाँदी", /\b(silver|sterling)\b/], ["clay", "Clay and ceramic", "मिट्टी और सिरेमिक", /\b(clay|terracotta|ceramic|stoneware|porcelain|celadon|earthen)\b/], ["wood", "Wood", "लकड़ी", /\b(wood|wooden|teak|sheesham|rosewood|neem wood|mango wood)\b/], ["grass", "Bamboo, cane and grass", "बाँस, बेंत और घास", /\b(bamboo|cane|rattan|jute|sabai|moonj|sitalpati|hemp|coir|banana fib\w+|water hyacinth)\b/], ["coconut", "Coconut", "नारियल", /\bcoconut (shell|leather)\b/], ["paper", "Handmade paper", "हाथ का काग़ज़", /\b(banana paper|handmade paper|denim paper|water hyacinth)\b/], ["again", "Recycled and upcycled", "दोबारा इस्तेमाल", /\b(recycled|upcycled|patchwork|reclaimed|waste)\b/]].map(([id, name, hi, re]) => ({ id, name, hi, re }));
-  const madeOf = (i, more = "") => { const t = norm(`${i.name} ${more}`); return STUFF.filter((s) => s.re.test(t)).map((s) => s.id); };
+  const madeOf = (i, more = "") => { const t = norm(`${i.name} ${i.made || ""} ${more}`); return STUFF.filter((s) => s.re.test(t)).map((s) => s.id); };
   // "jewellery", "bedsheets" or "crockery" is a shelf, not a word in a name. Gives [department, shelf] when every word points to the same place.
-  const one = (w) => norm(w).replace(/(ch|sh|ss|x)es$/, "$1").replace(/(ies)$/, "y").replace(/([^s])s$/, "$1"); const BY = new Map(); for (const d of DEPTS) for (const s of d.shelves) for (const w of s.words) BY.set(one(w), [d.id, s.id]);
+  const one = (w) => norm(w).replace(/(ch|sh|ss|x)es$/, "$1").replace(/(ies)$/, "y").replace(/([^s])s$/, "$1"); const BY = new Map(); for (const d of DEPTS) for (const s of d.shelves) for (const w of s.words) if (!BY.has(one(w))) BY.set(one(w), [d.id, s.id]); // "cup" is the one you drink from
   function shelfFor(q) { const w = norm(q).split(/[^\p{L}\p{M}\d]+/u).filter((x) => x && !/^(for|and|the|a|of|in|home|house|our|my|men|women|kids?|baby)$/.test(x)); if (!w.length || w.length > 2) return null; const hit = w.map((x) => BY.get(one(x))); return hit[0] && hit.every((h) => h && h[1] === hit[0][1]) ? hit[0] : null; }
-  const API = { shelfFor, DEPTS, shelfOf, dept, shelf, STUFF, madeOf, FIX, norm };
+  // "red cotton sari": the kind of thing is the last word that names a shelf, and the rest say which one. Gives { at, word, rest, wide }, or null when no kind is named.
+  // like(word) lists the words that mean the same. wide: a word for the whole shelf ("footwear"), so nothing need carry it in its name.
+  const LOOSE = new Set("print card light plant soil set cloth glass ball shelf table oral sport tool art game watch period cleaning gardening scent natural".split(" ")), WIDE = new Set("jewellery jewelry ornament eyewear goggle specs footwear cookware utensil crockery dinnerware tableware cutlery container storage furniture bedding decor decoration showpiece laundry housekeeping grocery staple breakfast skincare haircare cosmetic makeup fragrance bodywash stationery garden kidswear babywear winterwear nightwear sleepwear underwear innerwear lingerie menstrual sanitary instrument artwork luggage".split(" "));
+  const bits = (t) => norm(t).split(/[^\p{L}\p{M}\d]+/u).filter(Boolean);
+  function kindFor(q, like = () => []) {
+    const w = bits(q).filter((x) => !/^(for|and|the|a|an|of|in|with|to|my|our|pure|nice)$/.test(x)), find = (x) => BY.get(one(x)) || like(x).map((y) => BY.get(one(y))).find(Boolean); let k = -1;
+    w.forEach((x, i) => { if (!LOOSE.has(one(x)) && find(x)) k = i; }); if (k < 0) return null;
+    const at = find(w[k]), S = shelf(...at), said = new Set(bits(`${S.name} ${dept(at[0]).name}`).map(one)), same = (x) => { const y = find(x); return y && y[0] === at[0] && y[1] === at[1]; };
+    return { at, word: w[k], rest: w.filter((x, i) => i !== k && !same(x) && !said.has(one(x)) && x.length > 1), wide: WIDE.has(one(w[k])) || /[\u0900-\u097f]/.test(w[k]) };
+  }
+  const API = { kindFor, shelfFor, DEPTS, shelfOf, dept, shelf, STUFF, madeOf, FIX, norm };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.Shelves = API;
 })(typeof window !== "undefined" ? window : globalThis);

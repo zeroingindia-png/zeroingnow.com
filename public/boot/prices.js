@@ -9,6 +9,7 @@
   const day = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
   const keyOf = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); } catch { return ""; } };
   const track = (e, p) => { try { window.posthog && window.posthog.capture(e, p); } catch { /* fine */ } };
+  const date = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long" });
   const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), ago = (n) => new Date(Date.now() + 5.5 * 3600e3 - n * 864e5).toISOString().slice(0, 10);
   let R = null;
   const ready = fetch(SRC).then((r) => (r.ok ? r.json() : null)).then((d) => { R = d; window.dispatchEvent(new Event("boot:prices")); return d; }).catch(() => null);
@@ -19,8 +20,10 @@
     const p = r.p, last = p[p.length - 1], prev = p.length > 1 ? p.slice(0, -1).reverse().find((x) => x[1] !== last[1]) : null, from = ago(30);
     let low = last[1]; p.forEach((x, i) => { const until = p[i + 1]?.[0] || "9999"; if (until > from) low = Math.min(low, x[1]); });
     const changed = prev ? p.find((x, i) => i && x[1] === last[1] && p[i - 1][1] === prev[1] && p.slice(i).every((y) => y[1] === last[1])) : null;
-    return { price: last[1], mrp: last[2] || null, seen: r.c, since: p[0][0], reads: r.n || 1, gone: r.gone || "", out: Boolean(r.o), many: Boolean(r.m), low, points: p,
-      drop: prev && changed && last[1] < prev[1] ? { from: prev[1], on: changed[0] } : null, rise: prev && changed && last[1] > prev[1] ? { from: prev[1], on: changed[0] } : null };
+    // A fall counts only when the price is below every price recorded before it, by more than a rounding. The old price we name is the lowest of those, never the highest.
+    let k = p.length - 1; while (k > 0 && p[k - 1][1] === last[1]) k--; const floor = Math.min(...p.slice(0, k).map((x) => x[1]).filter((n) => n > 0)), cut = k > 0 && last[1] > 0 && last[1] < floor * .97 ? { from: floor, on: p[k][0] } : null;
+    return { price: last[1], mrp: last[2] || null, seen: r.c, since: p[0][0], reads: r.n || 1, gone: r.gone || "", out: Boolean(r.o), many: Boolean(r.m), low, full: p[0][0] <= from, points: p,
+      drop: cut, rise: prev && changed && last[1] > prev[1] ? { from: prev[1], on: changed[0] } : null };
   }
   // the picture the shop publishes for link previews, asked for at a small size where the shop's server allows it
   const picture = (url) => { const u = R?.items?.[keyOf(url)]?.i || ""; if (!/^https:\/\//.test(u)) return ""; return /\/cdn\/shop\/|cdn\.shopify\.com/.test(u) ? u.replace(/([?&])(width|height)=\d+&?/g, "$1").replace(/[?&]$/, "") + (/\?./.test(u.replace(/([?&])(width|height)=\d+&?/g, "$1").replace(/[?&]$/, "")) ? "&" : "?") + "width=500" : u; };
@@ -36,7 +39,7 @@
   function record(url) {
     const g = get(url); if (!g) return "";
     const rows = g.points.slice(-6).reverse().map((x) => `<li><span>${day(x[0])}</span><b>${inr(x[1])}</b>${x[2] ? `<small>MRP ${inr(x[2])}</small>` : ""}</li>`).join("");
-    return `<h3>Price record</h3><p class="prs">${g.gone ? "This page is no longer on the brand's shop." : `Lowest in the last 30 days: <b>${inr(g.low)}</b>. Now ${inr(g.price)}.`}</p><ul class="prl">${rows}</ul>
+    return `<h3>Price record</h3><p class="prs">${g.gone ? "This page is no longer on the brand's shop." : `${g.full ? "Lowest in the last 30 days:" : `Lowest since ${date(g.since)}:`} <b>${inr(g.low)}</b>. Now ${inr(g.price)}.`}</p><ul class="prl">${rows}</ul>
 <p class="note">Boot has read this price ${g.reads} ${g.reads === 1 ? "time" : "times"} since ${day(g.since)}, last on ${day(g.seen)}. <a href="https://github.com/zeroingindia-png/zeroing-boot/commits/data/prices.json" target="_blank" rel="noopener">See the public record ↗</a></p>`;
   }
   const css = `.prl{list-style:none;padding:0;margin:8px 0 0}.prl li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.prl span{color:var(--sub);min-width:5.5em}.prl small{color:var(--sub)}.prs{margin:4px 0 0}
@@ -54,5 +57,5 @@
   }
   document.addEventListener("click", (e) => { const f = e.target.closest("[data-follow]"); if (f) { follows.toggle(f.dataset.follow); decorate(); } });
   addEventListener("boot:prices", decorate); document.readyState === "loading" ? addEventListener("DOMContentLoaded", decorate) : decorate();
-  window.BootPrices = { picture, ready, get, line, record, saves, follows, saveBtn, keyOf, recent, inr, day, esc, base, get loaded() { return !!R; } };
+  window.BootPrices = { picture, ready, get, line, record, saves, follows, saveBtn, keyOf, recent, inr, day, date, esc, base, get loaded() { return !!R; } };
 })();

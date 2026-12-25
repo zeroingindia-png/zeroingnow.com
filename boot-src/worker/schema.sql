@@ -31,7 +31,7 @@ CREATE INDEX IF NOT EXISTS reviews_cat ON reviews(cat, status);
 CREATE TABLE IF NOT EXISTS intake (id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT NOT NULL, who TEXT, wants TEXT, cats TEXT, budget TEXT, lang TEXT, city_tier TEXT, created TEXT NOT NULL);
 -- Brands shoppers suggest, read by a person before anything is added
 CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, brand TEXT, url TEXT, why TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', created TEXT);
--- Brand appeals. contact is optional and deleted when the appeal is closed.
+-- Brand appeals. contact is optional and deleted when the appeal is closed ("Done" on the desk).
 CREATE TABLE IF NOT EXISTS appeals (id INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT, what TEXT, contact TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', outcome TEXT, created TEXT);
 -- Daily per-connection limit for brand-pages lookups (scrambled, changes daily)
 CREATE TABLE IF NOT EXISTS ratelimit (day TEXT, ip TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (day, ip));
@@ -71,3 +71,14 @@ CREATE TABLE IF NOT EXISTS wants (item TEXT NOT NULL, country TEXT NOT NULL, n I
 -- Lists people share by name, and things people check (a product page and a number, never who checked it).
 CREATE TABLE IF NOT EXISTS plists (id TEXT PRIMARY KEY, account TEXT NOT NULL, by TEXT, title TEXT NOT NULL, note TEXT, items TEXT NOT NULL, follows INTEGER NOT NULL DEFAULT 0, reports INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'live', created TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS checked (k TEXT PRIMARY KEY, url TEXT NOT NULL, name TEXT NOT NULL, brand TEXT, price INTEGER, image TEXT, told TEXT, n INTEGER NOT NULL DEFAULT 1, first TEXT, last TEXT);
+-- Things makers add themselves. data is their latest version; up is the version people see, kept while a change waits; out is "sold out".
+CREATE TABLE IF NOT EXISTS listings (id TEXT PRIMARY KEY, account TEXT NOT NULL, brand TEXT, url TEXT, data TEXT NOT NULL, proven INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'draft', note TEXT, created TEXT NOT NULL, updated TEXT NOT NULL, up TEXT, out INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS listings_who ON listings(account);
+CREATE TABLE IF NOT EXISTS shots (id TEXT PRIMARY KEY, account TEXT NOT NULL, type TEXT NOT NULL, data BLOB NOT NULL, created TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS shots_who ON shots(account);
+-- What people tell us from the app, kept a year at most. An email only when they want an answer.
+CREATE TABLE IF NOT EXISTS tells (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, email TEXT, page TEXT, country TEXT, created TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0);
+-- The team's desk (src/desk.js): who opened a contact, hid a review or said yes to a listing, and when. A maker's own price changes are here too.
+CREATE TABLE IF NOT EXISTS logbook (id INTEGER PRIMARY KEY AUTOINCREMENT, who TEXT NOT NULL, did TEXT NOT NULL, item TEXT NOT NULL, note TEXT, created TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS logbook_item ON logbook(item, did);
+CREATE TABLE IF NOT EXISTS deskstate (k TEXT PRIMARY KEY, v TEXT NOT NULL);

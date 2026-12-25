@@ -26,7 +26,7 @@ export async function report(env, b, req) {
   const w = words(b.text, 20, 1500); if (w.care || w.error) return w.care || w;
   if (!KINDS.includes(b.kind)) return { error: "Choose what it's about." };
   const about = say(b.about, 160); if (about.status === "held") return { error: hidden };
-  if (await many(env, req, "help", 8)) return { error: "That's a lot for one day. Add to a report you've already sent." };
+  if (await many(env, req, "help", 30)) return { error: "That's a lot for one day. Add to a report you've already sent." };
   const code = newCode(), t = now();
   await env.DB.prepare("INSERT INTO tickets (code, kind, about, created, touched) VALUES (?,?,?,?,?)").bind(code, b.kind, about.text || "", t, t).run();
   await env.DB.prepare("INSERT INTO ticketnotes (code, side, text, created) VALUES (?,?,?,?)").bind(code, "you", w.text, t).run();
