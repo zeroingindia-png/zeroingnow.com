@@ -478,7 +478,7 @@
   ],
   "makes": "Handwoven and hand-embroidered clothing and home textiles",
   "craft": "Hand embroidery and handloom",
-  "story": "The artisans who make the clothes also own a share of the company.",
+  "story": "Without collateral, no bank would lend. So Sumita Ghose asked the artisans, and a thousand of them put in ₹1,000 each.",
   "sources": [
    {
     "fact": "city story founders",
@@ -489,6 +489,11 @@
     "fact": "founders story",
     "title": "The Better India",
     "href": "https://thebetterindia.com/80816/rangsutra-artisan-crafts-sumita-ghose"
+   },
+   {
+    "fact": "story",
+    "title": "Benzinga India",
+    "href": "https://in.benzinga.com/content/35533397/how-a-banking-setback-empowed-this-kolkata-woman-to-form-a-handcraft-empire-that-now-supplies-to-ike"
    }
   ],
   "flags": []
