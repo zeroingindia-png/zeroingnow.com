@@ -96,7 +96,7 @@ def footer(crumb):
    {col("Studies", [("The cloud has an address", "data-centres.html"), ("The gold at home", "gold.html"), ("Roads", "roads.html"), ("Medicine", "medicine.html"), ("Ethanol", "ethanol.html"), ("The 10-metre straw", "straw.html"), ("From the research: papers", "papers.html"), ("Research archive", "index.html#archive")])}
    {col("The lab", [("How we check data", "method.html"), ("Why the lab exists", "index.html#about"), ("Send us a detail", "index.html#lead"), ("Videos on YouTube", "https://www.youtube.com/@zeroingnow")])}
    {col("Primary sources", [("World Gold Council", "https://www.gold.org/goldhub"), ("Ministry of Road Transport", "https://morth.nic.in"), ("Jan Aushadhi (PMBI)", "https://janaushadhi.gov.in"), ("PPAC, petroleum data", "https://ppac.gov.in"), ("Central Ground Water Board", "https://cgwb.gov.in"), ("BPCL petrol price build-up", "https://www.bharatpetroleum.in/pdf/MS_Delhi_Price_Web_Upload.pdf"), ("CRISIL Roti Rice Rate", "https://coalitiongreenwichuat.crisil.com/content/dam/crisil-intelligence/what-we-think/reports/2026/06/roti-rice-rate-june2026.pdf"), ("Reserve Bank of India", "https://www.rbi.org.in")])}
-   {col("Zeroing", [("Home", "../index.html"), ("Community", "../community.html"), ("Shop the brands", "../shop.html"), ("Independent Society", "../independent-society.html"), ("Join", "../join.html"), ("Contact", "../contact.html")])}
+   {col("Zeroing", [("Home", "../index.html"), ("Our brands", "../community.html"), ("Shop the brands", "../shop.html"), ("Independent Society", "../independent-society.html"), ("Join", "../join.html"), ("Contact", "../contact.html")])}
    {col("Follow", [("@theotherdetails", "https://www.instagram.com/theotherdetails/"), ("@zeroingnow", "https://www.instagram.com/zeroingnow/"), ("YouTube", "https://www.youtube.com/@zeroingnow")])}
   </div>
   <div class="flex flex-wrap justify-between gap-3 border-t border-edge pt-4"><span>© Zeroing · The Other Details. All data credited to its owners. New Delhi, 2026.</span><a class="text-muted no-underline hover:text-paper" href="../legal.html">Disclaimer, privacy and terms</a></div>
@@ -153,7 +153,7 @@ ABOUT = """<section id="about" class="lab-about grid gap-6 md:grid-cols-2">
   <div class="grid gap-4" style="align-content:start"><span class="chip">Why the lab exists</span><h2 class="h-sec">Every story about India <i>gets edited.</i></h2></div>
   <div class="grid gap-4 leading-relaxed text-muted" style="align-content:start;font-size:17px">
     <p>The unpaid invoice. The permission letter that sat on a desk for three months. The savings that paid the rent while the work got done. <span class="text-paper">That is the part we keep.</span></p>
-    <p>The Other Details is the research lab of Zeroing, a community of homegrown Indian brands. It does two jobs. It traces every number we publish to the page it was first printed on. And it reviews the proof our brands share about how they make things. Only after that review can a practice on the shop page be marked Checked by Zeroing.</p>
+    <p>The Other Details is the research lab of Zeroing, a home for homegrown Indian brands. It does two jobs. It traces every number we publish to the page it was first printed on. And it reviews the proof our brands share about how they make things. Only after that review can a practice on the shop page be marked Checked by Zeroing.</p>
     <p><a class="text-teal" href="https://www.instagram.com/theotherdetails/" target="_blank" rel="noopener">Follow @theotherdetails on Instagram</a></p>
   </div>
 </section>"""

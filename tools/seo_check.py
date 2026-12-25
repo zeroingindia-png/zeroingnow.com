@@ -20,4 +20,10 @@ for t, l in seen.items():
     if len(l) > 1: bad.append(f"same title on {len(l)}: {l[:3]}: {t}")
 for rel in ("app/index.html", "boot/index.html"):  # these two count visits in their own stricter way; the site's general counter must not be added to them
     if "posthog.init" in open("public/" + rel, encoding="utf-8").read(): bad.append(f"{rel}: the general counter was added")
+# every link in the menu and the foot of the page leads somewhere. The pages under app/ are made by tools/app_build.mjs, so run that first, or they are left out and it says so.
+made_app = os.path.isdir(R + "/app/shelf"); foot = set()
+for src in ("partials/header.html", "partials/closing.html"): foot |= set(re.findall(r'href="\{P\}([^"#?]*)', open(os.path.join(os.path.dirname(R), "src", src), encoding="utf-8").read()))
+for u in sorted(foot):
+    if u.startswith("app/") and u != "app/" and not made_app: print(f"not checked, app_build.mjs has not run: {u}"); continue
+    if not any(os.path.isfile(os.path.join(R, x)) for x in (u or "index.html", u + ".html", u.rstrip("/") + "/index.html")): bad.append(f"the foot or menu of every page links to {u}, which isn't there")
 print(f"{n} pages"); print("\n".join(bad[:60]) or "seo: ok"); sys.exit(bool(bad))
