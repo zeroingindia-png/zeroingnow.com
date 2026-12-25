@@ -24,11 +24,13 @@ def link(u, lab):
     else: v = ("/lab/" if lab else "/") + u.removeprefix("./")
     return re.sub(r"\.html(?=$|#|\?)", "", v).replace("/index", "/") if not v.startswith("http") else v
 def page(s, lab):
-    s = re.sub(r"<header\b.*?</header>", lambda m: "" if lab else HEAD, s, count=1, flags=re.S) if not lab else re.sub(r'<a href="\.\./" class="chip[^>]*>.*?</a>', '<a href="/" class="chip no-underline tod-back"><span class="tod-long">The magazine</span><img class="tod-short" src="/favicon.svg" alt="The magazine" width="22" height="22"></a>', s, count=1, flags=re.S)
+    s = re.sub(r"<header\b.*?</header>", lambda m: "" if lab else HEAD, s, count=1, flags=re.S) if not lab else re.sub(r'<a href="\.\./" class="chip[^>]*>.*?</a>', '<a href="/" class="chip no-underline tod-back"><span class="tod-long">The magazine</span><img class="tod-short" src="/icon-192.png" alt="The magazine" width="22" height="22"></a>', s, count=1, flags=re.S)
     s = re.sub(r'<script src="/(?:hi|consent|boot/console)\.js"[^>]*></script>\s*', "", s); s = re.sub(r'<div data-console="[^"]*"></div>', "", s)
     if not lab: s = re.sub(r'<section class="field f-kajal join" id="join">.*?</section>', lambda m: FOOT, s, flags=re.S); s = s.replace("</head>", CSS + "</head>", 1)
     s = re.sub(r'(\s(?:href|src|poster|action)=")([^"]*)(")', lambda m: m[1] + html.escape(link(html.unescape(m[2]), lab)) + m[3], s); s = re.sub(r"url\((['\"]?)(img/[^)'\"]+)", r"url(\1/\2", s)
     s = re.sub(r"<script>/\*home\*/.*?</script>", "", s)
+    I = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+    s = re.sub(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\s*', "", s).replace("</head>", I + "</head>", 1)
     # the address in canonical, sharing tags and structured data
     s = s.replace(Z + "the-other-details/", T + "lab/").replace(Z + "magazine/", T).replace(Z + "feed.xml", T + "feed.xml")
     return s
@@ -43,7 +45,7 @@ for r, _, F in os.walk(P + "/the-other-details"):
         if f.endswith(".html"): wr(b, page(rd(a), 1)); urls.append(T + "lab/" + ("" if f == "index.html" else f[:-5])); n += 1
         else: os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copy(a, b)
 fd = rd(P + "/feed.xml").replace(Z + "magazine/", T).replace(Z + "the-other-details/", T + "lab/").replace(Z + "feed.xml", T + "feed.xml"); wr(O + "/feed.xml", fd)
-for f in ("favicon.ico", "favicon.svg", "icon-192.png"): os.path.exists(f"{P}/{f}") and shutil.copy(f"{P}/{f}", O)
+for f in os.listdir(R + "/src/tod-icons"): shutil.copy(f"{R}/src/tod-icons/{f}", O)   # its own icon: the d and the full stop from its logo
 wr(O + "/260309877177dfd9312db44570f87965.txt", "260309877177dfd9312db44570f87965"); wr(O + "/CNAME", "theotherdetails.com\n"); wr(O + "/.nojekyll", ""); wr(O + "/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {T}sitemap.xml\n")
 wr(O + "/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
 x = rd(O + "/index.html"); wr(O + "/404.html", re.sub(r"<main>.*?</main>", lambda m: '<main><section style="padding:16vh 6vw;max-width:46ch"><h1 style="font:400 clamp(2.6rem,7vw,5rem)/1.05 Georgia,serif">This page has moved, or never was.</h1><p style="font-size:1.2rem"><a href="/" style="text-decoration:underline">Go to the front page</a></p></section>' + FOOT + "</main>", x, flags=re.S))
