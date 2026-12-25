@@ -6,6 +6,8 @@ echo "== connector (MCP over stdio)"; python3 tests/test_stdio.py
 echo "== engine logic"; mkdir -p /tmp/site && cp tests/fixtures/page.html /tmp/site/index.html && node tests/test_worker_logic.mjs
 echo "== product check"; node tests/test_product.mjs
 echo "== reviews"; node tests/test_reviews.mjs
+echo "== scores on makers own pages"; node tests/test_voices.mjs
+echo "== the Wednesday letter"; node tests/test_letter.mjs
 echo "== lens"; node tests/test_lens.mjs
 echo "== accounts"; node --no-warnings tests/test_accounts.mjs
 echo "== passwords"; node --no-warnings tests/test_password.mjs

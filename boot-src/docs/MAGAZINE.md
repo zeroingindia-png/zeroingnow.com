@@ -2,17 +2,21 @@
 
 Published by Zeroing, run by Zero India. Every second Friday. Free. English for now. Studies from the lab, journal articles, films and photographs all come in under this one name.
 
-**Where it lives**: words in `zeroingnow.com/src/magazine/issue-N.html`, look in `src/magazine/mag.css`, pictures in `public/magazine/img/`, the list of issues at `ISSUES` in `build.py` (newest first; the first one is on the front). Doors: front page `#magazine`, Boot's front page, the app's front page (`few.js`), the menu. Change the title and the small cover in all of them when a new issue is out.
+**Where it lives**: words in `zeroingnow.com/src/magazine/issue-N.html`, look in `src/magazine/mag.css`, pictures in `public/magazine/img/`, the list of issues at `ISSUES` in `build.py` (newest first; the first one is on the front). Doors: front page `#magazine`, Boot's front page, the app's front page (`few.js`), the menu. Change the title, the link and `img/door.webp` (560 x 728) in all of them when a new issue is out.
 
 ## The calendar (IST)
 | Issue | Out | About |
 |---|---|---|
-| 1 | 25 December 2026, dated January 2027 | Few hands left |
-| 2 | Friday 15 January | The kitchen: pots, spice, salt, what a non-stick pan replaced |
-| 3 | Friday 29 January | Paper: khadi paper, block letters, the last sign painters |
-| 4 | Friday 12 February | Colour: indigo, madder, what "natural dye" can and can't mean |
-| 5 | Friday 26 February | Wool and winter: shepherds, pashmina, how to read a shawl |
-| 6 | Friday 12 March | Water: wells, stepwells, the lab's groundwater study |
+| 1 | 25 December 2026 | Few hands left |
+| 2 | 25 December 2026 | The year in six numbers |
+| 3 | 25 December 2026 | What changes on 1 January (on the front) |
+| 4 | 25 December 2026 | Turn the packet over |
+| 5 | 25 December 2026 | Before you go |
+| 6 | Friday 15 January | The kitchen: pots, spice, salt, readers' packets, what a non-stick pan replaced |
+| 7 | Friday 29 January | Paper: khadi paper, block letters, the last sign painters |
+| 8 | Friday 12 February | Colour: indigo, madder, what "natural dye" can and can't mean |
+| 9 | Friday 26 February | Wool: shepherds, the scarf from raw fleece to shoulder |
+| 10 | Friday 12 March | Water: wells, stepwells, the lab's groundwater study |
 
 The Wednesday before each date, the Wednesday run makes it. If the facts aren't ready, it comes out a week late. A thin issue is worse than a late one.
 
@@ -26,6 +30,23 @@ The Wednesday before each date, the Wednesday run makes it. If the facts aren't 
 7. **From the brands we work with**: the label comes first, above the picture: "From Zeroing. Indso is our own brand." or "These two work with Zeroing." Say one thing against as well as one for.
 8. **From the lab** and **something to play**.
 9. **Room for a reader**: how to send work. Names go on what we use.
+
+## Pictures made of numbers (mag.py)
+`{V:name}` puts a drawn picture on the page, `{FIND}` puts the six things there from the catalogue (`PICK` holds the names; a sold-out or missing thing is reported when the site is built). Each picture is true to its number. Pick by the job: one dot for one person or thing; two bars for "this costs so much more"; a grid of 100 for a share; one line for a price over time; filled dots for what is, empty ones for what is hoped for. One accent colour. Labels at least 19 units on a 520-wide drawing, or nobody can read them on a phone. Let people do something once an issue: guess first, move a slider, tick a page.
+
+## The desks, in this order
+1. **Research**: open the source, write down who published it and when. A claim about law, money, health or safety needs the regulator, WHO or two good newspapers.
+2. **Magazine**: story, long read, the page to keep.
+3. **Picture**: look at every photograph before writing what it shows. (Issue 4 nearly went out calling jasmine "garlic".)
+4. **Marketing**: title, first two lines, would someone send this to family?
+5. **Founder**: is it useful today, is anything unfair or risky, do our own brands pass the test we set for others?
+6. **Fact desk**: checks 4 and 5 again after the edits, and that issues don't contradict each other.
+
+## What we learned
+- Safety pages go first, say who is at risk, what to do now, and when to go to a doctor. "Be careful" is not advice.
+- If a rule has a deadline, the deadline is the headline of that line.
+- Don't promise a link between things that have none. Say what the six things are for.
+- Before an advert for our own brand makes a claim, run Boot on its page.
 
 ## Rules
 - Every number has a source and a year on the page. If counts differ, say so. No number, no guess: write "nobody has a firm count".

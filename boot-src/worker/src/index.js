@@ -19,6 +19,7 @@ import * as help from "./help.js";
 import * as desk from "./desk.js";
 import { want, wants } from "./want.js";
 import { tell } from "./tell.js";
+import * as letter from "./letter.js";
 import * as you from "./you.js";
 import * as lists from "./lists.js";
 import { RUN as SHOP } from "./shop.js";
@@ -588,6 +589,11 @@ const worker = {
           if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
           const r = await tell(env, req, body); await arrived(r.saved); return json(r, r.error ? 400 : 200);
         }
+        case "/api/letter": case "/api/letter/yes": case "/api/letter/stop": { // the Wednesday letter (letter.js)
+          if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+          if (pathname !== "/api/letter" && (await busy("letterlink", 60))) return json(SLOW, 429);
+          const r = await (pathname.endsWith("yes") ? letter.yes(env, q("t")) : pathname.endsWith("stop") ? letter.stop(env, q("t")) : letter.join(env, req, body)); return json(r, r.error ? 400 : 200);
+        }
         case "/api/you/load": case "/api/you/save": { // what a signed-in person keeps with their account
           if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
           if (await busy("you", 1500)) return json(SLOW, 429);
@@ -661,6 +667,6 @@ const worker = {
     }
   },
   // once an hour (wrangler.toml): tells the desk about what came in a quiet hour, and once a day clears what is past its date
-  scheduled(_event, env, ctx) { ctx.waitUntil(desk.chores(env)); },
+  scheduled(_event, env, ctx) { ctx.waitUntil(desk.chores(env)); ctx.waitUntil(letter.post(env).catch((e) => console.error("letter:", String(e?.message).slice(0, 80)))); },
 };
 export default worker;

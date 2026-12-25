@@ -119,10 +119,12 @@
   let G = null, N = null, SI = null; const SORTS = [["", "Sort"], ["low", "Lowest price first"], ["high", "Highest price first"], ["slow", "Longest to make first"], ["told", "Pages that tell you most"]]; // the pictures of one thing (gallery.js); protected names (names.js)
   let S = null; // the shop: things you can put in the bag here (store.js)
   let WHYQ = null; // the reasons someone searched for: shown on each card in those results
-  const card = (it) => `<li class="pc"><a href="#/t/${it.gid}"><span class="im">${pic(it, 480)}</span><h3>${h(nice(it.name).split(" · ")[0])}</h3></a>${WHYQ && WHYQ.say(it) ? `<span class="whyy">${h(WHYQ.say(it, hi))}</span>` : ""}<span class="sub sm">${h(it.brand)}</span><span class="p sm" data-p="${it.gid}">${price(it)}</span>${S?.here(it) ? S.ctl(it) : sendTag(it)}${heart(it)}</li>`;
+  // Sold out: the last daily reading of the maker's page decides; without one, what the list says
+  const soldOut = (it) => !!(it.soldout || (rec(it) ? rec(it).out : it.out)), tag0 = (it) => soldOut(it) ? `<i class="so">${T("Sold out")}</i>` : "";
+  const card = (it) => `<li class="pc${soldOut(it) ? " nil" : ""}"><a href="#/t/${it.gid}"><span class="im">${pic(it, 480)}${tag0(it)}</span><h3>${h(nice(it.name).split(" · ")[0])}</h3></a>${WHYQ && WHYQ.say(it) ? `<span class="whyy">${h(WHYQ.say(it, hi))}</span>` : ""}<span class="sub sm">${h(it.brand)}</span><span class="p sm" data-p="${it.gid}">${price(it)}</span>${S?.here(it) ? S.ctl(it) : sendTag(it)}${heart(it)}</li>`;
   const ask = (a, b) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries({ ...a, ...b })) if (v) p.set(k, v); const s = p.toString(); return "#/find" + (s ? "?" + s : ""); };
-  const oneEach = (l) => { const n = {}; return l.map((i, k) => [(n[i.brand] = (n[i.brand] || 0) + 1), k, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]); };
-  const stir = (l, salt = "") => [...l].sort((a, b) => B.mix(a.url + salt, dayNo()) - B.mix(b.url + salt, dayNo()));
+  const oneEach = (l) => { const n = {}; return l.map((i, k) => [(n[i.brand] = (n[i.brand] || 0) + 1) + (soldOut(i) ? 1e4 : 0), k, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]); };
+  const stir = (l, salt = "") => [...l].sort((a, b) => soldOut(a) - soldOut(b) || B.mix(a.url + salt, dayNo()) - B.mix(b.url + salt, dayNo()));
   const reach = (l) => (away() ? [...l].sort((a, b) => ({ yes: 0, "": 1, no: 2 })[sends(makerOf(a))] - ({ yes: 0, "": 1, no: 2 })[sends(makerOf(b))]) : l);
   // three ways on from a thing: another from its maker, one like it, and one nobody would have thought of
   function onward(it, more, sim) {
@@ -131,7 +133,7 @@
     return l.length ? `<nav class="onw" aria-label="${T("Keep looking")}">${l.map(([k, t, i]) => `<a href="#/t/${i.gid}" data-onw="${k}"><span class="im">${pic(i, 300)}</span><small>${t}</small><b>${h(nice(i.name).split(" · ")[0])}</b></a>`).join("")}</nav>` : "";
   }
   const rail = (title, sub, l, more) => (l.length < 4 ? "" : `<section><div class="hd"><h2>${title}</h2>${more ? `<a class="lnk" href="${h(more)}">${T("See all")}</a>` : ""}${sub ? `<p class="sub">${sub}</p>` : ""}</div><ul class="rail" tabindex="0" aria-label="${title}">${l.slice(0, 12).map(card).join("")}</ul></section>`);
-  const outLink = (it, cls = "btn main") => { if (S?.here(it)) return S.ctl(it, cls === "btn main"); const u = shop(it.url), gone0 = cls === "btn main" && (it.soldout || (rec(it) ? rec(it).out : it.out)); return u ? `${gone0 ? `<p class="warnb">${T("Sold out for now")}</p>` : ""}<a class="${cls}" href="${h(u)}" target="_blank" rel="noopener" data-buy="${it.gid}">${h(T("Shop at {b}", { b: it.brand }))}${svg(I.out)}<span class="sr"> ${T("(opens their shop)")}</span></a>` : ""; };
+  const outLink = (it, cls = "btn main") => { if (S?.here(it)) return S.ctl(it, cls === "btn main"); const u = shop(it.url), gone0 = cls === "btn main" && soldOut(it); return u ? `${gone0 ? `<p class="warnb">${T("Sold out for now")}</p>` : ""}<a class="${cls}" href="${h(u)}" target="_blank" rel="noopener" data-buy="${it.gid}">${h(T("Shop at {b}", { b: it.brand }))}${svg(I.out)}<span class="sr"> ${T("(opens their shop)")}</span></a>` : ""; };
 
   // What a page leaves out, the things that matter most first
   const FIRST = ["maker", "origin", "full_list", "town", "caution", "date", "quantity", "amounts", "licence", "green", "bold", "checked", "source", "how", "making", "returns", "delivery", "who_pays", "refund", "price", "contact", "grievance", "mrp", "veg", "suits", "last", "pack", "credit", "lowest30", "pay", "cancel", "where", "unit", "voices", "pressure", "faq"];
