@@ -8,6 +8,7 @@ Every bot works from this list. If a page, caption or film says otherwise, the p
 - **The Other Details is the magazine** (every second Friday, `/magazine/`, how to make one: docs/MAGAZINE.md). The journal and the lab's studies sit inside it.
 - **Few hands left** (`few.js` in the app): crafts with few people doing them. Each line has a published source and a year. A craft we can't show yet still has its place, with "Know someone who makes one of these?" Never "dying art", never pity.
 - **No picture twice on one journey**: front page, app home, Categories, Shop, a maker, Boot. Tiles come in three sets: `ph/x.webp` (app home), `ph/x2.webp` (Categories), Boot's own `ph/x.webp`. Product cards may repeat. A picture must show what its words say: nobody paints a sari beside "write a promise".
+- **Told by ZI, 25 December 2026**: Indso and Ampor reach the buyer in 5 to 7 days. ZI answers customers himself from 1 to 7 January.
 - **After someone says they paid**, two questions, once: what made you buy, what almost stopped you (`order_why`). Read them every Wednesday.
 
 - **Who we are**: Zeroing is run by Zero India, New Delhi. Public email: contact@zeroingnow.com, everywhere. Write Zeroing™ where the mark matters; never ® until ZI gives a registration number.

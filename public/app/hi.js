@@ -2,9 +2,9 @@
 window.ZHI = {
   // delivery and returns, one line for each brand
   "Opened or used products can't go back. If it arrives damaged, wrong or out of date, write within 7 days.": "खुला या इस्तेमाल किया सामान वापस नहीं होता। टूटा, ग़लत या पुरानी तारीख़ का आए, तो 7 दिन के भीतर लिखें।",
-  "We haven't found how long Indso takes. Ask before you buy. Postage, if any, shows at checkout.": "Indso कितने दिन लेता है, यह हमें नहीं मिला। लेने से पहले पूछ लें। डाक ख़र्च, अगर हो, भुगतान के समय दिखेगा।",
+  "Reaches you in 5 to 7 days. Postage, if any, shows at checkout.": "5 से 7 दिन में पहुँचता है। डाक ख़र्च, अगर हो, भुगतान के समय दिखेगा।",
   "Within 14 days of delivery, if it is unused and complete.": "पहुँचने के 14 दिन के भीतर, अगर इस्तेमाल न किया हो और सब कुछ साथ हो।",
-  "We haven't found how long Ampor takes. Ask before you buy. Free postage in India. No cash on delivery.": "Ampor कितने दिन लेता है, यह हमें नहीं मिला। लेने से पहले पूछ लें। भारत में डाक मुफ़्त। कैश ऑन डिलीवरी नहीं।",
+  "Reaches you in 5 to 7 days. Free postage in India. No cash on delivery.": "5 से 7 दिन में पहुँचता है। भारत में डाक मुफ़्त। कैश ऑन डिलीवरी नहीं।",
   "Within 10 days of delivery, if it is damaged, faulty or not what you ordered. Clothes with sizes: one exchange for another size, if they have it. Not for a change of mind.": "पहुँचने के 10 दिन के भीतर, अगर टूटा, ख़राब या ग़लत सामान आए। नाप वाले कपड़े: एक बार दूसरा नाप, अगर उनके पास हो। मन बदलने पर नहीं।",
   "Leaves in 1 to 3 working days and reaches you in 7 to 10.": "1 से 3 कार्य दिवस में निकलता है और 7 से 10 में पहुँचता है।",
   "Ask before you buy.": "लेने से पहले पूछ लें।", "A question, from Zeroing": "Zeroing से एक सवाल", "A question about {n}, from Zeroing": "{n} के बारे में एक सवाल, Zeroing से",
