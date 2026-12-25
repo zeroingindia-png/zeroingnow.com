@@ -63,8 +63,8 @@
     "Disclaimer, privacy and terms": "अस्वीकरण, गोपनीयता और शर्तें", "Grievances": "शिकायतें", "contact us": "हमसे संपर्क करें",
     "© 2026 Zeroing. Instagram @zeroingnow and @theotherdetails. New Delhi.": "© 2026 Zeroing. Instagram @zeroingnow और @theotherdetails. नई दिल्ली।",
     "Words, photographs and films are the property of Zeroing or of the guests and brands who shared them, used with permission. Brand names and logos belong to their owners. Data belongs to its original sources, credited beside each figure. Please ask before reusing any of it:": "शब्द, तस्वीरें और फ़िल्में Zeroing की, या उन्हें साझा करने वाले मेहमानों और ब्रांडों की संपत्ति हैं, अनुमति से इस्तेमाल की गई हैं। ब्रांड के नाम और लोगो उनके मालिकों के हैं। डेटा उसके मूल स्रोतों का है, जिनका श्रेय हर आँकड़े के पास दिया है। दोबारा इस्तेमाल से पहले कृपया पूछें:",
-    "One letter when a new conversation goes on record. Nothing else.": "नई बातचीत रिकॉर्ड होने पर एक चिट्ठी। और कुछ नहीं।", "Email": "ईमेल", "Send me the letter": "मुझे चिट्ठी भेजें",
-    "I agree that Zeroing can email me about new episodes. I can unsubscribe at any time.": "मैं सहमत हूँ कि Zeroing मुझे नए एपिसोड के बारे में ईमेल कर सकता है। मैं कभी भी सदस्यता छोड़ सकता/सकती हूँ।",
+    "One letter when a new issue or a new conversation is out. Nothing else.": "नया अंक या नई बातचीत आने पर एक चिट्ठी। और कुछ नहीं।", "Email": "ईमेल", "Send me the letter": "मुझे चिट्ठी भेजें",
+    "I agree that Zeroing can email me about new issues and episodes. I can unsubscribe at any time.": "मैं सहमत हूँ कि Zeroing मुझे नए अंक और एपिसोड के बारे में ईमेल कर सकता है। मैं कभी भी सदस्यता छोड़ सकता/सकती हूँ।",
     // welcome chooser
     "What brings you": "आपको क्या लाया", "to Zeroing?": "Zeroing तक?", "Pick one. We will take you straight there.": "एक चुनें। हम आपको सीधे वहीं ले चलेंगे।",
     "I make something in India": "मैं भारत में कुछ बनाता/बनाती हूँ", "Take a stall →": "स्टॉल लें →", "I buy homegrown": "मैं घरेलू ब्रांड से ख़रीदता/ख़रीदती हूँ", "Shop the brands →": "ब्रांडों से ख़रीदें →",

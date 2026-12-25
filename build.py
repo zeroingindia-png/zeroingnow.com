@@ -130,6 +130,7 @@ def fill(text, P, H, current=""):
                 .replace("{CUR_SHOP}", cur("shop"))
                 .replace("{CUR_EXPLORE}", cur("explore"))
                 .replace("{CUR_JOURNAL}", cur("journal"))
+                .replace("{CUR_MAGAZINE}", cur("magazine"))
                 .replace("LOGO", LOGO))
 
 
@@ -708,6 +709,57 @@ def journal_index(P="../"):
 """
 
 
+# ---- The Other Details, the magazine. Issues live in src/magazine/<slug>.html; how to make one: zeroing-boot/docs/MAGAZINE.md ----
+ISSUES = [{"slug": "issue-1", "n": 1, "title": "Few hands left", "date": "2026-12-25", "month": "1 January 2027", "cover": "img/cover.webp", "alt": "A hand drawing a needle through cloth stretched on a frame",
+           "dek": "Who still makes this by hand? Six crafts, counted. How a sari came back, how to read a price tag in one minute, and Varanasi on foot.",
+           # name, place, dots now, dots before (hollow), what one dot is, the number in words, source, link
+           "dots": [("Rogan painting", "Nirona, Gujarat", 1, 0, "family", "One family. Since 2010 they have taught more than 400 girls.", "The National, 2022", "https://www.thenationalnews.com/weekend/2022/07/01/indian-family-keeps-dying-art-of-rogan-painting-alive-by-teaching-young-girls"),
+                    ("Patan patola", "Patan, Gujarat", 3, 5, "family", "Three to five families.", "Outlook Traveller, 2026", "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing"),
+                    ("Kotpad weaving", "Koraput, Odisha", 18, 0, "home", "18 homes still weaving, by the World Crafts Council's count.", "Outlook Traveller, 2026", "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing"),
+                    ("Udupi sari", "Coastal Karnataka", 72, 0, "weaver", "More than 72 weavers in 2023. It was 42 in 2018. This one is going up.", "Deccan Herald, 2023", "https://www.deccanherald.com/specials/a-tapestry-of-tradition-2641803"),
+                    ("Kerala handloom", "One society in Balaramapuram", 104, 754, "loom", "104 looms. There were 754.", "Deccan Herald, 2026", "https://www.deccanherald.com/india/kerala/threads-of-decline-keralas-handloom-hubsstruggle-to-survive-4096095"),
+                    ("Toda embroidery", "The Nilgiris, Tamil Nadu", 250, 300, "woman", "250 to 300 women. Others count 200, or 400.", "Outlook Traveller, 2026", "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing")]}]
+
+
+def dots_html(rows):
+    out = []
+    for name, place, now, top, unit, words, src, url in rows:
+        n = max(now, top); per = 34; note = '' if top <= now else ' Hollow dots: looms that are gone.' if unit == 'loom' else ' Hollow dots: counts differ.'; big = n <= 20; step = 26 if big else 10; r = 9 if big else 3.6; cols = min(n, 13 if big else per); h = ((n - 1) // cols + 1) * step
+        c = "".join(f'<circle cx="{(i % cols) * step + step / 2:g}" cy="{(i // cols) * step + step / 2:g}" r="{r}"{"" if i < now else ' class="o"'}/>' for i in range(n))
+        out.append(f'<div class="mg-dot"><div><h3>{E(name)}</h3><p class="mg-pl">{E(place)}</p><p>{E(words)}</p><p class="mg-note">One dot is one {unit}.{note} <a href="{E(url)}" target="_blank" rel="noopener">{E(src)}</a></p></div><svg viewBox="0 0 {13 * 26 if big else per * 10} {h}" role="img" aria-label="{E(words)}">{c}</svg></div>')
+    return '<div class="mg-dots">' + "".join(out) + "</div>"
+
+
+_IDS = {}
+
+
+def thing_id(url):  # the app's own id for a thing, so a page can open it directly
+    if not _IDS:
+        import subprocess
+        code = "global.window=global;const fs=require('fs');const m=require(process.argv[1]);const B=m.assignIds?m:(global.BootCore||global.BootGuides);const c=JSON.parse(fs.readFileSync(process.argv[2]));console.log(JSON.stringify(Object.fromEntries(B.assignIds(c.items).map(i=>[i.url.split('?')[0],i.gid]))))"
+        _IDS.update(json.loads(subprocess.run(["node", "-e", code, os.path.abspath("public/boot/guides-core.js"), os.path.abspath("public/boot/catalog.json")], capture_output=True, text=True, check=True).stdout))
+    return _IDS[url.split("?")[0]]
+
+
+def magazine_issue(i, P="../"):
+    return re.sub(r"GID\[(.*?)\]", lambda m: thing_id(m.group(1)), read("magazine", i["slug"] + ".html")).replace("{DOTS}", dots_html(i["dots"]) if i.get("dots") else "").replace("{P}", P)
+
+
+def magazine_index(P="../"):
+    i = ISSUES[0]
+    past = "".join(f'<li><a class="mg-past" href="{x["slug"]}"><img src="{x["cover"]}" alt="{E(x["alt"])}" loading="lazy" width="1200" height="1560"><b>{E(x["title"])}</b><span>Issue {x["n"]} · {E(x["month"])}</span></a></li>' for x in ISSUES[1:])
+    lab = [("data-centres", "Where does the internet live, and what does it drink?"), ("gold", "Why do Indian families keep their gold?"), ("straw", "Why does Punjab keep digging for water?"), ("roads", "Who dies on India's roads, at what hour, and why?"), ("medicine", "Why does the same medicine cost so much more?"), ("ethanol", "What is in your petrol now, and who pays for it?")]
+    cards = "\n".join(f'      <li><a class="jcard" href="{P}journal/{p["slug"]}">{journal_figure(p, P)}<span class="jk narrow">{E(p["kicker"])}</span><span class="jt">{E(p["title"])}</span><span class="jd">{E(p["dek"])}</span></a></li>' for p in JOURNAL)
+    return f"""  <section class="mg-rack" id="top"><a class="mg-front" href="{i["slug"]}"><img src="{i["cover"]}" alt="{E(i["alt"])}" width="1200" height="1560" fetchpriority="high"><span class="mg-mast"><span>The Other Details</span><small>Issue {i["n"]}</small></span></a>
+    <div><h1>The Other Details</h1><p class="lede">A magazine about the things around us, who makes them, and what the page doesn't say. Every second Friday. Free to read.</p><h2>{E(i["title"])}</h2><p>{E(i["dek"])}</p><p class="mg-row"><a class="pill solid" href="{i["slug"]}">Read issue {i["n"]}</a><a class="pill line" href="{i["slug"]}#write">Write for us</a></p></div></section>
+  {f'<section class="field f-chuna auto"><div class="case-head"><h2 class="display">Past issues</h2></div><ul class="mg-pasts">{past}</ul></section>' if past else ""}
+  <section class="mg-paper"><div class="mg-wide"><h2>Long studies</h2><p class="mg-dek">From our research lab. Every number is traced to the report it came from.</p><ul class="mg-lab">{"".join(f'<li><a href="{P}the-other-details/{u}">{E(t)}</a></li>' for u, t in lab)}</ul></div></section>
+  <section class="field f-chuna auto" id="articles"><div class="case-head"><h2 class="display">Articles</h2></div><ul class="jlist">
+{cards}
+    </ul></section>
+"""
+
+
 def take_part_html():
     opts = "\n".join(f'          <label class="choice" for="v-{n}"><input type="radio" id="v-{n}" name="topic" value="{E(t)}" required> <span>{E(t)}</span></label>'
                      for n, t in enumerate(COMMUNITY.get("vote_topics", [])))
@@ -812,6 +864,14 @@ def build():
         head, body = page(p["title"] + " · Zeroing Journal", p["dek"], journal_post(p, "../"), P="../", H="../index.html", current="journal")
         write(f"journal/{p['slug']}.html", full_doc(head, body))
 
+    # the magazine
+    mg_css = "<style>\n" + read("magazine", "mag.css") + "</style>\n"
+    head, body = page("The Other Details, a magazine by Zeroing", "A magazine about things, who makes them, and what the page doesn't say.", mg_css + magazine_index("../"), P="../", H="../index.html", current="magazine")
+    write("magazine/index.html", full_doc(head, body))
+    for i in ISSUES:
+        head, body = page(f'{i["title"]} · The Other Details, issue {i["n"]}', i["dek"], mg_css + magazine_issue(i), P="../", H="../index.html", current="magazine")
+        write(f'magazine/{i["slug"]}.html', full_doc(head, body))
+
     # the episode
     parts = "\n".join(
         f'      <li class="part">\n'
@@ -914,6 +974,8 @@ SEO = {
                      "Skincare, clothing, food, home and more from homegrown Indian brands, read from each brand's own site. Pick a shelf or a brand, or check any product in Boot."),
     "journal/index.html": ("Journal · Buying well in India · Zeroing",
                            "Short, sourced notes from Zeroing and Boot: how to read an Indian product label, the 30-day lowest price rule, and why Zeroing exists."),
+    "magazine/index.html": ("The Other Details: a magazine about who makes things · Zeroing", "A free magazine from Zeroing, every second Friday. Crafts, makers, prices and photographs from India, with a source for every number."),
+    "magazine/issue-1.html": ("Few hands left: Indian crafts, counted · The Other Details, issue 1", "Rogan has one family. Patola has three to five. Six Indian crafts counted, how the Udupi sari came back, and how to read a price tag in one minute."),
 }
 for _p in JOURNAL:
     SEO[f"journal/{_p['slug']}.html"] = (_p.get("seo", _p["title"]) + " · Zeroing", _p.get("desc", _p["dek"]))   # "seo" and "desc" are for search results: under about 62 and 156 characters
@@ -1012,6 +1074,11 @@ def extra_ld(rel, html, url, title, desc):
         if rel == "journal/index.html":
             out.append({"@type": "Blog", "name": "Zeroing Journal", "url": url, "publisher": org, "inLanguage": "en-IN",
                         "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": SITE + "journal/" + x["slug"], "datePublished": x["date"]} for x in JOURNAL]})
+    elif rel.startswith("magazine/"):
+        crumbs += [("The Other Details", SITE + "magazine/")] + ([] if rel.endswith("index.html") else [(title.split(" · ")[0], url)])
+        i = next((x for x in ISSUES if rel == f'magazine/{x["slug"]}.html'), None)
+        if i:
+            out.append({"@type": "PublicationIssue", "issueNumber": str(i["n"]), "name": i["title"], "description": i["dek"], "datePublished": i["date"], "url": url, "image": SITE + "magazine/" + i["cover"], "inLanguage": "en-IN", "publisher": org, "isAccessibleForFree": True, "isPartOf": {"@type": "Periodical", "name": "The Other Details", "url": SITE + "magazine/", "publisher": org}})
     elif rel in ("buying.html", "get-boot.html", "legal.html"):
         crumbs += [(title.split(" · ")[0], url)]
     elif rel in ("playbooks.html", "funding-guide.html", "deeper.html"):

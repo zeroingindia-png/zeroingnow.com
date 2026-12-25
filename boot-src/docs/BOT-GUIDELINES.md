@@ -4,6 +4,12 @@
 
 Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
 
+- **The Wednesday run** (from 25 December 2026): everything Zeroing runs is updated together on Wednesday morning, then judged, then published. A new craft joins "Few hands left" each week.
+- **The Other Details is the magazine** (every second Friday, `/magazine/`, how to make one: docs/MAGAZINE.md). The journal and the lab's studies sit inside it.
+- **Few hands left** (`few.js` in the app): crafts with few people doing them. Each line has a published source and a year. A craft we can't show yet still has its place, with "Know someone who makes one of these?" Never "dying art", never pity.
+- **No picture twice on one journey**: front page, app home, Categories, Shop, a maker, Boot. Tiles come in three sets: `ph/x.webp` (app home), `ph/x2.webp` (Categories), Boot's own `ph/x.webp`. Product cards may repeat. A picture must show what its words say: nobody paints a sari beside "write a promise".
+- **After someone says they paid**, two questions, once: what made you buy, what almost stopped you (`order_why`). Read them every Wednesday.
+
 - **Who we are**: Zeroing is run by Zero India, New Delhi. Public email: contact@zeroingnow.com, everywhere. Write Zeroing™ where the mark matters; never ® until ZI gives a registration number.
 - **What do you need?** At the foot of the site, the app and Boot (`app/console.js`): a search over 20 questions, in English, Hindi and Hinglish, with a label under it that says who is behind Zeroing. Its answers repeat buying, help, how and legal pages, so change them together. Nothing typed is sent.
 - **The promise card**: Save the picture and Share are two buttons. Where a browser cannot share or download, the finished picture is shown to press and hold. The link people send is `app/promise/`.
@@ -35,6 +41,24 @@ Every bot works from this list. If a page, caption or film says otherwise, the p
 - **Makers named on the tag**: all of Vedi Kade (handloom weavers, by village) and all of Indso (its manufacturer). Not Ampor yet. So never say every product names its maker.
 - **Boot**: 4 free checks, then a free account.
 - **Do not write** "no commission", "water-based", "community" for Zeroing, "fake" or "white-label". Write "Indso".
+
+### The judges
+
+Every audit and every release goes to all of these before it is published. They read what the user will see, not the code. Each says where a real person would stop, and names one change with the exact words. Fix what two or more agree on; write down what was refused and why.
+
+1. **The founder**: does this help someone stay, check or buy? What is the riskiest thing we still haven't tested?
+2. **The marketing desk**: is there one idea, and is it said in the first line? Would it work with the sound off? A real person holding and reacting to a real thing has held our viewers longest (three in four of the film, December 2026); a product on its own has not.
+3. **The customer**: a 27-year-old on a mid-range phone with three seconds, someone who buys handloom and hates being preached at, and someone buying a gift.
+4. **The maker**: would I be proud to be shown this way? Is my name right?
+5. **The copy desk**: plain words, read aloud, English and Hindi. Nothing we can't prove.
+6. **The picture and colour judge**: real, Indian, ours first. One grade on everything: soft contrast, warm lights, quiet colour (`grade.py`, kept with ZI's files: contrast .10, colour .92, red up, blue down). Skin must look like skin. No picture used twice on a journey.
+7. **The doubter**: opens the source and checks the number.
+
+### What a good shop page does, in order
+
+From the shop lessons ZI shared on 25 December 2026, kept honest: the thing's use in plain points above the button; who made it, delivery and returns right beside the button; one clear price; more from the same brand in the bag; two questions after an order. We do not use countdowns, "most popular" without a count, or a price raised to be cut.
+
+Start from first principles: what is the person trying to do, what is in their way, and can one line remove it?
 
 ### Before anything is made or posted
 
