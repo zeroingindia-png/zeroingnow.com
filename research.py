@@ -45,7 +45,7 @@ def shell(title, desc, here, main):
 <body>
 <header class="sticky top-0 z-40 border-b border-edge bg-ink/80 backdrop-blur-md">
   <div class="wrap flex items-center justify-between gap-2 py-3.5">
-    <a href="../index.html" class="chip no-underline tod-back"><span class="tod-long">Zeroing · The Other Details</span><img class="tod-short" src="../favicon.svg" alt="Zeroing home" width="22" height="22"></a>
+    <a href="../index.html" class="chip no-underline tod-back"><span class="tod-long">Zeroing</span><img class="tod-short" src="../favicon.svg" alt="Zeroing home" width="22" height="22"></a>
     <nav aria-label="Research" class="flex gap-0.5" style="min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px">{links}</nav>
     <a href="index.html" class="tod-logo" aria-label="The Other Details research, home"><img src="tod-logo.png" alt="the other details." class="h-4 w-auto shrink-0 sm:h-5"></a>
   </div>
@@ -277,7 +277,7 @@ def brief_page(b):
 def home_page(studies):
     mosaic = ('<div class="absolute inset-0 grid grid-cols-2 gap-1 md:grid-cols-[1.2fr_.8fr_1.2fr]" aria-hidden="true">'
               + '<img class="loop" src="media/tod-road.jpg" alt="">' + '<img class="loop" src="media/tod-medicine.jpg" alt="">' + '<img class="loop max-md:hidden" src="media/tod-farm.jpg" alt="">' + "</div>")
-    ctas = '<div class="mt-7 flex flex-wrap gap-3"><a class="btn" href="data-centres.html">Start with Study 01</a><a class="btn btn-ghost" href="method.html">How we check data</a></div>'
+    ctas = '<div class="mt-7 flex flex-wrap gap-3"><a class="btn" href="data-centres.html">Start with Study 01</a><a class="btn btn-ghost" href="../magazine/">Read the magazine</a><a class="btn btn-ghost" href="method.html">How we check data</a></div>'
     cards = ""
     for s in studies:
         cards += f"""<a class="glass group flex flex-col overflow-hidden no-underline transition hover:-translate-y-1 hover:border-teal/40" href="{s['slug']}.html">
@@ -286,7 +286,7 @@ def home_page(studies):
       <div class="border-t border-edge">{rows(s['card'])}</div>
       <span class="mt-auto border-t border-edge px-6 py-4 text-sm font-semibold text-teal">Read the study · {s['read']} →</span></a>"""
     main = hero(mosaic, "The research lab of Zeroing", "teal",
-                "The other details. <i>Drawn so anyone can read them.</i>",
+                '<img src="tod-logo.png" alt="The other details." width="1661" height="256" style="display:block;width:min(100%,820px);height:auto;margin:0 0 .3em"><i>Drawn so anyone can read them.</i>',
                 "We open the reports behind the headlines, check where each number came from and how old it is, then draw it so it reads on your phone.", ctas, tall=True) + f"""
 <div class="wrap pb-24">
   <div class="mt-20 grid gap-3.5"><span class="chip">Studies</span><h2 class="h-sec">Two long reads, <i>answered with data.</i></h2></div>
