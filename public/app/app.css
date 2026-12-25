@@ -1,4 +1,4 @@
-/* Zeroing: calm paper, one blue, big pictures, few lines. */
+html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}/* Zeroing: calm paper, one blue, big pictures, few lines. */
 @font-face{font-family:"Anek Latin";src:url(../boot/fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url(../boot/fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(../boot/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}

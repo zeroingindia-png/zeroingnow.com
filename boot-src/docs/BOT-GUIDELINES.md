@@ -52,7 +52,8 @@ Every audit and every release goes to all of these before it is published. They 
 4. **The maker**: would I be proud to be shown this way? Is my name right?
 5. **The copy desk**: plain words, read aloud, English and Hindi. Nothing we can't prove.
 6. **The picture and colour judge**: real, Indian, ours first. One grade on everything: soft contrast, warm lights, quiet colour (`grade.py`, kept with ZI's files: contrast .10, colour .92, red up, blue down). Skin must look like skin. No picture used twice on a journey.
-7. **The doubter**: opens the source and checks the number.
+7. **The brand desk**: our own logos, never typed. Zeroing, Boot and The Other Details each have one (`magazine/img/tod-white.webp`, `tod-ink.webp`). Every cover, film and first screen shows the right one. ZI found this missed on 25 December 2026, after every other judge had passed it.
+8. **The doubter**: opens the source and checks the number.
 
 ### What a good shop page does, in order
 
