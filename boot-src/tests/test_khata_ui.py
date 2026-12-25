@@ -8,7 +8,7 @@ with sync_playwright() as p:
     for w, hi in ((320, 0), (390, 1), (1100, 0)):
         c = b.new_context(viewport={"width": w, "height": 800}, service_workers="block", bypass_csp=True)
         c.add_init_script("window.print=()=>{window.printed=1};" + ("localStorage.setItem('boot:lang','hi')" if hi else ""))
-        g = c.new_page(); er = []; g.on("pageerror", lambda e: er.append(str(e))); g.goto(B)
+        g = c.new_page(); er = []; g.on("pageerror", lambda e, er=er: er.append(str(e))); g.goto(B)
         for s in ("things", "people", "days", "hands", "places"):
             g.click(f'[data-open="{s}"]'); g.wait_for_selector("#desk .leaf")
         g.click('[data-open="things"]')

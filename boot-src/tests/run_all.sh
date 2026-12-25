@@ -28,7 +28,6 @@ echo "== reasons"; node tests/test_why.mjs
 echo "== test payments"; node tests/test_pay.mjs
 echo "== flaws once found"; node tests/test_flaws.mjs
 echo "== khata"; node --no-warnings tests/test_khata.mjs
-python3 tests/test_khata_ui.py
 echo "== comments on reviews"; node --no-warnings tests/test_talk.mjs
 echo "== map of India"; node --no-warnings tests/test_map.mjs
 echo "== protected names"; node --no-warnings tests/test_names.mjs
@@ -46,6 +45,7 @@ python3 tests/test_search_never_empty.py
 python3 tests/test_account_ui.py
 python3 tests/test_workshops_ui.py
 python3 tests/test_profile.py
+python3 tests/test_khata_ui.py
 python3 tests/test_sizes.py
 python3 tests/test_human.py
 python3 tests/test_look.py
