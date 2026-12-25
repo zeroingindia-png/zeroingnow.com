@@ -14,7 +14,7 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 | 3 | 25 December 2026 | What changes on 1 January (on the front) |
 | 4 | 25 December 2026 | Turn the packet over |
 | 5 | 25 December 2026 | Before you go |
-| 6 | Friday 15 January | The kitchen: pots, spice, salt, readers' packets, what a non-stick pan replaced |
+| 6 | Friday 15 January | **Written on 25 December.** What is it cooked in? It shows itself that morning (an issue in `ISSUES` stays hidden until its date; `ALL_ISSUES=1 python3 build.py` shows it early on your machine). Still to do on Wednesday 13 January: add readers' packets if any came, recheck the six prices, then the doors: front page, Boot, app, menu, `img/door.webp` |
 | 7 | Friday 29 January | Paper: khadi paper, block letters, the last sign painters |
 | 8 | Friday 12 February | Colour: indigo, madder, what "natural dye" can and can't mean |
 | 9 | Friday 26 February | Wool: shepherds, the scarf from raw fleece to shoulder |

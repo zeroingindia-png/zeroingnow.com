@@ -711,6 +711,7 @@ def journal_index(P="../"):
 
 # ---- The Other Details, the magazine. Issues live in src/magazine/<slug>.html; how to make one: zeroing-boot/docs/MAGAZINE.md ----
 ISSUES = [
+    {"slug": "issue-6", "n": 6, "title": "What is it cooked in?", "date": "2027-01-15", "month": "January 2027", "cover": "img/pot-cover.webp", "alt": "Turmeric powder, close up", "dek": "Which pot for which food, what the food rules say about brass and copper, three extra grams of salt, and the men who put the tin back."},
     {"slug": "issue-3", "n": 3, "title": "What changes on 1 January", "date": "2026-12-25", "month": "December 2026", "cover": "img/rules-cover.webp", "alt": "A narrow stone lane of small shops in Varanasi", "dek": "New rules for online shops, money lost to fraud, train and flight refunds, in plain words. With a page to keep and the numbers to call."},
     {"slug": "issue-2", "n": 2, "title": "The year in six numbers", "date": "2026-12-25", "month": "December 2026", "cover": "img/six-cover.webp", "alt": "A traffic jam of autos, cars and scooters", "dek": "Roads, medicine, petrol, gold, water and the phone in your hand. Six numbers from 2026, drawn to true size, and what helps."},
     {"slug": "issue-4", "n": 4, "title": "Turn the packet over", "date": "2026-12-25", "month": "December 2026", "cover": "img/packet-spice.webp", "alt": "Curry leaves, turmeric, chilli and pepper on a dark slate", "dek": "What the front of a packet can say, what the back has to, five words with a legal meaning, and the doctor who took three letters off a carton."},
@@ -724,6 +725,9 @@ ISSUES = [
                     ("Udupi sari", "Coastal Karnataka", 72, 0, "weaver", "More than 72 weavers in 2023. It was 42 in 2018. This one is going up.", "Deccan Herald, 2023", "https://www.deccanherald.com/specials/a-tapestry-of-tradition-2641803"),
                     ("Kerala handloom", "One society in Balaramapuram", 104, 754, "loom", "104 looms. There were 754.", "Deccan Herald, 2026", "https://www.deccanherald.com/india/kerala/threads-of-decline-keralas-handloom-hubsstruggle-to-survive-4096095"),
                     ("Toda embroidery", "The Nilgiris, Tamil Nadu", 250, 300, "woman", "250 to 300 women. Others count 200, or 400.", "Outlook Traveller, 2026", "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing")]}]
+# An issue shows itself on its own day (midnight in India). The site is built every morning, so nobody has to press anything.
+import datetime as _d
+ISSUES = [i for i in ISSUES if os.environ.get("ALL_ISSUES") or i["date"] <= (_d.datetime.now(_d.timezone.utc) + _d.timedelta(hours=5, minutes=30)).date().isoformat()]
 
 
 def dots_html(rows):
