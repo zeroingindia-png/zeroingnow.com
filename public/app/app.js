@@ -321,7 +321,7 @@ ${keepBox()}` };
   function bigPrice(it) {
     const r = rec(it), n = cost(it); if (r?.gone || it.gone) return `<p class="warnb">${T("No longer in their shop")}</p>`; if (n == null) return `<p class="price"><small>${T("Price on their page")}</small></p>`;
     const up = it.from || r?.many, l = away() && near(n), mrp = r ? r.mrp : it.mrp, low = r && r.low < n ? r.low : 0, p = l ? T("about {p}", { p: l }) : rs(n);
-    return `<p class="price num">${up ? T("from {p}", { p }) : p}${l ? ` <small>${rs(n)}</small>` : ""}${mrp > n ? ` <s class="sub">${T("MRP")} ${rs(mrp)}</s>` : ""}</p>${low ? `<p class="sub sm">${r.full ? T("Lowest we have seen in 30 days: {p}.", { p: show(low) }) : T("Lowest since {d}: {p}.", { d: day(r.since), p: show(low) })}</p>` : ""}`;
+    return `<p class="price num">${up ? T("from {p}", { p }) : p}${l ? ` <small>${rs(n)}</small>` : ""}${mrp > n ? ` <span class="sub mrp">${T("MRP")} ${rs(mrp)}</span>` : ""}</p>${low ? `<p class="sub sm">${r.full ? T("Lowest we have seen in 30 days: {p}.", { p: show(low) }) : T("Lowest since {d}: {p}.", { d: day(r.since), p: show(low) })}</p>` : ""}`;
   }
   const show = (n) => (away() && near(n) ? near(n) : rs(n));
   const wantBox = (id, on, n) => (on ? `<p role="status"><b>${n >= 5 ? T("Counted. {n} people would buy this here.", { n }) : T("Counted. Thank you.")}</b><br><span class="sub">${T("The more people ask, the sooner we ask the maker.")}</span></p>` : `<h2 style="font-size:1.25rem">${T("Would you rather pay here?")}</h2><p class="sub">${T("Tell us which makers to add next.")}</p><div><button type="button" class="btn sml" data-want="${id}">${T("I'd buy this here")}</button></div>`);
