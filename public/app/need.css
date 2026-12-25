@@ -13,3 +13,7 @@ label.nch{padding-right:32px;cursor:pointer}label.nch::after{content:"";position
 @media(max-width:419px){.nres .trio li{grid-template-columns:1fr;padding:0 0 14px;overflow:hidden}.nres .trio .im{aspect-ratio:1.45;border-radius:0}.nres .trio li>div{padding:4px 16px 2px}}
 @media(min-width:760px){.nend{grid-template-columns:1fr 1fr}.need h1.big{margin-top:14px}.nfb{font-size:1.7rem;padding:20px 26px}}
 @media(max-width:360px){.nbox .btn{padding-inline:17px}.nbox .row{gap:8px}}
+
+/* near you, makers you follow, what we know about a maker */
+.near .hd+.nkn{margin:4px 0 14px}.nkn{max-width:26ch}.nearf{display:grid;gap:8px;margin-top:10px;max-width:34rem}.nearf .row{margin:0}.nearf .pickr{flex:1 1 11rem;min-height:50px}
+.tru{display:grid;gap:20px 40px;margin:14px 0 16px}@media(min-width:680px){.tru{grid-template-columns:1fr 1fr}}.tru h3{font-size:1.05rem}.tru ul{list-style:none;padding:0;margin:8px 0 0}.tru li{padding:10px 0;border-top:1px solid var(--line)}
