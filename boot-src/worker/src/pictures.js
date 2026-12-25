@@ -34,3 +34,11 @@ export function pictures(html, url, { first = "", name = "", products = [] } = {
   const best = routes[0]?.length > 1 && routes.length > 2 ? [routes[0]] : routes; for (const r of best) for (const u of r) { const k = file(u); if (!out.has(k)) out.set(k, full(u)); if (out.size >= MOST) break; }
   return [...out.values()].slice(0, MOST);
 }
+
+// The score buyers gave on the maker's own page, as that page states it: [out of 5, how many]. Read from the page's product data first, then from the first review badge. Under five reviews is not a score.
+export function voices(prod, html = "") {
+  const ok = (a, n, best = 5) => { const s = Math.round((Number(a) / (Number(best) || 5)) * 50) / 10, k = Math.round(Number(String(n ?? "").replace(/,/g, ""))); return s >= 1 && s <= 5 && k >= 5 && k < 5e6 ? [s, k] : null; };
+  for (const p of [prod, ...[].concat(prod?.hasVariant || [])]) { const g = [].concat(p?.aggregateRating || [])[0]; const r = g && ok(g.ratingValue, g.reviewCount ?? g.ratingCount, g.bestRating); if (r) return r; }
+  const tag = html.match(/<[^>]+class=["'][^"']*\b(?:jdgm-prev-badge|loox-rating|stamped-product-reviews-badge)\b[^>]*>/i)?.[0] || "", at = (k) => tag.match(new RegExp(`${k}=["']([\\d.,]+)["']`, "i"))?.[1];
+  return ok(at("data-average-rating") || at("data-rating"), at("data-number-of-reviews") || at("data-raters") || at("data-count"));
+}

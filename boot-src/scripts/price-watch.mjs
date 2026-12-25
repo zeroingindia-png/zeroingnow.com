@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { parse } from "../worker/src/index.js";
 import { productCheck } from "../worker/src/product.js";
-import { pictures } from "../worker/src/pictures.js";
+import { pictures, voices } from "../worker/src/pictures.js";
 import { readShop, shopFacts, listFor } from "../worker/src/pages.js";
 import { createRequire } from "node:module"; const why = createRequire(import.meta.url)("../app/why.js"); // what a page says it does, in its own words
 
@@ -49,10 +49,10 @@ async function read(url, cat, shop) {
   const av = [].concat(doc.products[0]?.offers || [], ...[].concat(doc.products[0]?.hasVariant || []).map((v) => v.offers || [])).flatMap((o) => (o.offers ? [].concat(o.offers) : [o])).map((o) => String(o.availability || "")).filter(Boolean), out = av.length > 0 && av.every((x) => /OutOfStock|SoldOut|Discontinued/i.test(x)); // sold out only when every size says so
   const G = p.gold, text = doc.text.length;
   const og = html.match(/<meta[^>]+property=["']og:description["'][^>]*>/i)?.[0].match(/content=["']([^"']*)["']/i)?.[1] || "", said = why.read(`${doc.products[0]?.name || ""}. ${doc.products[0]?.description || ""} ${og}`, cat).slice(0, 5); // the thing's own description only, never the shop's menus
-  return { said, list, out, q: G && text > 600 ? [G.met, G.of, { lot: 3, some: 2, little: 1 }[G.level], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", shots: pictures(html, r.url, { first: p.product?.image, name: p.product?.name, products: doc.products }), many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
+  return { said, list, out, heard: voices(doc.products[0], html), q: G && text > 600 ? [G.met, G.of, { lot: 3, some: 2, little: 1 }[G.level], G.checks.filter((c) => c.met === false).map((c) => c.key).join(" ")] : null, img: p.product?.image || "", shots: pictures(html, r.url, { first: p.product?.image, name: p.product?.name, products: doc.products }), many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
 }
 
-const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. q: how much the page tells you (things told, things a page like it should tell, 3 a lot / 2 some / 1 leaves a lot out, missing). i: the picture the page publishes for link previews. gone: page no longer there. o: 1 when the page says it is sold out. w: reasons the page itself gives (made by hand, no added sugar and so on), with its words. l: the full ingredient list found beside this product on the brand's ingredients page.", items: { ...old.items } };
+const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. q: how much the page tells you (things told, things a page like it should tell, 3 a lot / 2 some / 1 leaves a lot out, missing). i: the picture the page publishes for link previews. gone: page no longer there. o: 1 when the page says it is sold out. w: reasons the page itself gives (made by hand, no added sugar and so on), with its words. v: the score buyers gave on that page, out of 5, how many reviews, and the day read. l: the full ingredient list found beside this product on the brand's ingredients page.", items: { ...old.items } };
 const SHOPS = OUT.replace(/[^/]*$/, "shops.json"), shops = existsSync(SHOPS) ? { ...JSON.parse(readFileSync(SHOPS, "utf8")).shops } : {};
 const lanes = new Map(); // one shop at a time per host, with a pause, so no small brand's site feels it
 for (const it of items.slice(0, Number(LIMIT) || items.length)) { const h = new URL(it.url).hostname; if (!lanes.has(h)) lanes.set(h, []); lanes.get(h).push(it); }
@@ -75,6 +75,7 @@ await Promise.all(Array.from({ length: 6 }, async () => { let job; while ((job =
         if (!last || last[1] !== r.price || last[2] !== m) { rec.p.push([today, r.price, m]); if (last && last[1] !== r.price) tally.changed++; }
         if (r.shots?.length > 1) pics[k] = r.shots; else delete pics[k];
         if (r.img) rec.i = r.img; // the picture the shop itself publishes for link previews
+        if (r.heard) rec.v = [...r.heard, today]; else delete rec.v; // the score on its own page, never for brands that work with Zeroing (the app leaves those out)
         if (r.q) rec.q = r.q; // how much the page tells you: told, should tell, level, and what it leaves out
         if (r.said.length) rec.w = r.said; else delete rec.w;
         if (r.list) rec.l = r.list; else delete rec.l;
