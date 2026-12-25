@@ -85,6 +85,8 @@ jobs:
           python3 -c "import json;k='260309877177dfd9312db44570f87965';h='zeroingnow.com';json.dump({'host':h,'key':k,'keyLocation':f'https://{h}/{k}.txt','urlList':open('urls.txt').read().split()},open('body.json','w'))"
           wc -l urls.txt
           curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' --data-binary @body.json
+          # the two sites of their own
+          for h in theotherdetails.com anshulkumar.in; do curl -fsSL "https://$h/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' > u.txt || true; H=$h python3 -c "import json,os;k='260309877177dfd9312db44570f87965';h=os.environ['H'];json.dump({'host':h,'key':k,'keyLocation':f'https://{h}/{k}.txt','urlList':open('u.txt').read().split()},open('b.json','w'))"; curl -sS -o /dev/null -w "$h: %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' --data-binary @b.json || true; done
   site-check:
     # A bot opens every page as a phone and a laptop after each publish and reports anything broken
     needs: deploy

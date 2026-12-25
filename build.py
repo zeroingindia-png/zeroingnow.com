@@ -1267,3 +1267,4 @@ def share_tags():
 
 if __name__ == "__main__":
     build()
+    import own_address; own_address.run(OUT)

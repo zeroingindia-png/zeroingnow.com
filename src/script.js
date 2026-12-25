@@ -60,10 +60,12 @@
   var closeBtn = document.getElementById('menu-close');
   var behind = document.querySelector('main'); // while the menu is open the page behind it can't be reached, by Tab or by a screen reader
   function closeMenu(refocus) { overlay.hidden = true; if (behind) behind.inert = false; if (head) head.inert = false; document.documentElement.classList.remove('menu-on'); openBtn.setAttribute('aria-expanded', 'false'); if (refocus) openBtn.focus({ preventScroll: true }); }
-  openBtn.addEventListener('click', function () { overlay.hidden = false; if (behind) behind.inert = true; if (head) head.inert = true; overlay.scrollTop = 0; document.documentElement.classList.add('menu-on'); openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus({ preventScroll: true }); });
-  closeBtn.addEventListener('click', function () { closeMenu(true); });
-  overlay.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeMenu(true); });
+  if (overlay && openBtn && closeBtn) {
+    openBtn.addEventListener('click', function () { overlay.hidden = false; if (behind) behind.inert = true; if (head) head.inert = true; overlay.scrollTop = 0; document.documentElement.classList.add('menu-on'); openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus({ preventScroll: true }); });
+    closeBtn.addEventListener('click', function () { closeMenu(true); });
+    overlay.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeMenu(true); });
+  }
 
   // the one motion: content fades up gently as it arrives
   if (!still && 'IntersectionObserver' in window) {
