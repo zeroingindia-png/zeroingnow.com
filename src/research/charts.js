@@ -1,6 +1,6 @@
 // Charts for The Other Details research pages. Each block draws into a #f-* element if present.
 const F=id=>document.getElementById(id)||{set innerHTML(v){}};
-const P='#f3efe6',RED='#e0505c',TEAL='#7fe3d6',GOLD='#f4b942',OFF='rgba(243,239,230,.16)',GRID='rgba(127,227,214,.22)';
+const P='#24211d',RED='#a92c22',TEAL='#2f7f78',GOLD='#c08a2b',OFF='rgba(36,33,29,.14)',GRID='rgba(36,33,29,.14)';
 const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${b}</svg>`;
 const T=(x,y,t,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
 const C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id);
  for(let j=0;j<100;j++)b+=C(230+(j%10)*S,y0-Math.floor(j/10)*S,10,RED);
  b+=`<rect x="215" y="${y0-4*S-15}" width="${5*S}" height="${5*S}" fill="none" stroke="${TEAL}" stroke-width="2" rx="4"/>`;
  b+=L(5,y0+22,535,y0+22,TEAL,1.5)+T(80,y0+46,'2020','lab','middle')+T(365,y0+46,'2025','lab','middle')+T(80,y0-4*S-30,'375 MW','val','middle')+T(365,y0-9*S-30,'~1,500 MW','val','middle');
- b+=`<rect x="${290-34}" y="${y0-2*S-12}" width="68" height="24" rx="6" fill="#0b0c10" stroke="${TEAL}"/>`+T(290,y0-2*S+5,'= 2020','lab','middle');
+ b+=`<rect x="${290-34}" y="${y0-2*S-12}" width="68" height="24" rx="6" fill="#f6f1e8" stroke="${TEAL}"/>`+T(290,y0-2*S+5,'= 2020','lab','middle');
  F('f-squares').innerHTML=svg(540,390,b)+'<div class="key">One dot = 15 MW</div>'}
 {const X=y=>60+(y-2020)*38,Y=g=>300-g*10.5;let b='';[0,10,20].forEach(g=>{b+=L(50,Y(g),520,Y(g),GRID,g?1:1.5)+T(42,Y(g)+4,g+' GW','','end')});
  [2020,2025,2030,2032].forEach(y=>b+=T(X(y),324,y===2032?'FY32':y,'lab','middle'));
@@ -30,15 +30,15 @@ const $=id=>document.getElementById(id);
  b+=T(0,252,'All gold ever mined ≈ 222,600 t','lab')+T(0,272,'Indian homes: 25,000 t (solid) to 34,600 t (faded) · RBI 880 t, under one dot');
  F('f-stock').innerHTML=svg(500,284,b)+'<div class="key">One dot = 1,000 tonnes</div>'}
 {let b='';const Y0=300,K=1.6,bars=[[90,'Bought',162,P],[300,'Sold back',19,RED]];
- b+=L(40,Y0,500,Y0,'rgba(243,239,230,.5)',1.5);
+ b+=L(40,Y0,500,Y0,'rgba(36,33,29,.5)',1.5);
  bars.forEach(([x,l,v,c])=>{b+=`<rect x="${x}" y="${Y0-v*K}" width="150" height="${v*K}" rx="6" fill="${c}"/>`+T(x+75,Y0-v*K-14,v+' t','val','middle')+T(x+75,Y0+26,l,'lab','middle')});
  F('f-missed').innerHTML=svg(540,340,b)+'<div class="key">India, Q3 2026 · tonnes of gold</div>'}
 // Study 03 · The 10-metre straw
 {let b='';const K=2.5,X0=0;b+=L(X0,26,X0,190,TEAL,1);
  const bar=(y,lab,v,col,txt)=>{b+=T(X0,y-10,lab,'lab')+`<rect x="${X0}" y="${y}" width="400" height="26" fill="${OFF}" rx="4"/>`+`<rect x="${X0}" y="${y}" width="${K*v}" height="26" fill="${col}" rx="4"/>`+T(K*v+10,y+19,txt,'val')};
  bar(50,'India · 2025',60.6,TEAL,'60.6%');bar(140,'Punjab · 2025-26',152,RED,'152%');
- b+=L(K*100,30,K*100,186,P,1.5)+T(K*100,206,'100% = what rain and rivers put back','','middle');
- F('f-share').innerHTML=svg(540,216,b)+'<div class="key">Groundwater pumped in a year as a share of what is put back · bars start at zero · CGWB 2025 · Punjab assessment 2025-26</div>'}
+ b+=L(K*100,30,K*100,186,P,1.5)+T(K*100,206,'100% = the safe limit','','middle');
+ F('f-share').innerHTML=svg(540,216,b)+'<div class="key">Groundwater pumped in a year as a share of what can safely be taken · bars start at zero · CGWB 2025 · Punjab assessment 2025-26</div>'}
 {let b='';const g=46,s=15,Y=m=>g+m*s,W=540;
  b+=`<rect x="70" y="${Y(8)}" width="${W-80}" height="${2*s}" fill="${RED}" opacity=".16"/>`+T(78,Y(9)+5,'Surface pump stops lifting · 8 to 10 m','lab');
  for(const m of [0,5,10,15,20]){b+=L(62,Y(m),70,Y(m),TEAL,1)+T(56,Y(m)+4,m+' m','lab','end')}

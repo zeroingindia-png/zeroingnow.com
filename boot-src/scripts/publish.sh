@@ -8,3 +8,5 @@ mv public/boot/downloads /tmp/bdl.$$; rm -rf public/boot; cp -r "$B/app" public/
 for d in app docs tests scripts research; do rm -rf "boot-src/$d"; cp -r "$B/$d" "boot-src/$d"; done; rm -rf boot-src/tests/__pycache__; cp -r "$B/worker/src" boot-src/worker/; cp "$B/worker/schema.sql" boot-src/worker/
 git add -A; git commit -qm "$M"; git push -q -u origin "$BR"
 N=$(gh api "repos/$R/pulls" -f title="$M" -f head="$BR" -f base=main --jq .number); gh api -X PUT "repos/$R/pulls/$N/merge" -f merge_method=squash --jq '"merged: "+(.merged|tostring)'
+# The Other Details on its own address: rebuilt from the same words when its folder is here (git clone github.com/zeroingindia-png/theotherdetails.com beside this one)
+T="$B/../theotherdetails.com"; if [ -d "$T/.git" ]; then cd "$S" && python3 build.py >/dev/null 2>&1 && python3 tools/tod_site.py /tmp/tod-out && cd "$T" && git pull -q && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md -exec rm -rf {} + && cp -r /tmp/tod-out/. . && git add -A && (git diff --cached --quiet || (git commit -qm "$M" && git push -q)) && echo "theotherdetails.com: sent"; cd "$S" && git checkout -q -- . ; fi

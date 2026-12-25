@@ -2,6 +2,8 @@
 
 Published by Zeroing, run by Zero India. Every second Friday. Free. English for now. Studies from the lab, journal articles, films and photographs all come in under this one name.
 
+**Its own address** (25 December 2026): theotherdetails.com, from the repository of the same name. Never edit there: `tools/tod_site.py` makes it from the pages here, and `scripts/publish.sh` sends it when that repository is cloned beside this one.
+
 **Where it lives**: words in `zeroingnow.com/src/magazine/issue-N.html`, look in `src/magazine/mag.css`, pictures in `public/magazine/img/`, the list of issues at `ISSUES` in `build.py` (newest first; the first one is on the front). Doors: front page `#magazine`, Boot's front page, the app's front page (`few.js`), the menu. Change the title, the link and `img/door.webp` (560 x 728) in all of them when a new issue is out.
 
 ## The calendar (IST)

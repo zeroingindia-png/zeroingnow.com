@@ -349,20 +349,15 @@ def method_page():
 def build_research():
     studies = json.load(open(os.path.join(SRC, "studies.json"), encoding="utf-8"))
     os.makedirs(OUT, exist_ok=True)
-    pages = {"index.html": home_page(studies), "method.html": method_page()}
-    pages.update({f"{s['slug']}.html": study_page(s) for s in studies})
-    pages.update({f"{b['slug']}.html": brief_page(b) for b in BRIEFS})
-    pages["papers.html"] = papers_page(json.load(open(os.path.join(SRC, "papers.json"), encoding="utf-8")))
+    import lab_pages as lab                       # how the pages look; the facts are here and in src/research
+    for x in studies: x["_film"] = YTS.get(x.get("reel") or "", "")
+    arch = [(m[0], m[1], m[2]) for m in re.findall(r'<li><span class="ar-n">.*?<b>(.*?)</b><span>(.*?)</span></span>(?:<a class="ar-l" href="([^"]*)")?', ARCHIVE)]
+    pages = {"index.html": lab.home(arch), "method.html": lab.method()}
+    pages.update({f"{s['slug']}.html": lab.study(s) for s in studies})
+    pages.update({f"{b['slug']}.html": lab.brief(b) for b in BRIEFS})
+    pages["papers.html"] = lab.papers(json.load(open(os.path.join(SRC, "papers.json"), encoding="utf-8")))
     for name, text in pages.items():
         open(os.path.join(OUT, name), "w", encoding="utf-8").write(text)
     shutil.copytree(os.path.join(SRC, "media"), os.path.join(OUT, "media"), dirs_exist_ok=True)
     shutil.copy(os.path.join(SRC, "charts.js"), os.path.join(OUT, "charts.js"))
-    # Tailwind scans the generated pages too, so classes written in this file are kept.
-    cfg = os.path.join(SRC, "tailwind.config.js")
-    try:
-        subprocess.run([TAILWIND, "-c", cfg, "-i", os.path.join(SRC, "input.css"), "-o", os.path.join(OUT, "lab.css"),
-                        "--content", os.path.join(OUT, "*.html") + "," + os.path.join(SRC, "*.js"), "--minify"],
-                       check=True, cwd=ROOT, capture_output=True)
-    except (FileNotFoundError, subprocess.CalledProcessError) as e:
-        print("research: Tailwind CLI not run, keeping the existing lab.css:", e)
     print("built", len(pages), "research pages")
