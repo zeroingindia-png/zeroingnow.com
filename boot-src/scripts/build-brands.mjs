@@ -58,9 +58,10 @@ const buyers = (b) => { const t = trade(b), k = Object.keys(TNAMES).filter((x) =
 const out = join(root, "app/brands");
 if (existsSync(out)) rmSync(out, { recursive: true });
 mkdirSync(out, { recursive: true });
+const fit = (d, n) => { if (d.length <= n) return d; const k = d.slice(0, n + 1), e = k.lastIndexOf(". "); return e > n * 0.55 ? k.slice(0, e + 1) : k.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, "") + "…"; };   // search results cut near 158 letters
 const page = (title, desc, url, body, { wide = false, ld = null } = {}) => `<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}">
+<title>${esc(title)}</title><meta name="description" content="${esc(fit(desc, 160))}"><link rel="canonical" href="${esc(url)}">
 <meta name="theme-color" content="#f6f2ea"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="../guides/guide.css"><link rel="stylesheet" href="../shell.css">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="https://zeroingnow.com/boot/art/og-100.jpg"><meta name="twitter:card" content="summary_large_image">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body${wide ? ' class="wide"' : ""}>
 ${top("../", '<a class="all" href="./">All brands</a>')}<main>${body}</main>

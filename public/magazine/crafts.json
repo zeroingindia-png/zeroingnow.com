@@ -1,0 +1,137 @@
+{
+ "title": "Indian crafts, counted",
+ "by": "The Other Details, Zeroing",
+ "updated": "2026-12-25",
+ "crafts": [
+  {
+   "id": "toda",
+   "craft": "Toda embroidery",
+   "craft_hi": "टोडा कढ़ाई",
+   "place": "The Nilgiris, Tamil Nadu",
+   "what_is_known": "250 to 300 women still do it, says a group that works with them. Others count 200, or 400.",
+   "source": "Outlook Traveller",
+   "year": 2026,
+   "source_url": "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing"
+  },
+  {
+   "id": "rumal",
+   "craft": "Chamba rumal",
+   "craft_hi": "चंबा रुमाल",
+   "place": "Chamba, Himachal Pradesh",
+   "what_is_known": "A small group, and getting older. Nobody has a firm count.",
+   "source": "Outlook Traveller",
+   "year": 2026,
+   "source_url": "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing"
+  },
+  {
+   "id": "kalchatti",
+   "craft": "Soapstone pots",
+   "craft_hi": "सोपस्टोन के बर्तन",
+   "place": "Namakkal and Salem, Tamil Nadu",
+   "what_is_known": "Small family workshops. The pots now have a protected name, but good stone is getting hard to find.",
+   "source": "IANS",
+   "year": 2025,
+   "source_url": "https://www.lokmattimes.com/national/tn-despite-gi-tag-for-soapstone-craft-raw-material-crisis-threaten-namakkals-artisans"
+  },
+  {
+   "id": "thorthu",
+   "craft": "Kerala handloom",
+   "craft_hi": "केरल का हथकरघा",
+   "place": "Balaramapuram and beyond, Kerala",
+   "what_is_known": "One weavers' society had 754 looms. Now it has 104.",
+   "source": "Deccan Herald",
+   "year": 2026,
+   "source_url": "https://www.deccanherald.com/india/kerala/threads-of-decline-keralas-handloom-hubsstruggle-to-survive-4096095"
+  },
+  {
+   "id": "sitalpati",
+   "craft": "Sitalpati, the cool mat",
+   "craft_hi": "शीतलपाटी, ठंडी चटाई",
+   "place": "West Bengal and Assam",
+   "what_is_known": "Plastic mats took many of its buyers. Now it is coming back as bags.",
+   "source": "Outlook and The Assam Tribune",
+   "year": "",
+   "source_url": "https://assamtribune.com/sitalpati-makers-rue-lack-of-markets-seek-govt-help"
+  },
+  {
+   "id": "kalacotton",
+   "craft": "Kala cotton",
+   "craft_hi": "काला कॉटन",
+   "place": "Kutch, Gujarat",
+   "what_is_known": "A dry-land cotton that was slipping away. Khamir and Kutch's weavers brought it back, from field to cloth.",
+   "source": "The Ecologist",
+   "year": 2019,
+   "source_url": "https://theecologist.org/2019/apr/18/weaving-transformations"
+  },
+  {
+   "id": "rogan",
+   "craft": "Rogan painting",
+   "craft_hi": "रोगन चित्रकारी",
+   "place": "Nirona, Gujarat",
+   "what_is_known": "One family, the Khatris. Since 2010 they have taught more than 400 girls.",
+   "source": "The National",
+   "year": 2022,
+   "source_url": "https://www.thenationalnews.com/weekend/2022/07/01/indian-family-keeps-dying-art-of-rogan-painting-alive-by-teaching-young-girls"
+  },
+  {
+   "id": "patola",
+   "craft": "Patan patola",
+   "craft_hi": "पाटन पटोला",
+   "place": "Patan, Gujarat",
+   "what_is_known": "Three to five families. Each teaches only its own.",
+   "source": "Outlook Traveller",
+   "year": 2026,
+   "source_url": "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing"
+  },
+  {
+   "id": "kotpad",
+   "craft": "Kotpad weaving",
+   "craft_hi": "कोटपाड़ बुनाई",
+   "place": "Koraput, Odisha",
+   "what_is_known": "18 homes still weave it. The dye comes from the aal tree, and the trees are harder to reach.",
+   "source": "World Crafts Council, in Outlook Traveller",
+   "year": 2026,
+   "source_url": "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing"
+  },
+  {
+   "id": "cheriyal",
+   "craft": "Cheriyal scrolls",
+   "craft_hi": "चेरियाल पट",
+   "place": "Cheriyal, Telangana",
+   "what_is_known": "Three or four families, one of the painters said.",
+   "source": "The News Minute",
+   "year": 2018,
+   "source_url": "https://www.thenewsminute.com/article/scrolls-masks-how-telanganas-400-yr-old-cheriyal-paintings-have-evolved-87843"
+  },
+  {
+   "id": "aranmula",
+   "craft": "Aranmula mirror",
+   "craft_hi": "आरन्मुला का आईना",
+   "place": "Aranmula, Kerala",
+   "what_is_known": "25 workshops when the 2018 floods came. 18 were wrecked.",
+   "source": "The News Minute",
+   "year": 2018,
+   "source_url": "https://www.thenewsminute.com/article/damaged-workshops-rusty-tools-aranmula-mirror-artisans-stare-bleak-future-88109"
+  },
+  {
+   "id": "udupi",
+   "craft": "Udupi sari",
+   "craft_hi": "उडुपी साड़ी",
+   "place": "Coastal Karnataka",
+   "what_is_known": "Eight weavers in one society when a trust stepped in, in 2018. It grew to 36, and past 72 across two districts.",
+   "source": "Deccan Herald",
+   "year": 2023,
+   "source_url": "https://www.deccanherald.com/specials/a-tapestry-of-tradition-2641803"
+  },
+  {
+   "id": "pattamadai",
+   "craft": "Pattamadai mats",
+   "craft_hi": "पट्टमडई चटाई",
+   "place": "Tirunelveli, Tamil Nadu",
+   "what_is_known": "Plastic took the everyday buyer. Weddings keep it going.",
+   "source": "Outlook Traveller",
+   "year": 2026,
+   "source_url": "https://www.outlooktraveller.com/experiences/heritage/national-handloom-day-2026-the-weaves-india-is-losing"
+  }
+ ]
+}

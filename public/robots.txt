@@ -34,3 +34,5 @@ Allow: /
 Sitemap: https://zeroingnow.com/sitemap.xml
 Sitemap: https://zeroingnow.com/boot/guides/sitemap.xml
 Sitemap: https://zeroingnow.com/boot/brands/sitemap.xml
+Sitemap: https://zeroingnow.com/boot/search/sitemap.xml
+Sitemap: https://zeroingnow.com/boot/india/sitemap.xml

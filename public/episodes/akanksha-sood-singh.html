@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iUYuwLupsO1GOrvLXqdWXymL/0oBDF1djOk2+3LN+d8=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-NbC08x4jEs4GVlyrlDPK/VWM6lodqz6pYm7+6gpy8dk=' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://formsubmit.co https://eu.i.posthog.com https://eu-assets.i.posthog.com https://zeroing-boot.zeroingindia.workers.dev https://raw.githubusercontent.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="I_2Pg3-2TY7JPOtMuB0WfO8n1XlkgRyKxHc2pVj1v-s">
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias reset opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 var zc=(function(){try{return localStorage.getItem('z:consent')}catch(e){return null}})(),zo={api_host:'https://eu.i.posthog.com',persistence:zc==='yes'?'localStorage+cookie':'memory',disable_session_recording:true,capture_pageview:true,capture_pageleave:true,autocapture:true};if(zc!=='yes')zo.cookieless_mode='always';
 posthog.init('phc_oZqJvbNp6U9eteNHGcXc5b6xcu9NYzqtTNdRsxyW6eSz',zo);
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host&&window.posthog&&posthog.capture)posthog.capture('outbound_click',{url:a.href,host:a.host,page:location.pathname});},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host&&window.posthog&&posthog.capture)posthog.capture('outbound_click',{url:a.origin+a.pathname,host:a.host,page:location.pathname});},true);
 </script>
 <title>Akanksha Sood Singh, wildlife filmmaker · Independent Society</title>
 <link rel="canonical" href="https://zeroingnow.com/episodes/akanksha-sood-singh">
+<link rel="alternate" type="application/rss+xml" title="The Other Details, by Zeroing" href="https://zeroingnow.com/feed.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zeroing"><meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://zeroingnow.com/episodes/akanksha-sood-singh"><meta property="og:title" content="Akanksha Sood Singh, wildlife filmmaker · Independent Society">
 <meta property="og:description" content="Wildlife filmmaker Akanksha Sood Singh in conversation with Anshul Kumar on Independent Society by Zeroing. Two parts, on Spotify."><meta property="og:image" content="https://zeroingnow.com/media/as-portrait.jpg">
@@ -405,7 +406,7 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .form-wrap { display: grid; gap: 32px; max-width: 56rem; }
 .form-field .case-head h2 { font-size: var(--h2); }
 .zform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
-.zform .f { display: grid; gap: 6px; min-width: 0; }
+.zform .f { display: grid; gap: 6px; min-width: 0; align-content: start; }
 .zform .wide { grid-column: 1 / -1; }
 .zform label { font-weight: 600; }
 .zform .opt { font-weight: 400; color: var(--ink-2); }
@@ -909,7 +910,7 @@ main { counter-reset: zsec; }
 .d-4{background:radial-gradient(120% 120% at 30% 20%,#e5ebe2,#c5d3c4)}
 .d-next .ini{font-family:var(--font-display);font-weight:700;font-size:2.4rem;letter-spacing:-.02em;color:var(--ink)}
 .d-next .num{color:var(--ink-2);text-shadow:none;font-size:1.4rem;left:50%;bottom:12%;transform:translateX(-50%)}
-.copy-note{display:block;margin-top:8px;max-width:70ch;opacity:.7;font-size:.8rem;line-height:1.5}
+.copy-note{display:block;margin-top:8px;max-width:70ch;opacity:.85;font-size:.8rem;line-height:1.5}
 .signoff{flex-wrap:wrap}.signoff .copy-note{flex-basis:100%}
 .rec-card li b.txt{font-family:var(--font);font-weight:600;letter-spacing:0}
 
@@ -932,26 +933,6 @@ main { counter-reset: zsec; }
 @media (min-width:1100px){.hero-bento{grid-template-columns:1.25fr 1fr;grid-template-rows:1.1fr .9fr 1fr}.hb-a{grid-row:1/3}.hb-b{grid-row:1/2}.hb-c{display:block;grid-column:2/3;grid-row:2/4}.hb-d{grid-row:3/4}}
 @media (max-width:900px){.hero3 .hero-grid{grid-template-columns:1fr}.hero-bento{aspect-ratio:4/3}}
 /* pop-up, device-style sheet */
-.zpop{position:fixed;right:24px;bottom:84px;z-index:60;width:min(400px,calc(100vw - 32px));padding:22px;border-radius:28px;color:#f5f0e7;background:rgba(30,28,25,.9);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(20,18,16,.35),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(24px) scale(.97);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.25,1.1),opacity .4s ease}
-.zpop.show{transform:none;opacity:1}
-.zpop-top{display:flex;align-items:center;gap:8px}
-.zpop-mark{width:28px;height:28px;border-radius:8px;background:#f5f0e7;display:grid;place-items:center}
-.zpop-mark svg{width:18px;height:auto;fill:var(--sindoor)}
-.zpop-k{font-size:.85rem;font-weight:600;opacity:.75}
-.zpop-x{margin-left:auto;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#f5f0e7;font-size:1.2rem;line-height:1;cursor:pointer}
-.zpop-x:hover{background:rgba(255,255,255,.2)}
-.zpop h2{margin:18px 0 6px;font-family:var(--font-display);font-size:1.9rem;line-height:1.05;letter-spacing:-.02em;color:#fff}
-.zpop-sub{margin:0 0 18px;font-size:.92rem;opacity:.65}
-.zpop-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.zpop-opts a{display:grid;align-content:start;gap:4px;min-height:118px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#f5f0e7;text-decoration:none;transition:background .25s,transform .25s}
-.zpop-opts a:hover,.zpop-opts a:focus-visible{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.zpop-opts svg{width:26px;height:26px;fill:none;stroke:#e9b2a8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
-.zpop-opts b{font-size:.98rem;font-weight:600;line-height:1.2;color:#fff}
-.zpop-opts span{font-size:.78rem;opacity:.6}
-.zpop-later{display:block;margin:14px auto 0;border:0;background:none;color:#f5f0e7;opacity:.6;font:inherit;font-size:.85rem;cursor:pointer}
-.zpop-later:hover{opacity:1}
-@media (max-width:560px){.zpop{left:12px;right:12px;bottom:12px;width:auto;border-radius:26px}.zpop h2{font-size:1.6rem}.zpop-opts a{min-height:104px}}
-@media (prefers-reduced-motion:reduce){.zpop{transition:opacity .2s}}
 .hb-a img{object-position:38% 75%}.hb-b img{object-position:50% 45%}.hb-d img{object-position:60% 60%}
 .hero3 .lane-gif{margin-top:clamp(28px,4vw,48px)}
 
@@ -1047,8 +1028,8 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 .sc-word .sc-img img{width:calc(76% * var(--s,1));max-height:none}
 
 /* hero loop: a 12 s silent film of the lane, portrait on phones */
-.hero-full .hf-video{object-position:50% 50%;filter:saturate(.85) sepia(.12) contrast(.97) brightness(.9)}
-@media (max-width:760px){.hero-full .hf-video{object-position:50% 50%}}
+.hero-full .hf-video{background:url(/media/hero-loop-poster.webp) 50% 50%/cover;object-position:50% 50%;filter:saturate(.85) sepia(.12) contrast(.97) brightness(.9)}
+@media (max-width:760px){.hero-full .hf-video{object-position:50% 50%;background-image:url(/media/hero-loop-poster-m.webp)}}
 @media (max-width:760px){.hero-full:has(.hf-video)::before{background:linear-gradient(0deg,rgba(30,27,24,.94) 8%,rgba(30,27,24,.74) 52%,rgba(30,27,24,.5) 100%)}}
 
 /* brand hero: silent looping film */
@@ -1186,12 +1167,6 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
 .join .watermark, .amb-awning { display: none; }
 .new { background: var(--paper-2); color: var(--ink); font-weight: 600; }
 /* one gentle card for the device question and the welcome note, never both at once */
-.zpop { background: rgba(250, 247, 241, .97); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(36, 33, 29, .16); border-radius: 22px; }
-.zpop h2 { color: var(--ink); font-size: 1.5rem; font-weight: 600; }
-.zpop-sub, .zpop-k { opacity: 1; color: var(--ink-2); }
-.zpop-x { background: var(--paper-2); color: var(--ink); }
-.zpop-opts a { background: #fff; border-color: var(--line); color: var(--ink); }
-.zpop-opts a:hover, .zpop-opts a:focus-visible { background: var(--paper-2); }
 
 /* the app's door on the home page, from 1 January 2027 */
 .app-door { display: grid; gap: 30px; align-items: center; }
@@ -1247,6 +1222,65 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
 .ta-note { margin-top: 24px; display: grid; gap: 10px 40px; font-size: .97rem; }
 .ta-note code { overflow-wrap: anywhere; }
 @media (min-width: 760px) { .ta { grid-template-columns: 1fr 1fr; } .ta-note { grid-template-columns: 1fr 1fr; } .ta-note details { grid-column: 1 / -1; } }
+
+/* a row of real things, straight after the first screen */
+.things{padding:clamp(26px,4vw,48px) 0 clamp(6px,1.4vw,20px);min-height:430px}.th-head{max-width:var(--wrap);margin:0 auto 18px;padding:0 var(--pad-r) 0 var(--pad-l);box-sizing:content-box;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}.th-head h2{font-size:clamp(1.65rem,3vw,2.3rem);margin:0}.th-head p{margin:0;opacity:.72}
+.things ul{list-style:none;margin:0;padding:4px max(var(--pad-r),calc((100vw - var(--wrap))/2)) 10px max(var(--pad-l),calc((100vw - var(--wrap))/2));display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad-l);scrollbar-width:none;min-height:300px}.things ul::-webkit-scrollbar{display:none}
+.things li{flex:0 0 min(58vw,232px);scroll-snap-align:start}.things li a{display:grid;gap:8px;text-decoration:none;color:inherit;align-content:start;height:100%}.th-im{display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#e9e2d5}.th-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.things a:hover .th-im img{transform:scale(1.03)}
+.th-l{font:400 1.32rem/1.14 var(--font-serif);letter-spacing:-.005em;margin-top:4px}.th-n{font-weight:600;line-height:1.3;margin-top:4px}.th-m{font-size:.92rem;line-height:1.4;opacity:.72}.things .th-all a{border:1px solid rgba(36,33,29,.18);border-radius:18px;padding:20px;align-content:end;height:auto;aspect-ratio:4/5;box-sizing:border-box}.th-all b{font-size:1.2rem}
+.fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid currentColor;border-radius:99px;font-weight:600}.fold>summary::-webkit-details-marker{display:none}.fold[open]>summary{margin-bottom:24px}
+@media (max-width:760px){#top.hero-full:has(.hf-video){min-height:min(70svh,560px)}#top .hf-inner{padding-top:84px;padding-bottom:30px}#top .lede{margin-top:16px}#top .actions{margin-top:20px}}
+@media (prefers-reduced-motion:reduce){.th-im img{transition:none}}
+
+/* the proof, in three numbers */
+.deep{display:grid;gap:26px clamp(28px,6vw,96px)}.deep-say h2{max-width:15ch}.deep-say p{max-width:46ch;margin:18px 0 26px}.deep-n{margin:0;display:grid;gap:0}.deep-n div{display:grid;grid-template-columns:minmax(6.4rem,auto) 1fr;gap:18px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(36,33,29,.16)}.deep-n dt{font:400 clamp(2.5rem,6vw,4rem)/1 var(--font-serif)}.deep-n dd{margin:0;max-width:24ch}.deep-more{margin:0}.deep-more a{display:inline-flex;min-height:44px;align-items:center}
+@media(min-width:900px){.deep{grid-template-columns:1.05fr 1fr;align-items:center}}
+/* one sari, layer by layer */
+.dp{background:#1c1915;color:#f6f0e5;position:relative;--d:0}.dp-pic{position:sticky;top:64px;height:44svh;overflow:hidden;z-index:2;background:#120f0c}.dp-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.3s cubic-bezier(.22,.7,.2,1),filter .9s}.dp.last .dp-pic img{filter:brightness(.22) saturate(.4)}
+.dp-line{position:absolute;left:22px;top:18px;bottom:18px;width:2px;background:rgba(246,240,229,.35);border-radius:2px}.dp-line b{position:absolute;left:-5px;top:calc(var(--d)*(100% - 12px));width:12px;height:12px;border-radius:50%;background:#f6f0e5;transition:top .8s cubic-bezier(.22,.7,.2,1)}
+.dp-l{min-height:74svh;padding:38px var(--pad-r) 20px var(--pad-l);display:grid;align-content:start;gap:12px;box-sizing:border-box}.dp-l:last-child{min-height:88svh}.dp-n{font-size:.98rem;opacity:.72;margin:0}.dp h1,.dp h2{font:400 clamp(2.2rem,8vw,4.6rem)/1.04 var(--font-serif);letter-spacing:-.012em;margin:0;max-width:13ch;color:inherit;text-wrap:balance}.dp h1{font-size:clamp(3.4rem,14vw,7rem)}.dp-l p:not(.dp-n){margin:0;max-width:38ch;font-size:1.1rem;line-height:1.55;color:rgba(246,240,229,.88)}.dp .actions{margin-top:14px}.dp .pill.solid{background:#f6f0e5;color:#1c1915;border-color:#f6f0e5}.dp .pill.line{color:#f6f0e5;border-color:rgba(246,240,229,.5);background:transparent}
+.dp.live .dp-l{opacity:.32;transition:opacity .6s}.dp.live .dp-l.on{opacity:1}.dp-more{padding-top:clamp(48px,8vw,110px)}
+@media(min-width:900px){.dp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dp-pic{height:calc(100vh - 64px)}.dp-l{min-height:92vh;align-content:center;padding:40px clamp(32px,6vw,110px)}}
+@media(prefers-reduced-motion:reduce){.dp-pic img,.dp-line b,.dp.live .dp-l{transition:none}}
+.jbars{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}.jbars li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:0}.jbars b{font-variant-numeric:tabular-nums}.jbars li::after{content:"";grid-column:1/-1;height:8px;border-radius:8px;background:linear-gradient(90deg,#2b4170 calc(var(--w)*1%),rgba(36,33,29,.1) 0)}.jbars .hit::after{background:linear-gradient(90deg,#a8323a calc(var(--w)*1%),rgba(36,33,29,.1) 0)}.jbars .hit{font-weight:600}.jmakers{padding-left:1.1em}.jmakers li{margin:10px 0}
+/* the Zeroing standard */
+.sq{list-style:none;margin:clamp(32px,5vw,56px) auto 0;padding:0;max-width:var(--wrap)}.sq li{border-top:1px solid var(--line);padding:clamp(26px,3.4vw,42px) 0;display:grid;gap:8px 48px}.sq-n{margin:0;color:var(--ink-2);font-size:.98rem}.sq h3{font:400 clamp(1.9rem,3.4vw,2.8rem)/1.08 var(--font-serif);letter-spacing:-.01em;margin:0;max-width:14ch;text-wrap:balance}
+.sq dl{margin:14px 0 0;display:grid;gap:16px}.sq dl div{display:grid;gap:4px;align-content:start}.sq dt,.smarks dt{font-size:.92rem;color:var(--ink-2)}.sq dd{margin:0;font-size:1.16rem;line-height:1.4}.sq .thin dd{color:var(--ink-2)}.sq .full dd{font-weight:600}.sq .full{padding-left:16px;border-left:2px solid var(--sindoor)}.sq .thin{padding-left:16px;border-left:2px solid var(--line)}.sq-ask{margin:10px 0 0;max-width:54ch;color:var(--ink-2)}
+@media(min-width:820px){.sq li{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto 1fr}.sq-n{grid-area:1/1}.sq h3{grid-area:2/1}.sq dl{grid-area:1/2/3/3;grid-template-columns:1fr 1.25fr;margin:0;gap:28px}.sq-ask{grid-area:3/2;margin-top:18px}}
+.sask{max-width:var(--wrap);margin:0 auto;display:grid;gap:32px clamp(32px,7vw,110px)}.sask p{max-width:44ch}.sask h2+p{margin-top:16px}.sask .ask-msg{margin:0;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:22px 22px 22px 6px;background:rgba(255,255,255,.5);font-size:1.08rem;line-height:1.5}.sask .ask-msg p{margin:0 0 .55em}.sask .ask-msg p:last-child{margin:0}.sask .actions{margin-top:24px}.sask .src{min-height:1.5em;margin-top:12px}@media(min-width:820px){.sask{grid-template-columns:1fr 1fr;align-items:center}}
+.sboard{max-width:var(--wrap);margin:clamp(30px,4vw,48px) auto 0;display:grid;gap:28px clamp(32px,6vw,90px)}.sboard table{width:100%;border-collapse:collapse}.sboard th,.sboard td{text-align:left;padding:14px 8px 14px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:middle}.sboard thead th{font-weight:600}.sboard td i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);box-sizing:border-box;margin-right:8px}.sboard .y i{background:var(--ink)}.sboard .p i{background:linear-gradient(90deg,var(--ink) 50%,transparent 0)}.sboard .n i{border-color:var(--ink-2);border-style:dashed}.sboard .n{color:var(--ink-2)}.sboard-say p{margin:0 0 14px;max-width:46ch}
+@media(min-width:980px){.sboard{grid-template-columns:1.7fr 1fr;align-items:end}}@media(max-width:560px){.sboard{font-size:.95rem}.sboard tbody th{width:34%}.sboard td i{display:block;margin:0 0 5px}}
+.smarks{list-style:none;margin:clamp(28px,4vw,48px) auto 0;padding:0;max-width:var(--wrap);display:grid;gap:0 clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr))}.smarks li{border-top:1px solid var(--line);padding:22px 0 26px}.smarks h3{font:400 1.8rem/1.1 var(--font-serif);margin:0 0 14px}.smarks dl{margin:0;display:grid;gap:12px}.smarks dd{margin:2px 0 0;line-height:1.42}.smarks .src{margin:14px 0 0}.smarks .src a{display:inline-flex;min-height:44px;align-items:center}
+.ssteps{list-style:none;counter-reset:s;margin:clamp(28px,4vw,48px) auto 0;padding:0;max-width:var(--wrap);display:grid;gap:0 clamp(20px,2.4vw,34px)}.ssteps li{counter-increment:s;border-top:1px solid var(--line);padding:18px 0 24px;display:grid;grid-template-columns:2.4rem 1fr;gap:4px 8px;align-content:start}.ssteps li::before{content:counter(s);font:400 1.7rem/1.1 var(--font-serif);grid-row:1/3}.ssteps h3{font-size:1.1rem;margin:0;line-height:1.3}.ssteps p{margin:0;color:var(--ink-2);line-height:1.45}@media(min-width:980px){.ssteps{grid-template-columns:repeat(5,1fr)}.ssteps li{display:block}.ssteps h3{margin:12px 0 8px}}
+.sno{max-width:var(--wrap);margin:28px auto 0;display:grid;gap:12px 48px}.sno h3{margin:0;font-size:1.15rem}.sno ul{margin:0;padding-left:1.1em;display:grid;gap:8px 40px}@media(min-width:820px){.sno{grid-template-columns:1fr 3fr}.sno ul{grid-template-columns:1fr 1fr}}
+.sfolds{max-width:var(--wrap);margin:28px auto 0;display:grid;gap:16px;justify-items:start}.sfolds .fold{width:100%}
+.s3{list-style:none;margin:clamp(30px,4vw,50px) auto 0;padding:0;max-width:var(--wrap);display:grid;gap:34px clamp(20px,2.6vw,36px)}.s3-im{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--line);margin-bottom:16px}.s3-im img{width:100%;height:100%;object-fit:cover;display:block}.s3 h3{font:400 clamp(1.7rem,2.4vw,2.15rem)/1.1 var(--font-serif);margin:4px 0 10px;text-wrap:balance}.s3 li>p{margin:0;line-height:1.5}.s3 .s3-c{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}@media(min-width:760px){.s3{grid-template-columns:repeat(3,1fr)}}@media(max-width:759px){.s3-im{aspect-ratio:4/3.4}}
+.s3-gap{max-width:var(--wrap);margin:clamp(56px,8vw,110px) auto 0;display:grid;gap:30px clamp(32px,6vw,90px)}.s3-gap h2,.s3-next h2{margin:0 0 14px;max-width:16ch}.s3-gap>div>p{max-width:42ch;margin:0 0 12px}.s3-gap ul{list-style:none;margin:0;padding:0;display:grid;gap:26px}.s3-gap li>p{margin:0 0 10px;font-weight:600}.s3-b{display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-items:center;margin-top:8px}.s3-b span{grid-column:1/-1;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--ink-2) calc(var(--w)*1%),var(--line) 0)}.s3-b.us span{background:linear-gradient(90deg,var(--sindoor) calc(var(--w)*1%),var(--line) 0)}.s3-b i{font-style:normal;color:var(--ink-2);grid-column:1;grid-row:2}.s3-b b{grid-column:2;grid-row:2;font-variant-numeric:tabular-nums}@media(min-width:900px){.s3-gap{grid-template-columns:1fr 1.15fr;align-items:center}}
+.s3-next{max-width:var(--wrap);margin:clamp(56px,8vw,110px) auto 0}.s3-next>p{max-width:46ch;margin:0}.s3-next ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0 clamp(18px,2.4vw,34px)}.s3-next li{border-top:1px solid var(--line);padding:16px 0 20px;line-height:1.45}.s3-next b{display:block;font:400 1.55rem/1.15 var(--font-serif);margin-bottom:6px}@media(min-width:980px){.s3-next ol{grid-template-columns:repeat(5,1fr)}}
+.sboard{margin-top:clamp(56px,8vw,110px)}
+
+/* sell on Zeroing */
+.swho{max-width:var(--wrap);margin:clamp(28px,4vw,48px) auto 0;display:grid;gap:28px clamp(28px,5vw,80px)}@media(min-width:960px){.sellh{display:grid!important;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}}.sellh-im{border-radius:20px;overflow:hidden;aspect-ratio:4/3;margin-top:28px;background:var(--line)}.sellh-im img{width:100%;height:100%;object-fit:cover}.swho h3{font:640 1.5rem/1.2 var(--font-display,inherit);margin:0 0 10px}.swho ul{list-style:none;margin:0;padding:0}.swho li{border-top:1px solid var(--line);padding:14px 0;font-size:1.08rem}@media(min-width:760px){.swho{grid-template-columns:1fr 1fr}}
+.mk2{max-width:var(--wrap);margin:clamp(28px,4vw,48px) auto 0;display:grid;gap:36px clamp(32px,5vw,80px);align-items:start}@media(min-width:960px){.mk2{grid-template-columns:1.15fr .85fr}.mk-side{position:sticky;top:96px}}.mk2 input[type=file]{padding:10px}.mk-tip{margin:0;font-size:.95rem;color:#7a3a10}
+.mk-tag{background:#fffdf9;color:#1b1a18;border-radius:22px;padding:18px 20px 12px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(60,45,20,.4)}.mk-im{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#ece5d8;display:grid;place-items:center;color:#625c53;margin-bottom:16px}.mk-im img{width:100%;height:100%;object-fit:cover}.mk-tag h3{margin:0;font-size:1.3rem;line-height:1.2;overflow-wrap:anywhere}.mk-by{font:italic 400 1.6rem/1.15 "Instrument Serif",Georgia,serif;margin:4px 0;overflow-wrap:anywhere}.mk-pr{margin:0;font-weight:600;min-height:1.5em;overflow-wrap:anywhere}.mk-tag dl{margin:10px 0 0}.mk-tag dl div{display:grid;grid-template-columns:7rem 1fr;gap:10px;padding:9px 0;border-top:1px solid #e2dacb}.mk-tag dt{color:#625c53}.mk-tag dd{margin:0;overflow-wrap:anywhere}.mk-tag .no dd{color:#756d61}.mk-n{margin:16px 0 0;font-weight:600}.mk-side .actions{margin-top:14px}.mk-side .src{margin:10px 0 0}
+.sles{max-width:var(--wrap);margin:clamp(28px,4vw,48px) auto 0;display:grid;align-items:start}@media(min-width:900px){.sles{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,80px)}}.les{border-top:1px solid currentColor;scroll-margin-top:90px}.les summary{cursor:pointer;list-style:none;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:1.18rem}.les summary::-webkit-details-marker{display:none}.les summary::after{content:"+";font-weight:400;font-size:1.6rem;line-height:1}.les[open] summary::after{content:"\2212"}.les ol{margin:0;padding:0 0 22px 1.3em;display:grid;gap:10px;max-width:56ch}.les p{margin:0 0 24px;max-width:56ch}.les a{color:inherit}
+/* adding your own things */
+.lk{max-width:var(--wrap);margin:clamp(24px,3vw,40px) auto 0;display:block!important}.lk label[for]{font-weight:600;display:block;margin-bottom:8px}.lk-row{display:flex;flex-wrap:wrap;gap:10px}.lk-row input{flex:1 1 300px;width:auto!important}.lk .src{min-height:1.5em;margin:10px 0 0}.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;max-height:520px;overflow:auto;margin-top:12px;padding:3px}.zform .lkc{position:relative;display:grid;gap:8px;align-content:start;font-weight:500;font-size:.95rem;line-height:1.3;cursor:pointer;margin:0;overflow-wrap:anywhere}.lkc img,.lkc i{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--paper-2);display:block}.lkc input{position:absolute;left:8px;top:8px;width:24px!important;height:24px;min-height:0!important;accent-color:var(--sindoor)}.lkc:has(input:checked) img,.lkc:has(input:checked) i{outline:2px solid var(--sindoor);outline-offset:1px}.lkc.have{opacity:.6}#lk-pick .actions{margin-top:16px}
+.zform .lb{font-weight:600}.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.pt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--paper-2)}.pt img{width:100%;height:100%;object-fit:cover;display:block}.pt.main{outline:2px solid var(--ink);outline-offset:1px}.px{position:absolute;right:4px;top:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,253,249,.94);color:#1b1a18;font-size:1.2rem;line-height:1;cursor:pointer}.pm{position:absolute;left:4px;bottom:4px;border:0;border-radius:99px;background:rgba(255,253,249,.94);color:#1b1a18;font-family:inherit;font-size:.8rem;font-weight:600;line-height:1;min-height:26px;padding:0 9px;display:inline-flex;align-items:center}button.pm{cursor:pointer}.pt.add{border:1px dashed rgba(27,26,24,.4);background:none;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.25;cursor:pointer;display:grid;place-content:center;justify-items:center;padding:8px;gap:2px;text-align:center}.pt.add b{font-weight:400;font-size:1.7rem;line-height:1}
+.sug{margin:0;font-size:.95rem;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere}.tx{border:0;background:none;padding:6px 0;min-height:36px;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pill[disabled],.tx[disabled]{opacity:.55;cursor:progress}
+.ths,.prove,#queue{max-width:var(--wrap);margin:clamp(20px,3vw,36px) auto 0}.th{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.th>img,.th>i{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--paper-2);display:block}.th b,.prove h3{overflow-wrap:anywhere}.th p{margin:2px 0 0;font-size:.95rem;color:var(--ink-2)}.th .live{color:#2f6b3a}.th .back,.th .nt{color:#8a3a10}.th .ac{display:flex;gap:18px}@media(max-width:599px){.th .ac{grid-column:2}}.prove{border-top:1px solid var(--line);padding-top:22px}.prove h3{margin:0 0 4px;font-size:1.2rem}.prove code{display:block;overflow-wrap:anywhere;background:var(--paper-2);border-radius:10px;padding:12px 14px;margin:10px 0}.prove .pill{margin-top:12px}
+dialog.ac{--bg:var(--paper);--card:#fffdf9;--sub:var(--ink-2);--fill:var(--paper-2);--red:var(--sindoor);z-index:99}dialog.ac .btn{min-height:50px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:600;cursor:pointer}dialog.ac .btn.line{background:none;color:var(--ink)}dialog.ac .goog{display:flex;align-items:center;justify-content:center;gap:10px}dialog.ac h2{font-size:1.5rem}
+/* the phone menu: it scrolls inside the screen, and the page behind it stays still */
+.overlay{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:0;padding-bottom:max(28px,env(safe-area-inset-bottom));gap:8px}.overlay[hidden]{display:none}.overlay-top{position:sticky;top:0;background:var(--paper);min-height:var(--head-h);z-index:1;flex:none}.overlay nav{gap:0;margin-top:0}.overlay nav a{font-size:1.22rem;font-weight:600;line-height:1.3;min-height:50px;display:flex;align-items:center;border-top:1px solid var(--line)}.overlay nav a:first-child{border-top:0}html.menu-on,html.menu-on body{overflow:hidden}
+/* on a phone the bar stays where it is: no hiding, no see-through blur to redraw while the page moves */
+@media(max-width:899px){.head,.head.solid{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;transition:border-color 200ms;will-change:auto;box-shadow:none}.head.away{transform:none}.head.solid{border-bottom-color:var(--line)}}
+.post .thirty,.thirty{list-style:none;padding:0;margin-left:0}.thirty li{border-top:1px solid var(--line);padding:14px 0;margin:0}article .thirty li em,.thirty li em{font:inherit;color:var(--ink-2)}.thirty .gap{display:block;color:var(--ink-2);font-size:.96em;margin-top:4px}
+
+
+
+/* the magazine's door on the front page */
+.mag-door{display:grid;gap:28px;align-items:center}@media(min-width:760px){.mag-door{grid-template-columns:minmax(0,300px) 1fr;gap:64px}}.mag-door p{max-width:44ch;margin:16px 0 0}.mag-cv{position:relative;display:block;max-width:300px;border-radius:6px;overflow:hidden;box-shadow:0 34px 60px -36px rgba(36,33,29,.75)}.mag-cv img{display:block;width:100%;height:auto}.mag-cv .tod-lg{position:absolute;left:18px;right:18px;top:20px;width:calc(100% - 36px)}
+html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
 </style>
 </head>
 <body>
@@ -1260,11 +1294,11 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
   <a class="mark" href="../#top" aria-label="Zeroing, home"><svg class="logo" viewBox="0 0 1373 1002" aria-hidden="true"><path fill-rule="evenodd" d="M365.7 1000.9C243.6 990.8 133.8 925.9 66.5 824.0C29.7 768.4 8.5 707.8 1.9 639.5C0.2 621.9 0.4 583.4 2.4 565.0C4.0 549.5 7.6 527.7 10.8 513.9L12.5 506.5L160.1 506.2L307.7 506.0L438.6 374.2C510.6 301.8 598.7 213.0 634.5 177.0C706.4 104.6 710.1 100.9 727.9 86.8C782.0 43.5 849.4 14.4 918.5 4.6C954.1 -0.5 996.7 -0.5 1032.5 4.6C1089.1 12.6 1147.6 35.0 1196.0 67.3C1273.8 119.3 1331.4 197.8 1356.9 287.0C1377.2 357.8 1377.9 428.2 1359.2 501.5L1357.4 508.5L1205.2 509.0L1053.0 509.5L871.3 692.6C771.3 793.4 682.5 882.5 674.0 890.6C641.3 921.8 611.0 942.9 571.5 962.1C525.8 984.3 480.5 996.6 428.5 1001.0C414.7 1002.1 380.1 1002.1 365.7 1000.9ZM423.0 732.6C448.8 727.0 468.8 716.4 489.2 697.4C495.0 692.0 539.6 647.5 588.2 598.5L676.5 509.5L493.0 509.2L309.6 509.0L304.7 513.7C302.0 516.4 297.0 522.2 293.6 526.8C268.8 559.7 261.2 604.2 273.6 643.5C283.3 674.0 305.1 701.3 332.7 717.4C345.8 725.0 362.5 730.9 378.5 733.6C388.8 735.3 412.9 734.8 423.0 732.6ZM1057.0 500.3C1079.9 475.2 1092.8 436.0 1089.1 402.5C1082.6 344.7 1044.4 301.1 987.6 286.9C975.7 283.9 951.5 283.2 937.9 285.5C918.9 288.7 899.0 296.8 883.2 308.0C878.5 311.3 860.6 328.6 832.8 356.8C809.0 380.8 765.9 424.2 737.1 453.2L684.5 506.0L868.2 506.0L1051.8 506.0L1057.0 500.3Z"/></svg><span>Zeroing</span></a>
   <div class="nav">
     <!--app--><a href="../app/" title="Zeroing, the app: one thing, one name">The app</a><!--/app-->
-    <a href="../community">Community</a>
+    <a href="../community">Our brands</a>
     <a href="../explore">Explore</a>
     <a href="../shop">Shop</a>
     <a href="../independent-society" aria-current="page">Podcast</a>
-    <a href="../the-other-details/" title="The Other Details, our research lab">Research</a>
+    <a href="https://theotherdetails.com/" title="The Other Details: our magazine, every second Friday">Magazine</a>
     <a href="../get-boot" title="Boot: before you pay, see what the page really says">Boot</a>
     <a class="pill" href="../join"><span>Join</span></a>
     <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="overlay">Menu</button>
@@ -1278,15 +1312,17 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
   </div>
   <nav aria-label="Main">
     <!--app--><a href="../app/">Open the app</a><!--/app-->
-    <a href="../community">Community</a>
+    <a href="../community">Our brands</a>
     <a href="../standards">The Zeroing standard</a>
     <a href="../take-part">Take part</a>
     <a href="../explore">Explore: shelves and brands</a>
     <a href="../shop">Shop the brands</a>
     <a href="../independent-society">Podcast: Independent Society</a>
-    <a href="../the-other-details/">Research: The Other Details</a>
+    <a href="https://theotherdetails.com/">Magazine: The Other Details</a>
+    <a href="https://theotherdetails.com/lab/">Research: the lab</a>
     <a href="../get-boot">Boot: check before you buy</a>
     <a href="../journal/">Journal</a>
+    <a href="../sell">Sell on Zeroing</a>
     <a href="../join">Join</a>
     <a href="../contact">Contact</a>
   </nav>
@@ -1385,13 +1421,13 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
       <li><span class="rs-n">31%</span><p>of India's grasslands lost between 2005 and 2015.</p><span class="rs-src">Government of India to UNCCD COP14, via Down To Earth</span></li>
       <li><span class="rs-n">&lt;150</span><p>Great Indian Bustards left in the wild.</p><span class="rs-src">Mongabay, 2025</span></li>
     </ul>
-    <div class="actions" style="margin-top:32px"><a class="pill solid" href="../the-other-details/">More from The Other Details</a><a class="pill line" href="../the-other-details/method">How we check data</a></div>
+    <div class="actions" style="margin-top:32px"><a class="pill solid" href="https://theotherdetails.com/lab/">More from The Other Details</a><a class="pill line" href="https://theotherdetails.com/lab/method">How we check data</a></div>
   </section>
 
   <section class="field f-neel" id="more">
     <div class="case-head">
       <h2 class="display">Presented by</h2>
-      <p>Two homegrown Indian brands from the Zeroing community present this conversation. Anshul Kumar, who hosts Independent Society, is also involved with Indso, one of the brands that present it.</p>
+      <p>Two homegrown Indian brands that work with Zeroing present this conversation. Anshul Kumar, who hosts Independent Society, is also involved with Indso, one of the brands that present it.</p>
     </div>
     <ul class="next-brands">
       <li><a href="../brands/indso"><span class="name">Indso</span><span>Botanical skincare</span></a></li>
@@ -1409,26 +1445,27 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
       <div class="actions"><a class="pill solid" href="../join">Apply to join Zeroing</a><a class="pill line" href="https://docs.google.com/forms/d/e/1FAIpQLSdItIxYCVZ8LFwe6JZj-SaRhk6agmh1VfiQ19riKHPT9JnqQQ/viewform" target="_blank" rel="noopener">Creators: collaborate with us <span aria-hidden="true">&#8599;</span></a></div>
     </div>
 
+    <div data-console="site"></div>
     <footer class="foot">
-      <form class="letter" id="letter" data-form="newsletter" novalidate>
+      <form class="letter ph-no-capture" id="letter" data-form="newsletter" novalidate>
         <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <h3>One letter when a new conversation goes on record. Nothing else.</h3>
+        <h3>A short letter on Wednesdays. One number, one useful thing, one thing made here.</h3>
         <div class="row">
           <label class="sr-only" for="letter-email">Email</label>
           <input type="email" id="letter-email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <button type="submit">Send me the letter</button>
         </div>
-        <label class="consent" for="letter-consent"><input type="checkbox" id="letter-consent" name="consent" required> <span>I agree that Zeroing can email me about new episodes. I can unsubscribe at any time.</span></label>
+        <label class="consent" for="letter-consent"><input type="checkbox" id="letter-consent" name="consent" required> <span>I agree that Zeroing can email me a letter on Wednesdays. I can stop it at any time.</span></label>
         <p class="status" id="letter-status" role="status"></p>
       </form>
-      <div><h3>Shop</h3><ul><!--app--><li><a href="../app/">The Zeroing app</a></li><!--/app--><li><a href="../shop">Shop the brands</a></li><li><a href="../explore">Explore by shelf</a></li><li><a href="../community">Our brands</a></li><li><a href="../brands-we-admire">Brands worth knowing</a></li><li><a href="../boot/brands/100">The Zeroing 100</a></li><li><a href="../boot/">Check a product with Boot</a></li></ul></div>
+      <div><h3>Shop</h3><ul><!--app--><li><a href="../app/">The Zeroing app</a></li><!--/app--><li><a href="../shop">Shop the brands</a></li><li><a href="../explore">Explore by shelf</a></li><li><a href="../boot/search/">Search by what it does</a></li><li><a href="../app/gifts/">Gifts by price</a></li><li><a href="../app/from/">Brands by place</a></li><li><a href="../community">Our brands</a></li><li><a href="../brands-we-admire">Brands worth knowing</a></li><li><a href="../boot/brands/100">The Zeroing 100</a></li><li><a href="../boot/">Check a product with Boot</a></li></ul></div>
       <div><h3>Help and policies</h3><ul><li><a href="../buying#delivery">Delivery</a></li><li><a href="../buying#returns">Returns and refunds</a></li><li><a href="../buying#pay">Ways to pay</a></li><li><a href="../boot/help">Help and helplines</a></li><li><a href="../boot/help#report">Report a problem</a></li><li><a href="../legal#privacy">Privacy</a></li><li><a href="../legal#terms">Terms of use</a></li><li><a href="../legal#disclaimer">Disclaimer</a></li><li><a href="../legal#grievance">Grievance officer</a></li><li><a href="../contact">Contact</a></li></ul></div>
-      <div><h3>Watch and read</h3><ul><li><a href="../independent-society">Independent Society</a></li><li><a href="../independent-society#suggest">Suggest a guest</a></li><li><a href="../the-other-details/">The Other Details</a></li><li><a href="../the-other-details/#lead">Send us a detail</a></li><li><a href="../journal/">Journal</a></li><li><a href="https://www.youtube.com/@zeroingnow" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/zeroingnow/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-      <div><h3>Work with us</h3><ul><li><a href="../join">List your brand</a></li><li><a href="../standards">The Zeroing standard</a></li><li><a href="../boot/#check">Check your own page</a></li><li><a href="../boot/workshops">Workshops</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdItIxYCVZ8LFwe6JZj-SaRhk6agmh1VfiQ19riKHPT9JnqQQ/viewform" target="_blank" rel="noopener">Creators</a></li><li><a href="../playbooks">What we learned</a></li><li><a href="../funding-guide">Startup money guide</a></li><li><a href="../take-part">Take part</a></li></ul></div>
-      <div><h3>Zeroing</h3><ul><li><a href="../#why">Why Zeroing exists</a></li><li><a href="../#how">How we work</a></li><li><a href="../get-boot">Get Boot</a></li><li><a href="../boot/how">How Boot works and earns</a></li></ul></div>
+      <div><h3>Watch and read</h3><ul><li><a href="../independent-society">Independent Society</a></li><li><a href="../independent-society#suggest">Suggest a guest</a></li><li><a href="https://theotherdetails.com/lab/">The Other Details</a></li><li><a href="https://theotherdetails.com/lab/#lead">Send us a detail</a></li><li><a href="../journal/">Journal</a></li><li><a href="https://www.youtube.com/@zeroingnow" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/zeroingnow/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h3>Work with us</h3><ul><li><a href="../sell">Sell on Zeroing</a></li><li><a href="../join">Apply to join</a></li><li><a href="../standards">The Zeroing standard</a></li><li><a href="../boot/#check">Check your own page</a></li><li><a href="../boot/workshops">Workshops</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdItIxYCVZ8LFwe6JZj-SaRhk6agmh1VfiQ19riKHPT9JnqQQ/viewform" target="_blank" rel="noopener">Creators</a></li><li><a href="../playbooks">What we learned</a></li><li><a href="../funding-guide">Startup money guide</a></li><li><a href="../take-part">Take part</a></li></ul></div>
+      <div><h3>Zeroing</h3><ul><li><a href="../#why">Why Zeroing exists</a></li><li><a href="../#how">How we work</a></li><li><a href="../deeper">One sari, seven layers</a></li><li><a href="../get-boot">Get Boot</a></li><li><a href="../boot/how">How Boot works and earns</a></li></ul></div>
     </footer>
     <div class="signoff narrow">
-      <span>&copy; 2026 Zeroing. Instagram @zeroingnow and @theotherdetails. New Delhi.</span>
+      <span>&copy; 2026 Zero India, New Delhi. Zeroing&trade; is our trademark. contact@zeroingnow.com. Instagram @zeroingnow and @theotherdetails.</span>
       <span class="copy-note">Words, photographs and films are the property of Zeroing or of the guests and brands who shared them, used with permission. Brand names and logos belong to their owners. Data belongs to its original sources, credited beside each figure. Please ask before reusing any of it: <a href="../contact">contact us</a>.</span>
     </div>
     <svg class="watermark" viewBox="0 0 1373 1002" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M365.7 1000.9C243.6 990.8 133.8 925.9 66.5 824.0C29.7 768.4 8.5 707.8 1.9 639.5C0.2 621.9 0.4 583.4 2.4 565.0C4.0 549.5 7.6 527.7 10.8 513.9L12.5 506.5L160.1 506.2L307.7 506.0L438.6 374.2C510.6 301.8 598.7 213.0 634.5 177.0C706.4 104.6 710.1 100.9 727.9 86.8C782.0 43.5 849.4 14.4 918.5 4.6C954.1 -0.5 996.7 -0.5 1032.5 4.6C1089.1 12.6 1147.6 35.0 1196.0 67.3C1273.8 119.3 1331.4 197.8 1356.9 287.0C1377.2 357.8 1377.9 428.2 1359.2 501.5L1357.4 508.5L1205.2 509.0L1053.0 509.5L871.3 692.6C771.3 793.4 682.5 882.5 674.0 890.6C641.3 921.8 611.0 942.9 571.5 962.1C525.8 984.3 480.5 996.6 428.5 1001.0C414.7 1002.1 380.1 1002.1 365.7 1000.9ZM423.0 732.6C448.8 727.0 468.8 716.4 489.2 697.4C495.0 692.0 539.6 647.5 588.2 598.5L676.5 509.5L493.0 509.2L309.6 509.0L304.7 513.7C302.0 516.4 297.0 522.2 293.6 526.8C268.8 559.7 261.2 604.2 273.6 643.5C283.3 674.0 305.1 701.3 332.7 717.4C345.8 725.0 362.5 730.9 378.5 733.6C388.8 735.3 412.9 734.8 423.0 732.6ZM1057.0 500.3C1079.9 475.2 1092.8 436.0 1089.1 402.5C1082.6 344.7 1044.4 301.1 987.6 286.9C975.7 283.9 951.5 283.2 937.9 285.5C918.9 288.7 899.0 296.8 883.2 308.0C878.5 311.3 860.6 328.6 832.8 356.8C809.0 380.8 765.9 424.2 737.1 453.2L684.5 506.0L868.2 506.0L1051.8 506.0L1057.0 500.3Z"/></svg>
@@ -1436,19 +1473,7 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/hi.js" defer></script>
   <script src="/consent.js" defer></script>
-
-  <div class="zpop" id="zpop" role="dialog" aria-modal="false" aria-labelledby="zpop-q" hidden>
-    <div class="zpop-top"><span class="zpop-mark"><svg viewBox="0 0 1373 1002" aria-hidden="true"><path fill-rule="evenodd" d="M365.7 1000.9C243.6 990.8 133.8 925.9 66.5 824.0C29.7 768.4 8.5 707.8 1.9 639.5C0.2 621.9 0.4 583.4 2.4 565.0C4.0 549.5 7.6 527.7 10.8 513.9L12.5 506.5L160.1 506.2L307.7 506.0L438.6 374.2C510.6 301.8 598.7 213.0 634.5 177.0C706.4 104.6 710.1 100.9 727.9 86.8C782.0 43.5 849.4 14.4 918.5 4.6C954.1 -0.5 996.7 -0.5 1032.5 4.6C1089.1 12.6 1147.6 35.0 1196.0 67.3C1273.8 119.3 1331.4 197.8 1356.9 287.0C1377.2 357.8 1377.9 428.2 1359.2 501.5L1357.4 508.5L1205.2 509.0L1053.0 509.5L871.3 692.6C771.3 793.4 682.5 882.5 674.0 890.6C641.3 921.8 611.0 942.9 571.5 962.1C525.8 984.3 480.5 996.6 428.5 1001.0C414.7 1002.1 380.1 1002.1 365.7 1000.9ZM423.0 732.6C448.8 727.0 468.8 716.4 489.2 697.4C495.0 692.0 539.6 647.5 588.2 598.5L676.5 509.5L493.0 509.2L309.6 509.0L304.7 513.7C302.0 516.4 297.0 522.2 293.6 526.8C268.8 559.7 261.2 604.2 273.6 643.5C283.3 674.0 305.1 701.3 332.7 717.4C345.8 725.0 362.5 730.9 378.5 733.6C388.8 735.3 412.9 734.8 423.0 732.6ZM1057.0 500.3C1079.9 475.2 1092.8 436.0 1089.1 402.5C1082.6 344.7 1044.4 301.1 987.6 286.9C975.7 283.9 951.5 283.2 937.9 285.5C918.9 288.7 899.0 296.8 883.2 308.0C878.5 311.3 860.6 328.6 832.8 356.8C809.0 380.8 765.9 424.2 737.1 453.2L684.5 506.0L868.2 506.0L1051.8 506.0L1057.0 500.3Z"/></svg></span><span class="zpop-k">Zeroing</span><button class="zpop-x" type="button" aria-label="Close">&times;</button></div>
-    <h2 id="zpop-q">What brings you<br>to Zeroing?</h2>
-    <p class="zpop-sub">Pick one. We will take you straight there.</p>
-    <div class="zpop-opts">
-      <a href="../join" data-a="make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-2-5H6z"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg><b>I make something in India</b><span>Take a stall &#8594;</span></a>
-      <!--noapp--><a href="../shop" data-a="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>I buy homegrown</b><span>Shop the brands &#8594;</span></a><!--/noapp--><!--app--><a href="../app/" data-a="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>I buy homegrown</b><span>Open the app &#8594;</span></a><!--/app-->
-      <a href="../independent-society" data-a="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><b>I came for the stories</b><span>Independent Society &#8594;</span></a>
-      <a href="../the-other-details/" data-a="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg><b>I came for the numbers</b><span>The Other Details &#8594;</span></a>
-    </div>
-    <button class="zpop-later" type="button">Not now</button>
-  </div>
+  <script src="/boot/console.js" defer></script>
 </main>
 
 <script>
@@ -1474,7 +1499,7 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
     if (!head) return;
     var y = window.scrollY, menuOpen = document.getElementById('overlay') && !document.getElementById('overlay').hidden;
     head.classList.toggle('solid', y > 8);
-    if (!menuOpen && y > 160 && y > lastY + 4) head.classList.add('away');
+    if (!menuOpen && window.innerWidth >= 900 && y > 160 && y > lastY + 4) head.classList.add('away');
     else if (y < lastY - 4 || y <= 160) head.classList.remove('away');
     lastY = y;
   }
@@ -1512,11 +1537,14 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
   var overlay = document.getElementById('overlay');
   var openBtn = document.getElementById('menu-open');
   var closeBtn = document.getElementById('menu-close');
-  function closeMenu(refocus) { overlay.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); if (refocus) openBtn.focus(); }
-  openBtn.addEventListener('click', function () { overlay.hidden = false; openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus(); });
-  closeBtn.addEventListener('click', function () { closeMenu(true); });
-  overlay.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeMenu(true); });
+  var behind = document.querySelector('main'); // while the menu is open the page behind it can't be reached, by Tab or by a screen reader
+  function closeMenu(refocus) { overlay.hidden = true; if (behind) behind.inert = false; if (head) head.inert = false; document.documentElement.classList.remove('menu-on'); openBtn.setAttribute('aria-expanded', 'false'); if (refocus) openBtn.focus({ preventScroll: true }); }
+  if (overlay && openBtn && closeBtn) {
+    openBtn.addEventListener('click', function () { overlay.hidden = false; if (behind) behind.inert = true; if (head) head.inert = true; overlay.scrollTop = 0; document.documentElement.classList.add('menu-on'); openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus({ preventScroll: true }); });
+    closeBtn.addEventListener('click', function () { closeMenu(true); });
+    overlay.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeMenu(true); });
+  }
 
   // the one motion: content fades up gently as it arrives
   if (!still && 'IntersectionObserver' in window) {
@@ -1646,8 +1674,8 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
     var max = +t.getAttribute('maxlength');
     var c = document.createElement('span'); c.className = 'count'; c.setAttribute('aria-hidden', 'true');
     t.insertAdjacentElement('afterend', c);
-    function upd() { var n = max - t.value.length; c.textContent = n + ' characters left'; c.classList.toggle('low', n < max * 0.1); }
-    t.addEventListener('input', upd); upd();
+    function upd() { var n = max - t.value.length; c.textContent = document.documentElement.lang === 'hi' ? n + ' अक्षर बाक़ी' : n + ' characters left'; c.classList.toggle('low', n < max * 0.1); }
+    t.addEventListener('input', upd); t.addEventListener('filled', upd); upd(); new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   });
 
   // photographs fade in once loaded
@@ -1683,7 +1711,7 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
     guest: 'Thank you. We will look into their work and reach out ourselves.',
     contact: 'Thank you. Your message is in and we will reply by email.',
     details: 'Thank you. Your answer is saved, and it may become a lead for our research.',
-    newsletter: 'You are on the list. One letter when a new conversation goes on record.',
+    newsletter: 'Thank you. The letter comes on Wednesdays.',
     practices: 'Thank you. We will read it, check with you, and add it to the list.',
     vote: 'Thank you. Your vote is counted. We post the result on The Other Details Instagram.',
     translate: 'Thank you. We will email you the first subtitles to read.'
@@ -1740,25 +1768,23 @@ h1, h2, .display { font-weight: 600; letter-spacing: -0.015em; }
           .then(function (r) { return r.json(); }).then(function (j) { return { ok: j && (j.success === true || j.success === 'true') }; });
       };
       if (data.company_website) { status.textContent = DONE[form.dataset.form] || 'Thank you.'; button.disabled = false; return; }
+      // the letter: the engine sends one email to confirm. If it can't, the request reaches our inbox like any other form
+      var viaEngine = function () {
+        return fetch('https://zeroing-boot.zeroingindia.workers.dev/api/letter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: data.email, agree: data.consent }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (j.asked) return { ok: true, say: j.say }; if (j.error && !j.off) return { ok: false, error: j.error }; return viaMail(); }, viaMail);
+      };
       // GitHub Pages has no form server, so entries go straight to the inbox by email
-      viaMail()
+      (data.form === 'newsletter' ? viaEngine() : viaMail())
         .then(function (res) {
-          if (res.ok) { form.reset(); status.textContent = DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
-          else { status.textContent = res.error || 'That did not go through. Try again, or email zeroingindia@gmail.com.'; track('form_failed', form, { reason: 'rejected' }); }
+          if (res.ok) { form.reset(); status.textContent = res.say || DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
+          else { status.textContent = res.error || 'That did not go through. Try again, or email contact@zeroingnow.com.'; track('form_failed', form, { reason: 'rejected' }); }
         })
-        .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email zeroingindia@gmail.com.'; })
+        .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email contact@zeroingnow.com.'; })
         .then(function () { button.disabled = false; });
     });
   });
 })();
 
-/* one-question pop-up: once per visitor, after a pause or some scrolling */
-(function(){var p=document.getElementById('zpop');if(!p)return;var k='zpop-seen',seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
-if(seen||/join|contact|legal|buying/.test(location.pathname))return;var done=false;
-function open(){if(done||document.getElementById('zconsent'))return;done=true;p.hidden=false;requestAnimationFrame(function(){p.classList.add('show')});try{localStorage.setItem(k,'1')}catch(e){}}
-function close(){p.classList.remove('show');setTimeout(function(){p.hidden=true},450)}
-setTimeout(open,30000);window.addEventListener('scroll',function s(){if(window.scrollY>document.body.scrollHeight*.45){open();window.removeEventListener('scroll',s)}},{passive:true});
-p.querySelector('.zpop-x').addEventListener('click',close);p.querySelector('.zpop-later').addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
 </body>
 </html>

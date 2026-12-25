@@ -62,7 +62,7 @@ ASKED = [
 def write_all(root, out, site, journal, issues, episodes, page, full_doc, css):
     """Before the canonical pass: the counts page and its files."""
     today = dt.date.today(); rows = crafts(root); m = os.path.join(out, "magazine")
-    head, body = page("How many people still make it? Indian crafts, counted · The Other Details", f"{len(rows)} Indian crafts with few makers left: how many people, homes or looms remain, who counted, and when. Free to download.", css + counts_page(rows, today) + '<script type="application/ld+json">' + json.dumps(counts_schema(rows, site, today), ensure_ascii=False) + "</script>\n", P="../", H="../index.html", current="magazine")
+    head, body = page("How many people still make it? · The Other Details", f"{len(rows)} Indian crafts with few makers left: how many people, homes or looms remain, who counted, and when. Free to download.", css + counts_page(rows, today) + '<script type="application/ld+json">' + json.dumps(counts_schema(rows, site, today), ensure_ascii=False) + "</script>\n", P="../", H="../index.html", current="magazine")
     open(os.path.join(m, "counts.html"), "w", encoding="utf-8").write(full_doc(head, body))
     b = io.StringIO(); w = csv.DictWriter(b, list(rows[0])); w.writeheader(); w.writerows(rows); open(os.path.join(m, "crafts.csv"), "w", encoding="utf-8-sig", newline="").write(b.getvalue())
     json.dump({"title": "Indian crafts, counted", "by": "The Other Details, Zeroing", "updated": today.isoformat(), "crafts": rows}, open(os.path.join(m, "crafts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,6 +1,6 @@
 # Zeroing
 
-> Zeroing is a community of homegrown, made-in-India brands based in New Delhi. Brands stand together like stalls in one lane: they open doors for each other, share customers and suppliers, and each sells from its own shop. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.
+> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,000 things from 271 Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. There are pages on 316 brands. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.
 
 ## Brands
 - [Indso](https://zeroingnow.com/brands/indso): Skincare gels that start in the kitchen. Shop: https://indso.in.
@@ -8,29 +8,57 @@
 - [Vedi Kade](https://zeroingnow.com/brands/vedi-kade): Madras checks and Tamil handloom, worn loud. Shop: https://vedikade.com.
 - [Syzygy Living](https://zeroingnow.com/brands/syzygy-living): Timeless objects for everyday living. Shop: https://syzygyliving.com.
 
+## The magazine
+- [The Other Details](https://theotherdetails.com/): a free magazine published by Zeroing every second Friday, on things, who makes them, and what the page doesn't say
+- [Issue 3: What changes on 1 January](https://theotherdetails.com/issue-3): New rules for online shops, money lost to fraud, train and flight refunds, in plain words. With a page to keep and the numbers to call.
+- [Issue 2: The year in six numbers](https://theotherdetails.com/issue-2): Roads, medicine, petrol, gold, water and the phone in your hand. Six numbers from 2026, drawn to true size, and what helps.
+- [Issue 4: Turn the packet over](https://theotherdetails.com/issue-4): What the front of a packet can say, what the back has to, five words with a legal meaning, and the doctor who took three letters off a carton.
+- [Issue 5: Before you go](https://theotherdetails.com/issue-5): What not to bring back from the islands, a warm room that isn't safe, a lab for shawls, and the Andamans in seven pictures.
+- [Issue 1: Few hands left](https://theotherdetails.com/issue-1): Who still makes this by hand? Six crafts, counted. How a sari came back, how to read a price tag in one minute, and Varanasi on foot.
+- [How many people still make it?](https://theotherdetails.com/counts): 13 Indian crafts, how many still practise each, who counted, and when. Files: [CSV](https://theotherdetails.com/crafts.csv), [JSON](https://theotherdetails.com/crafts.json)
+- [Feed of everything new](https://zeroingnow.com/feed.xml)
+- [Everything we wrote, in full](https://zeroingnow.com/llms-full.txt)
+
+## Questions people ask
+- What is Zeroing? A free Indian app and website where things made in India meet the people who made them. Each thing has a tag with what is known about who made it, where, and from what, and what its page leaves out. You buy from the brand's own shop.
+- How do I know if something is really handmade or handloom in India? Look for the maker or the cluster by name, the place, and the mark: Handloom Mark, Silk Mark or Craftmark. A GI tag protects a name; it does not prove that one piece is real. If the page names none of them, ask the shop. Boot reads a product page and lists what is missing.
+- How can I check a product page before I buy? Paste its link into Boot, Zeroing's free tool. It says what the page tells you and what it doesn't: who made it, full contents, quantity, returns, price per gram, and proof for bold claims.
+- Where can I buy directly from Indian makers and small brands? Zeroing lists things from Indian makers by craft, by state and by district, and each opens the maker's own shop.
+- Which Indian crafts have few makers left? The Other Details keeps an open list with the count, the source and the year for each: magazine/counts.
+- What is my district known for? The map of India at boot/india lists what each district is known for, from the government's One District One Product list, and the makers we know there.
+
 ## Pages
 - [Home](https://zeroingnow.com/): what Zeroing is and why it exists
-- [Community](https://zeroingnow.com/community): the brands and what we learned from similar efforts
+- [Our brands](https://zeroingnow.com/community): the brands and what we learned from similar efforts
 - [Shop the brands](https://zeroingnow.com/shop): buy from each brand on its own shop; practices labelled Founder says, Proof shared or Checked by Zeroing
 - [Independent Society](https://zeroingnow.com/independent-society): the podcast, hosted by Anshul Kumar (Instagram @anzhuls), on Spotify and YouTube
 - [Akanksha Sood Singh episode](https://zeroingnow.com/episodes/akanksha-sood-singh): wildlife filmmaker, two parts
 - Episode 01 (19 June 2026) and Episode 02 (23 October 2026): Akanksha Sood Singh with Anshul Kumar, on Spotify and YouTube (youtube.com/watch?v=YZ1K7wolPtA, youtube.com/watch?v=Uqa-n-kpuPQ)
 - Coming next on Independent Society: Inderjeet Singh, shot putter; then [Vijay Kumar Shukla](https://zeroingnow.com/episodes/vijay-kumar-shukla), retired CBI investigator
-- Studies: [Roads](https://zeroingnow.com/the-other-details/roads), [Medicine](https://zeroingnow.com/the-other-details/medicine), [Ethanol](https://zeroingnow.com/the-other-details/ethanol), [Data centres](https://zeroingnow.com/the-other-details/data-centres), [Gold](https://zeroingnow.com/the-other-details/gold), [Groundwater: the 10-metre straw](https://zeroingnow.com/the-other-details/straw), [How we check data](https://zeroingnow.com/the-other-details/method)
-- [The Other Details](https://zeroingnow.com/the-other-details/): research lab studies on data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow
+- Studies: [Roads](https://theotherdetails.com/lab/roads), [Medicine](https://theotherdetails.com/lab/medicine), [Ethanol](https://theotherdetails.com/lab/ethanol), [Data centres](https://theotherdetails.com/lab/data-centres), [Gold](https://theotherdetails.com/lab/gold), [Groundwater: the 10-metre straw](https://theotherdetails.com/lab/straw), [How we check data](https://theotherdetails.com/lab/method)
+- [The Other Details](https://theotherdetails.com/lab/): research lab studies on data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow
 - [Take part](https://zeroingnow.com/take-part): vote on the next research topic, nominate a podcast guest, volunteer to translate
 - [Open notebook](https://zeroingnow.com/playbooks): lessons for small brands from Indso's own store and ads
 - [Startup money guide](https://zeroingnow.com/funding-guide): government and angel funding routes in India, common scams, and official places to check or complain
-- [The Zeroing standard](https://zeroingnow.com/standards): eight guidelines for brands, how Zeroing finds brands, and how it markets them
+- [The Zeroing standard](https://zeroingnow.com/standards): eight questions Zeroing asks every brand, with a thin and a full answer to each; how its own three brands do today; and four Indian marks shoppers can check (Handloom Mark, Silk Mark, Hallmark, Craftmark)
 - [Explore](https://zeroingnow.com/explore): shelves and brands from Boot's list of homegrown Indian picks, each read from the brand's own site
+- [Map of India](https://zeroingnow.com/boot/india/): tap a state, then a district, to see what it is known for, from the government's One District One Product list, and the makers we know there. In English and Hindi
+- [Names India protects](https://zeroingnow.com/boot/names/): protected names (GI tags) state by state, what a tag doesn't tell you, and thirty old things with room to grow. In English and [Hindi](https://zeroingnow.com/boot/names/hi.html)
 - [Journal](https://zeroingnow.com/journal/): short, sourced notes from Zeroing and Boot
+- [What 1,031 product pages leave out](https://zeroingnow.com/journal/what-product-pages-leave-out): We read product pages from 155 Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. Three in a hundred name someone who made the thing.
+- [Sustainable brands in India: how to tell who means it](https://zeroingnow.com/journal/sustainable-brands-in-india): The word is easy to print. Five questions that test a green claim, what India's rules now ask of brands, and eleven makers who name exactly what they do.
+- [Ten small studios with one good idea for the home](https://zeroingnow.com/journal/ten-for-the-home): Lamps, cups, calendars and small ceramic animals. Ten design studios we found mostly through their ads on Instagram and Facebook, and what each one does.
+- [India protects 822 names. Who made yours?](https://zeroingnow.com/journal/names-india-protects): A tea, a chilli, a mirror, a sandal. India protects the names of what its towns make. Here is what that does, what it leaves out, and thirty old things with room to grow.
+- [The quiet thirty: makers you have probably not heard of](https://zeroingnow.com/journal/next-thirty): A mat signed by its weaver, black pots from a village that was down to five potters, a palm leaf shop that began in a coding class. Makers from India, Nepal, Bhutan, Bangladesh and Sri Lanka.
+- [Thirty makers keeping old work in daily use](https://zeroingnow.com/journal/rooted): A Maheshwari border, a pickle from Mithila, a harmonium from Kolkata. Thirty Indian makers whose work would not exist without the tradition and the place behind it.
 - [Sale or not? The 30-day lowest price rule](https://zeroingnow.com/journal/thirty-day-price-rule): From 1 January 2027, an online discount in India has to sit next to the lowest price of the last 30 days. What the rule says and how to check a sale.
 - [How to read an Indian product label](https://zeroingnow.com/journal/read-an-indian-label): Seven things every package sold in India must tell you, where the rules say so, and how to find them on a shopping page in ten seconds.
 - [Meet Boot: check before you buy](https://zeroingnow.com/journal/meet-boot): A free tool that reads any product page for you: where it is made, who makes it, what the label shows, what the price really is, and what to ask the seller.
 - [Why Zeroing exists](https://zeroingnow.com/journal/why-zeroing): One stall is easy to miss. A whole lane is not. Homegrown Indian brands side by side, a standard instead of a directory, and a tool for every shopper.
 - [Homegrown brands worth knowing](https://zeroingnow.com/brands-we-admire): seven Indian brands Zeroing admires but does not partner with (Phool, Malai, 11.11, Raw Mango, The Whole Truth, Blue Tokai, Paper Boat), each with sources
 - [Join](https://zeroingnow.com/join): how a brand applies
-- [Contact](https://zeroingnow.com/contact): zeroingindia@gmail.com, Instagram and YouTube @zeroingnow
+- [One sari, seven layers](https://zeroingnow.com/deeper): everything one product page should tell you, and the part nobody has told us
+- [Contact](https://zeroingnow.com/contact): contact@zeroingnow.com, Instagram and YouTube @zeroingnow
 
 ## Notes
 - Zeroing does not sell products itself and takes no payment.
