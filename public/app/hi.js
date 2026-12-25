@@ -47,7 +47,7 @@ window.ZHI = {
   // getting around
   "Today": "आज", "Look around": "देखें", "Makers": "बनाने वाले", "Saved": "सहेजे हुए", "Boot": "Boot", "More": "और", "Main": "मुख्य", "Go to the page": "पेज पर जाएँ", "Where are you?": "आप कहाँ हैं?",
   "A sari, tea, a gift under {p}": "साड़ी, चाय, {p} तक का तोहफ़ा", "Look for something": "कुछ ढूँढिए", "Clear the search": "खोज मिटाएँ", "How it works": "यह कैसे चलता है", "Get help": "मदद लें", "Privacy and terms": "निजता और शर्तें",
-  "An early look. Zeroing opens for everyone on 1 January.": "यह पहली झलक है। Zeroing 1 जनवरी को सबके लिए खुलेगा।",
+  "Early look. Opens to everyone on 1 January.": "यह पहली झलक है। Zeroing 1 जनवरी को सबके लिए खुलेगा।",
   "Pictures and prices belong to each shop, and open there. Prices are read once a day.": "तस्वीरें और दाम हर दुकान के अपने हैं और वहीं खुलते हैं। दाम दिन में एक बार पढ़े जाते हैं।",
   "India": "भारत", "Singapore": "सिंगापुर", "Malaysia": "मलेशिया", "Philippines": "फ़िलीपींस", "Thailand": "थाईलैंड", "Vietnam": "वियतनाम", "Indonesia": "इंडोनेशिया", "Somewhere else": "कहीं और", "your country": "आपके देश",
   // today

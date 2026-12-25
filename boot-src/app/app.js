@@ -653,7 +653,7 @@ $("nocount").addEventListener("click", () => {
 });
 // ---------- app shell: tabs and sheets ----------
 const TABS = ["find", "check", "product", "more"];
-function go(tab, push = true) {
+function go(tab, push = true) { if (document.querySelector(".view.on")) document.documentElement.classList.add("moved"); // the fade is for moving between tabs, not for opening Boot
   if (!TABS.includes(tab)) tab = "product";
   for (const t of TABS) $("v-" + t).classList.toggle("on", t === tab);
   document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));

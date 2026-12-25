@@ -11,7 +11,7 @@ window.ZGallery = (Z) => {
     return out;
   }
   const small = (u, w) => (/^own\//.test(u) ? u : B.small(u, w) || u), lab = (k, n) => T("Picture {a} of {b}", { a: k + 1, b: n });
-  const img = (it, u, k, w, eager) => `<img src="${h(small(u, w))}" alt="${h(k ? "" : it.name)}" data-cat="${h(it.category)}" data-n="${k}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`;
+  const img = (it, u, k, w, eager) => `<img src="${h(small(u, w))}" alt="${h(k ? "" : it.name)}" data-cat="${h(it.category)}" data-n="${k}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}${eager && w >= 900 && Z.early?.(it) ? ` style="background:url('${h(Z.early(it))}') 50% 50%/cover"` : ""} decoding="async" referrerpolicy="no-referrer">`;
   const inner = (it) => { const l = shots(it), n = l.length; return { n, strip: l.map((u, k) => `<button type="button" class="shot" data-large="${k}" aria-label="${h(lab(k, n))}. ${T("See it large")}">${img(it, u, k, 900, !k)}</button>`).join(""), tiny: n > 1 ? l.map((u, k) => `<button type="button" data-shot="${k}" aria-label="${h(lab(k, n))}"${k ? "" : ' aria-current="true"'}>${img(it, u, k, 160)}</button>`).join("") : "" }; };
   // the front of the tag, on a thing's own page
   const front = (it) => { const x = inner(it); if (!P) pics().then(() => fill(it)); return x.n ? `<div class="gal" data-gal="${it.gid}" tabindex="0" role="group" aria-label="${T("Pictures")}">${x.strip}</div><span class="gn" aria-hidden="true"${x.n > 1 ? "" : " hidden"}>1 / ${x.n}</span>` : ""; };
