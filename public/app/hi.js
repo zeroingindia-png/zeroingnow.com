@@ -1,5 +1,8 @@
 // Hindi for the Zeroing app. Names of things, brands and people stay as written.
 window.ZHI = {
+  // where a thing comes from
+  "Maker's town": "बनाने वाले का शहर", "Where": "कहाँ",
+  "It is made in India. Their page doesn't print the words “Country of origin”.": "यह भारत में बना है। उनके पेज पर “Country of origin” शब्द नहीं लिखे हैं।",
   // when a search lands beside what was asked
   "Nothing here is called “{q}”. These make good gifts.": "यहाँ “{q}” नाम की कोई चीज़ नहीं है। ये अच्छे तोहफ़े हैं।",
   "Looking for an order or a return?": "ऑर्डर या वापसी की मदद चाहिए?",
