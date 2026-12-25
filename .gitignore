@@ -8,6 +8,7 @@ preview.html
 !public/*.png
 !public/boot/*.png
 !public/app/*.png
+!public/letter/*.png
 __pycache__/
 .claude/worktrees/
 graphify-out/

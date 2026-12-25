@@ -1,5 +1,5 @@
 // Keeps the app and the last list on the phone, so it opens on a slow train. Always asks for the newest first.
-const NAME = "zeroing-v45", B = "../boot/";
+const NAME = "zeroing-v46", B = "../boot/";
 const FILES = ["./", "index.html", "app.css", "lists.js", "gallery.js", "names.js", "names.json", "promise.js", "store.js", "join.js", "app.js", "hi.js", "own.json", "abroad.json", "facts.json", "crafts.json", "ask.json", "write.js", "say.js", "near.js", "daily.js", "daily.json", "record.js", "few.js", "need.css", B + "need.js", B + "india/find.json", B + "india/makers.json", B + "india/see.js", B + "inside.js", "manifest.webmanifest", "icon-192.png", B + "guides-core.js", B + "shelves.js", B + "why.js", B + "sift.js", B + "sift.css", B + "talk.js", B + "talk.css", B + "console.js", B + "prices.js", B + "catalog.json", B + "brands/brands.json", B + "twelve.json", B + "fonts/rupee-400.woff2", B + "fonts/anek-latin-wght.woff2", B + "fonts/bricolage-wght.woff2", B + "fonts/instrument-serif-italic.woff2"];
 // "no-cache" asks "has it changed?", under the very address the page used, so what the first visit has just brought is not paid for twice
 const clean = (r) => (r.redirected ? new Response(r.body, { status: 200, headers: r.headers }) : r); // a page reached through a redirect can still open offline

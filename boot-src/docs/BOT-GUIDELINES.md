@@ -5,6 +5,9 @@
 Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
 
 - **The Wednesday run** (from 25 December 2026): everything Zeroing runs is updated together on Wednesday morning, then judged, then published. A new craft joins "Few hands left" each week.
+- **The Wednesday letter** (docs/LETTER.md): one email a week. Written, judged and shown by Tuesday; sent only when the founder has said yes to that letter.
+- **Sold out is said, not hidden** (25 December 2026): a thing its maker has run out of stays on the page with "Sold out" on the picture, goes to the end of its shelf, and comes back by itself when the daily reading finds it in stock. Vedi Kade's dresses, tops and skirts are like this now.
+- **Servers stay on the free plan** until people use it up. The free plan answers 100,000 requests a day. Say so to the founder when a day passes 3,000 visitors, or when the engine first answers "too many", not before. Never move to a paid plan without his yes.
 - **The Other Details is the magazine** (every second Friday, `/magazine/`, how to make one: docs/MAGAZINE.md). The journal and the lab's studies sit inside it.
 - **Few hands left** (`few.js` in the app): crafts with few people doing them. Each line has a published source and a year. A craft we can't show yet still has its place, with "Know someone who makes one of these?" Never "dying art", never pity.
 - **No picture twice on one journey**: front page, app home, Categories, Shop, a maker, Boot. Tiles come in three sets: `ph/x.webp` (app home), `ph/x2.webp` (Categories), Boot's own `ph/x.webp`. Product cards may repeat. A picture must show what its words say: nobody paints a sari beside "write a promise".

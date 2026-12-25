@@ -230,7 +230,7 @@
     guest: 'Thank you. We will look into their work and reach out ourselves.',
     contact: 'Thank you. Your message is in and we will reply by email.',
     details: 'Thank you. Your answer is saved, and it may become a lead for our research.',
-    newsletter: 'You are on the list. One letter when a new issue or a new conversation is out.',
+    newsletter: 'Thank you. The letter comes on Wednesdays.',
     practices: 'Thank you. We will read it, check with you, and add it to the list.',
     vote: 'Thank you. Your vote is counted. We post the result on The Other Details Instagram.',
     translate: 'Thank you. We will email you the first subtitles to read.'
@@ -287,10 +287,15 @@
           .then(function (r) { return r.json(); }).then(function (j) { return { ok: j && (j.success === true || j.success === 'true') }; });
       };
       if (data.company_website) { status.textContent = DONE[form.dataset.form] || 'Thank you.'; button.disabled = false; return; }
+      // the letter: the engine sends one email to confirm. If it can't, the request reaches our inbox like any other form
+      var viaEngine = function () {
+        return fetch('https://zeroing-boot.zeroingindia.workers.dev/api/letter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: data.email, agree: data.consent }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (j.asked) return { ok: true, say: j.say }; if (j.error && !j.off) return { ok: false, error: j.error }; return viaMail(); }, viaMail);
+      };
       // GitHub Pages has no form server, so entries go straight to the inbox by email
-      viaMail()
+      (data.form === 'newsletter' ? viaEngine() : viaMail())
         .then(function (res) {
-          if (res.ok) { form.reset(); status.textContent = DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
+          if (res.ok) { form.reset(); status.textContent = res.say || DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
           else { status.textContent = res.error || 'That did not go through. Try again, or email contact@zeroingnow.com.'; track('form_failed', form, { reason: 'rejected' }); }
         })
         .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email contact@zeroingnow.com.'; })

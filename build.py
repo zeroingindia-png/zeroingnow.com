@@ -710,7 +710,12 @@ def journal_index(P="../"):
 
 
 # ---- The Other Details, the magazine. Issues live in src/magazine/<slug>.html; how to make one: zeroing-boot/docs/MAGAZINE.md ----
-ISSUES = [{"slug": "issue-1", "n": 1, "title": "Few hands left", "date": "2026-12-25", "month": "1 January 2027", "cover": "img/cover.webp", "alt": "A hand drawing a needle through cloth stretched on a frame",
+ISSUES = [
+    {"slug": "issue-3", "n": 3, "title": "What changes on 1 January", "date": "2026-12-25", "month": "December 2026", "cover": "img/rules-cover.webp", "alt": "A narrow stone lane of small shops in Varanasi", "dek": "New rules for online shops, money lost to fraud, train and flight refunds, in plain words. With a page to keep and the numbers to call."},
+    {"slug": "issue-2", "n": 2, "title": "The year in six numbers", "date": "2026-12-25", "month": "December 2026", "cover": "img/six-cover.webp", "alt": "A traffic jam of autos, cars and scooters", "dek": "Roads, medicine, petrol, gold, water and the phone in your hand. Six numbers from 2026, drawn to true size, and what helps."},
+    {"slug": "issue-4", "n": 4, "title": "Turn the packet over", "date": "2026-12-25", "month": "December 2026", "cover": "img/packet-spice.webp", "alt": "Curry leaves, turmeric, chilli and pepper on a dark slate", "dek": "What the front of a packet can say, what the back has to, five words with a legal meaning, and the doctor who took three letters off a carton."},
+    {"slug": "issue-5", "n": 5, "title": "Before you go", "date": "2026-12-25", "month": "December 2026", "cover": "img/go-cover.webp", "alt": "An empty beach in the Andamans", "dek": "What not to bring back from the islands, a warm room that isn't safe, a lab for shawls, and the Andamans in seven pictures."},
+    {"slug": "issue-1", "n": 1, "title": "Few hands left", "date": "2026-12-25", "month": "December 2026", "cover": "img/cover.webp", "alt": "A hand drawing a needle through cloth stretched on a frame",
            "dek": "Who still makes this by hand? Six crafts, counted. How a sari came back, how to read a price tag in one minute, and Varanasi on foot.",
            # name, place, dots now, dots before (hollow), what one dot is, the number in words, source, link
            "dots": [("Rogan painting", "Nirona, Gujarat", 1, 0, "family", "One family. Since 2010 they have taught more than 400 girls.", "The National, 2022", "https://www.thenationalnews.com/weekend/2022/07/01/indian-family-keeps-dying-art-of-rogan-painting-alive-by-teaching-young-girls"),
@@ -742,7 +747,8 @@ def thing_id(url):  # the app's own id for a thing, so a page can open it direct
 
 
 def magazine_issue(i, P="../"):
-    return re.sub(r"GID\[(.*?)\]", lambda m: thing_id(m.group(1)), read("magazine", i["slug"] + ".html")).replace("{DOTS}", dots_html(i["dots"]) if i.get("dots") else "").replace("{P}", P)
+    import mag
+    return re.sub(r"GID\[(.*?)\]", lambda m: thing_id(m.group(1)), mag.fill(read("magazine", i["slug"] + ".html"), i["slug"], P, thing_id)).replace("{DOTS}", dots_html(i["dots"]) if i.get("dots") else "").replace("{P}", P)
 
 
 def magazine_index(P="../"):
@@ -752,7 +758,7 @@ def magazine_index(P="../"):
     cards = "\n".join(f'      <li><a class="jcard" href="{P}journal/{p["slug"]}">{journal_figure(p, P)}<span class="jk narrow">{E(p["kicker"])}</span><span class="jt">{E(p["title"])}</span><span class="jd">{E(p["dek"])}</span></a></li>' for p in JOURNAL)
     return f"""  <section class="mg-rack" id="top"><a class="mg-front" href="{i["slug"]}"><img src="{i["cover"]}" alt="{E(i["alt"])}" width="1200" height="1560" fetchpriority="high"><span class="mg-mast"><img class="tod-lg" src="img/tod-white.webp" alt="" width="1200" height="185"><small>Issue {i["n"]}</small></span></a>
     <div><h1><img class="tod-lg" src="img/tod-ink.webp" alt="The Other Details" width="1200" height="185"></h1><p class="lede">A magazine about the things around us, who makes them, and what the page doesn't say. Every second Friday. Free to read.</p><h2>{E(i["title"])}</h2><p>{E(i["dek"])}</p><p class="mg-row"><a class="pill solid" href="{i["slug"]}">Read issue {i["n"]}</a><a class="pill line" href="{i["slug"]}#write">Write for us</a></p><p><a href="counts" style="text-decoration:underline;text-underline-offset:4px">How many people still make it? The full list, free to download</a></p></div></section>
-  {f'<section class="field f-chuna auto"><div class="case-head"><h2 class="display">Past issues</h2></div><ul class="mg-pasts">{past}</ul></section>' if past else ""}
+  {f'<section class="field f-chuna auto"><div class="case-head"><h2 class="display">More issues</h2></div><ul class="mg-pasts">{past}</ul></section>' if past else ""}
   <section class="mg-paper"><div class="mg-wide"><h2>Long studies</h2><p class="mg-dek">From our research lab. Every number is traced to the report it came from.</p><ul class="mg-lab">{"".join(f'<li><a href="{P}the-other-details/{u}">{E(t)}</a></li>' for u, t in lab)}</ul></div></section>
   <section class="field f-chuna auto" id="articles"><div class="case-head"><h2 class="display">Articles</h2></div><ul class="jlist">
 {cards}
@@ -864,6 +870,8 @@ def build():
         head, body = page(p["title"] + " · Zeroing Journal", p["dek"], journal_post(p, "../"), P="../", H="../index.html", current="journal")
         write(f"journal/{p['slug']}.html", full_doc(head, body))
 
+    # the Wednesday letter
+    import letter; letter.build(write, page, full_doc, ANALYTICS, thing_id)
     # the magazine
     mg_css = "<style>\n" + read("magazine", "mag.css") + "</style>\n"
     head, body = page("The Other Details, a magazine by Zeroing", "A magazine about things, who makes them, and what the page doesn't say.", mg_css + magazine_index("../"), P="../", H="../index.html", current="magazine")
@@ -977,6 +985,11 @@ SEO = {
     "journal/index.html": ("Journal · Buying well in India · Zeroing",
                            "Short, sourced notes from Zeroing and Boot: how to read an Indian product label, the 30-day lowest price rule, and why Zeroing exists."),
     "magazine/index.html": ("The Other Details: a magazine about who makes things · Zeroing", "A free magazine from Zeroing, every second Friday. Crafts, makers, prices and photographs from India, with a source for every number."),
+    "magazine/issue-2.html": ("India in six numbers, 2026 · The Other Details, issue 2", "Roads, medicine, petrol, gold, water and data centres: six numbers about India, drawn to true size, each with its source and something you can do."),
+    "magazine/issue-3.html": ("New rules from 1 January 2027, in plain words · The Other Details", "Fraud refunds, the 30-day price rule, train and flight cancellations, and how to complain so it works. What changes for shoppers in India on 1 January 2027."),
+    "magazine/issue-4.html": ("How to read a food label in India · The Other Details, issue 4", "The front of a packet sells. The back has to tell you. Words with a legal meaning, what happened to ORS drinks, and the warning signs that are coming."),
+    "magazine/issue-5.html": ("Before you travel in India: safety and shawls · The Other Details", "Why a heated room can kill, what not to bring back from the Andamans, how to check a real pashmina, and seven photographs of the islands."),
+    "letter/index.html": ("The Wednesday letter · Zeroing", "One number, one useful thing, one thing made in India and one question. A two-minute email every Wednesday. We don't track who opens it."),
     "magazine/issue-1.html": ("Few hands left: Indian crafts, counted · The Other Details, issue 1", "Rogan has one family. Patola has three to five. Six Indian crafts counted, how the Udupi sari came back, and how to read a price tag in one minute."),
 }
 for _p in JOURNAL:
