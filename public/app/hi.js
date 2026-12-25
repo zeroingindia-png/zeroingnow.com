@@ -1,5 +1,8 @@
 // Hindi for the Zeroing app. Names of things, brands and people stay as written.
 window.ZHI = {
+  // when a search lands beside what was asked
+  "Nothing here is called “{q}”. These make good gifts.": "यहाँ “{q}” नाम की कोई चीज़ नहीं है। ये अच्छे तोहफ़े हैं।",
+  "Looking for an order or a return?": "ऑर्डर या वापसी की मदद चाहिए?",
   // on from a thing
   "Also from {b}": "{b} से और",
   "Like this": "ऐसा ही",
