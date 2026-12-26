@@ -417,6 +417,7 @@ function renderProduct(r) {
   } catch { /* no reviews without a page address */ }
   const p = r.product;
   if (p.brand && p.brand === p.brand.toUpperCase()) p.brand = (CAT || []).find((i) => i.brand.toUpperCase() === p.brand)?.brand || p.brand; // write a name the way we write everyone's
+  { const h = new URLSearchParams({ n: p.name || "", s: p.brand || "", u: r.url || "" }); if (p.price) h.set("p", Math.round(p.price)); $("pbought").href = "bought.html#" + h; }
   const what = `${esc(p.name || r.url)}<small>${[p.brand, p.price ? "₹" + p.price.toLocaleString("en-IN") : ""].filter(Boolean).map(esc).join(" · ")}</small>`;
   const counts = r.guidelines.reduce((o, g) => ((o[g.status] = (o[g.status] || 0) + 1), o), {});
   $("pverdict").className = "verdict " + r.verdict.key;
