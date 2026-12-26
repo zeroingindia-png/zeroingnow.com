@@ -1,5 +1,8 @@
 // Hindi for the Zeroing app. Names of things, brands and people stay as written.
 window.ZHI = {
+  "UAE": "UAE", "United Kingdom": "ब्रिटेन", "the United Kingdom": "ब्रिटेन", "European Union": "यूरोपीय संघ", "the European Union": "यूरोपीय संघ", "Most parcels worth £135 or less pay no UK customs duty. UK VAT still applies.": "£135 या उससे कम के ज़्यादातर पार्सल पर ब्रिटेन में सीमा शुल्क नहीं लगता। UK VAT फिर भी लगता है।", "Parcels worth up to €150 pay a customs duty of €3 for each kind of item, a €2 handling fee, and your country's VAT.": "€150 तक के पार्सल पर हर तरह की चीज़ के लिए €3 सीमा शुल्क, €2 हैंडलिंग फ़ीस और आपके देश का VAT लगता है।",
+  "United States": "अमेरिका", "United Arab Emirates": "संयुक्त अरब अमीरात", "the United States": "अमेरिका", "the UAE": "UAE", "US customs charges duty on every parcel from India, whatever its price. The courier may ask you for it.": "अमेरिका में भारत से आए हर पार्सल पर सीमा शुल्क लगता है, दाम कुछ भी हो। कूरियर आपसे यह ले सकता है।", "Dubai customs takes no duty on most online orders up to AED 1,000. The 5% VAT still applies. Other emirates may differ.": "दुबई में AED 1,000 तक के ज़्यादातर ऑनलाइन ऑर्डर पर सीमा शुल्क नहीं लगता। 5% VAT फिर भी लगता है। दूसरे अमीरात में नियम अलग हो सकते हैं।",
+  "Photographs show the kind of product, not one maker's work.": "तस्वीर चीज़ के रूप की है, किसी एक के काम की नहीं।",
   "A GI tag (Geographical Indication) keeps a name, like Darjeeling tea, for the place it comes from.": "GI (भौगोलिक संकेत) टैग किसी नाम को, जैसे दार्जिलिंग चाय, उसी जगह के लिए सुरक्षित रखता है जहाँ से वह आती है।",
   "Account": "खाता", "Returns": "वापसी",
   "Share these details": "यह जानकारी भेजें",

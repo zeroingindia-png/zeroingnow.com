@@ -6,7 +6,7 @@ import mag
 E = html.escape
 plain = lambda s: re.sub(r"\s+", " ", re.sub("<[^>]+>", "", s)).strip()
 YT = "https://www.youtube.com/@zeroingnow"
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Instrument+Serif:ital@0;1&display=swap">'
+FONTS = '<link rel="stylesheet" href="../fonts/site.css">'
 CSS = """
 :root{--paper:#f6f1e8;--sand:#ebe3d5;--ink:#24211d;--ink-2:#645d52;--line:rgba(36,33,29,.16);--sindoor:#a92c22;--s:"Instrument Serif",Georgia,serif;--font:"Anek Latin","Anek Devanagari","Segoe UI",system-ui,sans-serif;--e:clamp(20px,5vw,72px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1rem/1.62 var(--font);-webkit-font-smoothing:antialiased}

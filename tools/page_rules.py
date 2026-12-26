@@ -2,7 +2,7 @@
 scripts we wrote (known by their fingerprint), can run on it. Boot's pages carry their own rule already, so they are left alone."""
 import base64, hashlib, pathlib, re, sys
 PUBLIC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / "public")
-RULE = ("default-src 'self'; script-src 'self'{own} https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; "
+RULE = ("default-src 'self'; script-src 'self'{own} https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; "
         "img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://formsubmit.co https://eu.i.posthog.com https://eu-assets.i.posthog.com https://zeroing-boot.zeroingindia.workers.dev https://raw.githubusercontent.com; "
         "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'")
 fp = lambda code: "'sha256-" + base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() + "'"
