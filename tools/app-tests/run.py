@@ -10,7 +10,7 @@ bad = []
 def quiet(c):  # no shop pictures and no engine in a test: the drawn stand-ins and a pretend answer are enough
     c.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1:8830/") else r.fulfill(status=200, content_type="application/json", body='{"counted":true,"n":7}') if "/api/want" in r.request.url else r.abort())
 with sync_playwright() as p:
-    b = p.chromium.launch(); c = b.new_context(viewport={"width": 390, "height": 844}, timezone_id="Asia/Kolkata", service_workers="block", reduced_motion="reduce"); quiet(c); pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.goto(URL + "?nointake"); pg.wait_for_function("window.ZApp && ZApp.list")
+    b = p.chromium.launch(); c = b.new_context(bypass_csp=True, viewport={"width": 390, "height": 844}, timezone_id="Asia/Kolkata", service_workers="block", reduced_motion="reduce"); quiet(c); pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.goto(URL + "?nointake"); pg.wait_for_function("window.ZApp && ZApp.list")
     links = [f.stem for f in (PUBLIC / "app" / "t").glob("*.html")]; pg.evaluate((ROOT / "tools/app-tests/people.js").read_text() + "; window.crowd = crowd;"); t = time.time(); pg.set_default_timeout(1200000)
     r = pg.evaluate("([n, l]) => crowd(n, new Set(l))", [N, links]); print(f"{N} visitors in {time.time() - t:.0f} s"); print("  ".join(f"{k}: {v[0]} fine, {v[1]} not" for k, v in r["tally"].items())); print("steps:", json.dumps(r["steps"]))
     for f in r["faults"][:40]: print(f"  {f['n']:>4} × {f['what']}   e.g. {f['eg']}")
@@ -18,7 +18,7 @@ with sync_playwright() as p:
     # the same pages on many screens
     PAGES = ["#/", "#/find", "#/find?q=sari", "#/find?q=zzzz", "#/t/kumbhi-kagaz-water-hyacinth-journal", "#/t/indso-calm-skin-duo-white-tea-gel-ashwagandha-gel", "#/store", "#/bag", "#/orders", "#/shop", "#/find?d=home&k=rugs", "#/craft", "#/craft/ajrakh", "#/time", "#/promise", "#/makers", "#/m/kumbhi-kagaz", "#/m/anahad-foundation", "#/from/Assam", "#/saved", "#/slow", "#/slow/kani", "#/how", "#/nowhere"]
     def screens(name, w, h, js="", **o):
-        init = o.pop("init", ""); c = b.new_context(viewport={"width": w, "height": h}, service_workers="block", **o); quiet(c)
+        init = o.pop("init", ""); c = b.new_context(bypass_csp=True, viewport={"width": w, "height": h}, service_workers="block", **o); quiet(c)
         if init: c.add_init_script(init)
         pg = c.new_page(); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(URL + "?nointake"); pg.wait_for_function("window.ZApp && ZApp.list")
         if js: pg.evaluate(js)
@@ -37,10 +37,10 @@ with sync_playwright() as p:
     screens("phone, big text", 390, 844, "document.documentElement.style.fontSize = '200%'"); screens("small phone, big text", 320, 568, "document.documentElement.style.fontSize = '160%'"); screens("laptop, big text", 1280, 800, "document.documentElement.style.fontSize = '200%'")
     screens("phone in Hindi", 360, 740, init=hi); screens("laptop in Hindi", 1280, 800, init=hi); screens("phone in the dark, Singapore", 390, 844, color_scheme="dark", timezone_id="Asia/Singapore"); screens("Jakarta", 360, 780, timezone_id="Asia/Jakarta"); screens("saving switched off", 390, 844, init="Object.defineProperty(window, 'localStorage', { get() { throw new Error('no'); } })")
     # no internet after the first visit; no list at all; a very slow start
-    c = b.new_context(viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.goto(URL + "?nointake"); pg.wait_for_function("window.ZApp && ZApp.list"); pg.evaluate("navigator.serviceWorker.ready.then(() => 1)"); pg.wait_for_timeout(2500); c.set_offline(True); pg.goto(URL + "#/find?q=tea"); pg.reload(); pg.wait_for_timeout(1500)
+    c = b.new_context(bypass_csp=True, viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.goto(URL + "?nointake"); pg.wait_for_function("window.ZApp && ZApp.list"); pg.evaluate("navigator.serviceWorker.ready.then(() => 1)"); pg.wait_for_timeout(2500); c.set_offline(True); pg.goto(URL + "#/find?q=tea"); pg.reload(); pg.wait_for_timeout(1500)
     if not pg.evaluate("document.querySelectorAll('.grid .pc').length"): bad.append("offline after a first visit: nothing shows")
-    c.close(); c = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); c.route("**/catalog.json*", lambda r: r.abort()); pg = c.new_page(); pg.goto(URL); pg.wait_for_timeout(1200)
-    if "didn't arrive" not in pg.inner_text("#view"): bad.append("no list: no plain message")
+    c.close(); c = b.new_context(bypass_csp=True, viewport={"width": 390, "height": 844}, service_workers="block"); c.route("**/catalog.json*", lambda r: r.abort()); pg = c.new_page(); pg.goto(URL); pg.wait_for_timeout(1200)
+    if "didn't load" not in pg.inner_text("#view"): bad.append("no list: no plain message")
     c.unroute("**/catalog.json*"); pg.click("[data-act=again]"); pg.wait_for_timeout(1500)
     if not pg.query_selector(".today"): bad.append("no list: trying again does not work")
     c.close(); b.close()

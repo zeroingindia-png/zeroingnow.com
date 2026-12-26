@@ -15,7 +15,7 @@
       pic.append(im); a.append(pic, el("b", shop ? "th-n" : "th-l", shop ? name : hi[id] || only), el("span", "th-m", (shop ? [brand] : [name, brand, place]).filter(Boolean).join(" · "))); a.dataset.noi18n = ""; li.append(a); return li;
     };
     const more = () => { const x = list[shown]; if (!x) return; const li = card(x); shown++; ul.insertBefore(li, ul.querySelector(".th-all")); }; // a shop that won't lend its picture steps aside for the next maker
-    const all = el("li", "th-all"), go = el("a"); go.href = "/app/" + (shop ? "#/store" : ""); go.append(el("b", "", hindi() ? "सब देखें" : "See them all"), el("span", "", shop ? (hindi() ? "एक थैला, कई ब्रांड" : "One bag, several brands") : hindi() ? `${d.live} चीज़ें, नाम के साथ` : `${d.live.toLocaleString("en-IN")} things, by name`)); go.dataset.noi18n = ""; all.append(go); ul.append(all);
+    const all = el("li", "th-all"), go = el("a"); go.href = "/app/" + (shop ? "#/store" : ""); go.append(el("b", "", hindi() ? "सब देखें" : "See them all"), el("span", "", shop ? (hindi() ? "एक थैला, कई ब्रांड" : "One bag, several brands") : hindi() ? `${d.live} चीज़ें, नाम के साथ` : `${d.live.toLocaleString("en-IN")} products, by name`)); go.dataset.noi18n = ""; all.append(go); ul.append(all);
     for (let i = 0; i < 12; i++) more(); box.classList.add("on");
   }
   const start = () => Promise.all([fetch("/boot/things.json").then((r) => r.json()), lines()]).then(([d, hi]) => boxes.forEach((b) => draw(b, d, hi))).catch(() => boxes.forEach((b) => b.remove()));

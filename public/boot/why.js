@@ -52,7 +52,7 @@
   const HEAD = {
     earth: ["“Sustainable” is easy to write. These are the things whose pages say what they actually do.", "“टिकाऊ” लिखना आसान है। यहाँ वे चीज़ें हैं जिनके पेज बताते हैं कि वे असल में क्या करते हैं।"],
     health: ["We can't tell you what is healthy for you. These pages tell you what is inside, or what is left out.", "आपके लिए सेहतमंद क्या है, यह हम नहीं कह सकते। ये पेज बताते हैं कि अंदर क्या है, या क्या नहीं है।"],
-    new: ["New on the shelves in the last two months.", "पिछले दो महीनों में शेल्फ़ पर आई चीज़ें।"], "": ["Each one says so on its own page.", "हर एक के अपने पेज पर यह लिखा है।"],
+    new: ["Added in the last two months.", "पिछले दो महीनों में शेल्फ़ पर आई चीज़ें।"], "": ["Each one says so on its own page.", "हर एक के अपने पेज पर यह लिखा है।"],
   };
   // "healthy snacks for kids under 300" → asks for the health reasons, and leaves "snacks for kids under 300" for the ordinary search
   function want(q) {

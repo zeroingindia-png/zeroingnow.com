@@ -45,7 +45,7 @@ dialog.sr-d::backdrop{background:rgba(20,18,15,.45)}
 
   function railHtml(list) {
     return `<section class="zsec" aria-labelledby="sr-t"><div class="sr-h"><h2 id="sr-t">Read closely</h2><button type="button" data-sr-how>How we read</button></div>
-<p class="sr-k">What a brand's own page tells you before you pay, and who is behind it. Read again every day.</p>
+<p class="sr-k">What a brand's own page tells you before you pay, and who runs it. Read again every day.</p>
 <div class="sr-rail" role="list">${list.map((s) => `<button type="button" class="sr-c" role="listitem" data-story="${esc(s.id)}">
 <div class="sr-top"><div><b data-noi18n>${esc(s.brand)}</b><strong>${esc(s.product)}</strong></div></div>
 <p class="sr-heart">${esc(s.heart)}</p>

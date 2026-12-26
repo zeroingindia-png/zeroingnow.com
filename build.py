@@ -186,7 +186,7 @@ def lane_html(P):
         stalls.append(f'      <li class="stall empty" style="--i:{n + j}"><span class="awning" aria-hidden="true"></span>'
                       f'<span class="board"><span class="soon">New in 2026</span></span></li>')
     stalls.append(f'      <li class="stall open" style="--i:{n + 3}"><a href="{P}join.html"><span class="awning" aria-hidden="true"></span>'
-                  f'<span class="board"><span class="soon">Yours?</span></span><span class="what">Take a stall with us</span></a></li>')
+                  f'<span class="board"><span class="soon">Yours?</span></span><span class="what">List your brand</span></a></li>')
     return '    <ol class="lane" aria-label="The lane: brands in Zeroing">\n' + "\n".join(stalls) + '\n    </ol>'
 
 
@@ -865,7 +865,7 @@ def build():
         write(out, full_doc(head, body))
 
     # Explore and the Journal
-    head, body = page("Explore homegrown Indian brands", "Shelves and brands from Boot's list of homegrown Indian picks.",
+    head, body = page("Explore homegrown Indian brands", "Categories and brands from Boot's list of homegrown Indian picks.",
                       explore_main(""), P="", H="index.html", current="explore")
     write("explore.html", full_doc(head, body))
     head, body = page("Journal · Zeroing", "Short, sourced notes on buying well in India, from Zeroing and Boot.",
@@ -986,7 +986,7 @@ SEO = {
     "legal.html": ("Disclaimer, privacy and terms · Zeroing",
                    "How Zeroing handles your data, what we publish and why, our terms of use, and how to raise a grievance with us."),
     "explore.html": ("Explore homegrown Indian brands by shelf · Zeroing",
-                     "Skincare, clothing, food, home and more from homegrown Indian brands, read from each brand's own site. Pick a shelf or a brand, or check any product in Boot."),
+                     "Skincare, clothing, food, home and more from homegrown Indian brands, read from each brand's own site. Pick a category or a brand, or check any product in Boot."),
     "journal/index.html": ("Journal · Buying well in India · Zeroing",
                            "Short, sourced notes from Zeroing and Boot: how to read an Indian product label, the 30-day lowest price rule, and why Zeroing exists."),
     "magazine/index.html": ("The Other Details: a magazine about who makes things · Zeroing", "A free magazine from Zeroing, every second Friday. Crafts, makers, prices and photographs from India, with a source for every number."),
@@ -1200,8 +1200,8 @@ def share_tags():
                                           "https://github.com/zeroingindia-png"] if u]}
             faq = {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
-                    ("What is Zeroing?", "Zeroing is where things made in India meet the people who made them. Its free app shows over 1,000 things from Indian makers, each with a tag you can turn round to see who made it, where and from what. It is run by Zero India, New Delhi."),
-                    ("How do I buy something on Zeroing?", "Pick a thing, turn its tag, then buy it from the maker. You pay the brand in its own shop, and the brand packs and sends it. Zeroing takes no payment."),
+                    ("What is Zeroing?", "Zeroing is where things made in India meet the people who made them. Its free app shows over 1,000 things from Indian makers, and tells you who made each one, where and from what. It is run by Zero India, New Delhi."),
+                    ("How do I buy something on Zeroing?", "Pick a product, see who made it, then buy it from the maker. You pay the brand in its own shop, and the brand packs and sends it. Zeroing takes no payment."),
                     ("How can I check a product before I buy it?", "Paste its link into Boot, Zeroing's free tool. It reads the page and tells you what the seller has said about who made it, what it is made of, the price and returns, and what is missing."),
                     ("Which brands work with Zeroing?", "Indso (botanical skincare), Ampor Eyewear, Vedi Kade (modern clothing with Tamil history in it) and Syzygy Living (design homeware), with three more brands that joined in 2026."),
                     ("What is Independent Society?", "Independent Society is Zeroing's podcast: one person at a time, a long honest conversation about working life in India. It is hosted by Anshul Kumar and is on Spotify and YouTube."),
@@ -1257,7 +1257,7 @@ def share_tags():
               f"- [Open notebook]({SITE}playbooks): lessons for small brands from Indso's own store and ads",
               f"- [Startup money guide]({SITE}funding-guide): government and angel funding routes in India, common scams, and official places to check or complain",
               f"- [The Zeroing standard]({SITE}standards): eight questions Zeroing asks every brand, with a thin and a full answer to each; how its own three brands do today; and four Indian marks shoppers can check (Handloom Mark, Silk Mark, Hallmark, Craftmark)",
-              f"- [Explore]({SITE}explore): shelves and brands from Boot's list of homegrown Indian picks, each read from the brand's own site",
+              f"- [Explore]({SITE}explore): categories and brands from Boot's list of homegrown Indian picks, each read from the brand's own site",
               f"- [Map of India]({SITE}boot/india/): tap a state, then a district, to see what it is known for, from the government's One District One Product list, and the makers we know there. In English and Hindi",
               f"- [Names India protects]({SITE}boot/names/): protected names (GI tags) state by state, what a tag doesn't tell you, and thirty old things with room to grow. In English and [Hindi]({SITE}boot/names/hi.html)",
               f"- [Journal]({SITE}journal/): short, sourced notes from Zeroing and Boot",

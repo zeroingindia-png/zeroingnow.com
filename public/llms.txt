@@ -41,7 +41,7 @@
 - [Open notebook](https://zeroingnow.com/playbooks): lessons for small brands from Indso's own store and ads
 - [Startup money guide](https://zeroingnow.com/funding-guide): government and angel funding routes in India, common scams, and official places to check or complain
 - [The Zeroing standard](https://zeroingnow.com/standards): eight questions Zeroing asks every brand, with a thin and a full answer to each; how its own three brands do today; and four Indian marks shoppers can check (Handloom Mark, Silk Mark, Hallmark, Craftmark)
-- [Explore](https://zeroingnow.com/explore): shelves and brands from Boot's list of homegrown Indian picks, each read from the brand's own site
+- [Explore](https://zeroingnow.com/explore): categories and brands from Boot's list of homegrown Indian picks, each read from the brand's own site
 - [Map of India](https://zeroingnow.com/boot/india/): tap a state, then a district, to see what it is known for, from the government's One District One Product list, and the makers we know there. In English and Hindi
 - [Names India protects](https://zeroingnow.com/boot/names/): protected names (GI tags) state by state, what a tag doesn't tell you, and thirty old things with room to grow. In English and [Hindi](https://zeroingnow.com/boot/names/hi.html)
 - [Journal](https://zeroingnow.com/journal/): short, sourced notes from Zeroing and Boot
