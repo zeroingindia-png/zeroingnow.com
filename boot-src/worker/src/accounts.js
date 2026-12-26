@@ -234,6 +234,7 @@ export async function remove(env, b) {
   await pass.drop(env, a.id);
   await forgetListings(env, a.id); await forgetWords(env, a); await forgetReader(env, a.email).catch(() => {});
   await env.DB.prepare("DELETE FROM plists WHERE account=?").bind(a.id).run().catch(() => {}); // the table arrives with the first shared list
+  await (await import("./bought.js")).drop(env, a.id); // what they bought, and the dates
   try { await env.DB.prepare("DELETE FROM yours WHERE account=?").bind(a.id).run(); } catch (e) { if (!/no such table/i.test(String(e?.message))) throw e; } // what they told the Zeroing app; the table arrives with the first answer
   for (const q of ["DELETE FROM replies WHERE account=?", "DELETE FROM replies WHERE ask IN (SELECT id FROM asks WHERE account=?)", "DELETE FROM asks WHERE account=?", "DELETE FROM marks WHERE account=?", "DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM otps WHERE eh = (SELECT eh FROM accounts WHERE id=?)", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
   return { deleted: true };

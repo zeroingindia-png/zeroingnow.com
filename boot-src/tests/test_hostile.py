@@ -64,7 +64,7 @@ try:
             c.add_init_script("try{" + "".join(f"localStorage.getItem({json.dumps(k)})===null&&localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v) if not isinstance(v, str) else v)});" for k, v in KEPT.items() if keep) + "localStorage.setItem('z:consent','no')}catch(e){}"); return c, g
         for keep in (False, True):
             c, g = page(keep)
-            for path in ["index.html", "index.html?q=" + P, "index.html#saved", "help.html", "creators.html", "workshops.html", "how.html", "sale.html", "twelve.html", "look.html", "links.html"]:
+            for path in ["index.html", "index.html?q=" + P, "index.html#saved", "help.html", "bought.html", "creators.html", "workshops.html", "how.html", "sale.html", "twelve.html", "look.html", "links.html"]:
                 try: g.goto("http://localhost:8798/" + path, wait_until="domcontentloaded"); g.wait_for_timeout(1100)
                 except Exception as e: bad.append(f"{path}: {str(e)[:80]}"); continue
                 look(g, path)

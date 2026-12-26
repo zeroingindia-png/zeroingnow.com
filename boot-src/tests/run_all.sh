@@ -24,6 +24,7 @@ echo "== workshops"; node --no-warnings tests/test_workshops.mjs
 echo "== wants"; node --no-warnings tests/test_want.mjs
 echo "== tell us"; node --no-warnings tests/test_tell.mjs
 echo "== your things"; node --no-warnings tests/test_you.mjs
+echo "== things I bought"; node --no-warnings tests/test_bought.mjs
 echo "== how people type"; node --no-warnings tests/test_words.mjs
 echo "== attacks"; node --no-warnings tests/test_security.mjs
 echo "== copy"; node tests/test_copy.mjs
@@ -59,6 +60,7 @@ python3 tests/test_human.py
 python3 tests/test_look.py
 python3 tests/test_twelve.py
 python3 tests/test_help_ui.py
+python3 tests/test_bought_ui.py
 python3 tests/test_desk_ui.py
 python3 tests/test_page_rules.py
 python3 tests/test_map_ui.py

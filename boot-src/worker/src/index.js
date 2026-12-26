@@ -19,6 +19,7 @@ import * as help from "./help.js";
 import * as desk from "./desk.js";
 import { want, wants } from "./want.js";
 import { tell } from "./tell.js";
+import * as bought from "./bought.js";
 import * as letter from "./letter.js";
 import * as you from "./you.js";
 import * as lists from "./lists.js";
@@ -599,6 +600,11 @@ const worker = {
           if (await busy("you", 1500)) return json(SLOW, 429);
           const r = await (pathname.endsWith("save") ? you.save : you.load)(env, body); return json(r, r.error ? 400 : 200);
         }
+        case "/api/bought/load": case "/api/bought/save": { // things a signed-in person has bought, and their two dates (bought.js)
+          if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+          if (await busy("bought", 600)) return json(SLOW, 429);
+          const r = await (pathname.endsWith("save") ? bought.save : bought.load)(env, body); return json(r, r.error ? 400 : 200);
+        }
         case "/api/wants":
           return json(env.DB ? await wants(env) : { wants: [] });
         case "/api/checked": // things several people checked that aren't on the shelves yet
@@ -667,6 +673,6 @@ const worker = {
     }
   },
   // once an hour (wrangler.toml): tells the desk about what came in a quiet hour, and once a day clears what is past its date
-  scheduled(_event, env, ctx) { ctx.waitUntil(desk.chores(env)); ctx.waitUntil(letter.post(env).catch((e) => console.error("letter:", String(e?.message).slice(0, 80)))); },
+  scheduled(_event, env, ctx) { ctx.waitUntil(desk.chores(env)); ctx.waitUntil(letter.post(env).catch((e) => console.error("letter:", String(e?.message).slice(0, 80)))); ctx.waitUntil(bought.remind(env).catch((e) => console.error("reminder:", String(e?.message).slice(0, 80)))); },
 };
 export default worker;
