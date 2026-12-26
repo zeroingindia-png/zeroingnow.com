@@ -4,7 +4,7 @@
 (() => {
   const KEY = "z:consent";
   let v = null; try { v = localStorage.getItem(KEY); } catch { return; }
-  if (v === "yes" || v === "no" || navigator.doNotTrack === "1" || navigator.webdriver || /[?&]nointake\b/.test(location.search)) return;
+  if (v === "yes" || v === "no" || navigator.doNotTrack === "1" || navigator.globalPrivacyControl || navigator.webdriver || /[?&]nointake\b/.test(location.search)) return;
   const hi = document.documentElement.lang === "hi" || (() => { try { return localStorage.getItem("z:lang") === "hi"; } catch { return false; } })();
   const T = hi
     ? { h: "क्या हम यह डिवाइस याद रखें?", p: "इससे हमें पता चलता है कि लोग दोबारा आते हैं या नहीं, ताकि हम सही ऐप बनाएँ। न नाम, न ईमेल, न विज्ञापन। कभी भी बदल सकते हैं।", y: "हाँ, याद रखें", n: "नहीं, धन्यवाद", m: "विवरण" }

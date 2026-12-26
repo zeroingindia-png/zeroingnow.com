@@ -32,7 +32,7 @@ def page(s, lab):
     I = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
     s = re.sub(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\s*', "", s).replace("</head>", I + "</head>", 1)
     # the address in canonical, sharing tags and structured data
-    s = s.replace(Z + "the-other-details/", T + "lab/").replace(Z + "magazine/", T).replace(Z + "feed.xml", T + "feed.xml")
+    s = s.replace(Z + "fonts/site.css", "/fonts/site.css").replace(Z + "the-other-details/", T + "lab/").replace(Z + "magazine/", T).replace(Z + "feed.xml", T + "feed.xml")
     return s
 n = 0; urls = []
 sys.path.insert(0, os.path.join(R, "tools")); sys.path.insert(0, R); os.chdir(R); import build, tod_front
@@ -46,7 +46,7 @@ for f in sorted(os.listdir(P + "/magazine")):
         elif f.startswith("issue-"): s = s.replace("</article>", onward(f[:-5]) + "</article>", 1)
         wr(f"{O}/{f}", s); urls.append(T + ("" if f == "index.html" else f[:-5])); n += 1
     if f.startswith("crafts."): shutil.copy(f"{P}/magazine/{f}", O)
-shutil.copytree(P + "/magazine/img", O + "/img"); shutil.copytree(R + "/src/tod-fonts", O + "/fonts")
+shutil.copytree(P + "/magazine/img", O + "/img"); shutil.copytree(R + "/src/tod-fonts", O + "/fonts"); shutil.copytree(P + "/fonts", O + "/fonts", dirs_exist_ok=True)
 for k, m in tod_front.PICS.items(): m.save(f"{O}/{k}", quality=80)
 for r, _, F in os.walk(P + "/the-other-details"):
     for f in F:
