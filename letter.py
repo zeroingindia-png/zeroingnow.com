@@ -1,3 +1,4 @@
+import re
 """The Wednesday letter: one JSON file a week in src/letter, turned into the email, a page to read it on, and letter/next.json for the engine.
 How to write one: zeroing-boot/docs/LETTER.md. "approved" becomes true only when ZI has said yes to that letter."""
 import datetime, glob, json, os
@@ -67,7 +68,10 @@ def build(write, page, full_doc, analytics, thing_id):
     for l in ls:
         go = lambda to: where(l, to, thing_id, items); l["_html"], l["_text"] = email(l, go), plain(l, go)
     out = [l for l in ls if l["approved"]]  # a letter is public only once it may go out
-    for l in out: write(f'letter/{l["date"]}.html', l["_html"].replace('<a href="{{stop}}" style="color:#fff">Stop the letter</a>, and we delete your address.', f'<a href="{SITE}letter/" target="_top" style="color:#fff">Get this letter on Wednesdays</a>').replace("You asked for this letter and pressed yes. It comes on Wednesdays.", "This is the web copy."))
+    def web(l, h):  # the page on the site: one main heading and a line for search engines, same look as the email
+        h = re.sub(r"<h2([^>]*)>(.*?)</h2>", r"<h1\1>\2</h1>", h, count=1, flags=re.S)
+        return h.replace("</title>", f'</title><meta name="description" content="{E(l["preview"])}">', 1)
+    for l in out: write(f'letter/{l["date"]}.html', web(l, l["_html"].replace('<a href="{{stop}}" style="color:#fff">Stop the letter</a>, and we delete your address.', f'<a href="{SITE}letter/" target="_top" style="color:#fff">Get this letter on Wednesdays</a>').replace("You asked for this letter and pressed yes. It comes on Wednesdays.", "This is the web copy.")))
     n = out[0] if out else None
     write("letter/next.json", json.dumps({"date": n["date"], "approved": True, "subject": n["subject"], "text": n["_text"], "html": n["_html"]} if n else {"approved": False}, ensure_ascii=False))
     head, body = page("The Wednesday letter · Zeroing", "One number, one useful thing, one thing made in India and one question. Every Wednesday, by email.", index(None, out), P="../", H="../index.html")
