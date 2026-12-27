@@ -67,3 +67,4 @@ python3 tests/test_map_ui.py
 python3 tests/test_shelf.py
 python3 tests/test_guides_ui.py
 python3 tests/test_weight.py
+python3 tests/test_extension.py

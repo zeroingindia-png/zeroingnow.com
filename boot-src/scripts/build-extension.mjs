@@ -1,0 +1,9 @@
+// Puts Boot's own checking code inside the extension, so a page is read on the shopper's computer and nothing is sent. node scripts/build-extension.mjs
+import { createRequire } from "node:module"; import { writeFileSync, mkdirSync, readFileSync, rmSync } from "node:fs"; import { fileURLToPath } from "node:url"; import { dirname, join } from "node:path";
+const R = join(dirname(fileURLToPath(import.meta.url)), ".."); let esbuild; try { esbuild = createRequire(process.env.ESBUILD_AT ? process.env.ESBUILD_AT + "/x.js" : import.meta.url)("esbuild"); } catch { console.log("extension: esbuild is not here, kept the last built check.js"); process.exit(0); }
+const src = readFileSync(join(R, "worker/src/index.js"), "utf8"), cut = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error("could not find " + a); return src.slice(i, j); };
+mkdirSync(join(R, ".tmp"), { recursive: true });
+// only the page reader is needed from the engine: from its first helper to the line where the checks begin
+const reader = cut("// ---------- parse ----------", "// ---------- checks ----------");
+writeFileSync(join(R, ".tmp/reader.js"), reader); writeFileSync(join(R, ".tmp/entry.js"), `import { parse } from "./reader.js"; import { productCheck } from "../worker/src/product.js"; globalThis.BootCheck = (url, html) => productCheck(url, parse(html));`);
+const o = await esbuild.build({ entryPoints: [join(R, ".tmp/entry.js")], bundle: true, minify: false, format: "iife", target: "chrome110", write: false, legalComments: "none" }); writeFileSync(join(R, "extension/check.js"), "// Made by scripts/build-extension.mjs from worker/src. Do not edit here.\n" + o.outputFiles[0].text); rmSync(join(R, ".tmp"), { recursive: true }); console.log("extension: check.js", Math.round(o.outputFiles[0].text.length / 1024), "KB");
