@@ -14,7 +14,7 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 | 3 | 25 December 2026 | What changes on 1 January (on the front) |
 | 4 | 25 December 2026 | Turn the packet over |
 | 5 | 25 December 2026 | Before you go |
-| 6 | Friday 15 January | **Written on 25 December.** What is it cooked in? It shows itself that morning (an issue in `ISSUES` stays hidden until its date; `ALL_ISSUES=1 python3 build.py` shows it early on your machine). Still to do on Wednesday 13 January: add readers' packets if any came, recheck the six prices, then the doors: front page, Boot, app, menu, `img/door.webp` |
+| 6 | Friday 15 January | **Rebuilt on 27 December, the first with the six pages.** What is it cooked in? It shows itself that morning (an issue in `ISSUES` stays hidden until its date; `ALL_ISSUES=1 python3 build.py` shows it early on your machine). Still to do on Wednesday 13 January: add readers' packets if any came, recheck the six prices, then the doors: front page, Boot, app, menu, `img/door.webp` |
 | 7 | Friday 29 January | Paper: khadi paper, block letters, the last sign painters |
 | 8 | Friday 12 February | Colour: indigo, madder, what "natural dye" can and can't mean |
 | 9 | Friday 26 February | Wool: shepherds, the scarf from raw fleece to shoulder |
@@ -22,29 +22,49 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 
 The Wednesday before each date, the Wednesday run makes it. If the facts aren't ready, it comes out a week late. A thin issue is worse than a late one.
 
-## Every issue has
-1. **A cover**: one photograph, one title, four plain lines. Nothing else.
-2. **A picture made of numbers**: one dot is one real thing. Say what the dot is. Show the source beside it.
-3. **One long read**, 400 to 700 words, about something that changed and what changed it. End on what isn't finished.
-4. **A page to keep**: questions, a checklist, how to look after something.
-5. **Photographs**: ZI's own first (Varanasi, Andaman, Indso shoots), then real people at work in India. Never family photographs. Never a picture that stands in for a named person.
-6. **Six things worth finding**: not paid for, one line and a price each.
-7. **From the brands we work with**: the label comes first, above the picture: "From Zeroing. Indso is our own brand." or "These two work with Zeroing." Say one thing against as well as one for.
-8. **From the lab** and **something to play**.
-9. **Room for a reader**: how to send work. Names go on what we use.
+## The six pages (fixed from issue 6, the same in every issue)
+A reader should know where they are without a map. Each page has one job and one question. File a story by its question, not by its subject.
+
+| Page | It asks | It must have | It is not |
+|---|---|---|---|
+| **The Thing** | How does this object work? | One object, one idea, one drawing at true size | A shopping list |
+| **The Hands** | Who does this, and what has changed for them? | The long read, 500 to 800 words, a named person, the steps shown one by one, and what isn't settled | A brand profile, or a farewell |
+| **The Room** | Who was this place made for? | Heights, distances, light, who sits and who stands. One drawing you can put your own numbers into. A walk through ZI's own photographs | Decoration tips |
+| **The Number** | How much, really? | One number drawn as dots, with its survey and year, and one easy change | A page of statistics |
+| **To Keep** | What do I do? | The page people send to family. Safety first | Our opinion |
+| **From You** | What do you have? | A question anybody can answer with a photograph. Letters printed with a yes | Praise for us |
+
+Around them: the cover (a photograph with a person or a thing doing something, never a texture), a letter of about 100 words that starts by looking at the cover, six things from the shelf, one labelled advert, and the sources with **a line on what we left out and why**.
+
+## How The Room is thought through (ZI's method, from his thesis and his writing on shelter)
+1. Start with what a person has a right to expect from the place.
+2. List everybody it touches, also the ones who weren't asked.
+3. Go there. Measure. Count who sits, who stands, who bends.
+4. Find the gap between what was drawn and what is done.
+5. End on something that can be built or changed. What exists isn't wrong. It is only not enough yet.
 
 ## Pictures made of numbers (mag.py)
 `{V:name}` puts a drawn picture on the page, `{FIND}` puts the six things there from the catalogue (`PICK` holds the names; a sold-out or missing thing is reported when the site is built). Each picture is true to its number. Pick by the job: one dot for one person or thing; two bars for "this costs so much more"; a grid of 100 for a share; one line for a price over time; filled dots for what is, empty ones for what is hoped for. One accent colour. Labels at least 19 units on a 520-wide drawing, or nobody can read them on a phone. Let people do something once an issue: guess first, move a slider, tick a page.
 
-## The desks, in this order
-1. **Research**: open the source, write down who published it and when. A claim about law, money, health or safety needs the regulator, WHO or two good newspapers.
-2. **Magazine**: story, long read, the page to keep.
-3. **Picture**: look at every photograph before writing what it shows. (Issue 4 nearly went out calling jasmine "garlic".)
-4. **Marketing**: title, first two lines, would someone send this to family?
-5. **Founder**: is it useful today, is anything unfair or risky, do our own brands pass the test we set for others?
-6. **Fact desk**: checks 4 and 5 again after the edits, and that issues don't contradict each other.
+## The desks (bots), in this order
+Each desk is a separate helper with its own brief. The one who writes never checks its own facts, and the one who builds never judges its own page.
+
+| Desk | Does | Hands over | Stops the issue if |
+|---|---|---|---|
+| 1. **Research** | Opens the source for every idea. Notes who published it, when, how many people were counted | Facts, each marked sure, likely or drop, and a "do not use" list | The main fact has no first-hand source |
+| 2. **Organising** | Puts each story on one of the six pages. Throws out what fits none | A one-page plan with the cover question | Two pages say the same thing |
+| 3. **Pictures** | Looks at every photograph at full size before a word is written about it. One daylight grade, the photographer's own sleeve cropped out, no text on faces | Pictures, captions, alt text | A caption says more than the eye can see |
+| 4. **Detailing** | The drawing at true scale, the thing you can touch, the 3D model. A model is called a model on the page | Drawings that work with a finger, a mouse and a keyboard | A length on the page isn't the length in the source |
+| 5. **Writing and editing** | Plain words, one idea a sentence, read aloud | The page | A reader needs a dictionary |
+| 6. **Fact desk** | Opens every source again, reads the tables and not only the summary | Print, change to, or cut | A number isn't in the source. In issue 6 a study's own table didn't match its summary. We left the number out and said so |
+| 7. **Marketing** | The cover line, the caption, the first two lines of the letter. Never promises more than the page gives | Words for each place, ready to paste | Nobody would send it to family |
+| 8. **Judge** | Hasn't seen any of it before. Uses the whole page on a phone and a laptop, scores nine things, ranks the faults | Publish, fix first, or don't | Any score under 6, any unsafe advice |
+| 9. **Founder** | ZI. Is it fair, is it useful, does it sound like us? | Yes or no | He says no |
 
 ## What we learned
+- Ask who was measured. "50 women in one village" is a stronger sentence than "Indian women".
+- One thing a reader can put their own body into (their height, their counter) is worth five charts.
+- A cover that is only a texture is shallow. A person at work asks the question for you.
 - Safety pages go first, say who is at risk, what to do now, and when to go to a doctor. "Be careful" is not advice.
 - If a rule has a deadline, the deadline is the headline of that line.
 - Don't promise a link between things that have none. Say what the six things are for.

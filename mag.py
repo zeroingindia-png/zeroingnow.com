@@ -58,15 +58,31 @@ def shawl():
 def salt():
     X = lambda i: 34 + i * 58 + (24 if i > 4 else 0)
     b = "".join(f'<circle cx="{X(i)}" cy="36" r="24" fill="{"#2f7f78" if i < 5 else "#a92c22"}"/>' for i in range(8))
-    return svg(500, 118, b + f'<text x="10" y="98" class="lb" style="font-weight:600;fill:#2f7f78">5 is enough</text><text x="{X(5) - 24}" y="98" class="lb" style="font-weight:600;fill:#a92c22">3 on top</text>', "Eight dots, five green and three red. One dot is one gram of salt") + cap("One dot is one gram of salt. One adult in India, one day, on average.")
+    return svg(500, 118, b + f'<text x="10" y="98" class="lb" style="font-weight:600;fill:#2f7f78">Stay under 5</text><text x="{X(5) - 24}" y="98" class="lb" style="font-weight:600;fill:#a92c22">3 on top</text>', "Eight dots, five green and three red. One dot is one gram of salt") + cap("One dot is one gram of salt. One adult in India, one day, on average.")
 
 
-V = {f.__name__: f for f in (salt, roads, medicine, petrol, gold, water, cloud, was, shawl)}
+def heat():
+    rows = [("Copper", 401, "#b4622d"), ("Aluminium", 236, "#8d9298"), ("Brass", 111, "#c08a2b"), ("Iron", 83.5, "#4a4744"), ("Cast iron", 52, "#24211d"), ("Stainless steel", 14.4, "#9aa3a8")]; b = ""; y = 8
+    for n, v, c in rows:
+        b += f'<text x="0" y="{y + 16}" class="lb"><tspan font-weight="600">{n}</tspan></text><rect x="0" y="{y + 26}" width="{v * 1.12:.1f}" height="26" rx="5" fill="{c}"/><text x="{v * 1.12 + 10:.0f}" y="{y + 46}" class="lb">{v:g}</text>'; y += 72
+    return svg(520, y - 6, b, "Six bars drawn to true length. Copper 401, aluminium 236, brass 111, iron 83.5, cast iron 52, stainless steel 14.4") + cap("How quickly each metal passes heat along. Longer is quicker. In watts per metre per degree, for the plain metal.")
+
+
+def day():
+    b = ""; y = 0
+    for n, t, c in ((59, "Women and girls: 236 minutes", "#a92c22"), (6, "Men and boys: 24 minutes", "#2f7f78")):
+        b += f'<text x="0" y="{y + 20}" class="lb" style="font-weight:600;fill:{c}">{t}</text>'
+        for i in range(n): b += f'<circle cx="{i % 15 * 34 + 15}" cy="{y + 52 + i // 15 * 34}" r="13" fill="{c}"/>'
+        y += 40 + ((n - 1) // 15 + 1) * 34 + 34
+    return svg(520, y - 22, b, "59 red dots for women, 6 green dots for men") + cap("One dot is four minutes of housework, on an average day.")
+
+
+V = {f.__name__: f for f in (heat, day, salt, roads, medicine, petrol, gold, water, cloud, was, shawl)}
 PICK = {
     "issue-2": [("Smartivity", "Build a telescope, 8x"), ("Upside Down Labs", "Muscle BioAmp BisCute"), ("Millet Amma", "Five millet flours"), ("Torchit", "Telescopic white cane"), ("Daily Dump", "Metal hand rake"), ("Royal Chess Mall", "Travel chess")],
     "issue-3": [("Rare Planet", "Qutub Minar postcard"), ("Yali Dream Creations", "Rakshak: Crackdown"), ("Phool", "KVT Sandalwood"), ("Magic Needles", "Beginner's knitting kit"), ("Farm Didi", "Avakaya"), ("Magic Needles", "Metallic yarn, light gold")],
     "issue-4": [("Himalayan Haat", "Himalayan rosemary"), ("Two Brothers Organic Farms", "Sugarcane Jaggery"), ("Anveshan", "Desi cow ghee"), ("Anveshan", "Cold-pressed black sesame"), ("Pure & Sure", "Organic toor dal"), ("Conscious Food", "Sprouted ragi flour")],
-    "issue-6": [("The Indus Valley", "100% Pure Sheet Iron Kadai"), ("MittiCool", "Clay Cooker, 3"), ("P-TAL", "Brass Patili"), ("Ellementry", "Erebus Marble Mortar"), ("Studio Coppre", "Bawarchi Brass Ladle"), ("Himalayan Haat", "Himalayan Tejpatta")],
+    "issue-6": [("Ellementry", "Marble Chakla Belan"), ("MittiCool", "Clay Cooker, 3"), ("Cumin Co", "Enamel cast iron roti tawa"), ("Ellementry", "Erebus Marble Mortar"), ("Studio Coppre", "Beaten Steel Salad Servers"), ("Himalayan Haat", "Himalayan Tejpatta")],
     "issue-5": [("Trawoc", "Stealth 40 L"), ("Tripole", "Soft flask, 500"), ("Runway Nagaland", "Naga Traditional Men's Stole"), ("The Burlap People", "Shaak Shobji"), ("The Postbox", "Auray phone sling"), ("Tripole", "Packing organisers")]}
 rupee = lambda n: "₹" + re.sub(r"(?<=\d)(?=(\d\d)*\d{3}$)", ",", str(int(n))) if n >= 1000 else f"₹{int(n)}"
 
