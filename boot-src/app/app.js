@@ -484,7 +484,7 @@ $("pform").addEventListener("submit", (e) => { e.preventDefault(); checkProduct(
 $("purl").addEventListener("paste", () => setTimeout(() => { if (/^https?:\/\//i.test(linkFrom($("purl").value))) checkProduct($("purl").value); }, 0));
 if (navigator.clipboard?.readText) {
   show("ppaste", true);
-  $("ppaste").addEventListener("click", async () => { try { const t = await navigator.clipboard.readText(); if (t) { $("purl").value = linkFrom(t); checkProduct(t); } } catch { $("purl").focus(); } });
+  $("ppaste").addEventListener("click", async () => { try { const t = await navigator.clipboard.readText(); if (t.trim()) { $("purl").value = linkFrom(t); return checkProduct(t); } } catch { /* the browser asks first, and some never allow it */ } $("perr").textContent = "Nothing to paste yet. Copy the product page's address first, or hold your finger on the box and choose Paste."; show("perr", true); $("purl").focus(); });
 }
 $("ptry").addEventListener("click", () => { const u = "https://okhai.org/products/okhai-bloom-hand-block-printed-pure-cotton-kurta"; $("purl").value = u; track("try_example", {}); checkProduct(u); });
 $("hdraft").addEventListener("click", async () => {
