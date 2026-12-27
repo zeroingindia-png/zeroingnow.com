@@ -41,7 +41,7 @@ with sync_playwright() as p:
     # Hindi: the result screen reads in Hindi, quotes stay as written, no page errors
     pg = b.new_page(viewport={"width": 390, "height": 860}); errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
-    pg.add_init_script("window.BOOT_ENGINE='http://127.0.0.1:8799'; localStorage.setItem('boot:hello','1'); localStorage.setItem('boot:lang','hi')")
+    pg.add_init_script("window.BOOT_ENGINE='http://127.0.0.1:8799'; localStorage.setItem('boot:hello','1'); localStorage.setItem('boot:lang','hi');localStorage.setItem('z:lang','hi')")
     pg.goto("http://127.0.0.1:8798/index.html#product"); pg.fill("#purl", "https://glowco.example.in/products/glow-cream"); pg.click("#pgo")
     pg.wait_for_selector("#presult:not(.hidden)"); pg.wait_for_timeout(300)
     v = pg.inner_text("#pverdict"); assert "सवालों के जवाब" in v, v[:200]

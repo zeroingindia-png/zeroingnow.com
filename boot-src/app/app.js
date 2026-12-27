@@ -410,6 +410,18 @@ function distinct(ev) {
   }
   return out;
 }
+// After a check comes the question "so what do I buy?". Boot answers with the same kind of thing whose page tells more, in the Zeroing app.
+const APP = "../app/", pageOf = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); } catch { return ""; } };
+function nextFor(r) {
+  const C = window.BootCore, el = $("pnext"); if (!el || !C || !CAT.length) return show("pnext", false);
+  const p = r.product || {}, all = CAT.filter(live), here = all.find((i) => pageOf(i.url) === pageOf(r.url)), it = here || { name: p.name || "", category: "" }, kind = C.kindOf(it), told = (g) => (g ? g[0] / g[1] : 0);
+  const mine = r.gold ? r.gold.met / r.gold.of : 0, words = new Set(C.tokens(it.name)), seen = new Set([String(p.brand || "").toLowerCase()]), best = [];
+  if (kind) for (const [, i] of all.filter((i) => i !== here && !i.out && C.kindOf(i) === kind && told(i.gold) >= .5 && told(i.gold) > mine).map((i) => [C.tokens(i.name).filter((w) => words.has(w)).length + told(i.gold) + (p.price && i.price ? 1.2 - Math.min(1.2, Math.abs(Math.log(i.price / p.price))) : 0), i]).sort((a, b) => b[0] - a[0])) { const b = i.brand.toLowerCase(); if (seen.has(b)) continue; seen.add(b); best.push(i); if (best.length === 3) break; }
+  const go = (i) => `${APP}#/t/${i.gid}`, own = best.filter((i) => C.LINKED[i.brand]);
+  el.innerHTML = `<h3>What to do next</h3>` + (best.length ? `<p class="note" style="margin-top:2px">The same kind of thing, from makers whose pages tell you more. Not the same product. Nobody paid to be here.</p><ul class="nx">${best.map((i) => `<li><a href="${esc(go(i))}">${C.pic(i.image, 240) || `<span class="np">${C.icon(i.category, 28)}</span>`}<span class="nt"><small>${esc(i.brand)}</small><b>${esc(i.name)}</b><span>${i.price ? (i.from ? "from " : "") + C.rupees(i.price) : ""} ${C.medal(i.gold)}</span></span></a></li>`).join("")}</ul>${own.map((i) => `<p class="own">${esc(i.brand)}: ${esc(C.LINKED[i.brand])}.</p>`).join("")}` : "")
+    + (here ? `<a class="dirlink" href="${esc(go(here))}"><b>This one is in the Zeroing app</b><span>Save it, compare it, see the maker ›</span></a>` : kind ? `<a class="dirlink" href="${APP}#/find?q=${encodeURIComponent(kind)}"><b>See more in the Zeroing app</b><span>All from Indian makers ›</span></a>` : `<a class="dirlink" href="${APP}"><b>Look in the Zeroing app</b><span>Things from Indian makers ›</span></a>`);
+  show("pnext", true);
+}
 function renderProduct(r) {
   try { // reviews for this exact page: host and path, no query string
     const u = new URL(r.url || r.product?.url || ""); const el = $("previews");
@@ -466,6 +478,7 @@ function renderProduct(r) {
   $("pask").innerHTML = r.questions.map((q) => `<li>${esc(q.ask)}</li>`).join("") || "<li>Nothing left to ask from this page.</li>";
   $("pcopy").closest(".btns").classList.toggle("hidden", !r.questions.length);
   $("plimits").innerHTML = r.limits.map((l) => `<li>${esc(l)}</li>`).join("");
+  nextFor(r);
   show("presult", true); show("jump", false);
   $("pverdict").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   $("pverdict").focus({ preventScroll: true });

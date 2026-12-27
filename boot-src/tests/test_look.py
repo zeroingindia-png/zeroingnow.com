@@ -43,7 +43,7 @@ with sync_playwright() as p:
     for h in pg.evaluate("[...document.querySelectorAll('.lks a')].map(a=>a.getAttribute('href'))"):
         assert h.startswith(("http", "./#")) or os.path.exists(os.path.join(APP, h)), h
     assert pg.evaluate("[...document.querySelectorAll('.lks img')].every(i=>(i.loading='eager',true))")
-    pg.evaluate("localStorage.setItem('boot:lang','hi')")
+    pg.evaluate("localStorage.setItem('boot:lang','hi');localStorage.setItem('z:lang','hi')")
     for f in ("look.html", "sale.html"):
         pg.goto("http://localhost:8798/" + f)
         if pg.locator("#langbtn").count() and not pg.evaluate("document.documentElement.classList.contains('hi')"):

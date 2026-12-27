@@ -292,7 +292,7 @@
       ...(m.price != null && m.price_note ? [["Pack or size", m.price_note]] : []), ["Seen on", m.seen ? dateText(m.seen) + ", on the brand's own site" : null],
     ];
     const std = m.standard;
-    const go = `<div class="act"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.gone ? "See" : "Buy from"} ${esc(m.brand)} ↗</a>${mode.live}</div>`;
+    const go = `<div class="act"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.gone ? "See" : "Buy from"} ${esc(m.brand)} ↗</a>${mode.live}</div>${mode.app && !m.gone ? `<p class="inapp"><a href="${esc(mode.app)}">Open it in the Zeroing app</a> <span>to save it, compare it or send it to someone.</span></p>` : ""}`;
     return `<article class="guide">
 <p class="crumb">${icon(m.category, 16)} <span>${esc(m.category)}</span></p>
 ${pic(m.image, 900, "gpic")}<h1>${esc(m.name)}</h1>

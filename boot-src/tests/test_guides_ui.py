@@ -13,7 +13,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); bad = []
     def ctx(w=390, hi=False):
         c = b.new_context(viewport={"width": w, "height": 780}, service_workers="block"); c.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url else r.abort())
-        if hi: c.add_init_script("try{localStorage.setItem('boot:lang','hi')}catch{}")
+        if hi: c.add_init_script("try{localStorage.setItem('boot:lang','hi');localStorage.setItem('z:lang','hi')}catch{}")
         g = c.new_page(); g.er = []; g.got = []; g.on("pageerror", lambda e: g.er.append(str(e))); g.on("response", lambda r: g.got.append((r.status, r.url.split("?")[0]))); return c, g
     c, g = ctx(320); g.goto(B + some[0]); g.wait_for_timeout(300)
     if any("i18n.js" in u for _, u in g.got): bad.append("an English reader pays for the Hindi")
