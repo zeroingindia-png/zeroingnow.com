@@ -9,7 +9,7 @@ with sync_playwright() as p:
     def ok(c, m): c or bad.append(m)
     def ctx(hi=False, **k):
         c = b.new_context(viewport={"width": 390, "height": 800}, service_workers="block", **k); c.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url else r.abort())
-        if hi: c.add_init_script("try{localStorage.setItem('boot:lang','hi')}catch{}")
+        if hi: c.add_init_script("try{localStorage.setItem('boot:lang','hi');localStorage.setItem('z:lang','hi')}catch{}")
         g = c.new_page(); g.er = []; g.on("pageerror", lambda e: g.er.append(str(e))); return c, g
     def home(g, u=""): g.goto("about:blank"); g.goto(B + "?nointake=1" + u); g.wait_for_selector("#picks .item"); g.wait_for_timeout(250)
     see = lambda g: g.evaluate("({ hash: decodeURIComponent(location.hash).replace(/\\+/g, ' '), q: document.getElementById('q').value, cat: document.querySelector('[data-k=cat] [aria-pressed=true]').dataset.v, on: [...document.querySelectorAll('#bsift .chip[aria-current]')].map(x => x.innerText.trim()), n: +(document.querySelector('#count b')?.textContent || 0), sort: document.getElementById('sort').value, tab: document.querySelector('.view.on').id })")

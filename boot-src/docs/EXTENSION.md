@@ -1,5 +1,7 @@
 # Boot as a browser extension
 
+**Parked on 27 December 2026.** ZI meant something else: Boot as an extension of Zeroing itself, with a road between them. That is built (`nextFor` in `app/app.js`, `tests/test_next_ui.py`). This stays here, working, in case it is ever wanted. Not in any store.
+
 **Where it stands (27 December 2026): it works, version 0.1.0, in `extension/`. It is not in any store.**
 
 Press the Boot button on a product page and a small window says what the page tells you, what it leaves out and what to ask the seller. It is the same check as Boot, with the same 30 questions. The checking code is inside the extension (`check.js`, made from `worker/src` by `scripts/build-extension.mjs`), so the page is read on the shopper's computer. Nothing is sent to us. `tests/test_extension.py` loads it in a real browser and fails if anything leaves.

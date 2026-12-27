@@ -442,7 +442,7 @@ ${keepBox()}` };
     if (d.act === "again") return start();
   });
   document.addEventListener("change", (e) => { const s = e.target; if (s.id === "to") { to = s.value; word.set("zeroing:to", to); count("place", { to }); return draw({ keep: true }); } if (s.dataset?.set) { const { name, F } = parse(), id = s.id, p = new URLSearchParams(); for (const [a, v] of Object.entries({ ...F, [s.dataset.set]: s.value.trim() })) if (v) p.set(a, v); go(`#/${name}${p.toString() ? "?" + p : ""}`, true); setTimeout(() => $(id)?.focus({ preventScroll: true }), 0); } });
-  $("find").addEventListener("submit", (e) => { e.preventDefault(); const q = $("q").value.trim(); $("q").blur(); go(q ? ask({ q }) : "#/find"); if (q) count("search", { found: view.querySelectorAll(".grid .pc").length > 0 }); });
+  $("find").addEventListener("submit", (e) => { e.preventDefault(); const q = $("q").value.trim(); $("q").blur(); const url = /https?:\/\/[^\s]+/i.exec(q)?.[0] || (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+\/\S+$/i.test(q) ? "https://" + q : ""); if (url) { const same = L.items.find((i) => key(i.url).replace(/\/$/, "") === key(url.split(/[?#]/)[0]).replace(/\/$/, "")); if (same) return go("#/t/" + same.gid); location.href = `${BOOT}?url=${encodeURIComponent(url)}#product`; return; } go(q ? ask({ q }) : "#/find"); if (q) count("search", { found: view.querySelectorAll(".grid .pc").length > 0 }); });
   $("q").addEventListener("input", () => { $("clr").hidden = !$("q").value; });
   $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").close?.(); });
   // a picture that will not come is replaced by a drawn material, never by a broken square

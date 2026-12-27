@@ -12,7 +12,7 @@ E = X + "/e"; shutil.copytree(R + "/extension", E); m = json.load(open(E + "/man
 m["host_permissions"] = ["http://127.0.0.1/*"]; json.dump(m, open(E + "/manifest.json", "w"))  # a test can't press the toolbar button, so only the test copy may read this one address
 with sync_playwright() as p:
     try: c = p.chromium.launch_persistent_context(X + "/u", channel="chromium", headless=True, args=[f"--disable-extensions-except={E}", f"--load-extension={E}"])
-    except Exception as e: print("extension: skipped, no full Chromium here"); sys.exit(0)
+    except Exception: print("extension: skipped, no full Chromium here"); sys.exit(0)
     out = []; c.on("request", lambda r: out.append(r.url) if not r.url.startswith(("chrome-extension:", "chrome:", U, "data:")) else 0)
     t = c.new_page(); t.goto("chrome://extensions"); i = t.evaluate("async()=>(await chrome.developerPrivate.getExtensionsInfo())[0].id")
     def run(path):

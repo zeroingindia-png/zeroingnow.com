@@ -277,6 +277,10 @@
     "Code": "कोड",
     // how page
     "Open Boot": "Boot खोलें",
+    "Open the Zeroing app": "Zeroing ऐप खोलें", "The Zeroing app": "Zeroing ऐप", "Find it, compare it, see who made it": "ढूँढें, मिलाएँ, देखें किसने बनाया",
+    "What to do next": "अब क्या करें", "The same kind of thing, from makers whose pages tell you more. Not the same product. Nobody paid to be here.": "इसी तरह की चीज़ें, जिनके बनाने वाले पेज पर ज़्यादा बताते हैं। यही सामान नहीं। यहाँ आने के लिए किसी ने पैसे नहीं दिए।",
+    "This one is in the Zeroing app": "यह Zeroing ऐप में है", "Save it, compare it, see the maker ›": "सहेजें, मिलाएँ, बनाने वाले को देखें ›", "See more in the Zeroing app": "Zeroing ऐप में और देखें", "All from Indian makers ›": "सब भारतीय बनाने वालों से ›", "Look in the Zeroing app": "Zeroing ऐप में देखें", "Things from Indian makers ›": "भारतीय बनाने वालों की चीज़ें ›",
+    "Open it in the Zeroing app": "Zeroing ऐप में खोलें", "to save it, compare it or send it to someone.": "और सहेजें, मिलाएँ या किसी को भेजें।",
     "How Boot works, and how it earns": "Boot कैसे काम करता है, और कैसे कमाता है",
     "Boot reads a product page the way a careful shopper would, quotes what it finds, and tells you what is missing. It is free, and no brand can pay to change what it shows.": "Boot प्रोडक्ट पेज वैसे पढ़ता है जैसे एक सावधान ख़रीदार पढ़ेगा, जो मिलता है उसे उद्धृत करता है, और बताता है कि क्या नहीं है। यह मुफ़्त है, और कोई ब्रांड पैसे देकर इसके नतीजे नहीं बदल सकता।",
     "What happens when you paste a link": "लिंक पेस्ट करने पर क्या होता है",
@@ -529,7 +533,7 @@
     const un = k.match(/^Not known yet: (.+)\. Boot reads the brand's page live and quotes what it finds\.$/); if (un) return s.replace(k, "अभी पता नहीं: " + un[1].split(", ").map(cap).join(", ") + "। Boot ब्रांड का पेज अभी पढ़कर वही शब्द दिखाता है जो वहाँ हैं।");
     for (const [re, to] of RX) if (re.test(k)) return s.replace(k, k.replace(re, to)); return null; };
   const KEY = "boot:lang"; let lang = "en";
-  try { lang = localStorage.getItem(KEY) || localStorage.getItem("z:lang") || ((navigator.language || "").startsWith("hi") ? "hi" : "en"); } catch { /* storage off */ }
+  try { lang = localStorage.getItem("z:lang") || localStorage.getItem(KEY) || ((navigator.language || "").startsWith("hi") ? "hi" : "en"); } catch { /* storage off */ }
   if (lang === "hi") document.documentElement.classList.add("hi"); // before anything is drawn, so what draws itself in Hindi does so the first time
   const orig = new WeakMap(), attrsOrig = new WeakMap();
   const SKIP = "script,style,blockquote,q,.quote,.rv-body li p,input,textarea,[data-noi18n]";
