@@ -113,23 +113,23 @@
   const KIND_SETS = {
     wear: [["saree", /\b(saree|sari)s?\b/], ["kurta", /\bkurt(a|i|as|is)\b/], ["dupatta", /\b(dupatta|stole|scarf|scarves|shawl)s?\b/],
       ["set", /\bco-?ord|\bset\b/], ["shirt", /\bshirts?\b/], ["dress", /\bdress(es)?\b/], ["top", /\b(top|tee|t-shirt|blouse)s?\b/],
-      ["sandals", /\b(sandal|slide|slider|flip flop|chappal)s?\b/], ["shoes", /\b(shoe|loafer|sneaker|jutti|mojari|heel|wedge|slip-on)s?\b/], ["spectacles", /\bspectacles\b/], ["watch case", /\bwatch case\b/], ["tunic", /\b(tunic|kaftan|phiran|overshirt|jumper|jumpsuit)s?\b/], ["ensemble", /\bensembles?\b/], ["cloth", /\b(fabric|yarn)s?\b/],
+      ["sandals", /\b(sandal|slide|slider|flip flop|chappal|kolhapuri)s?\b/], ["shoes", /\b(shoe|loafer|sneaker|jutti|mojari|heel|wedge|mule|slip-on)s?\b/], ["spectacles", /\bspectacles\b/], ["watch case", /\bwatch case\b/], ["tunic", /\b(tunic|kaftan|phiran|overshirt|jumper|jumpsuit)s?\b/], ["ensemble", /\bensembles?\b/], ["cloth", /\b(fabric|yarn)s?\b/],
       ["trousers", /\b(pant|pants|trouser|trousers|pyjama|pajama|shorts|skirt)s?\b/], ["jacket", /\b(jacket|coat|bundi|vest)s?\b/],
       ["bag", /\b(bag|tote|jhola|sling|backpack|clutch|pouch|crossbody)e?s?\b/], ["wallet", /\b(wallet|card holder|purse)s?\b/], ["belt", /\bbelts?\b/],
       ["sunglasses", /\b(sunglass|sunglasses|eyewear|glasses)\b/], ["jewellery", /\b(earring|necklace|bangle|ring|bracelet|jhumka|pendant)s?\b/]],
-    home: [["cookware", /\b(tawa|patili|kadai|cooker|kalchatti|lagaan|chombu|cookware|pan|handi|skillet)s?\b/], ["furniture", /\b(chair|coffee table|desk|stool|magazine rack|bench|shelf)s?\b/], ["curtain", /\bcurtains?\b/], ["basket", /\bbaskets?\b/], ["coaster", /\bcoasters?\b/], ["table linen", /\b(napkin|runner|table cover|table mat|placemat)s?\b/], ["bottle", /\bbottles?\b/],
+    home: [["cookware", /\b(tawa|patili|kadai|cooker|kalchatti|lagaan|chombu|cookware|pan|handi|skillet|uruli|chatti|cooking pot|saucepan)s?\b/], ["furniture", /\b(chair|coffee table|desk|stool|magazine rack|bench|shelf)s?\b/], ["curtain", /\bcurtains?\b/], ["basket", /\bbaskets?\b/], ["coaster", /\bcoasters?\b/], ["table linen", /\b(napkin|runner|table cover|table mat|placemat)s?\b/], ["bottle", /\bbottles?\b/],
       ["cushion", /\b(cushion|pillow)s?\b/], ["rug", /\b(rug|dhurrie|durrie|carpet|mat)s?\b/], ["bedding", /\b(bedsheet|bed sheet|bedcover|quilt|razai|duvet|comforter)s?\b/],
       ["towel", /\b(towel|gamcha)s?\b/], ["mug", /\b(mug|cup|kulhad|tumbler|glass)s?\b/], ["tableware", /\b(plate|bowl|thali|katori|platter|tray|serveware|dinner)s?\b/],
       ["vase", /\b(vase|planter|pot)s?\b/], ["lamp", /\b(lamp|diya|lantern|light)s?\b/], ["candle", /\b(candle|incense|agarbatti|dhoop)s?\b/]],
     paper: [["journal", /\b(journal|notebook|diary|sketchbook|planner)s?\b/], ["pen", /\b(pen|pencil)s?\b/]],
-    food: [["tea", /\b(tea|chai)s?\b/], ["coffee", /\b(coffee|cold brew|espresso|filter)\b/], ["chocolate", /\b(chocolate|cacao|cocoa)\b/],
+    food: [["tea", /\b(tea|chai)s?\b(?!.*hot chocolate)/], ["coffee", /\b(coffee|cold brew|espresso|filter)\b/], ["chocolate", /\b(chocolate|cacao|cocoa)\b/],
       ["ghee", /\bghee\b/], ["honey", /\bhoney\b/], ["pickle", /\b(pickle|achaar|achar|chutney)s?\b/], ["spice", /\b(masala|spice|chilli|pepper|turmeric|haldi)s?\b/],
-      ["snack", /\b(namkeen|chips|snack|bhujia|makhana|nuts?)\b/], ["sweet", /\b(mithai|laddoo|ladoo|barfi|sweet)s?\b/],
-      ["breakfast", /\b(muesli|granola|oats|cereal|millet)s?\b/], ["spread", /\b(butter|spread|jam)s?\b/], ["bar", /\bbars?\b/], ["oil", /\boils?\b/]],
-    play: [["puzzle", /\bpuzzles?\b/], ["doll", /\bdolls?\b/], ["board game", /\b(board game|marbles|gilli|spinning top)\b/], ["book", /\bbooks?\b/], ["climber", /\b(pikler|tower|gym|slide|climber)\b/], ["toy", /\b(toy|vehicle|truck|slider|sorter|easel|set)s?\b/]],
-    art: [["class", /\b(masterclass|class|workshop)\b/], ["painting", /\bpaintings?\b/], ["embroidery", /\b(rumal|handkerchief|wall hanging)s?\b/]],
+      ["snack", /\b(namkeen|chips|snack|bhujia|makhana|cookies?|nuts?)\b/], ["sweet", /\b(mithai|laddoo|ladoo|barfi|thekua|sweet(?!s? (potato|corn|lime)))s?\b/],
+      ["flour", /\b(flour|atta)s?\b/], ["dal", /\b(dal|horse gram|soybean|rajma)s?\b/], ["breakfast", /\b(muesli|granola|oats|cereal|upma|millet)s?\b/], ["spread", /\b(butter|spread|jam|preserve|marmalade)s?\b/], ["bar", /\bbars?\b/], ["oil", /\boils?\b/]],
+    play: [["puzzle", /\bpuzzles?\b/], ["doll", /\bdolls?\b/], ["board game", /\b(board games?|chowkabara|bhadrakattam|pachisi|ludo|chess|snakes and ladders|marbles|gilli|spinning top)\b/], ["book", /\bbooks?\b/], ["climber", /\b(pikler|tower|gym|slide|climber)\b/], ["toy", /\b(toy|vehicle|truck|slider|sorter|easel|set)s?\b/]],
+    art: [["book", /\b(book|novel)s?\b/], ["class", /\b(masterclass|class|workshop)\b/], ["painting", /\bpaintings?\b/], ["embroidery", /\b(rumal|handkerchief|wall hanging)s?\b/]],
     trip: [["trip", /\b(trip|traverse|escape|safari|journey|winter|walk|trail|tour|stay)s?\b/]],
-    pet: [["chew", /\bchews?\b/], ["harness", /\bharness\b/], ["bed", /\b(bed|mat)\b/]], grow: [["seeds", /\bseeds?\b/], ["plant", /\bplants?\b/]], play2: [["harmonium", /\bharmonium\b/], ["drum", /\b(tabla|khol)\b/], ["yoga mat", /\byoga\b/], ["bat", /\bbats?\b/]], clean: [["cleaner", /\b(cleaner|detergent|dishwash\w*)\b/], ["wipes", /\b(towel|wipes?|sponge)\b/]],
+    pet: [["chew", /\bchews?\b/], ["harness", /\bharness\b/], ["bed", /\b(bed|mat)\b/]], grow: [["seeds", /\b(seeds?|tubers?|cuttings)\b/], ["plant", /\bplants?\b/]], play2: [["harmonium", /\bharmonium\b/], ["flute", /\b(flute|bansuri)s?\b/], ["drum", /\b(tabla|khol)\b/], ["yoga mat", /\byoga\b/], ["bat", /\bbats?\b/]], clean: [["cleaner", /\b(cleaner|detergent|dishwash\w*|laundry liquid|laundry wash|washing liquid)\b/], ["wipes", /\b(towel|wipes?|sponge)\b/]],
     care: [["cloth pads", /\b(pads?|period|liner)s?\b/]],
     body: [["sunscreen", /\b(sunscreen|sunblock|spf)\b/], ["cleanser", /\b(face ?wash|cleanser|cleansing)\b/], ["serum", /\bserums?\b/],
       ["gel", /\bgels?\b/], ["lip", /\blip\b/], ["make-up", /\b(kohl|kajal|lipstick|mascara|brow|lip oil|foundation|colour duo)s?\b/], ["mask", /\b(mask|scrub|ubtan|pack)s?\b/], ["moisturiser", /\b(moisturi[sz]er|cream|lotion|butter)s?\b/],
@@ -292,7 +292,7 @@
       ...(m.price != null && m.price_note ? [["Pack or size", m.price_note]] : []), ["Seen on", m.seen ? dateText(m.seen) + ", on the brand's own site" : null],
     ];
     const std = m.standard;
-    const go = `<div class="act"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.gone ? "See" : "Buy from"} ${esc(m.brand)} ↗</a>${mode.live}</div>${mode.app && !m.gone ? `<p class="inapp"><a href="${esc(mode.app)}">Open it in the Zeroing app</a> <span>to save it, compare it or send it to someone.</span></p>` : ""}`;
+    const go = `<div class="act"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.gone ? "See" : "Buy from"} ${esc(m.brand)} ↗</a>${mode.live}</div>${mode.app && !m.gone ? `<p class="inapp"><a href="${esc(mode.app)}">Open it in the Zeroing app</a> <span>to save it, compare it or send it to someone.</span></p><p class="inapp"><a href="../bought.html#${esc(new URLSearchParams({ n: m.name, s: m.brand, u: m.url, ...(m.price ? { p: Math.round(m.price) } : {}) }).toString())}">Bought it?</a> <span>Keep the last day to send it back.</span></p>` : ""}`;
     return `<article class="guide">
 <p class="crumb">${icon(m.category, 16)} <span>${esc(m.category)}</span></p>
 ${pic(m.image, 900, "gpic")}<h1>${esc(m.name)}</h1>

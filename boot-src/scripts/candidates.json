@@ -1,254 +1,294 @@
 {
  "brands": [
   {
-   "name": "GO DESi",
-   "id": "go-desi",
-   "url": "https://www.godesi.in/"
+   "name": "Green Heirloom",
+   "id": "green-heirloom",
+   "url": "https://www.greenheirloom.in"
   },
   {
-   "name": "Beyond Snack",
-   "id": "beyond-snack",
-   "url": "https://beyondsnack.in/"
+   "name": "Swadeshi Blessings",
+   "id": "swadeshi-blessings",
+   "url": "https://www.swadeshiblessings.in"
   },
   {
-   "name": "Sweet Karam Coffee",
-   "id": "sweet-karam-coffee",
-   "url": "https://sweetkaramcoffee.in/"
+   "name": "Essential Traditions by Kayal",
+   "id": "essential-traditions-by-kayal",
+   "url": "https://etbykayal.com"
   },
   {
-   "name": "Adukale",
-   "id": "adukale",
-   "url": "https://www.adukale.com/"
+   "name": "Terracotta by Sachii",
+   "id": "terracotta-by-sachii",
+   "url": "https://www.terracottabysachii.com"
   },
   {
-   "name": "Monsoon Harvest",
-   "id": "monsoon-harvest",
-   "url": "https://monsoonharvest.farm/"
-  },
-  {
-   "name": "Tea Trunk",
-   "id": "tea-trunk",
-   "url": "https://teatrunk.in/"
-  },
-  {
-   "name": "Boombay",
-   "id": "boombay",
-   "url": "https://boombay.in/"
-  },
-  {
-   "name": "Open Secret",
-   "id": "open-secret",
-   "url": "https://opensecret.in/"
-  },
-  {
-   "name": "Mannar Craft",
-   "id": "mannar-craft",
-   "url": "https://www.mannarcraft.com/"
-  },
-  {
-   "name": "Cumin Co",
-   "id": "cumin-co",
-   "url": "https://cuminco.com/"
+   "name": "Brahmaputra Fables",
+   "id": "brahmaputra-fables",
+   "url": "https://brahmaputrafables.in"
   },
   {
    "name": "Jaipur Rugs",
    "id": "jaipur-rugs",
-   "url": "https://www.jaipurrugs.com/in"
+   "url": "https://www.jaipurrugs.com"
   },
   {
-   "name": "Gulmohar Lane",
-   "id": "gulmohar-lane",
-   "url": "https://www.gulmoharlane.com/"
+   "name": "Shyam Ahuja",
+   "id": "shyam-ahuja",
+   "url": "https://www.shyamahuja.com"
   },
   {
-   "name": "Tisser",
-   "id": "tisser",
-   "url": "https://tisser.in/"
-  },
-  {
-   "name": "Bombay Shirt Company",
-   "id": "bombay-shirt-company",
-   "url": "https://www.bombayshirts.com/"
-  },
-  {
-   "name": "Korra Jeans",
-   "id": "korra-jeans",
-   "url": "https://www.korrajeans.com/"
-  },
-  {
-   "name": "Tailor and Circus",
-   "id": "tailor-and-circus",
-   "url": "https://www.tailorandcircus.com/"
-  },
-  {
-   "name": "Greendigo",
-   "id": "greendigo",
-   "url": "https://greendigo.com/"
-  },
-  {
-   "name": "Skola Toys",
-   "id": "skola-toys",
-   "url": "https://skola.toys/"
-  },
-  {
-   "name": "Fairkraft Creations",
-   "id": "fairkraft-creations",
-   "url": "https://www.fairkraftcreations.com/"
-  },
-  {
-   "name": "Imagimake",
-   "id": "imagimake",
-   "url": "https://imagimake.com/"
-  },
-  {
-   "name": "PlayShifu",
-   "id": "playshifu",
-   "url": "https://www.playshifu.com/"
-  },
-  {
-   "name": "Fix My Curls",
-   "id": "fix-my-curls",
-   "url": "https://www.fixmycurls.com/"
-  },
-  {
-   "name": "Nat Habit",
-   "id": "nat-habit",
-   "url": "https://nathabit.in/"
-  },
-  {
-   "name": "Soulflower",
-   "id": "soulflower",
-   "url": "https://www.soulflower.in/"
-  },
-  {
-   "name": "Toteteca",
-   "id": "toteteca",
-   "url": "https://www.toteteca.com/"
-  },
-  {
-   "name": "The Postbox",
-   "id": "the-postbox",
-   "url": "https://thepostbox.in/"
-  },
-  {
-   "name": "Heads Up For Tails",
-   "id": "heads-up-for-tails",
-   "url": "https://headsupfortails.com/"
-  },
-  {
-   "name": "Sirona",
-   "id": "sirona",
-   "url": "https://www.thesirona.com/"
-  },
-  {
-   "name": "Alicia Souza",
-   "id": "alicia-souza",
-   "url": "https://aliciasouza.com/"
-  },
-  {
-   "name": "The Ink Bucket",
-   "id": "the-ink-bucket",
-   "url": "https://www.theinkbucket.in/"
-  },
-  {
-   "name": "Matrikas",
-   "id": "matrikas",
-   "url": "https://www.matrikas.co/"
-  },
-  {
-   "name": "Nightingale",
-   "id": "nightingale",
-   "url": "https://nightingale.co.in/"
-  },
-  {
-   "name": "Ekam",
-   "id": "ekam",
-   "url": "https://www.ekamonline.com/"
-  },
-  {
-   "name": "Givson",
-   "id": "givson",
-   "url": "https://www.givson.com/"
-  },
-  {
-   "name": "Synco",
-   "id": "synco",
-   "url": "https://syncocarrom.com/"
+   "name": "Nurpu",
+   "id": "nurpu",
+   "url": "https://nurpu.in"
   },
   {
    "name": "Charaka",
    "id": "charaka",
-   "url": "https://charaka.in/"
+   "url": "https://www.charaka.in"
   },
   {
-   "name": "Himalayan Weavers",
-   "id": "himalayan-weavers",
-   "url": "https://himalayanweavers.org/"
+   "name": "Kilmora",
+   "id": "kilmora",
+   "url": "https://www.kilmora.in"
   },
   {
-   "name": "Tula",
-   "id": "tula",
-   "url": "https://tula.org.in/"
+   "name": "Agapi Sikkim",
+   "id": "agapi-sikkim",
+   "url": "https://agapisikkim.com"
   },
   {
-   "name": "Move Ability",
-   "id": "move-ability",
-   "url": "https://www.moveability.in/"
+   "name": "BubbleNut Wash",
+   "id": "bubblenut-wash",
+   "url": "https://bubblenutwash.com"
   },
   {
-   "name": "Animal Factory",
-   "id": "animal-factory",
-   "url": "https://www.animalfactoryamps.com/"
+   "name": "PureCult",
+   "id": "purecult",
+   "url": "https://www.purecult.in"
   },
   {
-   "name": "Trupti Karjinni",
-   "id": "trupti-karjinni",
-   "url": "https://bluepinestudios.com/"
+   "name": "Gramiyaa",
+   "id": "gramiyaa",
+   "url": "https://gramiyaa.com"
   },
   {
-   "name": "Brustro",
-   "id": "brustro",
-   "url": "https://brustro.in/"
+   "name": "Shuddh Swad",
+   "id": "shuddh-swad",
+   "url": "https://shuddhswad.shop"
   },
   {
-   "name": "Menorah Stationery",
-   "id": "menorah-stationery",
-   "url": "https://menorahstationery.com/"
+   "name": "Esah Tea",
+   "id": "esah-tea",
+   "url": "https://esahtea.com"
   },
   {
-   "name": "Pepper Agro",
-   "id": "pepper-agro",
-   "url": "https://pepperagro.in/"
+   "name": "Woolah",
+   "id": "woolah",
+   "url": "https://woolahtea.com"
   },
   {
-   "name": "Sunbird Straws",
-   "id": "sunbird-straws",
-   "url": "https://sunbirdstraws.com/"
+   "name": "Ogmo Foods",
+   "id": "ogmo-foods",
+   "url": "https://ogmofoods.com"
   },
   {
-   "name": "Bambrew",
-   "id": "bambrew",
-   "url": "https://bambrew.in/"
+   "name": "Millium",
+   "id": "millium",
+   "url": "https://millium.in"
   },
   {
-   "name": "Woodgeek",
-   "id": "woodgeek",
-   "url": "https://woodgeekstore.com/"
+   "name": "Needledust",
+   "id": "needledust",
+   "url": "https://www.needledust.com/"
   },
   {
-   "name": "Moonray",
-   "id": "moonray",
-   "url": "https://moonray.in/"
+   "name": "Banjaaran Studio",
+   "id": "banjaaran-studio",
+   "url": "https://banjaaranstudio.com/"
   },
   {
-   "name": "Kiro Beauty",
-   "id": "kiro-beauty",
-   "url": "https://kirobeauty.com/"
+   "name": "Foret",
+   "id": "foret",
+   "url": "https://www.foretstore.com/"
   },
   {
-   "name": "Kaash Studio",
-   "id": "kaash-studio",
-   "url": "https://kaashstudio.com/"
+   "name": "Studio Beej",
+   "id": "studio-beej",
+   "url": "https://studiobeej.com/"
+  },
+  {
+   "name": "Without",
+   "id": "without",
+   "url": "https://shop.without.live/"
+  },
+  {
+   "name": "Bhuttico",
+   "id": "bhuttico",
+   "url": "https://bhuttico.com/"
+  },
+  {
+   "name": "Malkha",
+   "id": "malkha",
+   "url": "https://malkha.in/"
+  },
+  {
+   "name": "Vrajbhoomi",
+   "id": "vrajbhoomi",
+   "url": "https://vrajbhoomi.in/"
+  },
+  {
+   "name": "Shalom Ooty",
+   "id": "shalom-ooty",
+   "url": "https://shalomooty.com/"
+  },
+  {
+   "name": "Pabiben",
+   "id": "pabiben",
+   "url": "https://pabiben.com/"
+  },
+  {
+   "name": "Mithilasmita",
+   "id": "mithilasmita",
+   "url": "https://mithilasmita.com/"
+  },
+  {
+   "name": "Sawantwadi Palace",
+   "id": "sawantwadi-palace",
+   "url": "https://sawantwadipalace.com/Art"
+  },
+  {
+   "name": "Punam Flutes",
+   "id": "punam-flutes",
+   "url": "https://punamflutes.com/"
+  },
+  {
+   "name": "Radhe Flutes",
+   "id": "radhe-flutes",
+   "url": "https://www.radheflutes.com/"
+  },
+  {
+   "name": "Anubodh",
+   "id": "anubodh",
+   "url": "https://www.anubodh.com/anubodh.php"
+  },
+  {
+   "name": "Hemen & Co",
+   "id": "hemen-and-co",
+   "url": "http://www.hemenandco.com/"
+  },
+  {
+   "name": "Kavade",
+   "id": "kavade",
+   "url": "https://kavade.org/"
+  },
+  {
+   "name": "Tulika",
+   "id": "tulika",
+   "url": "https://www.tulikabooks.com/"
+  },
+  {
+   "name": "Katha",
+   "id": "katha",
+   "url": "https://books.katha.org/"
+  },
+  {
+   "name": "Eklavya Pitara",
+   "id": "eklavya-pitara",
+   "url": "https://eklavyapitara.in/"
+  },
+  {
+   "name": "Vanastree",
+   "id": "vanastree",
+   "url": "https://vanastree.org/"
+  },
+  {
+   "name": "Lana Paws",
+   "id": "lana-paws",
+   "url": "https://lanapaws.com/"
+  },
+  {
+   "name": "Stonesoup",
+   "id": "stonesoup",
+   "url": "https://stonesoup.in/"
+  },
+  {
+   "name": "Avni",
+   "id": "avni",
+   "url": "https://www.myavni.com/"
+  },
+  {
+   "name": "Juru Yoga",
+   "id": "juru-yoga",
+   "url": "https://juruyoga.com/"
+  },
+  {
+   "name": "Moonj",
+   "id": "moonj",
+   "url": "https://moonj.shop/"
+  },
+  {
+   "name": "Tamna",
+   "id": "tamna",
+   "url": "https://tamna.in/"
+  },
+  {
+   "name": "Grass Crafts",
+   "id": "grass-crafts",
+   "url": "https://grasscrafts.com/"
+  },
+  {
+   "name": "Dharini",
+   "id": "dharini",
+   "url": "https://dharini.co.in/"
+  },
+  {
+   "name": "Pinecone India",
+   "id": "pinecone-india",
+   "url": "https://pineconeindia.in/"
+  },
+  {
+   "name": "Craftizen",
+   "id": "craftizen",
+   "url": "https://shop.craftizen.org/"
+  },
+  {
+   "name": "Nei Native",
+   "id": "nei-native",
+   "url": "https://neinative.com/"
+  },
+  {
+   "name": "SOS Organics",
+   "id": "sos-organics",
+   "url": "https://sosorganics.com/"
+  },
+  {
+   "name": "Himjoli",
+   "id": "himjoli",
+   "url": "https://himjoli.com/"
+  },
+  {
+   "name": "Lakyrsiew",
+   "id": "lakyrsiew",
+   "url": "https://lakyrsiew.com/"
+  },
+  {
+   "name": "Wah Tea",
+   "id": "wah-tea",
+   "url": "https://wahtea.com/"
+  },
+  {
+   "name": "Hooga Seeds",
+   "id": "hooga-seeds",
+   "url": "https://hoogaseeds.com/"
+  },
+  {
+   "name": "Kalapuri",
+   "id": "kalapuri",
+   "url": "https://kalapuri.com/"
+  },
+  {
+   "name": "Varnam Craft",
+   "id": "varnam-craft",
+   "url": "https://varnam.co.in/"
   }
  ]
 }
