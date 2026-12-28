@@ -18,6 +18,7 @@ echo "== fair"; python3 tests/test_fair.py
 echo "== price tag"; node tests/test_tag.mjs
 echo "== gold standard"; node tests/test_gold.mjs
 node --no-warnings tests/test_usp.mjs
+echo "== close matches"; python3 tests/test_close.py
 echo "== connector for Claude and ChatGPT"; node --no-warnings tests/test_connector.mjs
 echo "== creators"; node --no-warnings tests/test_creators.mjs
 echo "== workshops"; node --no-warnings tests/test_workshops.mjs

@@ -77,6 +77,15 @@ Every bot that works on Boot (shopper, price, competitor, product expert, trust,
 
 Every word a person reads also follows [COPY.md](COPY.md): twelve rules, and eight readers from Johor Bahru to Kochi who judge each page.
 
+## Thin shelves: fill a few every Monday (from 28 December 2026)
+A check in Boot ends with "What to do next": the same kind of thing whose page tells more. It is only as good as our shelves. So each week:
+1. `node scripts/thin-shelves.mjs 2` names the thinnest kinds. Pick three.
+2. A sourcing bot looks for makers with their own shop, prices in rupees, and people or a place we can name. Search first; put the leads in `scripts/candidates.json`. No Pakistani brands, no resellers who don't say who makes things, nothing owned by a multinational.
+3. Run "Careful reading" on GitHub with `what: makers` and a new tag. It reads public pages only, obeys robots.txt and stops where a shop says no. We don't get round a no.
+4. A writing bot keeps or leaves out each maker, from what the pages say. A second bot tries to prove it wrong. Prices, addresses and pictures come from the reading, never from a bot's memory.
+5. Nothing that lives on a health claim. No "pure", "natural", "best" in our words.
+**When nothing is close, Boot says so.** Don't loosen the match to look full.
+
 ## A. Purpose (1–10)
 1. Answer one question well: "I'm about to buy this. Is it worth my money, and is there something better?"
 2. Intent before features: help shoppers know what they buy and help honest makers get found.

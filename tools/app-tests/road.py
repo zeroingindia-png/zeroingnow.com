@@ -15,7 +15,7 @@ with sync_playwright() as p:
         assert g.evaluate("document.documentElement.scrollWidth")<=w
         g.evaluate("r=>renderProduct(r)",res("https://somewhere.example.in/p/k","Block print cotton kurta","Somewhere",1499)); h=g.locator("#pnext .nx a").first; t=h.locator(".nt > b").inner_text(); h.click(); g.wait_for_selector("h1"); g.wait_for_timeout(1500); print('   lands on:',g.url.split('/',3)[3][:70],'|',g.inner_text("h1")[:50],'|',t[:40])
         # a product page opens the same thing in the app
-        g.goto(B+"boot/guides/mitticool-clay-cooker-3-litres.html"); print('   guide link:',g.locator('.inapp a').get_attribute('href')); g.locator('.inapp').screenshot(path=f"/tmp/nx{w}_g.png")
+        g.goto(B+"boot/guides/mitticool-clay-cooker-3-litres.html"); print('   guide link:',g.locator('.inapp a').first.get_attribute('href')); g.locator('.inapp').first.screenshot(path=f"/tmp/nx{w}_g.png")
         # a pasted link in the app
         g.goto(B+"app/"); g.wait_for_selector(".pc"); g.fill("#q","https://mitticool.com/product/clay-cooker-3-liters/?utm=1"); g.press("#q","Enter"); g.wait_for_timeout(700); print('   known link ->',g.url[-60:])
         g.goto(B+"app/"); g.wait_for_selector(".pc"); g.fill("#q","www.some-shop.in/products/blue-kurta"); g.press("#q","Enter"); g.wait_for_timeout(1500); print('   unknown link ->',g.url[21:130],g.input_value('#purl')); print('   errors',er); c.close()

@@ -277,8 +277,11 @@
     "Code": "कोड",
     // how page
     "Open Boot": "Boot खोलें",
+    "Bought it?": "ख़रीद लिया?", "Keep the last day to send it back.": "लौटाने का आख़िरी दिन रख लीजिए।", "← Back to the Zeroing app": "← Zeroing ऐप पर वापस",
     "Open the Zeroing app": "Zeroing ऐप खोलें", "The Zeroing app": "Zeroing ऐप", "Find it, compare it, see who made it": "ढूँढें, मिलाएँ, देखें किसने बनाया",
     "What to do next": "अब क्या करें", "The same kind of thing, from makers whose pages tell you more. Not the same product. Nobody paid to be here.": "इसी तरह की चीज़ें, जिनके बनाने वाले पेज पर ज़्यादा बताते हैं। यही सामान नहीं। यहाँ आने के लिए किसी ने पैसे नहीं दिए।",
+    "The same kind of thing, from other makers. Their pages don't tell you more than this one, so ask before you buy. Nobody paid to be here.": "इसी तरह की चीज़ें, दूसरे बनाने वालों से। इनके पेज भी इससे ज़्यादा नहीं बताते, इसलिए ख़रीदने से पहले पूछ लें। यहाँ आने के लिए किसी ने पैसे नहीं दिए।",
+    "We have nothing very close to this yet. These are the nearest, and their pages tell you more. Nobody paid to be here.": "इससे बहुत मिलती-जुलती चीज़ अभी हमारे पास नहीं है। ये सबसे क़रीब हैं, और इनके पेज ज़्यादा बताते हैं। यहाँ आने के लिए किसी ने पैसे नहीं दिए।",
     "This one is in the Zeroing app": "यह Zeroing ऐप में है", "Save it, compare it, see the maker ›": "सहेजें, मिलाएँ, बनाने वाले को देखें ›", "See more in the Zeroing app": "Zeroing ऐप में और देखें", "All from Indian makers ›": "सब भारतीय बनाने वालों से ›", "Look in the Zeroing app": "Zeroing ऐप में देखें", "Things from Indian makers ›": "भारतीय बनाने वालों की चीज़ें ›",
     "Open it in the Zeroing app": "Zeroing ऐप में खोलें", "to save it, compare it or send it to someone.": "और सहेजें, मिलाएँ या किसी को भेजें।",
     "How Boot works, and how it earns": "Boot कैसे काम करता है, और कैसे कमाता है",
