@@ -41,7 +41,7 @@ const brands = readdirSync(dir).filter((f) => f.endsWith(".json"))
 const VAGUE = new Set(["Freedom Tree", "Raw Mango", "Suta"]);
 const TESTS = { "independent": (b) => !OWNERS[b.name] && !LINKED[b.name], "people named": (b) => b.founders.length > 0, "a place": (b) => !!(b.city || b.state),
   "a craft, material or skill named": (b) => !!b.craft && !VAGUE.has(b.name), "a story with a source": (b) => !!b.story && (b.sources || []).some((s) => /story/.test(s.fact)), "someone other than the brand has written about it": (b) => !has(b, /brand source only/i) };
-const SHELF = new Set(["new-shelves.json", "desk-dec-2.json", "niche-beyond.json", "thin-shelves.json"].flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8"))).map((b) => b.name)); // added to fill the shelves; the 100 was closed before they came
+const SHELF = new Set(readdirSync(dir).filter((f) => f.endsWith(".json") && !["desk-dec.json", "existing-a.json", "existing-b.json", "extra.json", "new-craft.json", "new-daily.json", "niche-checked.json", "niche-culture.json", "niche-east.json", "niche-last.json", "niche-more.json", "niche-south-west.json"].includes(f)).flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8"))).map((b) => b.name)); // added to fill the shelves; the 100 was closed before they came. Any new file is outside it by itself
 const passes = (b) => !SHELF.has(b.name) && Object.values(TESTS).every((t) => t(b)), missing = (b) => Object.entries(TESTS).filter(([, t]) => !t(b)).map(([n]) => n);
 const place = (b) => [b.city, b.state].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");
 
