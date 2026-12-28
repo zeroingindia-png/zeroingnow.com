@@ -990,35 +990,35 @@ Journal · What we found
 
 ## What product pages leave out
 
-We read product pages from 323 Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. 2 in 100 name someone who made the thing.
+We read product pages from 324 Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. 2 in 100 name someone who made the thing.
 
 24 December 2026 3 min read
 
-Pick up a mango at the market and you can ask who grew it. Online, you get a picture and a price. We wanted to know how much a shopper in India can really find out before paying, so Boot, our free page reader, reads their pages for you. So far it has read 1,855 product pages from 323 Indian makers.
+Pick up a mango at the market and you can ask who grew it. Online, you get a picture and a price. We wanted to know how much a shopper in India can really find out before paying, so Boot, our free page reader, reads their pages for you. So far it has read 1,856 product pages from 324 Indian makers.
 
 These are not careless sellers. They are makers we went looking for because they care about how a thing is made. That is what makes the answers worth reading.
 
-### Out of 1,855 pages, how many tell you
+### Out of 1,856 pages, how many tell you
 
-- How to reach the brand 93%
+- How to reach the brand 96%
 
-- How long delivery takes, or what it costs 90%
+- How long delivery takes, or what it costs 92%
 
-- How many days you have to send it back 78%
+- How many days you have to send it back 81%
 
-- How it is made 56%
+- How it is made 55%
 
-- When your money comes back 45%
+- When your money comes back 48%
 
 - The country it comes from 45%
 
-- The town, workshop or people behind it 43%
+- The town, workshop or people behind it 44%
 
-- Who pays to send it back 40%
+- Who pays to send it back 42%
 
-- What the packaging is 19%
+- What the packaging is 20%
 
-- Where the main material comes from 18%
+- Where the main material comes from 19%
 
 - Where a complaint goes 16%
 
@@ -1026,13 +1026,13 @@ These are not careless sellers. They are makers we went looking for because they
 
 ### 40 names
 
-Boot found a person or group credited by name on 40 of the 1,855 pages. Some of them may be designers. So even among people who love making things, the maker is the easiest part to leave out.
+Boot found a person or group credited by name on 40 of the 1,856 pages. Some of them may be designers. So even among people who love making things, the maker is the easiest part to leave out.
 
 It can be done. Ethicus, in Pollachi, sells a sari whose page says it was handwoven by Mr. N. Ganesh and took 15 days. One line. It changes how you look at the cloth.
 
 ### The money questions
 
-Out of every 100 pages, 60 do not say who pays the courier if you send something back, and 55 do not say when the refund arrives. Neither is a small thing, and both take one sentence to fix.
+Out of every 100 pages, 58 do not say who pays the courier if you send something back, and 52 do not say when the refund arrives. Neither is a small thing, and both take one sentence to fix.
 
 ### Four questions to ask before you pay
 
@@ -2410,7 +2410,7 @@ One stall is easy to miss. A whole lane is not. Homegrown Indian brands side by 
 
 17 December 2026 2 min read
 
-Everything you own was made by someone. A shop will tell you the price, the size and how fast it can arrive. It will rarely tell you who. We read 1,855 product pages from Indian makers and found a name on 40.
+Everything you own was made by someone. A shop will tell you the price, the size and how fast it can arrive. It will rarely tell you who. We read 1,856 product pages from Indian makers and found a name on 40.
 
 Zeroing exists to put that back. A place to find almost anything made in India, where the maker is not a footnote. Every thing has a tag, and the tag turns round.
 
