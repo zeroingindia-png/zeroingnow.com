@@ -83,6 +83,11 @@ A thing is finished when people can see it, not when it is sent.
 2. **Update.** Ask where else it shows: front page, Boot, the app, The Other Details, `/android`, `/ios`, `/get-boot`, share pictures, Hindi. Screens of the app are taken again with `tools/get/shots.py` when the app's look changes.
 3. **Recheck.** Wait for "Publish site" to finish and for its check to be green, then open the live page yourself and look. Say "live" only after that.
 
+## Voice and music in every film (from 28 December 2026)
+1. **Voice A, always.** The reader of the sari film: Kokoro `hm_psi`, in English and in Hindi, read with direction (no two lines start at the same height, pauses differ, the last word slows). Say in the caption that a computer reads it. Anshul's own voice only if he asks for it.
+2. **Only music made for Zeroing.** Our own notes and beats, played by our own script. No library tunes, even "royalty free" ones: several of those are registered with YouTube and brought claims. Four ready pieces: calm, bright with a beat, slow and warm, opening day.
+3. Music sits about 17 dB under the voice. Upload, then read YouTube's Checks step before making a film public.
+
 ## Thin shelves: fill a few every Monday (from 28 December 2026)
 A check in Boot ends with "What to do next": the same kind of thing whose page tells more. It is only as good as our shelves. So each week:
 1. `node scripts/thin-shelves.mjs 2` names the thinnest kinds. Pick three.
@@ -91,6 +96,7 @@ A check in Boot ends with "What to do next": the same kind of thing whose page t
 4. A writing bot keeps or leaves out each maker, from what the pages say. A second bot tries to prove it wrong. Prices, addresses and pictures come from the reading, never from a bot's memory.
 5. Nothing that lives on a health claim. No "pure", "natural", "best" in our words.
 6. **What worked on 28 December.** Four search bots found 35 leads. A plain list of 99 names and home pages, read by our own reader on GitHub from a side branch (never main: a push to main sends the engine out), opened 73 sites and brought back 561 products for free. Search bots are for finding names; the reader is for facts. Two writers kept 34, the judge kept 30, 27 went on.
+   **Look at every picture before it goes on.** Put all the new ones on one sheet. No size chart, price poster, "50% off" sticker or cut-off thing as the first picture: choose a clean one from the same page and add `"keep":true`, so the daily reading leaves it alone.
 7. **No number is typed into a page.** Pages read, names found, things and makers are counted by `count.py` when the site is built. In a page write `{PAGES}`, `{NAMED}`, `{THINGS}`. Hindi for a sentence with a number is a pattern, not a fixed line.
 8. After adding makers, run "Daily price record" with "Read every brand's policy pages", so new pages are read as deeply as old ones before they are counted.
 **When nothing is close, Boot says so.** Don't loosen the match to look full.

@@ -117,7 +117,7 @@
    "cat": "Clothing",
    "url": "https://www.bunai.com/products/abigail-adorn-white-printed-designer-cotton-co-ord-set-for-women-online",
    "price": 2100,
-   "mrp": null,
+   "mrp": 3000,
    "checked": "2026-12-22",
    "heart": "Made in Jaipur, where hand block printing is still a living trade.",
    "quote": "Manufactured by: BUNAI PRIVATE LIMITED … SITAPURA, Jaipur, Rajasthan",
@@ -135,10 +135,10 @@
     }
    ],
    "gold": [
-    20,
+    21,
     32,
     2,
-    "town quantity how checked price lowest30 voices credit source last pack refund"
+    "town quantity how checked lowest30 voices credit source last pack refund"
    ],
    "seen": "2026-12-28"
   },
@@ -210,10 +210,10 @@
     }
    ],
    "gold": [
-    21,
+    22,
     31,
     3,
-    "quantity checked price mrp voices credit grievance pack cancel refund"
+    "quantity checked mrp voices credit grievance pack cancel refund"
    ],
    "seen": "2026-12-28"
   }
