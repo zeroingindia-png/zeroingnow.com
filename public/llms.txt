@@ -1,6 +1,6 @@
 # Zeroing
 
-> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,000 things from 302 Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. There are pages on 347 brands. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.
+> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,700 things from 302 Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. There are pages on 347 brands. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.
 
 ## Brands
 - [Indso](https://zeroingnow.com/brands/indso): Skincare gels that start in the kitchen. Shop: https://indso.in.
@@ -45,7 +45,7 @@
 - [Map of India](https://zeroingnow.com/boot/india/): tap a state, then a district, to see what it is known for, from the government's One District One Product list, and the makers we know there. In English and Hindi
 - [Names India protects](https://zeroingnow.com/boot/names/): protected names (GI tags) state by state, what a tag doesn't tell you, and thirty old things with room to grow. In English and [Hindi](https://zeroingnow.com/boot/names/hi.html)
 - [Journal](https://zeroingnow.com/journal/): short, sourced notes from Zeroing and Boot
-- [What 1,031 product pages leave out](https://zeroingnow.com/journal/what-product-pages-leave-out): We read product pages from 155 Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. Three in a hundred name someone who made the thing.
+- [What product pages leave out](https://zeroingnow.com/journal/what-product-pages-leave-out): We read product pages from 296 Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. 2 in 100 name someone who made the thing.
 - [Sustainable brands in India: how to tell who means it](https://zeroingnow.com/journal/sustainable-brands-in-india): The word is easy to print. Five questions that test a green claim, what India's rules now ask of brands, and eleven makers who name exactly what they do.
 - [Ten small studios with one good idea for the home](https://zeroingnow.com/journal/ten-for-the-home): Lamps, cups, calendars and small ceramic animals. Ten design studios we found mostly through their ads on Instagram and Facebook, and what each one does.
 - [India protects 822 names. Who made yours?](https://zeroingnow.com/journal/names-india-protects): A tea, a chilli, a mirror, a sandal. India protects the names of what its towns make. Here is what that does, what it leaves out, and thirty old things with room to grow.

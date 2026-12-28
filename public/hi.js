@@ -17,7 +17,7 @@
 @font-face{font-family:Hind;src:url(/fonts/hind-600.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
 html.hi body{font-family:var(--sans,system-ui),Hind,sans-serif;line-height:1.65}html.hi h1,html.hi h2,html.hi h3,html.hi .display{font-family:inherit;font-weight:700;line-height:1.3;letter-spacing:0}
 html.hi body,html.hi button,html.hi input{font-family:"General Sans",system-ui,Hind,sans-serif}
-.zlang{border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:5px 12px;font:600 .85rem/1 system-ui,Hind,sans-serif;cursor:pointer;opacity:.85}`;
+.zlang{border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:0 14px;min-height:40px;font:600 .9rem/1 system-ui,Hind,sans-serif;cursor:pointer;opacity:.9}`;
   document.head.appendChild(css);
   function start() {
     const menu = document.getElementById("menu-open"), host = menu ? menu.parentElement : document.querySelector("header");
@@ -29,7 +29,7 @@ html.hi body,html.hi button,html.hi input{font-family:"General Sans",system-ui,H
     }
     if (lang === "hi") {
       try { localStorage.setItem(KEY, "hi"); } catch { /* ignore */ }
-      document.documentElement.lang = "hi"; document.documentElement.classList.add("hi"); const go = () => { ({ HI, RX } = window.ZWORDS); walk(document.body); new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((x) => x.nodeType === 1 && walk(x)))).observe(document.body, { childList: true, subtree: true }); };
+      document.documentElement.lang = "hi"; document.documentElement.classList.add("hi"); const go = () => { ({ HI, RX } = window.ZWORDS); walk(document.body); new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((x) => { const n = x.nodeType === 1 ? x : x.nodeType === 3 ? x.parentElement : null; if (n) walk(n); /* a message written later is a bare piece of text */ }))).observe(document.body, { childList: true, subtree: true }); };
       if (window.ZWORDS) go(); else { addEventListener("z:words", go, { once: true }); const w = document.createElement("script"); w.src = "/hi-words.js"; document.head.appendChild(w); }
     } else { try { localStorage.setItem(KEY, "en"); } catch { /* ignore */ } }
   }

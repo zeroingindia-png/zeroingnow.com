@@ -54,17 +54,25 @@
     el.textContent = m + ' min read'; el.hidden = false;
   });
 
+  // a page left open over midnight on 31 December shows the opened door when someone comes back to it
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && document.querySelector('template[data-day]') && Date.now() >= Date.UTC(2026, 11, 31, 18, 30)) location.reload(); });
+
   // phone menu
   var overlay = document.getElementById('overlay');
   var openBtn = document.getElementById('menu-open');
   var closeBtn = document.getElementById('menu-close');
   var behind = document.querySelector('main'); // while the menu is open the page behind it can't be reached, by Tab or by a screen reader
+  var opened = 0;
   function closeMenu(refocus) { overlay.hidden = true; if (behind) behind.inert = false; if (head) head.inert = false; document.documentElement.classList.remove('menu-on'); openBtn.setAttribute('aria-expanded', 'false'); if (refocus) openBtn.focus({ preventScroll: true }); }
   if (overlay && openBtn && closeBtn) {
-    openBtn.addEventListener('click', function () { overlay.hidden = false; if (behind) behind.inert = true; if (head) head.inert = true; overlay.scrollTop = 0; document.documentElement.classList.add('menu-on'); openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus({ preventScroll: true }); });
-    closeBtn.addEventListener('click', function () { closeMenu(true); });
-    overlay.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeMenu(true); });
+    openBtn.addEventListener('click', function () { opened = Date.now(); try { history.pushState({ menu: 1 }, ''); } catch (e) { /* fine */ } overlay.hidden = false; if (behind) behind.inert = true; if (head) head.inert = true; overlay.scrollTop = 0; document.documentElement.classList.add('menu-on'); openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus({ preventScroll: true }); });
+    // the phone's own Back closes the menu, and a quick double tap doesn't open it and shut it again
+    var shut = function () { if (history.state && history.state.menu) history.back(); else closeMenu(true); };
+    closeBtn.addEventListener('click', function () { if (Date.now() - opened > 400) shut(); });
+    window.addEventListener('popstate', function () { if (!overlay.hidden) closeMenu(true); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && !overlay.hidden) closeMenu(false); });
+    overlay.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; closeMenu(false); if (history.state && history.state.menu && !e.metaKey && !e.ctrlKey) { e.preventDefault(); location.replace(a.href); } }); // the page takes the menu's place, so one Back is enough
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) shut(); });
   }
 
   // the one motion: content fades up gently as it arrives
@@ -294,9 +302,10 @@
       };
       if (data.company_website) { status.textContent = DONE[form.dataset.form] || 'Thank you.'; button.disabled = false; return; }
       // the letter: the engine sends one email to confirm. If it can't, the request reaches our inbox like any other form
+      var byHand = function () { return viaMail().then(function (r) { if (r.ok) r.say = 'Our mail is busy right now. We have your request and will write to you.'; return r; }); };
       var viaEngine = function () {
         return fetch('https://zeroing-boot.zeroingindia.workers.dev/api/letter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: data.email, agree: data.consent }) })
-          .then(function (r) { return r.json(); }).then(function (j) { if (j.asked) return { ok: true, say: j.say }; if (j.error && !j.off) return { ok: false, error: j.error }; return viaMail(); }, viaMail);
+          .then(function (r) { return r.json(); }).then(function (j) { if (j.asked) return { ok: true, say: j.say }; if (j.error && !j.off) return { ok: false, error: j.error }; return byHand(); }, byHand);
       };
       // GitHub Pages has no form server, so entries go straight to the inbox by email
       (data.form === 'newsletter' ? viaEngine() : viaMail())

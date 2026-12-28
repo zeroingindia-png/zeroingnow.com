@@ -47,8 +47,8 @@
     "This is the Zeroing app. Find a product made in India, see who made it, and buy it in the maker's own shop. Free to use.": "यह Zeroing ऐप है। भारत में बनी कोई चीज़ खोजें, देखें किसने बनाई, और बनाने वाले की अपनी दुकान से ख़रीदें। इस्तेमाल मुफ़्त है।",
     "You can complain about anything on this site, in the app or in Boot. That includes a listing, a maker or brand shown here, a review or a comment, your account, and how we handle your details. Tell us which page it is on and what is wrong. We acknowledge every complaint within 24 hours, send you a copy of it as we have written it down, and aim to resolve it within 15 days. You can also call the National Consumer Helpline on 1915 at any time.": "आप इस साइट, ऐप या Boot की किसी भी बात की शिकायत कर सकते हैं। इसमें कोई चीज़, यहाँ दिखाया गया कोई बनाने वाला या ब्रांड, कोई समीक्षा या टिप्पणी, आपका खाता, और आपकी जानकारी का इस्तेमाल शामिल है। बताइए कि बात किस पेज की है और क्या ग़लत है। हम हर शिकायत मिलने की सूचना 24 घंटे में देते हैं, जैसा हमने दर्ज किया उसकी एक प्रति आपको भेजते हैं, और 15 दिन में सुलझाने की कोशिश करते हैं। आप कभी भी राष्ट्रीय उपभोक्ता हेल्पलाइन 1915 पर भी फ़ोन कर सकते हैं।",
     // delivery, returns and payments
-    "Reaches you in 5 to 7 days. Postage, if any, shows at checkout.": "5 से 7 दिन में पहुँचता है। डाक ख़र्च, अगर हो, भुगतान के समय दिखेगा।",
-    "Reaches you in 5 to 7 days. Free postage in India. No cash on delivery.": "5 से 7 दिन में पहुँचता है। भारत में डाक मुफ़्त। कैश ऑन डिलीवरी नहीं।",
+    "Delivered in 5 to 7 days. The delivery charge, if any, shows at checkout.": "5 से 7 दिन में डिलीवरी। डिलीवरी का ख़र्च, अगर हो, भुगतान के समय दिखेगा।",
+    "Delivered in 5 to 7 days. Free delivery in India. No cash on delivery.": "5 से 7 दिन में डिलीवरी। भारत में डिलीवरी मुफ़्त। कैश ऑन डिलीवरी नहीं।",
     "Leaves in 1 to 3 working days and reaches you in 7 to 10.": "1 से 3 कार्य दिवस में निकलता है और 7 से 10 में पहुँचता है।",
     "Opened or used products can't go back. If it arrives damaged, wrong or out of date, write within 7 days. Ask before you buy.": "खुला या इस्तेमाल किया सामान वापस नहीं होता। टूटा, ग़लत या पुरानी तारीख़ का आए, तो 7 दिन के भीतर लिखें। लेने से पहले पूछ लें।",
     "Within 14 days of delivery, if it is unused and complete.": "पहुँचने के 14 दिन के भीतर, अगर इस्तेमाल न किया हो और सब कुछ साथ हो।",
@@ -93,6 +93,25 @@
     "Podcast: Independent Society": "पॉडकास्ट: Independent Society", "Research: The Other Details": "रिसर्च: The Other Details", "Boot: check before you buy": "Boot: ख़रीदने से पहले जाँचें",
     "Journal": "जर्नल", "Contact": "संपर्क", "Apply to join Zeroing": "Zeroing से जुड़ने के लिए आवेदन करें", "Zeroing, home": "Zeroing, होम", "Main": "मुख्य",
     // the app's door, from 1 January 2027
+    "See who made it": "देखिए किसने बनाया",
+    "Things made in India, with their makers": "भारत में बनी चीज़ें, बनाने वालों के साथ",
+    "Check a product page": "पेज जाँचिए",
+    "Paste a link before you buy": "ख़रीदने से पहले लिंक डालिए",
+    "Read the magazine": "पत्रिका पढ़िए",
+    "The Other Details, every second Friday": "The Other Details, हर दूसरे शुक्रवार",
+    "The Wednesday letter": "बुधवार की चिट्ठी",
+    "Research: the lab": "रिसर्च: लैब",
+    "A letter, on Wednesdays": "हर बुधवार, एक चिट्ठी",
+    "Two minutes. One number, one useful thing, one thing made here, one question. We don't track who opens it.": "दो मिनट। एक आँकड़ा, एक काम की बात, यहीं बनी एक चीज़, एक सवाल। कौन खोलता है, यह हम नहीं देखते।",
+    "Sending.": "भेज रहे हैं।",
+    "Enter an email address like name@example.com.": "ईमेल ऐसे लिखें: name@example.com",
+    "That did not go through. Try again, or email contact@zeroingnow.com.": "यह नहीं पहुँचा। फिर कोशिश करें, या contact@zeroingnow.com पर लिखें।",
+    "That did not go through. Check your connection and try again, or email contact@zeroingnow.com.": "यह नहीं पहुँचा। इंटरनेट देखकर फिर कोशिश करें, या contact@zeroingnow.com पर लिखें।",
+    "Tick the consent box so we can store your details.": "सहमति वाले डिब्बे पर निशान लगाइए, तभी हम जानकारी रख सकते हैं।",
+    "We have sent you an email. Open it and press the button, and the letter is yours on Wednesday.": "हमने आपको एक ईमेल भेजा है। उसे खोलकर बटन दबाइए, और बुधवार को चिट्ठी आपकी।",
+    "Thank you. Your application is in. We will write back within 14 days.": "धन्यवाद। आपका आवेदन मिल गया। हम 14 दिन के अंदर जवाब देंगे।",
+    "Thank you. The letter comes on Wednesdays.": "धन्यवाद। चिट्ठी हर बुधवार आती है।",
+    "Our mail is busy right now. We have your request and will write to you.": "अभी हमारी मेल व्यस्त है। आपकी बात हम तक पहुँच गई है, हम आपको लिखेंगे।",
     "The app": "ऐप", "Open the app": "ऐप खोलें", "The Zeroing app": "Zeroing ऐप", "Open from 1 January 2027": "1 जनवरी 2027 से खुला", "One thing. One name.": "एक चीज़। एक नाम।", "Meet the makers": "बनाने वालों से मिलिए",
     "This is the Zeroing app. Find something made in India, turn the tag round to see who is behind it, and buy it in the maker's own shop. Free, and no account.": "यह Zeroing का ऐप है। भारत में बनी कोई चीज़ ढूँढिए, टैग पलटकर देखिए कि इसके पीछे कौन है, और बनाने वाले की अपनी दुकान से ख़रीदिए। मुफ़्त, और कोई खाता नहीं।",
     "Checking something from another shop?": "किसी और दुकान की चीज़ जाँचनी है?", "reads the page for you.": "आपके लिए पेज पढ़ता है।", "Open the app →": "ऐप खोलें →",
@@ -226,7 +245,7 @@
     "product pages read, line by line": "प्रोडक्ट पेज पढ़े, एक-एक पंक्ति",
     "gave a maker's name": "पर बनाने वाले का नाम मिला",
     "Indian makers we have read about, one by one": "भारतीय बनाने वालों के बारे में पढ़ा, एक-एक करके",
-    "What 1,031 product pages leave out": "1,031 प्रोडक्ट पेज क्या नहीं बताते",
+    "What product pages leave out": "प्रोडक्ट पेज क्या नहीं बताते",
     "One sari, seven layers": "एक साड़ी, सात परतें",
     "Coastal Marigold, a sari by Vedi Kade": "Coastal Marigold, Vedi Kade की एक साड़ी",
     "This is where most shopping stops. A picture and a price. Keep going down.": "ज़्यादातर ख़रीदारी यहीं रुक जाती है। एक तस्वीर और एक दाम। नीचे चलिए।",
@@ -1049,7 +1068,7 @@
     "Made by Zeroing brands": "Zeroing ब्रांडों का बनाया",
   };
   const NUM = { One: "एक", Two: "दो", Three: "तीन", Four: "चार", Five: "पाँच", Six: "छह", Seven: "सात", Eight: "आठ", Nine: "नौ", Ten: "दस", Eleven: "ग्यारह", Twelve: "बारह" }, MON = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून", July: "जुलाई", August: "अगस्त", September: "सितंबर", October: "अक्टूबर", November: "नवंबर", December: "दिसंबर" };
-  const RX = [[/^([\d,]+) products?$/, "$1 प्रोडक्ट"], [/^([\d,]+) Indian brands?$/, "$1 भारतीय ब्रांड"], [/^([\d,]+) brands?$/, "$1 ब्रांड"], [/^All (\d+) brands$/, "सभी $1 ब्रांड"], [/^(\w+) categories$/, (m, w) => (NUM[w] || w) + " शेल्फ़"], [/^Prices read from each maker's site on$/, "हर कारीगर की साइट से क़ीमतें पढ़ने की तारीख़:"], [/^(\d+) ([A-Z][a-z]+) (\d{4})$/, (m, d, w, y) => `${d} ${MON[w] || w} ${y}`],
+  const RX = [[/^Read by Boot on (.+), the shops' own policy pages included\.$/, (m, d) => "Boot ने @ को पढ़े, दुकानों के अपने नियम वाले पेज भी।".replace("@", d)], [/^Boot found a maker's name on ([\d,]+)\. Here is what else.*$/, "Boot को $1 पर बनाने वाले का नाम मिला। और क्या नहीं था, और अच्छे बनाने वाले पहले से क्या बताते हैं, यहाँ देखिए।"], [/^We read ([\d,]+) product pages from Indian brands\.$/, "हमने भारतीय ब्रांडों के $1 प्रोडक्ट पेज पढ़े।"], [/^We read ([\d,]+) product pages like this one\.$/, "हमने ऐसे $1 प्रोडक्ट पेज पढ़े।"], [/^We read ([\d,]+) product pages from ([\d,]+) Indian makers\. Then we put.*$/, "हमने $2 भारतीय ब्रांडों के $1 प्रोडक्ट पेज पढ़े। फिर अपनी दुकान की 25 चीज़ों को इसी कसौटी पर रखा। दो में हम आगे हैं। तीसरा, यानी किसी इंसान का नाम, उस पर काम चल रहा है।"], [/^([\d,]+) products?$/, "$1 प्रोडक्ट"], [/^([\d,]+) Indian brands?$/, "$1 भारतीय ब्रांड"], [/^([\d,]+) brands?$/, "$1 ब्रांड"], [/^All (\d+) brands$/, "सभी $1 ब्रांड"], [/^(\w+) categories$/, (m, w) => (NUM[w] || w) + " शेल्फ़"], [/^Prices read from each maker's site on$/, "हर कारीगर की साइट से क़ीमतें पढ़ने की तारीख़:"], [/^(\d+) ([A-Z][a-z]+) (\d{4})$/, (m, d, w, y) => `${d} ${MON[w] || w} ${y}`],
     [/^(\d+) Indian brands, from (\d+) states and territories\. Open a category.*$/, "$2 राज्यों और केंद्र शासित प्रदेशों के $1 भारतीय ब्रांड। शेल्फ़ खोलकर देखें वे क्या बनाते हैं, या किसी ब्रांड से मिलें और उसकी कहानी पढ़ें। आप हमेशा बनाने वाले की अपनी दुकान से ख़रीदते हैं।"]];
   window.ZWORDS = { HI, RX };
   dispatchEvent(new Event("z:words"));

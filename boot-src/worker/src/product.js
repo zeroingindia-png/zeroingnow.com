@@ -33,16 +33,18 @@ function find(text, re, max = 2) {
 
 const nameOf = (v) => { const n = (typeof v === "string" ? v : v && (v.name || v["@id"])) || ""; return /^https?:\/\//i.test(n) ? "" : n; };
 
+// "2,500.00", "₹2,500" and 2500 are the same price
+const money = (v) => { const n = Number(String(v ?? "").replace(/^\s*(?:rs\.?|inr|\u20b9)\s*/i, "").replace(/,/g, "").trim() || NaN); return Number.isFinite(n) && n > 0 ? n : null; };
 function offerOf(product) {
-  const o = [].concat(product?.offers || [])[0] || {};
-  const price = Number(o.price ?? o.lowPrice ?? o.priceSpecification?.price);
-  return { price: Number.isFinite(price) && price > 0 ? price : null, currency: o.priceCurrency || o.priceSpecification?.priceCurrency || "" };
+  // WooCommerce keeps the price in a list inside the offer; Shopify's newer pages keep it with each size or colour
+  const o = [].concat(product?.offers || [])[0] || [].concat([].concat(product?.hasVariant || [])[0]?.offers || [])[0] || {}, s = [].concat(o.priceSpecification || [])[0] || {};
+  return { price: money(o.price ?? o.lowPrice ?? s.price), currency: o.priceCurrency || s.priceCurrency || "" };
 }
 
 export function productFacts(url, p) {
   const ld = p.products[0] || {};
   const offer = offerOf(ld);
-  const metaPrice = Number(p.meta["product:price:amount"] || p.meta["og:price:amount"]);
+  const metaPrice = money(p.meta["product:price:amount"] || p.meta["og:price:amount"]);
   const brand = nameOf(ld.brand) || p.meta["og:site_name"] || "";
   let name = nameOf(ld.name) || p.meta["og:title"] || p.title;
   // Shops append their own name to titles ("Gel | INDSO"); drop it when it repeats the brand.
@@ -51,7 +53,7 @@ export function productFacts(url, p) {
   return {
     name,
     brand,
-    price: offer.price ?? (Number.isFinite(metaPrice) && metaPrice > 0 ? metaPrice : null),
+    price: offer.price ?? metaPrice,
     currency: offer.currency || p.meta["product:price:currency"] || p.meta["og:price:currency"] || "",
     country_of_origin: nameOf(ld.countryOfOrigin),
     material: [].concat(ld.material || []).map(nameOf).join(", "),
@@ -217,7 +219,7 @@ export function isDurable(name, body, cat) {
   const own = String(body || "").slice(0, 9000), kinds = (re) => new Set((own.match(re) || []).map((x) => x.toLowerCase())).size; return kinds(LASTS) > kinds(GOESOFF);
 }
 export function productCheck(url, p, more = {}) {
-  if (p.text.length < 3000 && ROBOT_WALL.test(p.text)) throw new Error("That shop showed a robot check instead of the product. Try the brand's own product page, or another link.");
+  if (p.text.length < 3000 && ROBOT_WALL.test(p.text)) throw Object.assign(new Error("That shop asked Boot to prove it's a person, so Boot stopped there. Take a screenshot of the product page and Boot will read that instead."), { plain: true, fallback: "screenshot" });
   const f = productFacts(url, p);
   // some shops load their tabs with a script and leave the words only in the page's product data: read those too
   const D = (p.products || [])[0] || {}, V = [].concat(D.hasVariant || [])[0] || {}, plain = (v) => String(v || "").replace(/<[^>]{0,300}>/g, " ").replace(/&[a-z]+;/gi, " ").replace(/\s+/g, " ").trim(), seenIn = (v) => !v || p.text.includes(v.slice(0, 60)) || p.text.includes(v.slice(-60));

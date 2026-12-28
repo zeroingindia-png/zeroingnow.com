@@ -6,7 +6,7 @@ N="() => ({n:+((document.querySelector('.filters [role=status]')?.innerText.matc
 with sync_playwright() as p:
     b=p.chromium.launch(); bad=[]; done=0
     for w,hi in((360,0),(390,1),(1200,0)):
-        c=b.new_context(viewport={'width':w,'height':820},service_workers='block',timezone_id='Asia/Kolkata');
+        c=b.new_context(bypass_csp=True, viewport={'width':w,'height':820},service_workers='block',timezone_id='Asia/Kolkata');
         if hi: c.add_init_script("localStorage.setItem('z:lang','hi')")
         c.route('**/*',lambda q:q.continue_() if 'localhost' in q.request.url else q.abort()); g=c.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e))); g.goto(B); g.wait_for_function('window.ZApp && ZApp.list')
         for d in g.evaluate('Shelves.DEPTS.map(d=>d.id)')+(['?q=sari','?q=soap','?q=gift for mother','?p=Rajasthan','?g=1'] if not hi else []):

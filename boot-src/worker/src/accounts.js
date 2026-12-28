@@ -53,7 +53,7 @@ export async function code(env, req, b) {
   const email = mailOf(b.email); if (!email) return { error: "Check your email address, e.g. name@example.com" };
   if (!canMail(env)) return { error: OFF, off: true };
   const eh = await mailKey(env, email), t = Date.now(), slow = { error: "That's a lot of codes for one day. Try again tomorrow." };
-  if (!(await bump(env, await ipKey(req, "code", env), 150))) return slow; // an office or a hostel can share one connection; each email keeps its own limit below
+  if (!(await bump(env, await ipKey(req, "code", env), 40))) return slow; // an office, a hostel or a phone network can share one connection, but one connection must never use up the day's mail; each email keeps its own limit below
   const last = await env.DB.prepare("SELECT created FROM otps WHERE eh = ?").bind(eh).first();
   if (last && t - last.created < 40000) return { error: "A code is on its way. Give it a minute, and look in spam too.", wait: Math.ceil((40000 - (t - last.created)) / 1000) };
   if (!(await bump(env, await ipKey(req, "code|" + eh, env), 8)) || !(await bump(env, "code:" + eh, 25))) return slow;
@@ -62,7 +62,7 @@ export async function code(env, req, b) {
   await env.DB.prepare("DELETE FROM ratelimit WHERE day < ?").bind(new Date(t - 2 * 864e5).toISOString().slice(0, 10)).run(); // connection counts are kept two days at most
   await env.DB.prepare("DELETE FROM freeuse WHERE day < ?").bind(new Date(t - 180 * 864e5).toISOString().slice(0, 10)).run(); // and free-check counts six months
   await env.DB.prepare("INSERT INTO otps (eh, code, tries, created, proof) VALUES (?,?,0,?,NULL) ON CONFLICT(eh) DO UPDATE SET code = excluded.code, tries = 0, created = excluded.created, proof = NULL").bind(eh, await hash("o|" + (env.PII_KEY || ""), eh + c), t).run();
-  try { await mail(env, email, c); } catch { await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run(); return { error: "Our mail is slow right now. Try again in a few minutes." }; }
+  try { await mail(env, email, c); } catch (e) { await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run(); return { error: /full/.test(e?.message) ? "So many people signed in today that our mail is full. Try again after 5:30 in the morning." : "Our mail is slow right now. Try again in a few minutes." }; }
   return { sent: true, minutes: CODE_MIN };
 }
 
@@ -235,6 +235,7 @@ export async function remove(env, b) {
   await forgetListings(env, a.id); await forgetWords(env, a); await forgetReader(env, a.email).catch(() => {});
   await env.DB.prepare("DELETE FROM plists WHERE account=?").bind(a.id).run().catch(() => {}); // the table arrives with the first shared list
   await (await import("./bought.js")).drop(env, a.id); // what they bought, and the dates
+  await (await import("./khata.js")).drop(env, a.email).catch(() => {}); // the pages they wrote for India khata, live or not
   try { await env.DB.prepare("DELETE FROM yours WHERE account=?").bind(a.id).run(); } catch (e) { if (!/no such table/i.test(String(e?.message))) throw e; } // what they told the Zeroing app; the table arrives with the first answer
   for (const q of ["DELETE FROM replies WHERE account=?", "DELETE FROM replies WHERE ask IN (SELECT id FROM asks WHERE account=?)", "DELETE FROM asks WHERE account=?", "DELETE FROM marks WHERE account=?", "DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM otps WHERE eh = (SELECT eh FROM accounts WHERE id=?)", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
   return { deleted: true };

@@ -1,7 +1,7 @@
   <section class="hero-full" id="top">
     <video class="hf-bg hf-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-      <source src="{P}media/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="{P}media/hero-loop-desktop.mp4" type="video/mp4">
+      <source src="{P}media/makers-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="{P}media/makers-desktop.mp4" type="video/mp4">
     </video>
     <script>(function(){var v=document.currentScript.previousElementSibling,c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''))return;addEventListener('load',function(){setTimeout(function(){v.preload='auto';v.muted=true;v.load();var p=v.play();if(p)p.catch(function(){})},600)})})()</script>
     <div class="hf-inner">
@@ -9,7 +9,7 @@
       <h1 class="display lane-title"><span class="b1">Someone made this.</span> <span class="b2">Meet them.</span></h1>
       <p class="lede">Products made in India. See who made each one, where and from what, before you buy.</p>
       <div class="actions">
-        <!--app--><a class="pill hf-solid" href="{P}app/">Open the app</a><!--/app-->
+        <!--app--><a class="pill hf-solid" href="{P}app/">See who made it</a><!--/app-->
         <!--noapp--><a class="pill hf-solid" href="{P}app/">Take an early look</a><!--/noapp-->
         <a class="pill hf-line" href="{P}app/#/map">What is your district known for?</a>
       </div>
@@ -38,8 +38,8 @@
     <div class="deep-say"><h2 class="display" id="deep-h">Most pages stop at the price. We keep going.</h2>
       <p>Who made it. Where. From what. How long it took. How it ages, and what happens when it breaks. And when a page doesn't tell us, we say that too.</p>
       <div class="actions"><a class="pill solid" href="{P}deeper.html">See everything about one sari</a></div></div>
-    <dl class="deep-n"><div><dt>1,031</dt><dd>product pages read, line by line</dd></div><div><dt>26</dt><dd>gave a maker's name</dd></div><div><dt>{MAKER_COUNT}</dt><dd>Indian makers we have read about, one by one</dd></div></dl>
-    <p class="deep-more"><a href="{P}journal/what-product-pages-leave-out.html">What 1,031 product pages leave out</a></p>
+    <dl class="deep-n"><div><dt>{PAGES}</dt><dd>product pages read, line by line</dd></div><div><dt>{NAMED}</dt><dd>gave a maker's name</dd></div><div><dt>{MAKER_COUNT}</dt><dd>Indian makers we have read about, one by one</dd></div></dl>
+    <p class="deep-more"><a href="{P}journal/what-product-pages-leave-out.html">What product pages leave out</a></p>
   </section>
   <section class="sec home-sec app-door map-door" id="map" aria-labelledby="map-h">
     <div class="ad-say">
@@ -89,16 +89,6 @@
     <figure class="lane-gif"><img src="{P}media/lane.gif" width="1600" height="360" alt="The Zeroing mark, then Indso, Ampor and Vedi Kade appearing side by side on one line" loading="lazy"></figure>
   </section>
 
-  <section class="community-film" id="film" aria-label="Zeroing brands, in 24 seconds">
-    <video class="cf-video" muted loop playsinline preload="none" poster="{P}media/community-film-poster.jpg" data-wide="{P}media/community-film.mp4" data-tall="{P}media/community-film-m.mp4" data-poster-tall="{P}media/community-film-poster-m.jpg" aria-label="Film: one stall is easy to miss. Indso, Ampor, Vedi Kade, Independent Society and The Other Details light up one by one. A whole lane is not." tabindex="-1"></video>
-    <script>(function(){var v=document.currentScript.previousElementSibling,mq=matchMedia('(max-width: 760px)'),cur='';
-function pick(){var tall=mq.matches,src=tall?v.dataset.tall:v.dataset.wide;if(src===cur)return;var t=v.currentTime||0,was=!v.paused;cur=src;v.classList.toggle('is-tall',tall);if(tall)v.poster=v.dataset.posterTall;v.src=src;if(was){v.play().catch(function(){})}}
-pick();(mq.addEventListener?mq.addEventListener('change',pick):mq.addListener(pick));
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-if(!('IntersectionObserver' in window)){v.play().catch(function(){});return}
-new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35}).observe(v)})()</script>
-  </section>
-
   <section class="sec idea" id="idea" aria-labelledby="idea-h">
     <div class="case-head">
       <h2 class="display" id="idea-h">How Zeroing works.</h2>
@@ -146,9 +136,9 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
       <p class="bd-small">For small brands, Boot also gives a private check of your own pages, market research and a claim check.</p>
     </div>
     <figure class="bd-count">
-      <figcaption>We read 1,031 product pages from Indian brands.</figcaption>
-      <ul><li><b>984</b><span>give a phone number or an email</span><i style="--w:95%"></i></li><li><b>501</b><span>name the country it was made in</span><i style="--w:49%"></i></li><li><b>473</b><span>say when your money comes back</span><i style="--w:46%"></i></li><li><b>204</b><span>say where a complaint goes</span><i style="--w:20%"></i></li></ul>
-      <p>Read by Boot on 23 December 2026, the shops' own policy pages included.</p>
+      <figcaption>We read {PAGES} product pages from Indian brands.</figcaption>
+      <ul><li><b>{N_contact}</b><span>give a phone number or an email</span><i style="--w:{C_contact}%"></i></li><li><b>{N_origin}</b><span>name the country it was made in</span><i style="--w:{C_origin}%"></i></li><li><b>{N_refund}</b><span>say when your money comes back</span><i style="--w:{C_refund}%"></i></li><li><b>{N_grievance}</b><span>say where a complaint goes</span><i style="--w:{C_grievance}%"></i></li></ul>
+      <p>Read by Boot on {READ_ON}, the shops' own policy pages included.</p>
     </figure>
   </section>
 

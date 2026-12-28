@@ -47,7 +47,7 @@ section{margin-top:64px}.steps{display:grid;gap:14px;margin:22px 0 0;padding:0;l
 @media(prefers-reduced-motion:no-preference){.stage .ph{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.stage .b{animation-delay:.12s}@keyframes up{from{opacity:0;translate:0 40px}}}"""
 
 JS = """(()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u),q=(s)=>document.querySelectorAll(s);if(/Instagram|FBAN|FBAV|Line\\/|LinkedInApp|; wv\\)/.test(u))q("[data-inapp]").forEach(e=>e.hidden=false);if((ios&&PAGE==="android")||(and&&PAGE==="ios"))q("[data-other]").forEach(e=>e.hidden=false);
-const b=document.getElementById("hi");let hi=false;try{hi=localStorage.getItem("zeroing:lang")==="hi"}catch{}const set=()=>{document.documentElement.lang=hi?"hi":"en-IN";q("[data-hi]").forEach(e=>{e.dataset.en??=e.innerHTML;e.innerHTML=hi?e.dataset.hi:e.dataset.en});b.textContent=hi?"English":"हिन्दी"};b.onclick=()=>{hi=!hi;set()};if(hi)set();
+const b=document.getElementById("hi");let hi=false;try{hi=localStorage.getItem("z:lang")==="hi"}catch{}const set=()=>{document.documentElement.lang=hi?"hi":"en-IN";q("[data-hi]").forEach(e=>{e.dataset.en??=e.innerHTML;e.innerHTML=hi?e.dataset.hi:e.dataset.en});b.textContent=hi?"English":"हिन्दी"};b.onclick=()=>{hi=!hi;try{localStorage.setItem("z:lang",hi?"hi":"en")}catch{}set()};if(hi)set();
 const c=document.getElementById("copy");if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);c.textContent=hi?"कॉपी हो गया":"Copied"}catch{c.textContent=location.host+location.pathname}}})();"""
 
 

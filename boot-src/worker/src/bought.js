@@ -21,10 +21,12 @@ export async function save(env, b) {
   const a = await who(env, b.token); if (!a) return need; if (!Array.isArray(b.things)) return { error: "Nothing to keep." }; await table(env);
   const L = b.things.slice(0, MOST + 1).map(tidy).filter(Boolean), t = new Date().toISOString(); if (L.length > MOST) return { error: `One account can keep ${MOST} things. Take a few off first.` };
   const had = (await env.DB.prepare("SELECT id FROM bought WHERE account=?").bind(a.id).all()).results.map((r) => r.id), now = new Set(L.map((x) => x.id));
-  for (const id of had) if (!now.has(id)) await env.DB.prepare("DELETE FROM bought WHERE account=? AND id=?").bind(a.id, id).run();
-  for (const x of L) { const back = x.at && x.days && !x.done ? addDays(x.at, x.days) : null, warr = x.at && x.months ? addMonths(x.at, x.months) : null;
-    // a changed date earns a new reminder; an unchanged one is never sent twice
-    await env.DB.prepare("INSERT INTO bought (account, id, data, back, warr, updated) VALUES (?,?,?,?,?,?) ON CONFLICT(account, id) DO UPDATE SET data=excluded.data, back_sent=CASE WHEN back IS excluded.back THEN back_sent ELSE NULL END, warr_sent=CASE WHEN warr IS excluded.warr THEN warr_sent ELSE NULL END, back=excluded.back, warr=excluded.warr, updated=excluded.updated").bind(a.id, x.id, await seal(env, JSON.stringify(x)), back, warr, t).run(); }
+  // The free database answers fifty questions in one visit, so many things travel in one question.
+  const gone = had.filter((id) => !now.has(id)), rows = [];
+  for (let i = 0; i < gone.length; i += 80) { const g = gone.slice(i, i + 80); await env.DB.prepare(`DELETE FROM bought WHERE account=? AND id IN (${g.map(() => "?").join(",")})`).bind(a.id, ...g).run(); }
+  for (const x of L) rows.push([a.id, x.id, await seal(env, JSON.stringify(x)), x.at && x.days && !x.done ? addDays(x.at, x.days) : null, x.at && x.months ? addMonths(x.at, x.months) : null, t]);
+  // a changed date earns a new reminder; an unchanged one is never sent twice
+  for (let i = 0; i < rows.length; i += 16) { const g = rows.slice(i, i + 16); await env.DB.prepare(`INSERT INTO bought (account, id, data, back, warr, updated) VALUES ${g.map(() => "(?,?,?,?,?,?)").join(",")} ON CONFLICT(account, id) DO UPDATE SET data=excluded.data, back_sent=CASE WHEN back IS excluded.back THEN back_sent ELSE NULL END, warr_sent=CASE WHEN warr IS excluded.warr THEN warr_sent ELSE NULL END, back=excluded.back, warr=excluded.warr, updated=excluded.updated`).bind(...g.flat()).run(); }
   return { saved: L.length, mail: canMail(env) && !!a.verified };
 }
 export async function drop(env, account) { await table(env); await env.DB.prepare("DELETE FROM bought WHERE account=?").bind(account).run(); }

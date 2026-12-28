@@ -117,12 +117,14 @@ async function hashIp(req, env) { // scrambled with the engine's secret, so the 
 }
 const clean = (s, n) => String(s || "").replace(/[<>]/g, "").trim().slice(0, n);
 
+let indexed = null; // the database whose reviews can be found by their product without reading them all
 export async function reviewsList(env, item, cat) {
   cat = catOf(cat);
   const form = { criteria: CRITERIA_BY_CAT[cat].map(([k, label, , hint]) => ({ key: k, label, hint })), context: CONTEXT_BY_CAT[cat].map(([k, label, options]) => ({ key: k, label, options })) };
   if (!env.DB) return { reviews: [], trust: trustScore([], cat), form };
   item = clean(item, 200);
   if (!item) return { error: "Say which product." };
+  if (indexed !== env.DB) try { await env.DB.prepare("CREATE INDEX IF NOT EXISTS reviews_item ON reviews(item, status)").run(); indexed = env.DB; } catch { /* the table arrives with schema.sql */ }
   const all = await env.DB.prepare("SELECT id, kind, stars, scores, ctx, body, name, role, flags, helpful, reply, created FROM reviews WHERE item=? AND status='shown' ORDER BY helpful DESC, id DESC LIMIT 100").bind(item).all();
   const rows = (all.results || []).map((r) => ({ ...r, scores: r.scores ? JSON.parse(r.scores) : null, flags: r.flags ? JSON.parse(r.flags) : [], ctx: r.ctx ? JSON.parse(r.ctx) : {} }));
   return { item, form, trust: trustScore(rows, cat), reviews: rows, rules: "Hard criticism stays. Abuse is starred out. Threats, slurs and personal details are held back." };
