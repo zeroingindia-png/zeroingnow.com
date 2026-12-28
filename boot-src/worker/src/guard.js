@@ -47,6 +47,12 @@ export async function tooMany(env, req, tag, max) {
   } catch { return false; }
 }
 
+// The same count for everybody together, for things that run out: the day's free AI, for one. True means: used up.
+export async function overAll(env, tag, max) {
+  if (!env.DB) return false;
+  try { const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(new Date().toISOString().slice(0, 10), "all:" + tag).first(); return (row?.n || 0) > max; } catch { return false; }
+}
+
 // Shared sites, where a link leads to someone's page and not to one thing, and nobody can prove the site is theirs.
 export const social = (host) => /(^|\.)(instagram\.com|facebook\.com|fb\.com|threads\.(net|com)|youtube\.com|youtu\.be|pinterest\.(com|in)|twitter\.com|x\.com|wa\.me|whatsapp\.com|t\.me|linktr\.ee)$/.test(String(host || "").toLowerCase());
 // "@name", or a link to an Instagram page: the name, or nothing
@@ -60,7 +66,8 @@ export const SAFE = { "x-content-type-options": "nosniff", "referrer-policy": "n
 // What a person is told when something fails. Our own sentences pass; anything else is an inner detail and stays inside.
 export function plainError(e) {
   const m = String(e?.message || ""), code = Number((m.match(/answered (\d{3})/) || [])[1] || 0), shot = { fallback: "screenshot" };
-  if (/^The AI (took too long|is not connected)|^Boot's list isn't answering|^Too many redirects|^Not a text page/.test(m) || e?.plain) return { status: e.status || 400, error: m };
+  if (/^The AI (took too long|is not connected)|^Boot's list isn't answering/.test(m) || e?.plain) return { status: e.status || 400, error: m, ...(e?.fallback ? { fallback: e.fallback } : {}) };
+  if (/neurons|daily free allocation|\b4006\b/i.test(m)) return { status: 429, error: "Boot has read all the photos it can for today. It starts again at 5:30 in the morning. Until then, paste the product's link or type its name." };
   if ([401, 403, 429, 503, 520, 521, 522, 523, 524, 525, 526].includes(code)) return { status: 400, error: "This shop doesn't let apps read its pages. Take a screenshot of the product page, including the product details, and Boot will read that instead.", ...shot };
   if (code === 404 || code === 410) return { status: 400, error: "That page doesn't exist any more. Check the link, or copy it again from the shop." };
   if (code >= 500) return { status: 400, error: "The shop's website didn't respond properly. Try again in a minute, or use a screenshot.", ...shot };

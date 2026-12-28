@@ -24,7 +24,7 @@ import * as letter from "./letter.js";
 import * as you from "./you.js";
 import * as lists from "./lists.js";
 import { RUN as SHOP } from "./shop.js";
-import { safeUrl, readBody, tooMany, pick, plainError, SAFE } from "./guard.js";
+import { safeUrl, readBody, tooMany, overAll, pick, plainError, Refuse, SAFE } from "./guard.js";
 
 let indexed = null; // the database whose listings have their index
 const INTERNAL = new WeakSet(); // requests the MCP endpoint makes to itself, already counted there
@@ -37,6 +37,7 @@ const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET,POST,OPTIONS",
   "access-control-allow-headers": "content-type",
+  "access-control-max-age": "86400", // a phone asks "may I?" once a day, not before every call
 };
 
 const json = (data, status = 200) =>
@@ -116,11 +117,11 @@ export async function fetchText(raw, ctx, fresh = false) { // fresh: read the li
     r = await fetch(at, { headers: { "user-agent": UA, accept: "text/html,text/plain;q=0.9", "accept-language": "en-IN", cookie: "localization=IN" /* show India's prices, as an Indian shopper sees them */ }, redirect: "manual", signal: AbortSignal.timeout(15000) });
     if (r.status < 300 || r.status >= 400 || !r.headers.get("location")) break;
     at = checkUrl(new URL(r.headers.get("location"), at).href);
-    if (hop === 4) throw new Error("Too many redirects.");
+    if (hop === 4) throw new Refuse("That link keeps sending Boot somewhere else. Open the product in your browser, then copy the link from there.");
   }
   if (!r.ok) throw new Error(`The page answered ${r.status}.`);
   const ct = r.headers.get("content-type") || "";
-  if (!/html|text|xml/.test(ct)) throw new Error("Not a text page; skipped to save data.");
+  if (!/html|text|xml/.test(ct)) throw Object.assign(new Refuse("That link opens a picture or a file, not a product page. Copy the link of the product's own page, or use a screenshot."), { fallback: "screenshot" });
   const reader = r.body.getReader();
   const parts = [];
   let size = 0;
@@ -228,8 +229,8 @@ export function parse(html) {
         if (inLd) {
           inLd = false;
           try {
-            const d = JSON.parse(html.slice(ldStart, t.start));
-            for (const x of Array.isArray(d) ? d : d["@graph"] || [d]) {
+            const raw = html.slice(ldStart, t.start); let d; try { d = JSON.parse(raw); } catch { d = JSON.parse(raw.replace(/[\u0000-\u001f]+/g, " ")); } // some shops leave a line break inside the words
+            for (const x of [].concat(d).flatMap((y) => y?.["@graph"] || [y])) {
               const ty = x && x["@type"];
               if (!ty) continue;
               ld.push(...[].concat(ty));
@@ -388,8 +389,18 @@ async function insights(env) {
 // ---------- AI reading of a product page (Cloudflare Workers AI) ----------
 // The model reads the page text and proposes facts, each with a word-for-word quote; keepQuoted drops any it cannot quote.
 const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-async function aiRead(env, p, r) {
-  if (!env.AI) return null;
+// The free AI allowance lasts for under a hundred page readings a day, and reading a photo needs the same allowance. So a page is read once a day
+// however many people check it, and pages stop at PAGES so that photos keep their share. The check itself never needs the AI.
+const PAGES = 45;
+async function aiRead(env, p, r, ctx) {
+  if (!env.AI) return null; const cache = typeof caches !== "undefined" ? caches.default : null, key = new Request("https://boot-cache/ai/" + encodeURIComponent(r.url || ""));
+  if (cache && r.url) { const hit = await cache.match(key).catch(() => null); if (hit) return hit.json(); }
+  if (await overAll(env, "ai-pages", PAGES)) return { model: AI_MODEL, error: "Boot read this page by its own rules only. The AI reading is used up for today.", facts: [], summary: "" };
+  const read = await aiAsk(env, p, r);
+  if (cache && r.url && !read.error) { const w = cache.put(key, new Response(JSON.stringify(read), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } })).catch(() => {}); if (ctx?.waitUntil) ctx.waitUntil(w); else await w; }
+  return read;
+}
+async function aiAsk(env, p, r) {
   // Start where the product is named, so menus and banners don't fill the window.
   const name = (r.product.name || "").split(/[|\-\u2013]/)[0].trim().slice(0, 40);
   const src = p.body && p.body.length > 300 ? p.body : p.text;
@@ -622,8 +633,11 @@ const worker = {
         }
         case "/api/product": {
           const { url, html } = await fetchText(q("url"), ctx);
-          const p = parse(html), first = productCheck(url, p);
-          const [ai, shop] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, first), first.product?.marketplace ? [] : Promise.race([brandPages(html, url, ctx, env, req), new Promise((res) => setTimeout(() => res([]), 9000))])]);
+          const p = parse(html), first = productCheck(url, p), nothing = !first.product.structured && !first.product.price;
+          // A front page or an empty page is not a product: say so, offer the next step, and don't count it as one of their checks.
+          if (nothing && new URL(url).pathname === "/" && !new URL(url).search) { tally("not_product"); return json({ error: "That's the shop's front page. Open one product there and copy its link." }, 400); }
+          if (nothing && p.text.length < 90) { tally("empty"); return json({ error: "This shop doesn't show its words to apps. Take a screenshot of the product page, including the product details, and Boot will read that instead.", fallback: "screenshot" }, 400); }
+          const [ai, shop] = await Promise.all([q("ai") === false || q("ai") === "false" ? null : aiRead(env, p, first, ctx), first.product?.marketplace ? [] : Promise.race([brandPages(html, url, ctx, env, req), new Promise((res) => setTimeout(() => res([]), 9000))])]);
           const r = shop.length ? productCheck(url, p, { shop, list: listFor(first.product?.name, shop) }) : first;
           tally(r.verdict.key);
           const elsewhere = (r.gold?.checks || []).filter((c) => c.from && ["maker", "contact"].includes(c.key)).map((c) => ({ key: c.key, name: c.name, quote: c.quote, from: c.from }));

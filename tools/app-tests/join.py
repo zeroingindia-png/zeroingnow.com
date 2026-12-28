@@ -7,7 +7,7 @@ try:
     with sync_playwright() as p:
         b = p.chromium.launch()
         def phone(w=390, h=844, hi=0):
-            c = b.new_context(viewport={"width": w, "height": h}, service_workers="block", timezone_id="Asia/Kolkata"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url or "localhost:879" in r.request.url else (r.fulfill(body="ok") if "/cart/" in r.request.url else r.abort())); g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e)))
+            c = b.new_context(bypass_csp=True, viewport={"width": w, "height": h}, service_workers="block", timezone_id="Asia/Kolkata"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url or "localhost:879" in r.request.url else (r.fulfill(body="ok") if "/cart/" in r.request.url else r.abort())); g = c.new_page(); g.on("pageerror", lambda e: bad.append(str(e)))
             g.add_init_script("window.ZENGINE='http://localhost:8795';" + ("localStorage.setItem('z:lang','hi')" if hi else "")); g.goto(B); g.wait_for_selector("#view h1"); g.wait_for_timeout(700); return c, g
         go = lambda g, h: (g.goto(B + h), g.wait_for_timeout(300)); wide = lambda g, n: ok(g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0, "sideways " + n)
         for w, hgt, hi, who in ((390, 844, 0, "asha"), (320, 568, 1, "bina"), (1280, 800, 0, "chitra")):

@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS usage (
 -- Reviews, ratings and complaints (category criteria in scores, reviewer context in ctx)
 CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, item TEXT NOT NULL, kind TEXT NOT NULL, stars INTEGER, scores TEXT, body TEXT NOT NULL, name TEXT, role TEXT, status TEXT NOT NULL DEFAULT 'shown', flags TEXT, helpful INTEGER DEFAULT 0, reply TEXT, ip_hash TEXT, created TEXT NOT NULL, cat TEXT, ctx TEXT);
 CREATE INDEX IF NOT EXISTS reviews_cat ON reviews(cat, status);
+CREATE INDEX IF NOT EXISTS reviews_item ON reviews(item, status);
 -- Anonymous first-visit answers, kept as monthly totals
 CREATE TABLE IF NOT EXISTS intake (id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT NOT NULL, who TEXT, wants TEXT, cats TEXT, budget TEXT, lang TEXT, city_tier TEXT, created TEXT NOT NULL);
 -- Brands shoppers suggest, read by a person before anything is added

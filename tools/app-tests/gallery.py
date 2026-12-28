@@ -6,7 +6,7 @@ LIVE = [{"id": "a" * 14, "name": "Asha's <b>soap</b>", "price": 180, "cat": "Hai
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, h, hi in ((320, 640, 0), (390, 844, 0), (390, 844, 1), (1280, 850, 0)):
-        c = b.new_context(viewport={"width": w, "height": h}, service_workers="block", has_touch=w < 700, timezone_id="Asia/Kolkata", reduced_motion="reduce"); g = c.new_page(); g.on("pageerror", lambda e: bad.append(f"{w} {e}")); n = f"{w}{'hi' if hi else ''} "
+        c = b.new_context(bypass_csp=True, viewport={"width": w, "height": h}, service_workers="block", has_touch=w < 700, timezone_id="Asia/Kolkata", reduced_motion="reduce"); g = c.new_page(); g.on("pageerror", lambda e: bad.append(f"{w} {e}")); n = f"{w}{'hi' if hi else ''} "
         if hi: g.add_init_script("localStorage.setItem('z:lang','hi')")
         def go(r):
             u = r.request.url

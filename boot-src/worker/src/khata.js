@@ -1,5 +1,5 @@
 // The India khata: pages of memory people choose to give. Nothing shows until a person at Zeroing has read it. The email is sealed and used only to write back.
-import { tooMany } from "./guard.js"; import { moderate } from "./reviews.js"; import { who, seal } from "./accounts.js";
+import { tooMany } from "./guard.js"; import { moderate } from "./reviews.js"; import { who, seal, unseal } from "./accounts.js";
 export const SECTIONS = ["things", "people", "days", "hands", "places"];
 const TABLES = ["CREATE TABLE IF NOT EXISTS khata (id TEXT PRIMARY KEY, section TEXT NOT NULL, title TEXT NOT NULL, by TEXT, place TEXT, year TEXT, body TEXT NOT NULL, email TEXT, own TEXT, lang TEXT, status TEXT NOT NULL DEFAULT 'new', created TEXT NOT NULL, live TEXT)", "CREATE INDEX IF NOT EXISTS khata_status ON khata(status, live)",
   "CREATE TABLE IF NOT EXISTS tells (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, email TEXT, page TEXT, country TEXT, created TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)"];
@@ -20,3 +20,6 @@ export async function remove(env, b) { const o = await lock(b.own); await ready(
 export async function review(env, b) { const a = await who(env, b.token); if (!a?.staff) return { error: "Not found" }; await ready(env);
   if (b.id) await env.DB.prepare("UPDATE khata SET status=?, live=? WHERE id=?").bind(b.ok === true ? "live" : "no", b.ok === true ? new Date().toISOString() : null, String(b.id)).run();
   return { waiting: ((await env.DB.prepare("SELECT * FROM khata WHERE status='new' ORDER BY created LIMIT 50").all()).results || []).map(face) }; }
+// Someone deletes their account: every page they gave with that email goes too, live or not.
+export async function drop(env, email) { const mail = String(email || "").toLowerCase(); if (!mail) return;
+  for (const r of (await env.DB.prepare("SELECT id, email FROM khata WHERE email IS NOT NULL").all()).results) if (String(await unseal(env, r.email)).toLowerCase() === mail) await env.DB.prepare("DELETE FROM khata WHERE id=?").bind(r.id).run(); }

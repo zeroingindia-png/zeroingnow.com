@@ -1,15 +1,14 @@
 // "I'd buy this here": one tap in the Zeroing app, kept only as a number for each thing and country.
 // No name, no address, no device. It tells us which makers to start with.
-import core from "../../app/guides-core.js";
 import { tooMany } from "./guard.js";
-const TO = new Set(["IN", "SG", "MY", "PH", "TH", "VN", "ID", "XX"]), LIST = "https://zeroingnow.com/boot/catalog.json";
+const TO = new Set(["IN", "SG", "MY", "PH", "TH", "VN", "ID", "XX"]), LIST = "https://zeroingnow.com/boot/shelf.json"; // names and addresses only: the whole list is a megabyte (scripts/stamp.mjs writes it)
 let shelf = null, urls = null, read = 0;
 const keyOf = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); } catch { return ""; } };
 async function fill() {
   if (!shelf || Date.now() - read > 36e5) {
-    const r = await fetch(LIST, { cf: { cacheTtl: 1800, cacheEverything: true }, signal: AbortSignal.timeout(12000) });
+    const r = await fetch(LIST, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 1800, "300-599": 0 } }, signal: AbortSignal.timeout(12000) });
     if (!r.ok) throw new Error("Boot's list isn't answering right now. Try again in a minute.");
-    const l = core.assignIds((await r.json()).items); shelf = new Set(l.map((i) => i.gid)); urls = new Set(l.map((i) => keyOf(i.url))); read = Date.now();
+    const l = await r.json(); if (!Array.isArray(l.ids) || !l.ids.length) throw new Error("Boot's list isn't answering right now. Try again in a minute."); shelf = new Set(l.ids); urls = new Set(l.urls); read = Date.now();
   }
 }
 export async function onShelf(id) { await fill(); return shelf.has(id); }

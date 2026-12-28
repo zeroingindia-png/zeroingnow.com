@@ -47,7 +47,8 @@ const topOf = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1])[0] || [
 
 async function api(path, body, again = true) {
   const A = window.BootAccount;
-  const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(A ? A.ids() : {}) }) }).catch(() => { throw new Error("Couldn't reach Boot. Check your connection and try again."); });
+  const stop = new AbortController(), bell = setTimeout(() => stop.abort(), 45000); // nobody is left waiting for an answer that isn't coming
+  const r = await fetch(ENGINE + path, { method: "POST", signal: stop.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(A ? A.ids() : {}) }) }).catch(() => { const e = new Error(stop.signal.aborted ? "The shop took too long to answer. Try again, or use a screenshot." : "Couldn't reach Boot. Check your connection and try again."); if (stop.signal.aborted && path === "/api/product") e.fallback = "screenshot"; throw e; }).finally(() => clearTimeout(bell));
   const d = await r.json().catch(() => ({ error: "The engine did not answer. Try again in a minute." }));
   if (d.need && A && again && await A.need(d.need, d.error)) return api(path, body, false); // signed in: carry on with what they asked for
   if (A && path === "/api/product") A.refresh();
@@ -331,8 +332,9 @@ const ST = { meets: "Meets", partly: "Partly", fails: "Falls short", missing: "N
 let lastProduct = null;
 const show = (id, on) => $(id).classList.toggle("hidden", !on);
 function linkFrom(raw) {
-  const m = String(raw || "").match(/https?:\/\/\S+/i);
-  return m ? m[0].replace(/[),.]+$/, "") : String(raw || "").trim();
+  const t = String(raw || ""), m = t.match(/https?:\/\/[^\s"<>\u201c\u201d]+/i), end = (u) => u.replace(/[),.!?;:*_'\]\u2019\u0964]+$/, "");
+  if (m) return end(m[0]); const b = t.match(/(?:^|\s)((?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:in|com|co|org|shop|store|net)\/[^\s"<>]+)/i); // people also paste brand.in/products/soap
+  return b ? "https://" + end(b[1]) : t.trim();
 }
 async function checkProduct(raw) {
   show("perr", false);

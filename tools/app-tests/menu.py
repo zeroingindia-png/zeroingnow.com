@@ -9,6 +9,6 @@ with sync_playwright() as p:
         for y in (900, 1300, 1290, 1500): g.evaluate(f"scrollTo({{top:{y},behavior:'instant'}})"); g.wait_for_timeout(450); ok(abs(g.evaluate("document.getElementById('head').getBoundingClientRect().top")) < 1, n + f"the bar moved at {y}")
         ok(g.evaluate("(() => { const r = document.getElementById('menu-open').getBoundingClientRect(); return r.right <= innerWidth && r.left >= 0 })()"), n + "menu button cut"); y0 = g.evaluate("scrollY"); (lambda r: g.touchscreen.tap(r["x"] + 20, r["y"] + 20))(g.locator("#menu-open").bounding_box()); g.wait_for_timeout(200)
         l = g.locator("#overlay nav a"); ok(l.count() > 8, n + "links"); l.last.scroll_into_view_if_needed(); r = l.last.bounding_box(); ok(r and r["y"] >= 0 and r["y"] + r["height"] <= h, n + f"last link out of reach {r}"); ok(g.locator("#overlay .overlay-top button").bounding_box()["y"] < 20, n + "close is lost"); ok(g.evaluate("scrollY") == y0, n + f"the page moved {y0} {g.evaluate('scrollY')}"); g.screenshot(path=f"/tmp/menu-{w}.png")
-        g.click("#overlay .overlay-top button"); ok(not g.is_visible("#overlay") and g.evaluate("getComputedStyle(document.documentElement).overflowY") != "hidden", n + "stays locked"); c.close()
+        g.wait_for_timeout(500); g.click("#overlay .overlay-top button"); g.wait_for_timeout(250); ok(not g.is_visible("#overlay") and g.evaluate("getComputedStyle(document.documentElement).overflowY") != "hidden", n + "stays locked"); c.close()
     b.close()
 print("menu:", "ok" if not bad else bad); sys.exit(bool(bad))

@@ -198,4 +198,7 @@ ${seenN > 2 ? rail(T("You were looking at"), "", seen(), "") : ""}
     const b = f.querySelector("button"), l = cur.own; b.disabled = true; const r = await post("/api/lists/add", { title: l.name, by: document.getElementById("pb").value, note: document.getElementById("pn").value, items: l.items.map((g) => ({ g, w: l.why?.[g] || "" })) });
     if (r.error) { b.disabled = false; if (r.need) { try { localStorage.removeItem("boot:session"); } catch { /* storage off */ } return everyone(); } return toast(T(r.error)); } count("list_public", {}); document.getElementById("sheet").close?.(); go(`#/list/${r.id}`);
   });
+  // the last question answered: bring the three ideas up, or it looks as if nothing happened
+  document.addEventListener("click", (e) => { const a = e.target.closest?.(".askq [data-keep]"); if (!a) return; const g = [...document.querySelectorAll(".askq .chips")], n = g.indexOf(a.closest(".chips")), kids = /who=kids/.test(a.getAttribute("href"));
+    if (n >= (kids ? 1 : 2)) setTimeout(() => document.querySelector(".trio")?.closest("section")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }), 90); }, true);
 };

@@ -44,7 +44,7 @@ window.ZPromise = (Z) => {
 <div class="wtag"><i class="hole"></i><p class="sub sm">${T("My promise for {y}", { y })}</p><canvas id="ink" role="img" aria-label="${T("The tag to write on. You can also type below.")}"></canvas></div>
 <div id="typed" ${how === "write" ? "hidden" : ""}><label class="sr" for="wt">${T("Your promise")}</label><textarea class="pickr" id="wt" rows="2" maxlength="140" placeholder="${T("This year I will…")}">${h(st?.text || "")}</textarea></div>
 <div id="ideas" ${how === "idea" ? "" : "hidden"}><ul class="idl">${ideas()}</ul><button type="button" class="lnk" data-p="more">${T("More")}</button></div>
-<div class="row between">${dots("Ink", INKS, INKC, st?.ink || 0)}<button type="button" class="lnk" data-p="undo" ${how === "write" ? "" : "hidden"}>${T("Undo")}</button></div>
+<div class="row between">${dots("Ink", INKS, INKC, st?.ink || 0)}<span class="row" id="undos" ${how === "write" ? "" : "hidden"}><button type="button" class="lnk" data-p="undo"${st?.s?.length ? "" : " disabled"}>${T("Undo")}</button><button type="button" class="lnk" data-p="clear"${st?.s?.length ? "" : " disabled"}>${T("Start again")}</button></span></div>
 <div class="pbar"><button type="button" class="btn main" data-p="keep">${T("Next")}</button></div></section>` };
   }
   const dayMonth = () => now$().slice(5);
@@ -78,7 +78,7 @@ ${months(p)}<p class="sub sm">${h(T("Written on {d}.", { d: day(p.d) }))} <butto
   const loadPic = () => new Promise((ok) => { if (!photo) { im = null; return ok(); } if (im?.src === photo) return ok(); const x = new Image(); x.onload = () => { im = x; ok(); }; x.onerror = () => { im = null; photo = ""; disk.set(PIC, ""); ok(); }; x.src = photo; });
   PAGE.promise.after = async () => {
     if (!(await ready())) return;
-    if ($("ink")) { await ZWrite.fonts(); if (!$("ink")) return; pad = ZWrite.pad($("ink"), st, () => { const t = $("wt"); if (t) t.value = ""; from = null; }); return; }
+    if ($("ink")) { await ZWrite.fonts(); if (!$("ink")) return; pad = ZWrite.pad($("ink"), st, () => { const t = $("wt"); if (t) t.value = ""; from = null; drawn(); }); return; }
     if ($("card")) { await Promise.all([ZWrite.fonts(), loadPic()]); paint(); drag($("card")); }
   };
   function drag(cv) {
@@ -87,7 +87,8 @@ ${months(p)}<p class="sub sm">${h(T("Written on {d}.", { d: day(p.d) }))} <butto
     cv.addEventListener("pointermove", (e) => { if (!a || !im) return; const [x, y] = at(e), b = cv.getBoundingClientRect(), o = opts(), lim = (v) => Math.max(0, Math.min(1, v)); setO({ px: lim(o.px - (x - a[0]) / b.width / (o.z * .8)), py: lim(o.py - (y - a[1]) / b.height / (o.z * .8)) }); a = [x, y]; paint(); });
     const end = () => { if (a) { a = null; const o = opts(); for (const x of view.querySelectorAll("[data-r]")) x.value = o[x.dataset.r]; } }; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   }
-  const mode = (k) => { how = k; for (const b of view.querySelectorAll("[data-how]")) b.setAttribute("aria-pressed", b.dataset.how === k); $("typed").hidden = k === "write"; $("ideas").hidden = k !== "idea"; view.querySelector("[data-p=undo]").hidden = k !== "write"; if (k === "type") $("wt").focus({ preventScroll: true }); };
+  const drawn = () => { for (const b of view.querySelectorAll("#undos button")) b.disabled = !st.s.length; }; // nothing to undo, nothing to press
+  const mode = (k) => { how = k; for (const b of view.querySelectorAll("[data-how]")) b.setAttribute("aria-pressed", b.dataset.how === k); $("typed").hidden = k === "write"; $("ideas").hidden = k !== "idea"; $("undos").hidden = k !== "write"; if (k === "type") $("wt").focus({ preventScroll: true }); };
   async function take(file) {
     if (!file) return; if (!(await ready())) return; let d; try { d = await ZWrite.small(file); } catch { return toast(T("We couldn't open that picture. Try another one.")); }
     photo = d; im = null; keepPic = disk.set(PIC, d); setO({ px: .5, py: .35, z: 1 }); count("promise_pic", {}); draw({ keep: true }); if (!keepPic) toast(T("This phone is short of space, so share the card before you close the app."));
@@ -125,7 +126,8 @@ ${months(p)}<p class="sub sm">${h(T("Written on {d}.", { d: day(p.d) }))} <butto
     if (d.o) { setO({ [d.o]: d.o === "post" ? d.v === "true" : d.v }); press(`[data-o="${d.o}"]`); return paint(); }
     if (d.mon) { const p = promised(), m = { ...(p.m || {}) }; if (m[d.mon]) delete m[d.mon]; else m[d.mon] = 1; if (!put({ m })) return; count("promise_month", {}); b.closest(".mon").outerHTML = months(promised()); view.querySelector(`[data-mon="${d.mon}"]`)?.focus({ preventScroll: true }); return; }
     if (d.p === "more") { disk.set("zeroing:ideas", ((disk.get("zeroing:ideas", 0) || 0) + 1) % 7); view.querySelector(".idl").innerHTML = ideas(); return; }
-    if (d.p === "undo") { st.s.pop(); return pad?.show(); }
+    if (d.p === "undo") { st.s.pop(); pad?.show(); return drawn(); }
+    if (d.p === "clear") { st.s.length = 0; st.text = ""; from = null; if ($("wt")) $("wt").value = ""; pad?.show(); return drawn(); }
     if (d.p === "keep") {
       if (!st.s.length && !st.text.trim()) return toast(T("Write something first.")); const p = promised(), same = p && p.y === year();
       if (!disk.set(KEY, { y: year(), d: now$(), s: st.s, text: st.text.trim(), ink: st.ink, idea: st.text ? from : null, o: opts(), m: same ? p.m || {} : {} })) return toast(T("This browser doesn't let us save. Try outside private mode."));

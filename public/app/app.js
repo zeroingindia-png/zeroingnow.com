@@ -360,7 +360,7 @@ ${keepBox()}` };
     ], wide = matchMedia("(min-width:760px)").matches, was = [...document.querySelectorAll("#foot details")].map((d) => d.open);
     $("foot").innerHTML = `<div data-console="app"></div><div class="fcols">${S1.map(([t, l], k) => `<details${wide || was[k] ? " open" : ""}><summary>${t}</summary><ul>${l.map(([u, n]) => `<li>${u[0] === "!" ? `<button type="button" data-tell="${u.slice(1)}">${n}</button>` : `<a href="${h(u)}">${n}</a>`}</li>`).join("")}</ul></details>`).join("")}</div>
 <div class="fend"><p class="soc"><a href="https://www.instagram.com/zeroingnow/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@zeroingnow" target="_blank" rel="noopener">YouTube</a><button type="button" data-act="lang" lang="${hi ? "en" : "hi"}">${hi ? "English" : "हिन्दी"}</button></p>
-<p>${T("You pay the brand, in its own checkout. The brand packs and delivers it, and answers for it. Zeroing takes no payment.")}</p><p>${T("Pictures and prices belong to each shop, and open there. Prices are read once a day.")}</p><p>© 2026 Zero India · ${T("New Delhi, India")} · <a href="mailto:contact@zeroingnow.com">contact@zeroingnow.com</a></p><p><a href="../legal.html#trademark">${T("Zeroing™ is our trademark.")}</a></p></div>`;
+<p>${T("You pay the brand, in its own checkout. The brand packs and delivers it, and answers for it. Zeroing takes no payment.")}</p><p>${T("Pictures and prices belong to each shop, and open there. Prices are read once a day.")}</p><p>© ${new Date().getFullYear() > 2026 ? "2026 to " + new Date().getFullYear() : 2026} Zero India · ${T("New Delhi, India")} · <a href="mailto:contact@zeroingnow.com">contact@zeroingnow.com</a></p><p><a href="../legal.html#trademark">${T("Zeroing™ is our trademark.")}</a></p></div>`;
     window.ZConsole?.mount($("foot").querySelector("[data-console]"), "app");
   }
   document.addEventListener("click", (e) => { if (e.target.closest?.("#foot summary") && matchMedia("(min-width:760px)").matches) e.preventDefault(); }); // on a wide screen the lists are simply open
@@ -376,6 +376,7 @@ ${keepBox()}` };
     const e = $("early"), soon = Date.now() < OPENS && !args.has("open"); e.hidden = !soon; if (soon) e.textContent = T("Early look. Opens to everyone on 1 January.");
     document.documentElement.lang = hi ? "hi" : "en";
   }
+  addEventListener("visibilitychange", () => { const e = $("early"); if (!document.hidden && e && !e.hidden && Date.now() >= OPENS) draw({ keep: true }); });
   let eye = null; function draw({ keep = false, back = null, more = 0 } = {}) { WHYQ = null;
     const { name, id, F } = parse(), here = location.hash; if (back != null) shown = more || 24; else if (here.split("?")[0] !== at.split("?")[0]) shown = 24; if (!L) return; at = here; if (name !== "map" && MAP) { MAP.gone(); MAP = null; }
     const page = Object.hasOwn(PAGE, name) && name !== "lost" ? PAGE[name](id, F) : PAGE.lost();

@@ -9,6 +9,8 @@ Photographs live in public/media/. Keep them under about 500 KB each.
 """
 import hashlib, html, json, os, re
 
+import count
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "public")
@@ -91,9 +93,13 @@ FIELD_PHOTOS = [(mf(f["image"]), f.get("caption", ""), {"wide": "w", "tall": "t"
                 for f in PODCAST.get("field_photos", []) if f.get("image")]
 
 
+TOLD = count.words(os.path.join(ROOT, "public", "boot", "catalog.json"))  # pages read and what they say, counted at every build
+THINGS = TOLD["{THINGS}"]
+
+
 def read(*parts):
     with open(os.path.join(SRC, *parts), encoding="utf-8") as f:
-        return f.read()
+        return count.put(f.read(), TOLD)
 
 
 CSS = read("base.css")
@@ -554,10 +560,10 @@ def explore_main(P):
 
 # ---- Journal: short, sourced notes for Zeroing and Boot. Bodies live in src/journal/<slug>.html ----
 JOURNAL = [
-    {"slug": "what-product-pages-leave-out", "title": "What 1,031 product pages leave out",
-     "seo": "Who made this? What 1,031 Indian product pages leave out",
-     "desc": "We read 1,031 product pages from 155 Indian makers. 94% say how to reach the brand. 3% name someone who made the thing. The full count, and what to ask.",
-     "dek": "We read product pages from 155 Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. Three in a hundred name someone who made the thing.",
+    {"slug": "what-product-pages-leave-out", "title": "What product pages leave out",
+     "seo": "Who made this? What Indian product pages leave out",
+     "desc": "We read {PAGES} product pages from {PAGES_BY} Indian makers. {C_contact}% say how to reach the brand. {C_credit}% name someone who made the thing. The full count, and what to ask.",
+     "dek": "We read product pages from {PAGES_BY} Indian makers to see how much a shopper can find out before paying. Almost all of them tell you how to reach the brand. {C_credit} in 100 name someone who made the thing.",
      "date": "2026-12-24", "kicker": "What we found", "image": ("closer-loom.webp", "A man weaving at a large handloom"),
      "sources": [("The sari handwoven by Mr. N. Ganesh (Ethicus)", "https://ethicus.in/products/multicolour-colourburst-6400-colour-rainbow-organic-cotton-saree")]},
     {"slug": "sustainable-brands-in-india", "title": "Sustainable brands in India: how to tell who means it",
@@ -643,6 +649,11 @@ JOURNAL = [
 def nice_date(iso):
     y, m, d = iso.split("-")
     return f'{int(d)} {["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(m) - 1]} {y}'
+
+
+for _p in JOURNAL:
+    for _k, _v in _p.items():
+        if isinstance(_v, str): _p[_k] = count.put(_v, TOLD)
 
 
 def read_minutes(body):
@@ -764,6 +775,14 @@ def doors_elsewhere():
     b = os.path.join(OUT, "boot", "index.html"); t = open(b, encoding="utf-8").read()
     t, n = re.subn(r'(<a class="magd" href=")[^"]*("><i class="mcv"><img src="\.\./magazine/img/)[^"]*(".*?<span><b>).*?(</b><span>).*?(</span>)', lambda m: m[1] + link + m[2] + d["img"] + m[3] + E(d["title"]) + m[4] + E(d["line"]) + m[5], t, count=1)
     assert n == 1, "Boot's door to the magazine was not found"; open(b, "w", encoding="utf-8").write(t)
+    # the same counts as the front page, on Boot's "how" page, the app's front door and the pages that offer the apps
+    h = os.path.join(OUT, "boot", "how.html"); t = open(h, encoding="utf-8").read(); c = lambda k: TOLD["{%s}" % k]
+    card = "".join(f'<li><b>{c("N_" + k)}</b><span>{w}</span><i style="--w:{c("C_" + k)}%"></i></li>' for k, w in (("contact", "give a phone number or an email"), ("origin", "name the country it was made in"), ("refund", "say when your money comes back"), ("grievance", "say where a complaint goes")))
+    t, n = re.subn(r'<b>We read [\d,]+ product pages from Indian brands\.</b></p><ul>.*?</ul><small>Read by Boot on [^,]+,', lambda m: f'<b>We read {c("PAGES")} product pages from Indian brands.</b></p><ul>{card}</ul><small>Read by Boot on {c("READ_ON")},', t, count=1)
+    assert n == 1, "Boot's count was not found"; open(h, "w", encoding="utf-8").write(t)
+    for f in ("app/index.html", "android/index.html", "ios/index.html"):
+        h = os.path.join(OUT, *f.split("/")); t = open(h, encoding="utf-8").read(); t, n = re.subn(r"Over [\d,]+ things", f'Over {c("THINGS")} things', t); t = re.sub(r"[\d,]+ से ज़्यादा चीज़ें", f'{c("THINGS")} से ज़्यादा चीज़ें', t)
+        assert n, f"{f}: the number of things was not found"; open(h, "w", encoding="utf-8").write(t)
     a = os.path.join(OUT, "app", "few.js"); t = open(a, encoding="utf-8").read()
     t, n = re.subn(r"const MAG = \{.*\};", lambda m: "const MAG = " + json.dumps({k: d[k] for k in ("slug", "title", "line", "hi", "img")}, ensure_ascii=False) + ";", t, count=1)
     assert n == 1, "the app's door to the magazine was not found"; open(a, "w", encoding="utf-8").write(t)
@@ -1248,7 +1267,7 @@ def share_tags():
                                           "https://github.com/zeroingindia-png"] if u]}
             faq = {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
-                    ("What is Zeroing?", "Zeroing is where things made in India meet the people who made them. Its free app shows over 1,000 things from Indian makers, and tells you who made each one, where and from what. It is run by Zero India, New Delhi."),
+                    ("What is Zeroing?", "Zeroing is where things made in India meet the people who made them. Its free app shows over " + THINGS + " things from Indian makers, and tells you who made each one, where and from what. It is run by Zero India, New Delhi."),
                     ("How do I buy something on Zeroing?", "Pick a product, see who made it, then buy it from the maker. You pay the brand in its own shop, and the brand packs and sends it. Zeroing takes no payment."),
                     ("How can I check a product before I buy it?", "Paste its link into Boot, Zeroing's free tool. It reads the page and tells you what the seller has said about who made it, what it is made of, the price and returns, and what is missing."),
                     ("Which brands work with Zeroing?", "Indso (botanical skincare), Ampor Eyewear, Vedi Kade (modern clothing with Tamil history in it) and Syzygy Living (design homeware), with three more brands that joined in 2026."),
@@ -1284,7 +1303,7 @@ def share_tags():
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml", "boot/search/sitemap.xml", "boot/india/sitemap.xml")))
     lines = ["# Zeroing", "",
-             f"> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over 1,000 things from {SHOWN} Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. There are pages on {KNOWN} brands. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
+             f"> Zeroing (zeroingnow.com) is where things made in India meet the people who made them. Run by Zero India, New Delhi. Its free app shows over {THINGS} things from {SHOWN} Indian makers, each with a tag that says who made it, where and from what, and what its page does not say. There are pages on {KNOWN} brands. Each brand sells from its own shop. Boot, its free tool, reads any product page before you buy. Zeroing also runs Independent Society, a long-form podcast about working life in India, and The Other Details, a research lab that traces every number it publishes to its source.", "",
              "## Brands"]
     for b in BRANDS:
         site = f" Shop: {b['site']}." if b.get("site") else ""

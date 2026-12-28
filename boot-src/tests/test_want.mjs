@@ -3,7 +3,7 @@ import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
 import worker from "../worker/src/index.js";
 const db = new DatabaseSync(":memory:"); db.exec(readFileSync(new URL("../worker/schema.sql", import.meta.url), "utf8").replace(/CREATE TABLE IF NOT EXISTS wants[^;]*;/, "")); // the table makes itself on the first tap
 const DB = { prepare(sql) { const s = db.prepare(sql); let a = []; const o = { bind: (...x) => { a = x; return o; }, first: async () => s.get(...a) ?? null, all: async () => ({ results: s.all(...a) }), run: async () => ({ meta: { changes: s.run(...a).changes } }) }; return o; } };
-const list = JSON.parse(readFileSync(new URL("../app/catalog.json", import.meta.url), "utf8")); let up = true;
+const list = JSON.parse(readFileSync(new URL("../app/shelf.json", import.meta.url), "utf8")); let up = true;
 globalThis.fetch = async () => (up ? new Response(JSON.stringify(list), { headers: { "content-type": "application/json" } }) : new Response("", { status: 503 }));
 const call = async (p, b, ip = "1.1.1.1", method = "POST") => { const r = await worker.fetch(new Request("https://e.dev" + p, { method, headers: { "content-type": "application/json", "cf-connecting-ip": ip }, ...(method === "POST" ? { body: JSON.stringify(b) } : {}) }), { DB }, {}); return { status: r.status, ...(await r.json()) }; };
 const id = "kumbhi-kagaz-water-hyacinth-journal", W = "/api/want";
