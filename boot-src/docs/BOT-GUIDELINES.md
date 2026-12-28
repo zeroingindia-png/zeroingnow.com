@@ -77,6 +77,12 @@ Every bot that works on Boot (shopper, price, competitor, product expert, trust,
 
 Every word a person reads also follows [COPY.md](COPY.md): twelve rules, and eight readers from Johor Bahru to Kochi who judge each page.
 
+## Changed something? Update everywhere, then look (from 28 December 2026)
+A thing is finished when people can see it, not when it is sent.
+1. **One source.** A picture, title or number that shows in two places comes from one file. If you find a hand-made copy, replace it with a link to the source.
+2. **Update.** Ask where else it shows: front page, Boot, the app, The Other Details, `/android`, `/ios`, `/get-boot`, share pictures, Hindi. Screens of the app are taken again with `tools/get/shots.py` when the app's look changes.
+3. **Recheck.** Wait for "Publish site" to finish and for its check to be green, then open the live page yourself and look. Say "live" only after that.
+
 ## Thin shelves: fill a few every Monday (from 28 December 2026)
 A check in Boot ends with "What to do next": the same kind of thing whose page tells more. It is only as good as our shelves. So each week:
 1. `node scripts/thin-shelves.mjs 2` names the thinnest kinds. Pick three.

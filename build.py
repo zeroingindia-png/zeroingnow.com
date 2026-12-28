@@ -7,7 +7,7 @@ Writes every page into public/ (what Cloudflare Pages serves) and preview.html
 Words, links and photographs live in content/*.json (edited in Pages CMS); write "" for anything not confirmed yet.
 Photographs live in public/media/. Keep them under about 500 KB each.
 """
-import html, json, os, re
+import hashlib, html, json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -729,6 +729,47 @@ EVERY_ISSUE = list(ISSUES)
 ISSUES = [i for i in ISSUES if os.environ.get("ALL_ISSUES") or i["date"] <= (_d.datetime.now(_d.timezone.utc) + _d.timedelta(hours=5, minutes=30)).date().isoformat()]
 
 
+# ---- The doors to the magazine on the front page, in Boot and in the app. They always show the newest issue and its real cover. ----
+# The small pictures are made by tools/doors.py. If a cover changes and its small picture was not made again, the build stops here, so an old cover can't go out.
+DOORS, COUNT = json.loads(read("magazine", "doors.json")), ["", "One issue is", "Two issues are", "Three issues are", "Four issues are", "Five issues are", "Six issues are", "Seven issues are", "Eight issues are", "Nine issues are", "Ten issues are"]
+
+
+def sha(*parts):
+    return hashlib.sha256(open(os.path.join(OUT, "magazine", *parts), "rb").read()).hexdigest()[:8]
+
+
+def is_open(slug):
+    """A door never opens on a page that isn't there: the issue has to answer on theotherdetails.com first."""
+    import urllib.error, urllib.request
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"https://theotherdetails.com/{slug}", method="HEAD", headers={"User-Agent": "ZeroingBuild/1 (+https://zeroingnow.com)"}), timeout=15); return True
+    except urllib.error.HTTPError as e:
+        if e.code == 404: print(f"::warning::{slug} is not on theotherdetails.com yet, so the doors stay on the issue before it."); return False
+        return True
+    except OSError: return True   # no network here; the live check after publishing looks again
+
+
+def door():
+    made = json.loads(read("magazine", "doors-made.json"))
+    for x in EVERY_ISSUE:
+        if made.get(x["slug"], {}).get("cover") != sha(x["cover"]) or made[x["slug"]].get("title") != x["title"]:
+            raise SystemExit(f"The cover or title of {x['slug']} changed. Run: python3 tools/doors.py")
+    i = next(x for x in ISSUES if x["slug"] in DOORS and is_open(x["slug"])); d = DOORS[i["slug"]]; n = len(ISSUES) - ISSUES.index(i); img = f'door-{i["slug"]}.webp'
+    return {"slug": i["slug"], "n": i["n"], "title": i["title"], "line": d["line"], "hi": d["hi"], "img": img + "?v=" + sha("img", img), "home": f'{d["home"]} {COUNT[n] if n < len(COUNT) else str(n) + " issues are"} out, all free to read.'}
+
+
+def doors_elsewhere():
+    """Boot's front page and the app say the same as the front page, from the same words."""
+    d = door(); link = f'https://theotherdetails.com/{d["slug"]}'
+    b = os.path.join(OUT, "boot", "index.html"); t = open(b, encoding="utf-8").read()
+    t, n = re.subn(r'(<a class="magd" href=")[^"]*("><i class="mcv"><img src="\.\./magazine/img/)[^"]*(".*?<span><b>).*?(</b><span>).*?(</span>)', lambda m: m[1] + link + m[2] + d["img"] + m[3] + E(d["title"]) + m[4] + E(d["line"]) + m[5], t, count=1)
+    assert n == 1, "Boot's door to the magazine was not found"; open(b, "w", encoding="utf-8").write(t)
+    a = os.path.join(OUT, "app", "few.js"); t = open(a, encoding="utf-8").read()
+    t, n = re.subn(r"const MAG = \{.*\};", lambda m: "const MAG = " + json.dumps({k: d[k] for k in ("slug", "title", "line", "hi", "img")}, ensure_ascii=False) + ";", t, count=1)
+    assert n == 1, "the app's door to the magazine was not found"; open(a, "w", encoding="utf-8").write(t)
+
+
+
 def dots_html(rows):
     out = []
     for name, place, now, top, unit, words, src, url in rows:
@@ -803,9 +844,11 @@ def build():
         for pl in H_.get("pillars", []))
     steps = "\n".join(f'      <li><span class="dot">{i + 1}</span><span class="st">{E(st.get("title", ""))}</span><span class="sd">{E(st.get("text", ""))}</span></li>'
                       for i, st in enumerate(H_.get("steps", [])))
+    D_ = door()
     home = (read("pages", "home.html")
             .replace("{HERO_TITLE}", T(H_.get("hero_title", ""))).replace("{HERO_TEXT}", E(H_.get("hero_text", "")))
             .replace("{BANDS}", bands)
+            .replace("{DOOR_SLUG}", D_["slug"]).replace("{DOOR_N}", str(D_["n"])).replace("{DOOR_IMG}", D_["img"]).replace("{DOOR_TITLE}", E(D_["title"])).replace("{DOOR_HOME}", E(D_["home"]))
             .replace("{CRAFT}", craft_reel(HOME_CRAFT, H_.get("craft_title", ""), T(H_.get("craft_text", "")), ""))
             .replace("{BRANDS_TITLE}", T(H_.get("brands_title", ""))).replace("{BRANDS_TEXT}", E(H_.get("brands_text", "")))
             .replace("{HOME_LANE}", lane_html("")).replace("{HOME_BRANDS}", "\n".join(home_brand_row(b, "") for b in ON_HOME))
@@ -1171,6 +1214,8 @@ def share_tags():
         lab_img = _re.search(r'<img src="(media/[^"]+\.jpg)"', html)
         if rel.startswith("the-other-details/") and lab_img:
             image = SITE + "the-other-details/" + lab_img.group(1)
+        if rel == "magazine/index.html" or rel.startswith("magazine/issue-"):   # a shared issue shows its own cover
+            pic = f'share-{ISSUES[0]["slug"] if rel.endswith("index.html") else rel[9:-5]}.jpg'; image = f"{SITE}magazine/img/{pic}?v={sha('img', pic)}"
         if rel == "independent-society.html":
             image = SITE + "media/ep-conversation.jpg"
         if rel.startswith("episodes/"):
@@ -1272,4 +1317,5 @@ def share_tags():
 
 if __name__ == "__main__":
     build()
+    doors_elsewhere()
     import own_address; own_address.run(OUT)

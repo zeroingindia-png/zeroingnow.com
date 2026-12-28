@@ -4,7 +4,13 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 
 **Its own address** (25 December 2026): theotherdetails.com, from the repository of the same name. Never edit there: `tools/tod_site.py` makes it from the pages here, and `scripts/publish.sh` sends it when that repository is cloned beside this one.
 
-**Where it lives**: words in `zeroingnow.com/src/magazine/issue-N.html`, look in `src/magazine/mag.css`, pictures in `public/magazine/img/`, the list of issues at `ISSUES` in `build.py` (newest first; the first one is on the front). Doors: front page `#magazine`, Boot's front page, the app's front page (`few.js`), the menu. Change the title, the link and `img/door.webp` (560 x 728) in all of them when a new issue is out.
+**Where it lives**: words in `zeroingnow.com/src/magazine/issue-N.html`, look in `src/magazine/mag.css`, pictures in `public/magazine/img/`, the list of issues at `ISSUES` in `build.py` (newest first; the first one is on the front). Doors: front page `#magazine`, Boot's front page, the app's front page (`few.js`), the menu. Change the title, the link and `img/door-<issue>.webp` (560 x 728) in all of them when a new issue is out.
+
+**Doors follow the issue by themselves (from 28 December 2026).** The front page, Boot and the app show the newest issue in `ISSUES`, with its own cover. Never copy a cover by hand.
+1. New issue, new title or new cover: write its two lines (English and Hindi) in `src/magazine/doors.json`, run `python3 tools/doors.py`, and add the Hindi of the title and lines to `public/hi-words.js` and Boot's `i18n.js`. If you forget the second step, the build stops.
+2. The same command makes the picture people see when an issue is sent on WhatsApp.
+3. theotherdetails.com changes when `scripts/publish.sh` runs, so publish on the morning of a new issue. Until the issue answers there, the doors stay on the one before it.
+4. After each publish `tools/live_same.py` compares the live site with what was sent, and the doors with each other. A red mark means people see something old: fix it before anything else.
 
 ## The calendar (IST)
 | Issue | Out | About |
@@ -14,7 +20,7 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 | 3 | 25 December 2026 | What changes on 1 January (on the front) |
 | 4 | 25 December 2026 | Turn the packet over |
 | 5 | 25 December 2026 | Before you go |
-| 6 | Friday 15 January | **Rebuilt on 27 December, the first with the six pages.** What is it cooked in? It shows itself that morning (an issue in `ISSUES` stays hidden until its date; `ALL_ISSUES=1 python3 build.py` shows it early on your machine). Still to do on Wednesday 13 January: add readers' packets if any came, recheck the six prices, then the doors: front page, Boot, app, menu, `img/door.webp` |
+| 6 | Friday 15 January | **Rebuilt on 27 December, the first with the six pages.** What is it cooked in? It shows itself that morning (an issue in `ISSUES` stays hidden until its date; `ALL_ISSUES=1 python3 build.py` shows it early on your machine). Still to do on Wednesday 13 January: add readers' packets if any came, recheck the six prices, then the doors: front page, Boot, app, menu, `img/door-<issue>.webp` |
 | 7 | Friday 29 January | Paper: khadi paper, block letters, the last sign painters |
 | 8 | Friday 12 February | Colour: indigo, madder, what "natural dye" can and can't mean |
 | 9 | Friday 26 February | Wool: shepherds, the scarf from raw fleece to shoulder |
