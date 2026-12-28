@@ -23,6 +23,6 @@ assert.ok(isDurable("Enso Vintage Blush", "Frame width 140 mm. Warranty", "")); 
 console.log("brand pages: ok");
 { // every Product a search engine reads has a price; without one Google reports the page as broken
   const { readdirSync, readFileSync } = await import("node:fs"); const dir = new URL("../app/guides/", import.meta.url); let p = 0;
-  for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) for (const m of readFileSync(new URL(f, dir), "utf8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) { const d = JSON.parse(m[1]); if (d["@type"] === "Product") { p++; if (!(+d.offers?.price > 0) || !d.name || !d.brand?.name) throw new Error("product without a price: " + f); } }
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) for (const m of readFileSync(new URL(f, dir), "utf8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) { const d = JSON.parse(m[1]); if (d["@type"] === "Product") { p++; if (!(+(d.offers?.price || d.offers?.lowPrice) > 0) || !d.name || !d.brand?.name) throw new Error("product without a price: " + f); } }
   console.log("product data for search engines: ok,", p);
 }

@@ -420,6 +420,22 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .letter button:hover { background: var(--sindoor); color: #fff; }
 .letter label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--small); color: rgba(246,242,234,.7); }
 .letter label.consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sindoor); }
+.letter p.consent { margin: 0; font-size: var(--small); color: rgba(246,242,234,.7); }
+.letter-door .letter { max-width: 640px; }
+.letter.on-light h2 { font-size: var(--h3, 1.6rem); line-height: 1.15; margin: 0; }
+.letter.on-light > p { margin: 0; color: var(--ink-2); }
+.letter.on-light p.consent { color: var(--ink-2); }
+.letter.on-light input[type="email"] { background: #fffdf9; border-color: rgba(27,26,24,.32); color: var(--ink); }
+.letter.on-light input[type="email"]::placeholder { color: var(--ink-2); }
+.letter.on-light button { background: var(--ink); color: var(--paper); }
+.more-f { border-top: 1px solid rgba(27,26,24,.18); padding-top: 14px; }
+.more-f summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.more-f summary { list-style: none; justify-content: space-between; }
+.more-f summary::-webkit-details-marker { display: none; }
+.more-f summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; }
+.more-f[open] summary::after { content: "\2212"; }
+.more-f .in { margin-top: 12px; }
+.note-f { margin: 0; font-size: var(--small); color: var(--ink-2); }
 .letter .status { font-size: var(--small); min-height: 1.4em; }
 .signoff { margin-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: var(--small); color: rgba(246,242,234,.6); }
 

@@ -57,7 +57,7 @@
 <div class="rv-row"><label class="rv-l">Name (optional)<input name="name" maxlength="40" autocomplete="nickname"></label><label class="rv-l">You are<select name="role"><option value="shopper">A shopper</option><option value="creator">A creator</option><option value="brand">The brand</option></select></label></div>
 <input name="website" tabindex="-1" autocomplete="off" class="rv-hp" aria-hidden="true">
 <button class="btn" type="submit">Post</button><p class="rv-msg" role="status"></p>
-<p class="rv-rules">Hard criticism stays up. Abuse is starred out. Threats, slurs and anyone's phone number or address are held back. No account, and nothing that identifies you. You can take yours down from the same phone.</p></form>`;
+<p class="rv-rules">Hard criticism stays up. Abuse is starred out. Threats, slurs and anyone's phone number or address are held back. Nothing here says who you are. You can take yours down from the same phone.</p></form>`;
   }
 
   async function mount(el) {

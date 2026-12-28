@@ -9,7 +9,7 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 **Doors follow the issue by themselves (from 28 December 2026).** The front page, Boot and the app show the newest issue in `ISSUES`, with its own cover. Never copy a cover by hand.
 1. New issue, new title or new cover: write its two lines (English and Hindi) in `src/magazine/doors.json`, run `python3 tools/doors.py`, and add the Hindi of the title and lines to `public/hi-words.js` and Boot's `i18n.js`. If you forget the second step, the build stops.
 2. The same command makes the picture people see when an issue is sent on WhatsApp.
-3. theotherdetails.com changes when `scripts/publish.sh` runs, so publish on the morning of a new issue. Until the issue answers there, the doors stay on the one before it.
+3. theotherdetails.com rebuilds itself once every three days (just after midnight in India on days 2, 5, 8, 11, 14 and so on), and whenever `scripts/publish.sh` runs. If a new issue falls on another day, publish that morning. Until the issue answers there, the doors stay on the one before it.
 4. After each publish `tools/live_same.py` compares the live site with what was sent, and the doors with each other. A red mark means people see something old: fix it before anything else.
 
 ## The calendar (IST)

@@ -175,7 +175,7 @@
     "Be strict. 3 means fine, 5 means better than you expected. Rate at least four.": "सच-सच बताइए। 3 यानी ठीक, 5 यानी उम्मीद से बेहतर। कम से कम चार चीज़ों पर रेटिंग दें।",
     "No one has posted yet. Be the first, and be honest.": "अभी तक किसी ने कुछ नहीं लिखा। सबसे पहले आप लिखिए। जैसा लगा, वैसा।।",
     "Not enough reviews yet to score fairly.": "निष्पक्ष स्कोर के लिए अभी पर्याप्त रिव्यू नहीं हैं।",
-    "Hard criticism stays up. Abuse is starred out. Threats, slurs and anyone's phone number or address are held back. No account, and nothing that identifies you. You can take yours down from the same phone.": "कड़वी बात भी नहीं हटाई जाती। गाली छिपा दी जाती है। धमकी, अपशब्द और किसी का फ़ोन नंबर या पता रोक लिया जाता है। कोई अकाउंट नहीं, आपकी पहचान कुछ नहीं। अपनी लिखी बात आप उसी फ़ोन से हटा सकते हैं।",
+    "Hard criticism stays up. Abuse is starred out. Threats, slurs and anyone's phone number or address are held back. Nothing here says who you are. You can take yours down from the same phone.": "कड़वी बात भी नहीं हटाई जाती। गाली छिपा दी जाती है। धमकी, अपशब्द और किसी का फ़ोन नंबर या पता रोक लिया जाता है। कोई अकाउंट नहीं, आपकी पहचान कुछ नहीं। अपनी लिखी बात आप उसी फ़ोन से हटा सकते हैं।",
     "Top rated by shoppers": "ख़रीदारों की सबसे ऊँची रेटिंग",
     // find
     "Good things from homegrown Indian brands, side by side.": "भारतीय घरेलू ब्रांडों की अच्छी चीज़ें, एक साथ।",

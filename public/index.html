@@ -18,7 +18,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <meta property="og:description" content="Find things made in India and meet the maker, the place and the craft behind each one. An app, a free page checker, a podcast and a research lab."><meta property="og:image" content="https://zeroingnow.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@type": "Organization", "@id": "https://zeroingnow.com/#org", "name": "Zeroing", "alternateName": ["Zeroing India", "zeroingnow", "Zeroing Now"], "url": "https://zeroingnow.com/", "logo": "https://zeroingnow.com/icon-512.png", "description": "Zeroing is a New Delhi home for homegrown Indian brands, the Independent Society podcast and The Other Details research lab.", "email": "contact@zeroingnow.com", "foundingLocation": {"@type": "Place", "name": "New Delhi, India"}, "legalName": "Zero India", "address": {"@type": "PostalAddress", "streetAddress": "124-GF/AK-III, Indirapuram", "addressLocality": "Ghaziabad", "addressRegion": "Uttar Pradesh", "postalCode": "201014", "addressCountry": "IN"}, "areaServed": "IN", "founder": {"@type": "Person", "name": "Anshul Kumar", "sameAs": ["https://www.instagram.com/anzhuls/"]}, "brand": [{"@type": "Brand", "name": "Indso", "url": "https://indso.in"}, {"@type": "Brand", "name": "Ampor Eyewear", "url": "https://ampor.in"}, {"@type": "Brand", "name": "Vedi Kade", "url": "https://vedikade.com"}, {"@type": "Brand", "name": "Syzygy Living", "url": "https://syzygyliving.com"}], "sameAs": ["https://www.instagram.com/zeroingnow/", "https://www.instagram.com/theotherdetails/", "https://www.youtube.com/@zeroingnow", "https://open.spotify.com/show/033rTzaVTcltHLTbWdOEY7", "https://github.com/zeroingindia-png"], "@context": "https://schema.org"}</script>
-<script type="application/ld+json">{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Zeroing?", "acceptedAnswer": {"@type": "Answer", "text": "Zeroing is where things made in India meet the people who made them. Its free app shows over 1,000 things from Indian makers, and tells you who made each one, where and from what. It is run by Zero India, New Delhi."}}, {"@type": "Question", "name": "How do I buy something on Zeroing?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a product, see who made it, then buy it from the maker. You pay the brand in its own shop, and the brand packs and sends it. Zeroing takes no payment."}}, {"@type": "Question", "name": "How can I check a product before I buy it?", "acceptedAnswer": {"@type": "Answer", "text": "Paste its link into Boot, Zeroing's free tool. It reads the page and tells you what the seller has said about who made it, what it is made of, the price and returns, and what is missing."}}, {"@type": "Question", "name": "Which brands work with Zeroing?", "acceptedAnswer": {"@type": "Answer", "text": "Indso (botanical skincare), Ampor Eyewear, Vedi Kade (modern clothing with Tamil history in it) and Syzygy Living (design homeware), with three more brands that joined in 2026."}}, {"@type": "Question", "name": "What is Independent Society?", "acceptedAnswer": {"@type": "Answer", "text": "Independent Society is Zeroing's podcast: one person at a time, a long honest conversation about working life in India. It is hosted by Anshul Kumar and is on Spotify and YouTube."}}, {"@type": "Question", "name": "What is The Other Details?", "acceptedAnswer": {"@type": "Answer", "text": "The Other Details is the research lab of Zeroing. It traces every number it publishes to the page it was first printed on."}}, {"@type": "Question", "name": "How can a brand join Zeroing?", "acceptedAnswer": {"@type": "Answer", "text": "A brand applies on the Join page, says what it makes and names one door it could open for another brand. Zeroing replies within 14 days."}}], "@context": "https://schema.org"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Find things made in India and meet the maker, the place and the craft behind each one. An app, a free page checker, a podcast and a research lab.">
 <meta name="theme-color" content="#C1272D">
@@ -448,6 +447,22 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .letter button:hover { background: var(--sindoor); color: #fff; }
 .letter label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--small); color: rgba(246,242,234,.7); }
 .letter label.consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sindoor); }
+.letter p.consent { margin: 0; font-size: var(--small); color: rgba(246,242,234,.7); }
+.letter-door .letter { max-width: 640px; }
+.letter.on-light h2 { font-size: var(--h3, 1.6rem); line-height: 1.15; margin: 0; }
+.letter.on-light > p { margin: 0; color: var(--ink-2); }
+.letter.on-light p.consent { color: var(--ink-2); }
+.letter.on-light input[type="email"] { background: #fffdf9; border-color: rgba(27,26,24,.32); color: var(--ink); }
+.letter.on-light input[type="email"]::placeholder { color: var(--ink-2); }
+.letter.on-light button { background: var(--ink); color: var(--paper); }
+.more-f { border-top: 1px solid rgba(27,26,24,.18); padding-top: 14px; }
+.more-f summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.more-f summary { list-style: none; justify-content: space-between; }
+.more-f summary::-webkit-details-marker { display: none; }
+.more-f summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; }
+.more-f[open] summary::after { content: "\2212"; }
+.more-f .in { margin-top: 12px; }
+.note-f { margin: 0; font-size: var(--small); color: var(--ink-2); }
 .letter .status { font-size: var(--small); min-height: 1.4em; }
 .signoff { margin-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: var(--small); color: rgba(246,242,234,.6); }
 
@@ -1346,6 +1361,20 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
     <div class="th-head"><h2 class="display" id="th-h">Tap one. Meet its maker.</h2><p>A new row every day.</p></div>
     <ul tabindex="0" aria-label="Things from Indian makers"></ul>
   </section>
+  <section class="sec home-sec letter-door" id="wednesday" aria-labelledby="wed-h">
+    <form class="letter on-light ph-no-capture" data-form="newsletter" novalidate>
+      <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <h2 id="wed-h">Two good minutes, every Wednesday.</h2>
+      <p>One number, one useful thing, one thing made here.</p>
+      <div class="row">
+        <label class="sr-only" for="wed-email">Email</label>
+        <input type="email" id="wed-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Send me the letter</button>
+      </div>
+      <p class="consent" data-consent>Press it and we email you once, to check it is you. Say yes there, and a letter comes on Wednesdays. Stop any time.</p>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
   <script src="things.js" defer></script>
   <section class="sec home-sec deep" id="deep" aria-labelledby="deep-h">
     <div class="deep-say"><h2 class="display" id="deep-h">Most pages stop at the price. We keep going.</h2>
@@ -1521,7 +1550,7 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
           <input type="email" id="letter-email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <button type="submit">Send me the letter</button>
         </div>
-        <label class="consent" for="letter-consent"><input type="checkbox" id="letter-consent" name="consent" required> <span>I agree that Zeroing can email me a letter on Wednesdays. I can stop it at any time.</span></label>
+        <p class="consent" data-consent>Press it and we email you once, to check it is you. Say yes there, and a letter comes on Wednesdays. Stop any time.</p>
         <p class="status" id="letter-status" role="status"></p>
       </form>
       <div><h3>Shop</h3><ul><template data-day><li><a href="app/">The Zeroing app</a></li></template><script>(function(s,p){if(Date.now()>=1798741800000){p.replaceWith(p.content)}s.remove()})(document.currentScript,document.currentScript.previousElementSibling)</script><li><a href="shop">Shop the brands</a></li><li><a href="explore">Explore by category</a></li><li><a href="boot/search/">Search by what it does</a></li><li><a href="app/gifts/">Gifts by price</a></li><li><a href="app/from/">Brands by place</a></li><li><a href="community">Our brands</a></li><li><a href="brands-we-admire">Brands worth knowing</a></li><li><a href="boot/brands/100">The Zeroing 100</a></li><li><a href="boot/">Check a product with Boot</a></li></ul></div>
@@ -1810,6 +1839,9 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+      if (!bad && form.dataset.form === 'join' && !form.elements.instagram.value.trim() && !form.elements.website.value.trim()) {
+        status.textContent = 'Add your Instagram or your website, so we can look.'; form.elements.instagram.focus(); track('form_blocked', form, { field: 'instagram_or_website' }); return;
+      }
       if (bad) {
         status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
@@ -1821,9 +1853,10 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
       var data = { form: form.dataset.form };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       var consent = form.querySelector('input[name="consent"]');
-      data.consent = !!(consent && consent.checked);
+      var said = form.querySelector('[data-consent]'); // the letter: pressing the button is the yes, and one email checks it
+      data.consent = !!(said || (consent && consent.checked));
       var label = consent && form.querySelector('label[for="' + consent.id + '"]');
-      data.consent_text = label ? label.textContent.trim() : '';
+      data.consent_text = (said || label || {}).textContent ? (said || label).textContent.trim() : '';
       button.disabled = true;
       status.textContent = 'Sending.';
       var viaMail = function () {

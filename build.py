@@ -1020,7 +1020,7 @@ SEO = {
                        "Vote on what The Other Details researches next, nominate a guest for the Independent Society podcast, or help subtitle our films in Indian languages."),
     "playbooks.html": ("Open notebook · Lessons for small Indian brands · Zeroing",
                        "What running Indso taught us about ads, offers, honest claims, tracking and returns. Eight lessons for small Indian brands, each with one thing to try."),
-    "funding-guide.html": ("Startup money in India: real paths and traps · Zeroing",
+    "funding-guide.html": ("Startup funding schemes in India, and scams · Zeroing",
                            "Seed Fund, Fund of Funds, credit guarantees and angel networks explained, how fake IPO and funding-fee scams work, and official sites to check or complain."),
     "contact.html": ("Contact Zeroing · Brands, guests, press and creators",
                      "Write to Zeroing to join as a brand, suggest a podcast guest, ask as press or collaborate as a creator. Based in New Delhi."),
@@ -1034,14 +1034,17 @@ SEO = {
                            "Short, sourced notes from Zeroing and Boot: how to read an Indian product label, the 30-day lowest price rule, and why Zeroing exists."),
     "magazine/index.html": ("The Other Details: a magazine about who makes things · Zeroing", "A free magazine from Zeroing, every second Friday. Crafts, makers, prices and photographs from India, with a source for every number."),
     "magazine/issue-2.html": ("India in six numbers, 2026 · The Other Details, issue 2", "Roads, medicine, petrol, gold, water and data centres: six numbers about India, drawn to true size, each with its source and something you can do."),
-    "magazine/issue-3.html": ("New rules from 1 January 2027, in plain words · The Other Details", "Fraud refunds, the 30-day price rule, train and flight cancellations, and how to complain so it works. What changes for shoppers in India on 1 January 2027."),
-    "magazine/issue-4.html": ("How to read a food label in India · The Other Details, issue 4", "The front of a packet sells. The back has to tell you. Words with a legal meaning, what happened to ORS drinks, and the warning signs that are coming."),
+    "magazine/issue-3.html": ("New rules from 1 January 2027 in India · The Other Details", "Fraud refunds, the 30-day price rule, train and flight cancellations, and how to complain so it works. What changes for shoppers in India on 1 January 2027."),
+    "magazine/issue-4.html": ("How to read a food label in India · The Other Details", "The front of a packet sells. The back has to tell you. Words with a legal meaning, what happened to ORS drinks, and the warning signs that are coming."),
     "magazine/issue-5.html": ("Before you travel in India: safety and shawls · The Other Details", "Why a heated room can kill, what not to bring back from the Andamans, how to check a real pashmina, and seven photographs of the islands."),
     "letter/index.html": ("The Wednesday letter · Zeroing", "One number, one useful thing, one thing made in India and one question. A two-minute email every Wednesday. We don't track who opens it."),
     "magazine/issue-1.html": ("Few hands left: Indian crafts, counted · The Other Details", "Rogan has one family. Patola has three to five. Six Indian crafts counted, how the Udupi sari came back, and how to read a price tag in one minute."),
 }
 for _p in JOURNAL:
     SEO[f"journal/{_p['slug']}.html"] = (_p.get("seo", _p["title"]) + " · Zeroing", _p.get("desc", _p["dek"]))   # "seo" and "desc" are for search results: under about 62 and 156 characters
+JOURNAL_SEARCH = {"thirty-day-price-rule": ["30-day lowest price rule in India from 1 January 2027", "From 1 January 2027, online shops in India that announce a price cut must show the lowest price of the last 30 days. What it says and how to check a sale."], "read-an-indian-label": ["Product label rules in India: 7 things to check", "Seven things a packed product sold in India must show: maker, origin, name, quantity, date, MRP and complaint contact, with the rule behind each one."], "sustainable-brands-in-india": ["Sustainable brands in India: 5 questions to ask", "Five questions that test a green claim, what India's rules have asked since October 2024, and Indian makers who say exactly what they do."]}   # written the way people ask, checked 28 December 2026
+for _s, (_t, _d2) in JOURNAL_SEARCH.items():
+    SEO[f"journal/{_s}.html"] = (_t + (" · Zeroing" if len(_t) < 51 else ""), _d2)
 
 
 def _clean_path(rel):
@@ -1054,8 +1057,8 @@ def _clean_path(rel):
 
 STUDY_TITLES = {
     "the-other-details/roads.html": "Road deaths in India: 485 a day, explained · The Other Details",
-    "the-other-details/medicine.html": "Jan Aushadhi vs branded medicine prices · The Other Details",
-    "the-other-details/ethanol.html": "E20 petrol: mileage, water and the cost · The Other Details",
+    "the-other-details/medicine.html": "Jan Aushadhi medicine price vs branded · The Other Details",
+    "the-other-details/ethanol.html": "E20 petrol mileage loss in India · The Other Details",
     "the-other-details/method.html": "How The Other Details checks data · Zeroing research lab",
     "the-other-details/straw.html": "Punjab's falling groundwater, explained · The Other Details",
     "the-other-details/data-centres.html": "Data centres in India, and where they are · The Other Details",
@@ -1210,7 +1213,7 @@ def share_tags():
         hero = _re.search(r'class="hero-photo[^"]*">(?:<img src|<video[^>]*? poster)="([^"]+)"', html)
         image = SITE + "media/share.jpg"
         if hero and rel.startswith(("brands/", "episodes/")):
-            image = SITE + _re.sub(r"^(\.\./)+", "", hero.group(1))
+            image = hero.group(1) if hero.group(1).startswith("http") else SITE + _re.sub(r"^(\.\./)+", "", hero.group(1))
         lab_img = _re.search(r'<img src="(media/[^"]+\.jpg)"', html)
         if rel.startswith("the-other-details/") and lab_img:
             image = SITE + "the-other-details/" + lab_img.group(1)
@@ -1257,9 +1260,6 @@ def share_tags():
                 "publisher": org, "sameAs": [PODCAST.get("spotify_show", "")], "description": desc}
             data["@context"] = "https://schema.org"
             tags += '\n<script type="application/ld+json">' + _json.dumps(data, ensure_ascii=False) + "</script>"
-            if rel == "index.html":
-                faq["@context"] = "https://schema.org"
-                tags += '\n<script type="application/ld+json">' + _json.dumps(faq, ensure_ascii=False) + "</script>"
         for d in extra_ld(rel, html, url, title, desc):
             d["@context"] = "https://schema.org"
             tags += '\n<script type="application/ld+json">' + __import__("json").dumps(d, ensure_ascii=False) + "</script>"
@@ -1270,14 +1270,17 @@ def share_tags():
     urls = []
     for full in sorted(glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(full, OUT).replace(os.sep, "/")
-        if rel.startswith(("media/", "lab/", "app/in/", "app/t/")) or rel in ("404.html", "boot/desk.html"):
+        if rel.startswith(("media/", "lab/", "app/in/", "app/t/", "android/", "ios/")) or rel in ("404.html", "boot/desk.html"):
             continue
-        own = _re.search(r'rel="canonical" href="([^"]+)"', open(full, encoding="utf-8").read())   # the address the page itself gives, so search engines see one address for one page
+        txt = open(full, encoding="utf-8").read()
+        if 'name="robots" content="noindex"' in txt:
+            continue
+        own = _re.search(r'rel="canonical" href="([^"]+)"', txt)   # the address the page itself gives, so search engines see one address for one page
         u = own.group(1) if own else SITE + _clean_path(rel)
         if u not in urls:
             urls.append(u)
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc><lastmod>{_dt.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml", "boot/search/sitemap.xml", "boot/india/sitemap.xml")))
     lines = ["# Zeroing", "",

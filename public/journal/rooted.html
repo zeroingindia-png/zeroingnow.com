@@ -448,6 +448,22 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .letter button:hover { background: var(--sindoor); color: #fff; }
 .letter label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--small); color: rgba(246,242,234,.7); }
 .letter label.consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sindoor); }
+.letter p.consent { margin: 0; font-size: var(--small); color: rgba(246,242,234,.7); }
+.letter-door .letter { max-width: 640px; }
+.letter.on-light h2 { font-size: var(--h3, 1.6rem); line-height: 1.15; margin: 0; }
+.letter.on-light > p { margin: 0; color: var(--ink-2); }
+.letter.on-light p.consent { color: var(--ink-2); }
+.letter.on-light input[type="email"] { background: #fffdf9; border-color: rgba(27,26,24,.32); color: var(--ink); }
+.letter.on-light input[type="email"]::placeholder { color: var(--ink-2); }
+.letter.on-light button { background: var(--ink); color: var(--paper); }
+.more-f { border-top: 1px solid rgba(27,26,24,.18); padding-top: 14px; }
+.more-f summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.more-f summary { list-style: none; justify-content: space-between; }
+.more-f summary::-webkit-details-marker { display: none; }
+.more-f summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; }
+.more-f[open] summary::after { content: "\2212"; }
+.more-f .in { margin-top: 12px; }
+.note-f { margin: 0; font-size: var(--small); color: var(--ink-2); }
 .letter .status { font-size: var(--small); min-height: 1.4em; }
 .signoff { margin-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: var(--small); color: rgba(246,242,234,.6); }
 
@@ -1428,7 +1444,7 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
           <input type="email" id="letter-email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <button type="submit">Send me the letter</button>
         </div>
-        <label class="consent" for="letter-consent"><input type="checkbox" id="letter-consent" name="consent" required> <span>I agree that Zeroing can email me a letter on Wednesdays. I can stop it at any time.</span></label>
+        <p class="consent" data-consent>Press it and we email you once, to check it is you. Say yes there, and a letter comes on Wednesdays. Stop any time.</p>
         <p class="status" id="letter-status" role="status"></p>
       </form>
       <div><h3>Shop</h3><ul><template data-day><li><a href="../app/">The Zeroing app</a></li></template><script>(function(s,p){if(Date.now()>=1798741800000){p.replaceWith(p.content)}s.remove()})(document.currentScript,document.currentScript.previousElementSibling)</script><li><a href="../shop">Shop the brands</a></li><li><a href="../explore">Explore by category</a></li><li><a href="../boot/search/">Search by what it does</a></li><li><a href="../app/gifts/">Gifts by price</a></li><li><a href="../app/from/">Brands by place</a></li><li><a href="../community">Our brands</a></li><li><a href="../brands-we-admire">Brands worth knowing</a></li><li><a href="../boot/brands/100">The Zeroing 100</a></li><li><a href="../boot/">Check a product with Boot</a></li></ul></div>
@@ -1717,6 +1733,9 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+      if (!bad && form.dataset.form === 'join' && !form.elements.instagram.value.trim() && !form.elements.website.value.trim()) {
+        status.textContent = 'Add your Instagram or your website, so we can look.'; form.elements.instagram.focus(); track('form_blocked', form, { field: 'instagram_or_website' }); return;
+      }
       if (bad) {
         status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
@@ -1728,9 +1747,10 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
       var data = { form: form.dataset.form };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       var consent = form.querySelector('input[name="consent"]');
-      data.consent = !!(consent && consent.checked);
+      var said = form.querySelector('[data-consent]'); // the letter: pressing the button is the yes, and one email checks it
+      data.consent = !!(said || (consent && consent.checked));
       var label = consent && form.querySelector('label[for="' + consent.id + '"]');
-      data.consent_text = label ? label.textContent.trim() : '';
+      data.consent_text = (said || label || {}).textContent ? (said || label).textContent.trim() : '';
       button.disabled = true;
       status.textContent = 'Sending.';
       var viaMail = function () {
