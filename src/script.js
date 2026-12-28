@@ -265,6 +265,9 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+      if (!bad && form.dataset.form === 'join' && !form.elements.instagram.value.trim() && !form.elements.website.value.trim()) {
+        status.textContent = 'Add your Instagram or your website, so we can look.'; form.elements.instagram.focus(); track('form_blocked', form, { field: 'instagram_or_website' }); return;
+      }
       if (bad) {
         status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
@@ -276,9 +279,10 @@
       var data = { form: form.dataset.form };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       var consent = form.querySelector('input[name="consent"]');
-      data.consent = !!(consent && consent.checked);
+      var said = form.querySelector('[data-consent]'); // the letter: pressing the button is the yes, and one email checks it
+      data.consent = !!(said || (consent && consent.checked));
       var label = consent && form.querySelector('label[for="' + consent.id + '"]');
-      data.consent_text = label ? label.textContent.trim() : '';
+      data.consent_text = (said || label || {}).textContent ? (said || label).textContent.trim() : '';
       button.disabled = true;
       status.textContent = 'Sending.';
       var viaMail = function () {

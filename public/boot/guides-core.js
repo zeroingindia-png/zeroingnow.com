@@ -274,7 +274,7 @@
 
   // the shop's own link-preview picture, asked for small where its server allows
   const small = (u, w = 500) => !/^https:\/\//.test(u || "") ? "" : /\/cdn\/shop\/|cdn\.shopify\.com/.test(u) ? (() => { const x = u.replace(/([?&])(width|height)=\d+&?/g, "$1").replace(/[?&]$/, ""); return x + (x.includes("?") ? "&" : "?") + "width=" + w; })() : u;
-  const pic = (u, w, cls = "") => (small(u, w) ? `<img${cls ? ` class="${cls}"` : ""} src="${esc(small(u, w))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ph>` : "");
+  const pic = (u, w, cls = "", alt = "") => (small(u, w) ? `<img${cls ? ` class="${cls}"` : ""} src="${esc(small(u, w))}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ph>` : "");
   // One grade everywhere: how many of the things a page should tell a shopper does it tell? Two in three or more, half or more, or less.
   // The same rule is used on cards, guides, checks, the shop's front page and inside Claude and ChatGPT. It is about the page, never the product.
   const level = (met, of) => { const s = of ? met / of : 0; return s >= 2 / 3 ? { n: 3, key: "lot", says: "Tells you a lot" } : s >= .5 ? { n: 2, key: "some", says: "Tells you some" } : { n: 1, key: "little", says: "Leaves a lot out" }; };
@@ -295,7 +295,7 @@
     const go = `<div class="act"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.gone ? "See" : "Buy from"} ${esc(m.brand)} ↗</a>${mode.live}</div>${mode.app && !m.gone ? `<p class="inapp"><a href="${esc(mode.app)}">Open it in the Zeroing app</a> <span>to save it, compare it or send it to someone.</span></p><p class="inapp"><a href="../bought.html#${esc(new URLSearchParams({ n: m.name, s: m.brand, u: m.url, ...(m.price ? { p: Math.round(m.price) } : {}) }).toString())}">Bought it?</a> <span>Keep the last day to send it back.</span></p>` : ""}`;
     return `<article class="guide">
 <p class="crumb">${icon(m.category, 16)} <span>${esc(m.category)}</span></p>
-${pic(m.image, 900, "gpic")}<h1>${esc(m.name)}</h1>
+${pic(m.image, 900, "gpic", `${m.name} by ${m.brand}`)}<h1>${esc(m.name)}</h1>
 <p class="by">by <b>${esc(m.brand)}</b>${ownerNote(m.brand) ? ` · ${esc(ownerNote(m.brand))}` : ""}</p>
 ${m.gone ? `<p class="goneb">This page was not on the brand's shop when Boot looked on ${dateText(m.gone)}. See what's similar below.</p>` : m.price != null ? `<p class="gtop">${m.from ? "from " : ""}${rupees(m.price)}${m.mrp ? ` <span>MRP ${rupees(m.mrp)}</span>` : ""}${m.price_note ? ` <span>${esc(m.price_note)}</span>` : ""}</p>` : m.price_note ? `<p class="gtop"><span>${esc(m.price_note)}</span></p>` : ""}${go}
 ${m.gold && !m.gone && m.gold[0] / m.gold[1] < .4 ? `<section class="gs1"><h2>How much the page tells you</h2><p>Boot could read only part of this page, so it isn't rated. Look at the brand's own page for the details.</p></section>` : m.gold && !m.gone ? `<section class="gs1"><h2>How much the page tells you</h2><p class="gbig">${bars(level(m.gold[0], m.gold[1]).n)}<b>${level(m.gold[0], m.gold[1]).says}</b></p><p>${m.gold[0]} of ${m.gold[1]} questions answered${m.seen ? `. Read on ${dateText(m.seen)}` : ""}.</p>${m.gold[3] ? `<p>Not on the page: ${esc(m.gold[3].split(" ").map((k) => LACK[k] || k).slice(0, 6).join(", "))}${m.gold[3].split(" ").length > 6 ? ", and more" : ""}.</p>` : ""}<p class="note">The same questions for every brand. It is about the page, not how good the product is. <a href="../how.html#gold">How it works</a></p></section>` : ""}

@@ -10,17 +10,17 @@ var zc=(function(){try{return localStorage.getItem('z:consent')}catch(e){return 
 posthog.init('phc_oZqJvbNp6U9eteNHGcXc5b6xcu9NYzqtTNdRsxyW6eSz',zo);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host&&window.posthog&&posthog.capture)posthog.capture('outbound_click',{url:a.origin+a.pathname,host:a.host,page:location.pathname});},true);
 </script>
-<title>How to read an Indian product label · Zeroing</title>
+<title>Product label rules in India: 7 things to check · Zeroing</title>
 <link rel="canonical" href="https://zeroingnow.com/journal/read-an-indian-label">
 <link rel="alternate" type="application/rss+xml" title="The Other Details, by Zeroing" href="https://zeroingnow.com/feed.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zeroing"><meta property="og:locale" content="en_IN">
-<meta property="og:url" content="https://zeroingnow.com/journal/read-an-indian-label"><meta property="og:title" content="How to read an Indian product label · Zeroing">
-<meta property="og:description" content="Seven things every package sold in India must tell you, where the rules say so, and how to find them on a shopping page in ten seconds."><meta property="og:image" content="https://zeroingnow.com/media/share.jpg">
+<meta property="og:url" content="https://zeroingnow.com/journal/read-an-indian-label"><meta property="og:title" content="Product label rules in India: 7 things to check · Zeroing">
+<meta property="og:description" content="Seven things a packed product sold in India must show: maker, origin, name, quantity, date, MRP and complaint contact, with the rule behind each one."><meta property="og:image" content="https://zeroingnow.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@type": "Article", "headline": "How to read an Indian product label", "description": "Seven things every package sold in India must tell you, where the rules say so, and how to find them on a shopping page in ten seconds.", "url": "https://zeroingnow.com/journal/read-an-indian-label", "image": "https://zeroingnow.com/media/hero-loop-poster.jpg", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en-IN", "author": {"@type": "Organization", "name": "Zeroing", "url": "https://zeroingnow.com/"}, "publisher": {"@type": "Organization", "name": "Zeroing", "url": "https://zeroingnow.com/", "logo": {"@type": "ImageObject", "url": "https://zeroingnow.com/icon-512.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://zeroingnow.com/journal/read-an-indian-label", "citation": ["https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf", "https://legalmetrology.nagaland.gov.in/documents/11/9_The_Legal_Metrology_Package_Commodities_Rules_2011.pdf", "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"], "@context": "https://schema.org"}</script>
 <script type="application/ld+json">{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zeroing", "item": "https://zeroingnow.com/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://zeroingnow.com/journal/"}, {"@type": "ListItem", "position": 3, "name": "How to read an Indian product label", "item": "https://zeroingnow.com/journal/read-an-indian-label"}], "@context": "https://schema.org"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Seven things every package sold in India must tell you, where the rules say so, and how to find them on a shopping page in ten seconds.">
+<meta name="description" content="Seven things a packed product sold in India must show: maker, origin, name, quantity, date, MRP and complaint contact, with the rule behind each one.">
 <meta name="theme-color" content="#C1272D">
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../fonts/site.css">
@@ -448,6 +448,22 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .letter button:hover { background: var(--sindoor); color: #fff; }
 .letter label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--small); color: rgba(246,242,234,.7); }
 .letter label.consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sindoor); }
+.letter p.consent { margin: 0; font-size: var(--small); color: rgba(246,242,234,.7); }
+.letter-door .letter { max-width: 640px; }
+.letter.on-light h2 { font-size: var(--h3, 1.6rem); line-height: 1.15; margin: 0; }
+.letter.on-light > p { margin: 0; color: var(--ink-2); }
+.letter.on-light p.consent { color: var(--ink-2); }
+.letter.on-light input[type="email"] { background: #fffdf9; border-color: rgba(27,26,24,.32); color: var(--ink); }
+.letter.on-light input[type="email"]::placeholder { color: var(--ink-2); }
+.letter.on-light button { background: var(--ink); color: var(--paper); }
+.more-f { border-top: 1px solid rgba(27,26,24,.18); padding-top: 14px; }
+.more-f summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.more-f summary { list-style: none; justify-content: space-between; }
+.more-f summary::-webkit-details-marker { display: none; }
+.more-f summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; }
+.more-f[open] summary::after { content: "\2212"; }
+.more-f .in { margin-top: 12px; }
+.note-f { margin: 0; font-size: var(--small); color: var(--ink-2); }
 .letter .status { font-size: var(--small); min-height: 1.4em; }
 .signoff { margin-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: var(--small); color: rgba(246,242,234,.6); }
 
@@ -1385,7 +1401,7 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
           <input type="email" id="letter-email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <button type="submit">Send me the letter</button>
         </div>
-        <label class="consent" for="letter-consent"><input type="checkbox" id="letter-consent" name="consent" required> <span>I agree that Zeroing can email me a letter on Wednesdays. I can stop it at any time.</span></label>
+        <p class="consent" data-consent>Press it and we email you once, to check it is you. Say yes there, and a letter comes on Wednesdays. Stop any time.</p>
         <p class="status" id="letter-status" role="status"></p>
       </form>
       <div><h3>Shop</h3><ul><template data-day><li><a href="../app/">The Zeroing app</a></li></template><script>(function(s,p){if(Date.now()>=1798741800000){p.replaceWith(p.content)}s.remove()})(document.currentScript,document.currentScript.previousElementSibling)</script><li><a href="../shop">Shop the brands</a></li><li><a href="../explore">Explore by category</a></li><li><a href="../boot/search/">Search by what it does</a></li><li><a href="../app/gifts/">Gifts by price</a></li><li><a href="../app/from/">Brands by place</a></li><li><a href="../community">Our brands</a></li><li><a href="../brands-we-admire">Brands worth knowing</a></li><li><a href="../boot/brands/100">The Zeroing 100</a></li><li><a href="../boot/">Check a product with Boot</a></li></ul></div>
@@ -1674,6 +1690,9 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+      if (!bad && form.dataset.form === 'join' && !form.elements.instagram.value.trim() && !form.elements.website.value.trim()) {
+        status.textContent = 'Add your Instagram or your website, so we can look.'; form.elements.instagram.focus(); track('form_blocked', form, { field: 'instagram_or_website' }); return;
+      }
       if (bad) {
         status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
@@ -1685,9 +1704,10 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
       var data = { form: form.dataset.form };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       var consent = form.querySelector('input[name="consent"]');
-      data.consent = !!(consent && consent.checked);
+      var said = form.querySelector('[data-consent]'); // the letter: pressing the button is the yes, and one email checks it
+      data.consent = !!(said || (consent && consent.checked));
       var label = consent && form.querySelector('label[for="' + consent.id + '"]');
-      data.consent_text = label ? label.textContent.trim() : '';
+      data.consent_text = (said || label || {}).textContent ? (said || label).textContent.trim() : '';
       button.disabled = true;
       status.textContent = 'Sending.';
       var viaMail = function () {

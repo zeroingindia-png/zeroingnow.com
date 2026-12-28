@@ -447,6 +447,22 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .letter button:hover { background: var(--sindoor); color: #fff; }
 .letter label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--small); color: rgba(246,242,234,.7); }
 .letter label.consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sindoor); }
+.letter p.consent { margin: 0; font-size: var(--small); color: rgba(246,242,234,.7); }
+.letter-door .letter { max-width: 640px; }
+.letter.on-light h2 { font-size: var(--h3, 1.6rem); line-height: 1.15; margin: 0; }
+.letter.on-light > p { margin: 0; color: var(--ink-2); }
+.letter.on-light p.consent { color: var(--ink-2); }
+.letter.on-light input[type="email"] { background: #fffdf9; border-color: rgba(27,26,24,.32); color: var(--ink); }
+.letter.on-light input[type="email"]::placeholder { color: var(--ink-2); }
+.letter.on-light button { background: var(--ink); color: var(--paper); }
+.more-f { border-top: 1px solid rgba(27,26,24,.18); padding-top: 14px; }
+.more-f summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.more-f summary { list-style: none; justify-content: space-between; }
+.more-f summary::-webkit-details-marker { display: none; }
+.more-f summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; }
+.more-f[open] summary::after { content: "\2212"; }
+.more-f .in { margin-top: 12px; }
+.note-f { margin: 0; font-size: var(--small); color: var(--ink-2); }
 .letter .status { font-size: var(--small); min-height: 1.4em; }
 .signoff { margin-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: var(--small); color: rgba(246,242,234,.6); }
 
@@ -1330,7 +1346,7 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
       <p class="lede">Zeroing is for homegrown brands, made in India and working towards sustainability, whose founders would rather open a door than guard one. Tell us about yours.</p>
       <div class="actions"><a class="pill solid" href="#apply">Start the application</a><a class="pill line" href="sell">See how selling works</a></div>
     </div>
-    <div class="corners narrow"><span>Apply to join Zeroing</span><span>About ten minutes to fill in</span></div>
+    <div class="corners narrow"><span>Apply to join Zeroing</span><span>About a minute to fill in</span></div>
   </section>
 
   <section class="field f-chuna" id="next">
@@ -1378,18 +1394,20 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
       <form class="zform" data-form="join" novalidate>
         <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="f"><label for="j-brand">Your brand's name</label><input id="j-brand" name="brand" required maxlength="120" autocomplete="organization"></div>
-        <div class="f"><label for="j-founder">Founder name</label><input id="j-founder" name="founder" required maxlength="120" autocomplete="name"></div>
-        <div class="f"><label for="j-city">The city you work from</label><input id="j-city" name="city" required maxlength="80" autocomplete="address-level2"></div>
-        <div class="f"><label for="j-year">The year you started</label><input id="j-year" name="year" required inputmode="numeric" pattern="(19|20)[0-9]{2}" placeholder="2023"></div>
-        <div class="f wide"><label for="j-makes">What you make, in one line</label><input id="j-makes" name="makes" required maxlength="120"></div>
-        <div class="f"><label for="j-insta">Instagram handle</label><input id="j-insta" name="instagram" required maxlength="60" placeholder="@yourbrand"></div>
-        <div class="f"><label for="j-site">Website <span class="opt">optional</span></label><input id="j-site" name="website" type="url" placeholder="https://"></div>
-        <div class="f wide"><label for="j-why">Why you want to join Zeroing</label><textarea id="j-why" name="why" required maxlength="900" rows="4"></textarea><small>What made you write to us. About 100 words.</small></div>
-        <div class="f wide"><label for="j-door">One door you could open for another brand</label><textarea id="j-door" name="door" required maxlength="600" rows="3"></textarea><small>A supplier, a stall, a skill, a shared customer. About 60 words.</small></div>
         <div class="f"><label for="j-email">Email</label><input id="j-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="f wide"><label for="j-makes">What you make, in one line</label><input id="j-makes" name="makes" required maxlength="120"></div>
+        <div class="f"><label for="j-insta">Instagram</label><input id="j-insta" name="instagram" maxlength="60" placeholder="@yourbrand"></div>
+        <div class="f"><label for="j-site">Website</label><input id="j-site" name="website" type="url" placeholder="https://"><small>Either one is enough.</small></div>
+        <details class="wide more-f"><summary>Tell us a little more, if you like</summary><div class="zform in">
+        <div class="f"><label for="j-founder">Founder name <span class="opt">optional</span></label><input id="j-founder" name="founder" maxlength="120" autocomplete="name"></div>
+        <div class="f"><label for="j-city">The city you work from <span class="opt">optional</span></label><input id="j-city" name="city" maxlength="80" autocomplete="address-level2"></div>
+        <div class="f"><label for="j-year">The year you started <span class="opt">optional</span></label><input id="j-year" name="year" inputmode="numeric" pattern="(19|20)[0-9]{2}" placeholder="2023"></div>
         <div class="f"><label for="j-phone">Phone or WhatsApp <span class="opt">optional</span></label><input id="j-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <label class="consent wide" for="j-declare"><input type="checkbox" id="j-declare" name="declaration" value="yes" required> <span>I confirm that what I have written about where and how we make our products is true. I can show proof if asked.</span></label>
+        <div class="f wide"><label for="j-why">Why you want to join Zeroing <span class="opt">optional</span></label><textarea id="j-why" name="why" maxlength="900" rows="4"></textarea><small>What made you write to us. About 100 words.</small></div>
+        <div class="f wide"><label for="j-door">One door you could open for another brand <span class="opt">optional</span></label><textarea id="j-door" name="door" maxlength="600" rows="3"></textarea><small>A supplier, a stall, a skill, a shared customer. About 60 words.</small></div>
+        </div></details>
         <label class="consent wide" for="j-consent"><input type="checkbox" id="j-consent" name="consent" required> <span>I agree that Zeroing can keep these details to read my application and write to me about it, as set out in the <a href="legal#privacy">privacy notice</a>.</span></label>
+        <p class="wide note-f">Please write only what is true. We may ask you to show it.</p>
         <div class="wide submit-row"><button class="pill solid" type="submit">Send the application</button><p class="status" role="status"></p></div>
       </form>
     </div>
@@ -1413,7 +1431,7 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
           <input type="email" id="letter-email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <button type="submit">Send me the letter</button>
         </div>
-        <label class="consent" for="letter-consent"><input type="checkbox" id="letter-consent" name="consent" required> <span>I agree that Zeroing can email me a letter on Wednesdays. I can stop it at any time.</span></label>
+        <p class="consent" data-consent>Press it and we email you once, to check it is you. Say yes there, and a letter comes on Wednesdays. Stop any time.</p>
         <p class="status" id="letter-status" role="status"></p>
       </form>
       <div><h3>Shop</h3><ul><template data-day><li><a href="app/">The Zeroing app</a></li></template><script>(function(s,p){if(Date.now()>=1798741800000){p.replaceWith(p.content)}s.remove()})(document.currentScript,document.currentScript.previousElementSibling)</script><li><a href="shop">Shop the brands</a></li><li><a href="explore">Explore by category</a></li><li><a href="boot/search/">Search by what it does</a></li><li><a href="app/gifts/">Gifts by price</a></li><li><a href="app/from/">Brands by place</a></li><li><a href="community">Our brands</a></li><li><a href="brands-we-admire">Brands worth knowing</a></li><li><a href="boot/brands/100">The Zeroing 100</a></li><li><a href="boot/">Check a product with Boot</a></li></ul></div>
@@ -1702,6 +1720,9 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+      if (!bad && form.dataset.form === 'join' && !form.elements.instagram.value.trim() && !form.elements.website.value.trim()) {
+        status.textContent = 'Add your Instagram or your website, so we can look.'; form.elements.instagram.focus(); track('form_blocked', form, { field: 'instagram_or_website' }); return;
+      }
       if (bad) {
         status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
@@ -1713,9 +1734,10 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
       var data = { form: form.dataset.form };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       var consent = form.querySelector('input[name="consent"]');
-      data.consent = !!(consent && consent.checked);
+      var said = form.querySelector('[data-consent]'); // the letter: pressing the button is the yes, and one email checks it
+      data.consent = !!(said || (consent && consent.checked));
       var label = consent && form.querySelector('label[for="' + consent.id + '"]');
-      data.consent_text = label ? label.textContent.trim() : '';
+      data.consent_text = (said || label || {}).textContent ? (said || label).textContent.trim() : '';
       button.disabled = true;
       status.textContent = 'Sending.';
       var viaMail = function () {
