@@ -1,0 +1,334 @@
+{
+ "_": "Boot's own live reading of this page on 28 December 2026, shortened. Used only for the picture on the Get page.",
+ "gold": {
+  "met": 22,
+  "of": 31,
+  "level": "lot",
+  "says": "Tells you a lot",
+  "must": [],
+  "core": [
+   17,
+   21
+  ],
+  "more": [
+   5,
+   10
+  ],
+  "checks": [
+   {
+    "group": "Who made it",
+    "key": "maker",
+    "name": "maker",
+    "met": true
+   },
+   {
+    "group": "Who made it",
+    "key": "origin",
+    "name": "origin",
+    "met": true
+   },
+   {
+    "group": "Who made it",
+    "key": "town",
+    "name": "town",
+    "met": true
+   },
+   {
+    "group": "Who made it",
+    "key": "contact",
+    "name": "contact",
+    "met": true
+   },
+   {
+    "group": "Who made it",
+    "key": "credit",
+    "name": "credit",
+    "met": false
+   },
+   {
+    "group": "Who made it",
+    "key": "grievance",
+    "name": "grievance",
+    "met": false
+   },
+   {
+    "group": "What it is",
+    "key": "full_list",
+    "name": "full_list",
+    "met": true
+   },
+   {
+    "group": "What it is",
+    "key": "amounts",
+    "name": "amounts",
+    "met": true
+   },
+   {
+    "group": "What it is",
+    "key": "quantity",
+    "name": "quantity",
+    "met": null
+   },
+   {
+    "group": "What it is",
+    "key": "making",
+    "name": "making",
+    "met": true
+   },
+   {
+    "group": "What it is",
+    "key": "source",
+    "name": "source",
+    "met": false
+   },
+   {
+    "group": "Using it",
+    "key": "how",
+    "name": "how",
+    "met": true
+   },
+   {
+    "group": "Using it",
+    "key": "suits",
+    "name": "suits",
+    "met": true
+   },
+   {
+    "group": "Using it",
+    "key": "caution",
+    "name": "caution",
+    "met": true
+   },
+   {
+    "group": "Using it",
+    "key": "date",
+    "name": "date",
+    "met": null
+   },
+   {
+    "group": "Using it",
+    "key": "last",
+    "name": "last",
+    "met": false
+   },
+   {
+    "group": "Using it",
+    "key": "pack",
+    "name": "pack",
+    "met": false
+   },
+   {
+    "group": "Honest claims",
+    "key": "bold",
+    "name": "bold",
+    "met": true
+   },
+   {
+    "group": "Honest claims",
+    "key": "green",
+    "name": "green",
+    "met": true
+   },
+   {
+    "group": "Honest claims",
+    "key": "licence",
+    "name": "licence",
+    "met": null
+   },
+   {
+    "group": "Honest claims",
+    "key": "checked",
+    "name": "checked",
+    "met": false
+   },
+   {
+    "group": "Honest claims",
+    "key": "veg",
+    "name": "veg",
+    "met": null
+   },
+   {
+    "group": "The price",
+    "key": "price",
+    "name": "price",
+    "met": true
+   },
+   {
+    "group": "The price",
+    "key": "mrp",
+    "name": "mrp",
+    "met": true
+   },
+   {
+    "group": "The price",
+    "key": "pressure",
+    "name": "pressure",
+    "met": true
+   },
+   {
+    "group": "The price",
+    "key": "lowest30",
+    "name": "lowest30",
+    "met": false
+   },
+   {
+    "group": "The price",
+    "key": "unit",
+    "name": "unit",
+    "met": null
+   },
+   {
+    "group": "After you pay",
+    "key": "delivery",
+    "name": "delivery",
+    "met": true
+   },
+   {
+    "group": "After you pay",
+    "key": "returns",
+    "name": "returns",
+    "met": true
+   },
+   {
+    "group": "After you pay",
+    "key": "pay",
+    "name": "pay",
+    "met": false
+   },
+   {
+    "group": "After you pay",
+    "key": "voices",
+    "name": "voices",
+    "met": false
+   },
+   {
+    "group": "After you pay",
+    "key": "cancel",
+    "name": "cancel",
+    "met": true
+   },
+   {
+    "group": "After you pay",
+    "key": "refund",
+    "name": "refund",
+    "met": true
+   },
+   {
+    "group": "After you pay",
+    "key": "who_pays",
+    "name": "who_pays",
+    "met": true
+   },
+   {
+    "group": "After you pay",
+    "key": "where",
+    "name": "where",
+    "met": true
+   },
+   {
+    "group": "After you pay",
+    "key": "faq",
+    "name": "faq",
+    "met": true
+   }
+  ]
+ },
+ "url": "https://okhai.org/products/okhai-bloom-hand-block-printed-pure-cotton-kurta",
+ "product": {
+  "name": "Okhai \"Bloom\" Hand Block Printed Pure Cotton Kurta",
+  "brand": "Okhai",
+  "price": 1900,
+  "currency": "INR"
+ },
+ "verdict": {
+  "key": "strong",
+  "label": "Strong fit, worth a closer look",
+  "line": "The page backs up most of the standard. Ask the questions below before you trust it fully."
+ },
+ "score": {
+  "points": 10,
+  "out_of": 14
+ },
+ "label": {
+  "items": [],
+  "licences": [],
+  "gi": []
+ },
+ "pricing": {
+  "price": 1900,
+  "currency": "INR",
+  "mrp": 3500
+ },
+ "guidelines": [
+  {
+   "key": "origin",
+   "name": "Origin",
+   "status": "meets",
+   "rule": "",
+   "why": "",
+   "ask": "",
+   "evidence": []
+  },
+  {
+   "key": "honesty",
+   "name": "Honesty",
+   "status": "meets",
+   "rule": "",
+   "why": "",
+   "ask": "",
+   "evidence": []
+  },
+  {
+   "key": "craft",
+   "name": "Craft",
+   "status": "meets",
+   "rule": "",
+   "why": "",
+   "ask": "",
+   "evidence": []
+  },
+  {
+   "key": "design",
+   "name": "Design",
+   "status": "cant_tell",
+   "rule": "",
+   "why": "",
+   "ask": "",
+   "evidence": []
+  },
+  {
+   "key": "culture",
+   "name": "Culture",
+   "status": "meets",
+   "rule": "",
+   "why": "",
+   "ask": "",
+   "evidence": []
+  },
+  {
+   "key": "sustainability",
+   "name": "Sustainability",
+   "status": "missing",
+   "rule": "",
+   "why": "",
+   "ask": "",
+   "evidence": []
+  },
+  {
+   "key": "price",
+   "name": "Price",
+   "status": "meets",
+   "rule": "",
+   "why": "",
+   "ask": "",
+   "evidence": []
+  }
+ ],
+ "questions": [
+  {
+   "guideline": "Design",
+   "ask": "Is this your own design? Who designed it, and can you show the sampling or sketches?"
+  }
+ ],
+ "limits": []
+}

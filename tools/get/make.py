@@ -86,7 +86,7 @@ def step(n, d, en, hi, en2, hi2):
 
 
 HERO = '<div class="stage">' + ph("front", "A pair of sunglasses in the Zeroing app, on a tag", "a", False) + ph("back", "The same tag turned round, showing who made it, what it is made of and its size", "b", False) + "</div>"
-INSIDE = f"""<section>{t("h2", "What's inside", "अंदर क्या है")}<ul class="rail"><li>{ph("today", "Today screen")}<div>{t("h3", "One thing a day", "हर दिन एक चीज़")}{t("p", "Turn the tag round to meet its maker.", "टैग पलटें और बनाने वाले से मिलें।", 'class="sub sm"')}</div></li><li>{ph("shelves", "Shelves screen")}<div>{t("h3", "Over 1,000 things", "1,000 से ज़्यादा चीज़ें")}{t("p", "From 184 makers across India.", "भारत भर के 184 बनाने वालों से।", 'class="sub sm"')}</div></li><li>{ph("compare", "Two things side by side")}<div>{t("h3", "Side by side", "आमने-सामने")}{t("p", "The same questions, asked of each.", "हर एक से वही सवाल।", 'class="sub sm"')}</div></li></ul></section>"""
+INSIDE = f"""<section>{t("h2", "What's inside", "अंदर क्या है")}<ul class="rail"><li>{ph("today", "The page of a maker, Vedi Kade")}<div>{t("h3", "Every maker has a page", "हर बनाने वाले का अपना पेज")}{t("p", "Who they are, where they work and what they make.", "वे कौन हैं, कहाँ काम करते हैं और क्या बनाते हैं।", 'class="sub sm"')}</div></li><li>{ph("shelves", "Search results in the Zeroing app")}<div>{t("h3", "Over 1,000 things", "1,000 से ज़्यादा चीज़ें")}{t("p", "From makers across India.", "भारत भर के बनाने वालों से।", 'class="sub sm"')}</div></li><li>{ph("compare", "Two things side by side")}<div>{t("h3", "Side by side", "आमने-सामने")}{t("p", "The same questions, asked of each.", "हर एक से वही सवाल।", 'class="sub sm"')}</div></li></ul></section>"""
 
 
 def bootcard(extra=""):
