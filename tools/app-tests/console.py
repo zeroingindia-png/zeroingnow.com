@@ -18,7 +18,7 @@ with sync_playwright() as p:
             for q, want in ASK:
                 g.fill(".zc input", q); g.wait_for_timeout(90); t = g.inner_text(".zc .zq, .zc .zn") if False else g.evaluate("document.querySelector('.zc').innerText").lower()
                 if want and not hi: ok(want in t.split("made by")[0], f"{n} '{q}' found nothing like '{want}'")
-            g.fill(".zc input", "xqzv"); g.wait_for_timeout(90); ok(g.locator(".zc .zn a").count() == 1, f"{n} no way to a person when nothing is found")
+            g.fill(".zc input", "xqzv"); g.wait_for_timeout(90); ok(g.locator(".zc .zn a[href*=contact]").count() == 1, f"{n} no way to a person when nothing is found")
             g.fill(".zc input", ""); g.wait_for_timeout(90); ok(g.locator(".zc .zq li").count() == 4, f"{n} four do not come back"); ok(not sent, f"{n} typed words were sent")
             btn = g.locator(".zc .zq button").first; btn.click(); ok(btn.get_attribute("aria-expanded") == "true" and g.locator(".zc .za a").first.is_visible(), f"{n} first answer does not open")
             for x in g.evaluate("Object.values(ZConsole.answers).map(a=>new URL(a[4],location.href).href)"): links.add(x) if isinstance(x, str) and x else None
