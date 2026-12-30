@@ -6,7 +6,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = os.path.joi
 shutil.rmtree(O, ignore_errors=True); os.makedirs(O + "/lab"); rd = lambda f: open(f, encoding="utf-8").read()
 def wr(f, s): os.makedirs(os.path.dirname(f) or ".", exist_ok=True); open(f, "w", encoding="utf-8").write(s)
 
-HEAD = '''<header class="th"><a class="th-l" href="/" aria-label="The Other Details, front page"><img src="/img/tod-ink.webp" alt="The Other Details" width="1200" height="185"></a><nav aria-label="Main"><a href="/#issues">Issues</a><a href="/lab/">Studies</a><a href="/counts">Crafts</a><a href="/#letter">Letter</a></nav></header>'''
+HEAD = '''<header class="th"><a class="th-l" href="/" aria-label="The Other Details, front page"><img src="/img/tod-ink.webp" alt="The Other Details" width="1200" height="185"></a><nav aria-label="Main"><a href="/#issues">Issues</a><a href="/next">Next</a><a href="/lab/">Studies</a><a href="/counts">Crafts</a><a href="/#letter">Letter</a></nav></header>'''
 FOOT = f'''<footer class="tf"><img src="/img/tod-white.webp" alt="The Other Details" width="1200" height="185" loading="lazy"><p>A magazine about the things around us, who makes them, and what the page doesn't say. Free to read.</p>
 <div class="tf-r"><a class="tf-z" href="{Z}?utm_source=theotherdetails" aria-label="Zeroing"><svg viewBox="0 0 1373 1002" width="44" height="32" aria-hidden="true"><path fill="#c9483c" fill-rule="evenodd" d="{rd(R + "/src/logo_path.txt").strip()}"/></svg><span>Published by Zeroing</span></a>
 <nav aria-label="More"><a href="{Z}app/?from=theotherdetails">Things made in India</a><a href="{Z}boot/">Check a product with Boot</a><a href="/lab/#lead">Send us a detail</a><a href="https://www.instagram.com/theotherdetails/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@zeroingnow" rel="noopener">YouTube</a><a href="/feed.xml">Feed</a><a href="{Z}legal#privacy">Privacy</a><a href="{Z}contact">Contact</a></nav></div>
@@ -35,16 +35,19 @@ def page(s, lab):
     s = s.replace(Z + "fonts/site.css", "/fonts/site.css").replace(Z + "the-other-details/", T + "lab/").replace(Z + "magazine/", T).replace(Z + "feed.xml", T + "feed.xml")
     return s
 n = 0; urls = []
-sys.path.insert(0, os.path.join(R, "tools")); sys.path.insert(0, R); os.chdir(R); import build, tod_front
+sys.path.insert(0, os.path.join(R, "tools")); sys.path.insert(0, R); os.chdir(R); import build, tod_front, tod_next
 def onward(slug):
     k = [x["slug"] for x in build.ISSUES].index(slug); x = build.ISSUES[(k + 1) % len(build.ISSUES)]
     return f'<a class="tnext" href="/{x["slug"]}"><img src="/{x["cover"]}" alt="" loading="lazy" width="1200" height="1560"><span><small>Read next, issue {x["n"]}</small><b>{html.escape(x["title"])}</b><em>{html.escape(x["dek"])}</em></span></a>'
 for f in sorted(os.listdir(P + "/magazine")):
     if f.endswith(".html"):
         s = page(rd(f"{P}/magazine/{f}"), 0)
-        if f == "index.html": hd, css, main, js = tod_front.front(s, FOOT); s = hd.replace("</head>", CSS.replace("body{padding-top:76px}", "") + css + "</head>") + '<body class="tx">' + HEAD + main + FOOT + js + "</body></html>\n"
+        if f == "index.html": hd, css, main, js = tod_front.front(s, FOOT); nx = tod_next.page(hd.replace("</head>", CSS.replace("body{padding-top:76px}", "")), HEAD, FOOT, tod_front.CSS); s = hd.replace("</head>", CSS.replace("body{padding-top:76px}", "") + css + "</head>") + '<body class="tx">' + HEAD + main + FOOT + js + "</body></html>\n"
         elif f.startswith("issue-"): s = s.replace("</article>", onward(f[:-5]) + "</article>", 1)
         wr(f"{O}/{f}", s); urls.append(T + ("" if f == "index.html" else f[:-5])); n += 1
+        if f == "index.html" and nx:
+            wr(O + "/next.html", nx); urls.append(T + "next"); n += 1
+            for q in tod_next.ahead(): wr(f"{O}/{q['slug']}.ics", tod_next.ics(q))
     if f.startswith("crafts."): shutil.copy(f"{P}/magazine/{f}", O)
 shutil.copytree(P + "/magazine/img", O + "/img"); shutil.copytree(R + "/src/tod-fonts", O + "/fonts"); shutil.copytree(P + "/fonts", O + "/fonts", dirs_exist_ok=True)
 for k, m in tod_front.PICS.items(): m.save(f"{O}/{k}", quality=80)

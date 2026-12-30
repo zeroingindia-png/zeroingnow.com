@@ -28,6 +28,8 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 
 The Wednesday before each date, the Wednesday run makes it. If the facts aren't ready, it comes out a week late. A thin issue is worse than a late one.
 
+**Coming next (30 December 2026):** theotherdetails.com/next and the strip on the front page show the next five issues from `zeroingnow.com/tools/tod_plan.py` (words, one drawn number, somebody to meet, something to try, what is still being checked). An issue leaves by itself on its day. When one leaves, add a new fifth one, with facts we opened ourselves. If two sources disagree, show both. An estimate is never the headline (wool: "80 in 100 thrown away" is one organisation's estimate, so it sits under "Still being checked").
+
 ## The six pages (fixed from issue 6, the same in every issue)
 A reader should know where they are without a map. Each page has one job and one question. File a story by its question, not by its subject.
 
