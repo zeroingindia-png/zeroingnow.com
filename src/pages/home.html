@@ -1,13 +1,19 @@
   <section class="hero-full" id="top">
     <video class="hf-bg hf-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-      <source src="{P}media/makers-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="{P}media/makers-desktop.mp4" type="video/mp4">
     </video>
-    <script>(function(){var v=document.currentScript.previousElementSibling,c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''))return;addEventListener('load',function(){setTimeout(function(){v.preload='auto';v.muted=true;v.load();var p=v.play();if(p)p.catch(function(){})},600)})})()</script>
+    <script>(function(){var v=document.currentScript.previousElementSibling,c=navigator.connection||{};if(matchMedia('(max-width: 760px),(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''))return;addEventListener('load',function(){setTimeout(function(){v.preload='auto';v.muted=true;v.load();var p=v.play();if(p)p.catch(function(){})},600)})})()</script>
     <div class="hf-inner">
       <p class="kicker">{HERO_TITLE}</p>
       <h1 class="display lane-title"><span class="b1">Someone made this.</span> <span class="b2">Meet them.</span></h1>
       <p class="lede">Products made in India. See who made each one, where and from what, before you buy.</p>
+      <div class="hf-thing">
+        <picture><source media="(max-width: 760px)" srcset="{P}app/own/coastal-marigold.webp" width="720" height="964"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="A folded ice blue sari with thin stripes, a mustard border and brown tassels" fetchpriority="high"></picture>
+        <details class="hf-who"><summary><span>Who made it?</span></summary>
+          <div class="hf-tag"><b>Handloom weavers of Manamedu</b><p>By hand, near the Kaveri river in Tamil Nadu, for Vedi Kade.</p><p>Their names aren't on the page yet.</p>
+            <div class="hf-go"><a class="pill solid" href="{P}app/#/t/vedi-kade-coastal-marigold-stripe-handloom-saree">See this sari</a><a class="hf-next" href="#things">Meet more makers</a></div></div>
+        </details>
+      </div>
       <div class="actions">
         <!--app--><a class="pill hf-solid" href="{P}app/">See who made it</a><!--/app-->
         <!--noapp--><a class="pill hf-solid" href="{P}app/">Take an early look</a><!--/noapp-->
@@ -15,23 +21,9 @@
       </div>
     </div>
   </section>
-  <section class="things" data-things="home" aria-labelledby="th-h">
+  <section class="things" id="things" data-things="home" aria-labelledby="th-h">
     <div class="th-head"><h2 class="display" id="th-h">Tap one. Meet its maker.</h2><p>A new row every day.</p></div>
     <ul tabindex="0" aria-label="Things from Indian makers"></ul>
-  </section>
-  <section class="sec home-sec letter-door" id="wednesday" aria-labelledby="wed-h">
-    <form class="letter on-light ph-no-capture" data-form="newsletter" novalidate>
-      <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <h2 id="wed-h">Two good minutes, every Wednesday.</h2>
-      <p>One number, one useful thing, one thing made here.</p>
-      <div class="row">
-        <label class="sr-only" for="wed-email">Email</label>
-        <input type="email" id="wed-email" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Send me the letter</button>
-      </div>
-      <p class="consent" data-consent>Press it and we email you once, to check it is you. Say yes there, and a letter comes on Wednesdays. Stop any time.</p>
-      <p class="status" role="status"></p>
-    </form>
   </section>
   <script src="{P}things.js" defer></script>
   <section class="sec home-sec deep" id="deep" aria-labelledby="deep-h">
@@ -85,6 +77,20 @@
     <a class="mag-cv" href="{P}magazine/{DOOR_SLUG}.html" aria-label="Read issue {DOOR_N} of The Other Details"><img src="{P}magazine/img/{DOOR_IMG}" alt="" width="560" height="728" loading="lazy" decoding="async"><img class="tod-lg" src="{P}magazine/img/tod-white.webp" alt="" width="1200" height="185" loading="lazy"></a>
     <div><h2 class="display" id="mag-h">{DOOR_TITLE}</h2><p>{DOOR_HOME}</p><p><a class="pill solid" href="{P}magazine/{DOOR_SLUG}.html">Read it</a> <a class="pill line" href="{P}letter/">Get the Wednesday letter</a></p></div>
   </section>
+  <section class="sec home-sec letter-door" id="wednesday" aria-labelledby="wed-h">
+    <form class="letter on-light ph-no-capture" data-form="newsletter" novalidate>
+      <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <h2 id="wed-h">Two good minutes, every Wednesday.</h2>
+      <p>One number, one useful thing, one thing made here.</p>
+      <div class="row">
+        <label class="sr-only" for="wed-email">Email</label>
+        <input type="email" id="wed-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Send me the letter</button>
+      </div>
+      <p class="consent" data-consent>Press it and we email you once, to check it is you. Say yes there, and a letter comes on Wednesdays. Stop any time.</p>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
   <section class="hero3 lane-band" aria-label="The brands in the lane">
     <figure class="lane-gif"><img src="{P}media/lane.gif" width="1600" height="360" alt="The Zeroing mark, then Indso, Ampor and Vedi Kade appearing side by side on one line" loading="lazy"></figure>
   </section>
@@ -121,10 +127,6 @@
     <div class="pillars">
 {PILLARS}
     </div>
-    <h3 class="steps-title">{STEPS_TITLE}</h3>
-    <ol class="stepper" aria-label="{STEPS_TITLE}">
-{STEPS}
-    </ol>
   </section>
 
   <section class="sec home-sec boot-door" id="boot" aria-labelledby="boot-h">
