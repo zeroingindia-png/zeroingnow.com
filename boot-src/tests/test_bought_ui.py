@@ -1,3 +1,4 @@
+import re
 """Things I bought in a real browser: save, count the days, keep a bill, change, remove, a message to the shop, the calendar file, and the list back on a second phone after sign-in."""
 import json, subprocess, time, urllib.request, datetime
 from playwright.sync_api import sync_playwright
@@ -30,8 +31,9 @@ try:
         p.click("#b-new"); p.fill("#b-n", "Kurta"); p.select_option("#b-r", "0"); p.click("#b-go"); assert p.locator(".bl li").count() == 2 and "Brass" in p.inner_text(".bl li >> nth=0"), "the nearest day comes first"
         assert p.is_visible("#b-in"); p.click("#b-in"); p.wait_for_selector("dialog[open]"); assert not p.errs, p.errs
         p.click("dialog[open] .x"); p.click(".bl li >> nth=1 >> [data-a=del]"); p.click(".bl li >> nth=1 >> [data-a=del]"); assert p.locator(".bl li").count() == 1
+        GOOD = re.findall(r'^\s*\["([^"]+)",', open("app/good.js", encoding="utf-8").read(), re.M)  # "Space for good" names a different group each day; a name stays a name in Hindi
         h = phone(b, lang="hi"); h.goto(U); h.wait_for_timeout(600); h.fill("#b-n", "पीतल का लोटा"); h.select_option("#b-r", "7"); h.click("#b-go"); h.wait_for_timeout(400); tx = h.inner_text("main").split("ज़ीरोइंग")[0]; import re
-        left = [x for x in re.findall(r"[A-Za-z][A-Za-z' ]{6,}", tx) if x.strip() not in ("WhatsApp", "Returns", "HelpAge India", "Zeroing")]; assert not left, left; assert not h.errs, h.errs
+        left = [x for x in re.findall(r"[A-Za-z][A-Za-z' ]{6,}", tx) if x.strip() not in ("WhatsApp", "Returns", "Zeroing", *GOOD)]; assert not left, left; assert not h.errs, h.errs
         b.close()
 finally: srv.kill()
 print("things I bought, in the browser: ok")
