@@ -411,10 +411,10 @@ p a:hover, dd a:hover, .src a:hover, li > a:not([class]):hover { text-decoration
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .foot ul a { text-decoration: none; color: var(--paper); }
 .foot ul a:hover { color: #f1c27a; }
-.letter { display: grid; gap: 12px; }
+.letter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .letter h3 { font-family: var(--font); font-size: var(--body); font-weight: 600; color: var(--paper); }
 .letter .row { display: flex; gap: 8px; flex-wrap: wrap; }
-.letter input[type="email"] { flex: 1 1 200px; min-height: 46px; border-radius: 999px; border: 1px solid rgba(246,242,234,.35); background: transparent; color: var(--paper); padding: 0 18px; font: inherit; }
+.letter input[type="email"] { flex: 1 1 200px; min-width: 0; min-height: 46px; border-radius: 999px; border: 1px solid rgba(246,242,234,.35); background: transparent; color: var(--paper); padding: 0 18px; font: inherit; }
 .letter input[type="email"]::placeholder { color: rgba(246,242,234,.5); }
 .letter button { min-height: 46px; border-radius: 999px; border: 0; background: var(--paper); color: var(--ink); padding: 0 20px; font: inherit; font-weight: 600; cursor: pointer; }
 .letter button:hover { background: var(--sindoor); color: #fff; }

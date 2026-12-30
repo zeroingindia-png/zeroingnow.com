@@ -70,10 +70,13 @@ def build(write, page, full_doc, analytics, thing_id):
     out = [l for l in ls if l["approved"]]  # a letter is public only once it may go out
     def web(l, h):  # the page on the site: one main heading and a line for search engines, same look as the email
         h = re.sub(r"<h2([^>]*)>(.*?)</h2>", r"<h1\1>\2</h1>", h, count=1, flags=re.S)
-        return h.replace("</title>", f'</title><meta name="description" content="{E(l["preview"])}">', 1)
+        d = l["preview"] if len(l["preview"]) >= 60 else l["preview"] + " The Wednesday letter from Zeroing."
+        ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": l["subject"], "description": d, "datePublished": l["date"], "url": f'{SITE}letter/{l["date"]}', "publisher": {"@type": "Organization", "name": "Zeroing"}}, ensure_ascii=False)
+        return h.replace("</title>", f'</title><meta name="description" content="{E(d)}"><script type="application/ld+json">{ld}</script>', 1)
     for l in out: write(f'letter/{l["date"]}.html', web(l, l["_html"].replace('<a href="{{stop}}" style="color:#fff">Stop the letter</a>, and we delete your address.', f'<a href="{SITE}letter/" target="_top" style="color:#fff">Get this letter on Wednesdays</a>').replace("You asked for this letter and pressed yes. It comes on Wednesdays.", "This is the web copy.")))
     n = out[0] if out else None
     write("letter/next.json", json.dumps({"date": n["date"], "approved": True, "subject": n["subject"], "text": n["_text"], "html": n["_html"]} if n else {"approved": False}, ensure_ascii=False))
     head, body = page("The Wednesday letter · Zeroing", "One number, one useful thing, one thing made in India and one question. Every Wednesday, by email.", index(None, out), P="../", H="../index.html")
-    write("letter/index.html", full_doc(head, body).replace(analytics, ""))  # no visit counter here: the links in emails end on this page
+    ld = json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "The Wednesday letter", "url": f"{SITE}letter/", "publisher": {"@type": "Organization", "name": "Zeroing"}})
+    write("letter/index.html", full_doc(head, body).replace(analytics, "").replace("</head>", f'<script type="application/ld+json">{ld}</script></head>', 1))  # no visit counter here: the links in emails end on this page
     return ls
