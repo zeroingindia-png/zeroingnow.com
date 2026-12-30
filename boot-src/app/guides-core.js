@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
 
-  const norm = (t) => String(t ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  const norm = (t) => String(t ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u093c]/g, "").replace(/\u0901/g, "\u0902"); // साडी is साड़ी, चाँदी is चांदी
   const STOP = new Set("a an and the of for with in on to by from at or set pack pcs piece pieces size one two three new our your this that is are be it its g gm kg ml l cm mm x".split(" "));
   const stem = (w) => (/(ss|x|z|ch|sh)es$/.test(w) ? w.slice(0, -2) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w); // shoes → shoe, dresses → dress
   const words = (t) => norm(t).split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
@@ -73,7 +73,8 @@
   function expandQuery(q) {
     return tokens(q).map((w) => { const g = SYN_OF.get(w); return g ? [...new Set([w, ...g])] : [w]; });
   }
-  const FIELDS = [["name", 3], ["brand", 3], ["category", 2], ["why", 1], ["price_note", 1], ["tags", 1], ["made", 2]]; // "made": what we know it is made of when the name doesn't say, set by whoever holds the facts
+  const FIELDS = [["name", 3], ["brand", 3], ["category", 2], ["why", 1], ["price_note", 1], ["tags", 1], ["made", 2], ["place", 2]]; // "place": the maker's town and state, when whoever holds the list adds it.
+  // "made": what we know it is made of when the name doesn't say, set by whoever holds the facts
   function fieldWords(it) {
     if (it.__fw) return it.__fw;
     const fw = FIELDS.map(([k, wt]) => [k === "tags" ? (it.tags || []).flatMap((t) => tokens(t.replace(/-/g, " "))) : tokens(it[k]), wt, k]);
@@ -85,9 +86,10 @@
   function learn(items) { VOCAB = new Set(); KNOWN.clear(); for (const it of items) for (const [ws] of fieldWords(it)) for (const w of ws) VOCAB.add(w); }
   function known(alts) {
     if (!VOCAB) return false; const k = alts.join("|");
-    if (!KNOWN.has(k)) KNOWN.set(k, alts.some((a) => VOCAB.has(a)) || alts.some((a) => a.length >= 4 && [...VOCAB].some((w) => w.startsWith(a))));
+    if (!KNOWN.has(k)) KNOWN.set(k, alts.some((a) => VOCAB.has(a)) ? 2 : alts.some((a) => a.length >= 4 && [...VOCAB].some((w) => w.startsWith(a))));
     return KNOWN.get(k);
   }
+  // 2 from known(): someone writes exactly this, so "car" is not "carrot" and "goa" is not "goat".
   // 0 = no match. Exact word beats prefix beats a typo; a word in the name or brand beats one in the description.
   // named = true asks only the thing itself (name, maker, kind, material), never the lines written about its maker.
   function matchScore(it, q, named = false) {
@@ -99,7 +101,7 @@
       for (const [ws, wt, field] of fieldWords(it)) {
         if (named && wt < 2) continue;
         for (const w of ws) alts.forEach((a, ai) => {
-          const s = (w === a ? 3 : (a.length >= (field === "brand" ? 5 : 3) && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && (a.length > 5 || a[0] === w[0]) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
+          const s = (w === a ? 3 : (a.length >= (field === "brand" ? 5 : sure === 2 ? 4 : 3) && w.startsWith(a)) ? 2 : (!sure && typoBudget(a) && (a.length > 5 || a[0] === w[0]) && within(a, w, typoBudget(a))) ? 1 : 0) * (ai ? 0.8 : 1);
           if (s * wt > best) best = s * wt;
         });
       }
@@ -332,7 +334,7 @@ ${m.similar.cheaper.length ? `<section><h2>Lower price, similar kind</h2><p clas
   const PHOTO = { Clothing: "clothes", Accessories: "carry", Home: "home", Food: "food", Skincare: "skin", "Hair and body": "body", "Art and culture": "art", Garden: "garden", "Music and sport": "play", "Experiences and services": "go" }, photo = (cat) => (PHOTO[cat] ? `ph/${PHOTO[cat]}.webp` : art(cat));
   const mix = (t, day = 0) => { let h = (2166136261 ^ day) >>> 0; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 13)) >>> 0; };
   const ownerNote = (brand) => (OWNERS[brand] ? OWNERS[brand][0] : ""); // product cards say who owns a brand only when a bigger company does; our own links are on the brand's page
-  const api = { ask, OWNERS, LINKED, ownerNote, mix, art, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, learn, forWhom, small, pic, level, bars, LACK, medal, photo };
+  const api = { synonyms: [...SYN_OF.keys()], ask, OWNERS, LINKED, ownerNote, mix, art, norm, tokens, expandQuery, matchScore, kindOf, likeness, similar, slug, assignIds, labelChecklist, questionsFor, standardKnown, guideModel, rupees, within, esc, dateText, icon, guideHtml, miniCard, learn, forWhom, small, pic, level, bars, LACK, medal, photo };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BootCore = api;
 })(typeof self !== "undefined" ? self : this);

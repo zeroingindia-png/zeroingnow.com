@@ -1,0 +1,362 @@
+[
+ {
+  "name": "Nuuk",
+  "url": "https://nuuk.in/",
+  "category": "Home",
+  "city": "Gurugram",
+  "state": "Haryana",
+  "founded": 2023,
+  "founders": [
+   "Gazal Kalra",
+   "Shalabh Gupta"
+  ],
+  "makes": "Heaters and fans for the home. We list only what its pages say is made in India",
+  "story": "The founders could not find a fan they wanted to look at. Their team visits homes and watches how people live before anyone draws.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Entrepreneur India, on Nuuk",
+    "href": "https://india.entrepreneur.com/entrepreneurs/making-homes-smarter/501142"
+   },
+   {
+    "fact": "founders",
+    "title": "Entrepreneur India, on Nuuk",
+    "href": "https://india.entrepreneur.com/entrepreneurs/making-homes-smarter/501142"
+   },
+   {
+    "fact": "city",
+    "title": "Nuuk: its own story page",
+    "href": "https://nuuk.in/pages/our-story"
+   },
+   {
+    "fact": "story",
+    "title": "Nuuk: its own story page",
+    "href": "https://nuuk.in/pages/our-story"
+   },
+   {
+    "fact": "made in India",
+    "title": "Nuuk: the Hot Cube page says Country of Origin India",
+    "href": "https://nuuk.in/products/nuuk-hotcube-ptc-personal-heater-1000w"
+   }
+  ]
+ },
+ {
+  "name": "Karban",
+  "url": "https://karban.in/",
+  "category": "Home",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "founded": 2021,
+  "founders": [
+   "Karan Bansal",
+   "Tanya Goyal"
+  ],
+  "makes": "Ceiling fans with no blades, with a light and, in some, an air purifier",
+  "story": "A relative's flat had a ceiling too low for a fan. Karan Bansal, who had studied how air moves, drew one without blades.",
+  "craft": "",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "YourStory, on Karban",
+    "href": "https://yourstory.com/2024/11/jaipur-based-startup-helping-people-breathe-easy-iot-enabled-bladeless-fans"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory, on Karban",
+    "href": "https://yourstory.com/2024/11/jaipur-based-startup-helping-people-breathe-easy-iot-enabled-bladeless-fans"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory, on Karban",
+    "href": "https://yourstory.com/2024/11/jaipur-based-startup-helping-people-breathe-easy-iot-enabled-bladeless-fans"
+   },
+   {
+    "fact": "story",
+    "title": "Inc42, on design-led home technology",
+    "href": "https://inc42.com/?p=573997"
+   },
+   {
+    "fact": "made in India",
+    "title": "Karban: the Airzone page says Country of Origin India",
+    "href": "https://karban.in/products/airzone"
+   }
+  ]
+ },
+ {
+  "name": "Josmo",
+  "url": "https://www.josmostudio.com/",
+  "category": "Home",
+  "city": "",
+  "state": "Goa",
+  "founded": null,
+  "founders": [
+   "Anjali Mody"
+  ],
+  "makes": "Tables, chairs, sofas and mirrors in solid wood, cane and brass",
+  "story": "Anjali Mody's studio has its own factory. Pieces of wood left over from big tables become small ones.",
+  "craft": "Furniture making, Goa",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   },
+   {
+    "fact": "city",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   },
+   {
+    "fact": "craft",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   },
+   {
+    "fact": "story",
+    "title": "Josmo: its own story page",
+    "href": "https://www.josmostudio.com/pages/about-us"
+   }
+  ]
+ },
+ {
+  "name": "The Wicker Story",
+  "url": "https://www.thewickerstory.com/",
+  "category": "Home",
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "founded": null,
+  "founders": [
+   "Priyanka Narula"
+  ],
+  "makes": "Chairs, benches, lights and large pieces woven in cane",
+  "story": "Priyanka Narula, an architect, shapes curves on a computer, then works out how a cane weaver can follow them by hand.",
+  "craft": "Cane weaving",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "Design Pataki: The Wicker Story",
+    "href": "https://www.designpataki.com/dp-cult/the-wicker-story/"
+   },
+   {
+    "fact": "city",
+    "title": "Design Pataki: The Wicker Story",
+    "href": "https://www.designpataki.com/dp-cult/the-wicker-story/"
+   },
+   {
+    "fact": "craft",
+    "title": "Design Pataki: The Wicker Story",
+    "href": "https://www.designpataki.com/dp-cult/the-wicker-story/"
+   },
+   {
+    "fact": "story",
+    "title": "The Wicker Story: its own page",
+    "href": "https://www.thewickerstory.com/about-us"
+   }
+  ]
+ },
+ {
+  "name": "Objectry",
+  "url": "https://objectry.com/",
+  "category": "Home",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2015,
+  "founders": [
+   "Aanchal Goel"
+  ],
+  "makes": "Lamps, tables and small things for the house, built from balls and cones",
+  "story": "Aanchal Goel began with small things for the house and moved on to furniture. Craftsmen finish each piece by hand.",
+  "craft": "Furniture and object making, Delhi",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "White Label Project: Objectry",
+    "href": "https://www.whitelabel-project.com/collections/objectry"
+   },
+   {
+    "fact": "founders",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "city",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "craft",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "story",
+    "title": "Objectry: its own page",
+    "href": "https://objectry.com/pages/about"
+   }
+  ]
+ },
+ {
+  "name": "Olie",
+  "url": "https://www.olie.co.in/",
+  "category": "Home",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "founded": 2019,
+  "founders": [
+   "Amrita Nambiar"
+  ],
+  "makes": "Lamps in cloth, paper and metal that are also small sculptures",
+  "story": "Amrita Nambiar started it in 2019. Its page names the people in the workshop, among them Bhavya, Lakshmi, Asha and Vincent.",
+  "craft": "Lamp making in cloth and paper",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Olie: its own page",
+    "href": "https://www.olie.co.in/pages/about-us"
+   },
+   {
+    "fact": "founders",
+    "title": "Olie: its own page",
+    "href": "https://www.olie.co.in/pages/about-us"
+   },
+   {
+    "fact": "city",
+    "title": "Olie: its own page",
+    "href": "https://www.olie.co.in/pages/about-us"
+   },
+   {
+    "fact": "story",
+    "title": "Olie: its own page",
+    "href": "https://www.olie.co.in/pages/about-us"
+   },
+   {
+    "fact": "craft",
+    "title": "Olie: its own page",
+    "href": "https://www.olie.co.in/pages/about-us"
+   }
+  ],
+  "flags": [
+   "brand source only"
+  ]
+ },
+ {
+  "name": "Home of Chirmi",
+  "url": "https://homeofchirmi.com/",
+  "category": "Home",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "founded": null,
+  "founders": [
+   "Siddhant Bothra"
+  ],
+  "makes": "Furniture with a character: nesting tables, chairs, consoles and screens",
+  "story": "Siddhant Bothra gives each piece a part to play, so a set of tables can come from chess and a chair from a shield.",
+  "craft": "Wood, brass and ceramic work, Jaipur",
+  "sources": [
+   {
+    "fact": "founders",
+    "title": "The House of Things: at home with Siddhant Bothra",
+    "href": "https://thehouseofthings.com/journals/at-home-with-siddhant-bothra"
+   },
+   {
+    "fact": "city",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   },
+   {
+    "fact": "craft",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   },
+   {
+    "fact": "story",
+    "title": "Home of Chirmi: its own page",
+    "href": "https://homeofchirmi.com/"
+   }
+  ]
+ },
+ {
+  "name": "Andblack",
+  "url": "https://www.andblackfurniture.com/",
+  "category": "Home",
+  "city": "Ahmedabad",
+  "state": "Gujarat",
+  "founded": 2012,
+  "founders": [
+   "Kanika Agarwal",
+   "Jwalant Mahadevwala"
+  ],
+  "makes": "Chairs, benches, jhoolas, tables and lights, made after you order",
+  "story": "An architect and a designer bend thin plywood into loops, and make a jhoola from the same curve as a chair.",
+  "craft": "Bent plywood",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Andblack: its own page",
+    "href": "https://www.andblackfurniture.com/"
+   },
+   {
+    "fact": "founders",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "city",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "craft",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "story",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   }
+  ]
+ },
+ {
+  "name": "Paul Matter",
+  "url": "https://www.paulmatter.com/",
+  "category": "Home",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2016,
+  "founders": [
+   "Nikhil Paul"
+  ],
+  "makes": "Lights in aged brass, copper, stone and glass",
+  "story": "Nikhil Paul lets brass age and keeps the marks, so the finish on the light is time itself.",
+  "craft": "Metalwork in aged brass",
+  "sources": [
+   {
+    "fact": "founded",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   },
+   {
+    "fact": "founders",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "city",
+    "title": "Dezeen: 15 Indian design brands",
+    "href": "https://www.dezeen.com/2024/11/25/indian-design-brands/"
+   },
+   {
+    "fact": "craft",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   },
+   {
+    "fact": "story",
+    "title": "Homegrown: eight home decor brands",
+    "href": "https://homegrown.co.in/homegrown-supply/the-poetics-of-space-8-experimental-home-decor-brands-on-our-radar"
+   }
+  ]
+ }
+]
