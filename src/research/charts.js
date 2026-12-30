@@ -46,7 +46,7 @@ const $=id=>document.getElementById(id);
  b+=L(70,Y(8),300,Y(8),GOLD,2.5)+T(78,Y(8)-8,'1999 · water at 8 m','val');
  b+=L(70,Y(15),W-10,Y(15),RED,2.5)+T(78,Y(15)-8,'2014 · water at 15 m','val');
  b+=`<rect x="325" y="${g-18}" width="44" height="18" rx="3" fill="none" stroke="${TEAL}" stroke-width="2"/>`+L(347,g,347,Y(7.6),TEAL,3)+T(347,g-24,'Surface pump','lab','middle');
- b+=`<rect x="447" y="${g}" width="16" height="${Y(17)-g}" fill="none" stroke="${P}" stroke-width="1"/>`+`<rect x="450" y="${Y(15.6)}" width="10" height="${1.2*s}" rx="2" fill="${RED}"/>`+T(455,g-12,'Submersible','lab','middle')+T(455,g-1,'down the bore','lab','middle');
+ b+=`<rect x="447" y="${g}" width="16" height="${Y(17)-g}" fill="none" stroke="${P}" stroke-width="1"/>`+`<rect x="450" y="${Y(15.6)}" width="10" height="${1.2*s}" rx="2" fill="${RED}"/>`+T(455,g-26,'Submersible','lab','middle')+T(455,g-9,'down the bore','lab','middle');
  F('f-depth').innerHTML=svg(W,Y(20)+14,b)+'<div class="key">Punjab average depth to water, metres below ground · Srivastava et al. 2015, citing CGWB</div>'}
 {let b='';b+=`<rect x="0" y="52" width="46" height="46" rx="6" fill="${GOLD}"/>`+T(23,80,'1 kg','','middle')+T(23,122,'of paddy','lab','middle');
  b+=T(70,82,'=','val','middle');
