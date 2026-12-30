@@ -238,6 +238,7 @@
     // the campaign: someone made this
     "Someone made this.": "इसे किसी ने बनाया है।",
     "Meet them.": "उनसे मिलिए।",
+    "Handloom weavers of Manamedu": "मनमेडु के हथकरघा बुनकर", "By hand, near the Kaveri river in Tamil Nadu, for Vedi Kade.": "हाथ से, तमिलनाडु में कावेरी नदी के पास, Vedi Kade के लिए।", "Their names aren't on the page yet.": "उनके नाम अभी पेज पर नहीं हैं।", "See this sari": "यह साड़ी देखिए", "Meet more makers": "और बनाने वालों से मिलिए",
     "Things made in India, each with a tag you can turn round to see who is behind it.": "भारत में बनी चीज़ें। हर एक के साथ एक टैग, जिसे पलटकर देखिए कि उसके पीछे कौन है।",
     "Most pages stop at the price. We keep going.": "ज़्यादातर पेज दाम पर रुक जाते हैं। हम आगे जाते हैं।",
     "Who made it. Where. From what. How long it took. How it ages, and what happens when it breaks. And when a page doesn't tell us, we say that too.": "किसने बनाया। कहाँ। किससे। कितना समय लगा। समय के साथ कैसी रहती है, और टूटे तो क्या होगा। और जब पेज नहीं बताता, तो हम वह भी कह देते हैं।",

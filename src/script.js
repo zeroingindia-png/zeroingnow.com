@@ -76,6 +76,9 @@
   }
 
   // the one motion: content fades up gently as it arrives
+  // the first question on a phone: counted once, so we can see whether it keeps people
+  var who = document.querySelector('.hf-who');
+  if (who) who.addEventListener('toggle', function () { if (who.open && !who.dataset.seen) { who.dataset.seen = 1; if (window.posthog && window.posthog.capture) window.posthog.capture('home_who_made_it'); } });
   if (!still && 'IntersectionObserver' in window) {
     var items = document.querySelectorAll('.tile, .shop-row, .pbrand, .brand-list li, .pillar, .facts li, .brand-card, .cases li, .principles li, .part, .episode, .stepper li, .gallery .photo');
     var io = new IntersectionObserver(function (entries) {
@@ -94,25 +97,12 @@
       v.querySelectorAll('.on').forEach(function (d, i) { d.style.setProperty('--k', i); });
       v.classList.add('ready');
     });
-    var figs = [];
-    document.querySelectorAll('.facts .fig').forEach(function (f) {
-      var t = f.firstChild; if (!t || t.nodeType !== 3) return;
-      var m = t.nodeValue.match(/^(\s*)(\d+(?:\.\d+)?)/); if (!m) return;
-      figs.push({ node: t, lead: m[1], num: parseFloat(m[2]), dec: (m[2].split('.')[1] || '').length, rest: t.nodeValue.slice(m[0].length), el: f });
-    });
     var mo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         var el = en.target; mo.unobserve(el);
         el.querySelectorAll('.ico').forEach(function (s) { s.classList.add('in'); });
         var v = el.querySelector('.fact-viz'); if (v) v.classList.add('go');
-        figs.forEach(function (g) {
-          if (!el.contains(g.el) || g.done) return; g.done = true;
-          var t0 = null, dur = 1100;
-          function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-            g.node.nodeValue = g.lead + (g.num * e).toFixed(g.dec) + g.rest; if (p < 1) requestAnimationFrame(step); }
-          requestAnimationFrame(step);
-        });
       });
     }, { threshold: 0.35 });
     document.querySelectorAll('.tile, .pillar, .facts li').forEach(function (el) { mo.observe(el); });

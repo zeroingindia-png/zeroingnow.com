@@ -1265,3 +1265,22 @@ dialog.ac{--bg:var(--paper);--card:#fffdf9;--sub:var(--ink-2);--fill:var(--paper
 /* the magazine's door on the front page */
 .mag-door{display:grid;gap:28px;align-items:center}@media(min-width:760px){.mag-door{grid-template-columns:minmax(0,300px) 1fr;gap:64px}}.mag-door p{max-width:44ch;margin:16px 0 0}.mag-cv{position:relative;display:block;max-width:300px;border-radius:6px;overflow:hidden;box-shadow:0 34px 60px -36px rgba(36,33,29,.75)}.mag-cv img{display:block;width:100%;height:auto}.mag-cv .tod-lg{position:absolute;left:18px;right:18px;top:20px;width:calc(100% - 36px)}
 html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
+
+/* the phone's first screen (30 December 2026): most visitors come on a phone and stay two seconds, so one real thing and one question come first */
+.hf-thing{display:none}
+@media (max-width:760px){
+#top.hero-full:has(.hf-video){min-height:0;display:block;background:var(--paper);color:var(--ink)}#top.hero-full:has(.hf-video)::before,#top .hf-video,#top .kicker,#top .actions{display:none}
+#top .hf-inner{width:auto;padding:18px var(--pad-r) 6px var(--pad-l);display:flex;flex-direction:column}
+#top .lane-title{color:var(--ink);font-size:clamp(1.9rem,9.7vw,3rem);line-height:1.04;max-width:none}#top .lane-title span{display:block}html[lang=en-IN] #top .b1{white-space:nowrap}#top .lane-title .b2{color:var(--sindoor)}
+.hf-thing{display:grid;align-items:end;position:relative;margin-top:16px;min-height:clamp(268px,46svh,380px);border-radius:20px;overflow:hidden;background:#3a2c22}
+.hf-thing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+#top .lede{order:3;color:var(--ink-2);margin:12px 0 0;font-size:1rem;line-height:1.45}
+.hf-who{position:relative;min-width:0}.hf-who summary{list-style:none;cursor:pointer;display:flex;padding:0 14px 14px}.hf-who summary::-webkit-details-marker{display:none}
+.hf-who summary span{flex:1;min-height:52px;display:grid;place-items:center;border-radius:999px;background:var(--ink);color:#f5f0e7;font-weight:600;font-size:1.06rem}
+.hf-who summary:focus-visible{outline:0}.hf-who summary:focus-visible span{outline:3px solid #f5f0e7;outline-offset:-7px}
+.hf-who[open]{align-self:stretch;display:grid;align-content:end;padding:12px;background:rgba(30,24,20,.28)}.hf-who[open] summary{padding:0;height:0;display:flex;justify-content:flex-end;position:relative;z-index:2}.hf-who[open] summary span{flex:none;width:44px;min-height:44px;height:44px;margin:8px 6px 0 0;font-size:0;background:none}.hf-who[open] summary span::after{content:"\00d7";font:400 1.7rem/1 var(--font);color:var(--ink)}
+.hf-tag{position:relative;padding:18px 18px 16px;border-radius:14px;background:#fbf8f1;color:var(--ink)}.hf-tag b{display:block;padding-right:34px;font:400 1.62rem/1.1 var(--font-serif)}.hf-tag p{margin:8px 0 0;font-size:.98rem;line-height:1.42;color:var(--ink-2)}
+#top .hf-tag .pill{margin:0;padding:12px 18px;font-size:.95rem;background:var(--ink);color:#f5f0e7;border-color:var(--ink);width:auto}.hf-go{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:12px}.hf-next{padding:12px 0;color:var(--ink);font-weight:600;text-underline-offset:4px}
+#things{padding-top:26px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){.hf-who[open] .hf-tag{animation:hf-tag .42s cubic-bezier(.2,.8,.2,1)}@keyframes hf-tag{from{transform:translateY(26px);opacity:0}}}

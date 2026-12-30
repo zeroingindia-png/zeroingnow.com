@@ -4,6 +4,7 @@
 
 Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
 
+- **The first screen on a phone** (30 December 2026): most visitors come on a phone and decide in about two seconds. So a phone opens on one real thing of ours, already loaded, and one question: "Who made it?" One tap answers it. No film, no second button, nothing that waits. Counted as `home_who_made_it`; compare it on Wednesdays before changing it. The letter is asked for after a story, never before one.
 - **The Wednesday run** (from 25 December 2026): everything Zeroing runs is updated together on Wednesday morning, then judged, then published. A new craft joins "Few hands left" each week.
 - **The Wednesday letter** (docs/LETTER.md): one email a week. Written, judged and shown by Tuesday; sent only when the founder has said yes to that letter.
 - **Sold out is said, not hidden** (25 December 2026): a thing its maker has run out of stays on the page with "Sold out" on the picture, goes to the end of its shelf, and comes back by itself when the daily reading finds it in stock. Vedi Kade's dresses, tops and skirts are like this now.
@@ -58,6 +59,7 @@ Every audit and every release goes to all of these before it is published. They 
 6. **The picture and colour judge**: real, Indian, ours first. One grade on everything: soft contrast, warm lights, quiet colour (`grade.py`, kept with ZI's files: contrast .10, colour .92, red up, blue down). Skin must look like skin. No picture used twice on a journey.
 7. **The brand desk**: our own logos, never typed. Zeroing, Boot and The Other Details each have one (`magazine/img/tod-white.webp`, `tod-ink.webp`). Every cover, film and first screen shows the right one. ZI found this missed on 25 December 2026, after every other judge had passed it.
 8. **The doubter**: opens the source and checks the number.
+9. **The storyteller** (30 December 2026): reads it as a story, not a layout. Ten questions, asked of every page, film and letter: Does each small story sit inside one big one? What is the reader waiting for? Which line can go without anyone missing it? What is the one ordinary object that carries it? Does it work with the sound off? Is there one exact, true detail nobody would invent? What have we over-explained? Where does it breathe? What small thing comes back, and does it mean more the second time? Whose home, region or purse is missing? The method is ours to use; never copy a writer's sentence or voice, or name one in public.
 
 ### What a good shop page does, in order
 
