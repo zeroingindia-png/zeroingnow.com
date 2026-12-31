@@ -3,7 +3,7 @@
 //   node tools/app_build.mjs --open     (as if it were already 1 January 2027)
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync } from "node:fs"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url"; import { join } from "node:path";
 const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url)), APP = join(PUBLIC, "app/"), SITE = "https://zeroingnow.com/", need = createRequire(import.meta.url), core = need(join(PUBLIC, "boot/guides-core.js"));
-const OPENS = Date.UTC(2026, 11, 31, 18, 30), open = process.argv.includes("--open") || Date.now() >= OPENS; // midnight in India, 1 January 2027
+const OPENS = Date.UTC(2026, 11, 31, 16, 0), open = process.argv.includes("--open") || Date.now() >= OPENS; // midnight in India, 1 January 2027
 const read = (f) => readFileSync(join(PUBLIC, f), "utf8"), json = (f) => JSON.parse(read(f)), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // 1. one light page for each thing, so a link sent on WhatsApp shows its picture and name. A person is taken straight into the app.
@@ -89,4 +89,4 @@ if (open) {
 }
 console.log(`app: ${open ? "doors open" : "doors shut until 1 January 2027"}, ${doors} pages touched`);
 // the early-look bar is in the page itself, so nothing jumps; from 1 January 2027 it is gone from there too
-{ const f = new URL("../public/app/index.html", import.meta.url), h = (await import("node:fs")).readFileSync(f, "utf8"), soon = Date.now() < Date.UTC(2026, 11, 31, 18, 30); (await import("node:fs")).writeFileSync(f, h.replace(/(id="early" role="region" aria-label="Notice")( hidden)?>/, soon ? "$1>" : "$1 hidden>")); }
+{ const f = new URL("../public/app/index.html", import.meta.url), h = (await import("node:fs")).readFileSync(f, "utf8"), soon = Date.now() < Date.UTC(2026, 11, 31, 16, 0); (await import("node:fs")).writeFileSync(f, h.replace(/(id="early" role="region" aria-label="Notice")( hidden)?>/, soon ? "$1>" : "$1 hidden>")); }

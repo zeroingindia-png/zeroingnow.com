@@ -23,7 +23,7 @@ button.tc{cursor:pointer}.tc ul{list-style:none;margin:0;padding:0;display:grid;
     if (f) cards.unshift(`<button type="button" class="tc sc" data-shorts><span class="k">Seven shorts</span><b class="ser" lang="en">${esc(f.t)}</b><em>Swipe through today's</em></button>`);
     const W = SLOW[n % SLOW.length];
     cards.unshift(`<a class="tc" href="twelve.html#${W[0]}"><span class="k">Money can't hurry this</span><b class="ser" lang="en">${W[1]}</b><em>See what takes that long</em></a>`);
-    if (Date.now() >= Date.UTC(2026, 11, 31, 18, 30)) cards.unshift(`<a class="tc" href="../app/"><span class="k">New: the Zeroing app</span><b class="ser" lang="en">Want something made here?</b><p>Boot checks a page. Zeroing is where you find the thing, and who made it.</p><em>Open Zeroing</em></a>`); // from 1 January 2027
+    if (Date.now() >= Date.UTC(2026, 11, 31, 16, 0)) cards.unshift(`<a class="tc" href="../app/"><span class="k">New: the Zeroing app</span><b class="ser" lang="en">Want something made here?</b><p>Boot checks a page. Zeroing is where you find the thing, and who made it.</p><em>Open Zeroing</em></a>`); // from 1 January 2027
     box.innerHTML = `<h2>Today</h2><div class="td">${cards.join("")}</div>`;
   }
   (window.BRANDS ??= fetch("brands/brands.json").then((r) => r.json())).then((d) => { brands = d.brands.filter((x) => x.story && !x.owner && !x.linked); draw(); }).catch(() => {});
