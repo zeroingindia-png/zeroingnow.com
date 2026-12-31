@@ -526,7 +526,7 @@ $("pcall").addEventListener("click", async () => {
   if (navigator.share) { try { await navigator.share({ text, url: r.url }); return; } catch { return; } }
   window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(r.url), "_blank", "noopener");
 });
-$("smine").addEventListener("click", () => { try { sessionStorage.setItem("zeroing:mine", JSON.stringify({ brand: $("sbrand").value.trim(), website: $("surl").value.trim(), instagram: $("sinst").value.trim() })); } catch { /* the form opens empty */ } }); // what they typed goes with them, on this device only
+$("smine").addEventListener("click", () => { try { window.sessionStorage.setItem("zeroing:mine", JSON.stringify({ brand: $("sbrand").value.trim(), website: $("surl").value.trim(), instagram: $("sinst").value.trim() })); } catch { /* the form opens empty */ } }); // what they typed goes with them, on this device only
 $("sugg").addEventListener("submit", async (e) => {
   e.preventDefault(); const m = $("smsg");
   if ($("sbrand").value.trim().length < 2) { m.textContent = "Name the brand."; return; }
