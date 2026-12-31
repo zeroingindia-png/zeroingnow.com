@@ -34,13 +34,13 @@
     var up = document.createElement('a'); up.className = 'to-top'; up.href = '#top'; up.setAttribute('aria-label', 'Back to top'); up.innerHTML = '<span aria-hidden="true">\u2191</span>';
     up.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); var f = document.querySelector('.mark'); if (f) f.focus({ preventScroll: true }); });
     document.body.appendChild(bar); document.body.appendChild(up);
-    var ticking = false;
+    var ticking = false, lastY = 0;
     var paint = function () {
       ticking = false;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var r = max > 0 ? Math.min(1, window.scrollY / max) : 0;
       bar.style.transform = 'scaleX(' + r + ')';
-      up.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
+      var y = window.scrollY; if (Math.abs(y - lastY) > 6 || y >= max - 40) { up.classList.toggle('show', y > window.innerHeight * 1.5 && (y < lastY || y >= max - 40)); lastY = y; }   // it shows when you turn back up, or at the end, so it never sits on the words you are reading
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
     window.addEventListener('resize', paint); paint();

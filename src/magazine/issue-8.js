@@ -1,0 +1,19 @@
+(()=>{const $=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* one thread in the vat: green in the liquid, blue in the air, and the outside rubs off */
+{const V=$('#vat svg'),S=$('#vat .mg-say'),A=$('#v-air'),D=$('#v-dip'),R=$('#v-rub'),N=$('#v-new');let coats=1,air=0,worn=0;
+const spots=[[172,92],[338,82],[150,176],[352,196],[232,58],[296,250],[200,238],[352,138]];
+const draw=()=>{const B=['#6f8fd0','#4a69b8','#304d9c','#22397c'],w=6+coats*6.5,r=96,bl=air?B[coats-1]:'#a9b64a';let f='';
+for(let i=0;i<46;i++){const a=i*2.4,q=Math.sqrt(i/46)*84;f+=`<circle cx="${(260+q*Math.cos(a)).toFixed(1)}" cy="${(150+q*Math.sin(a)).toFixed(1)}" r="10.5" fill="#fbf7ec" stroke="#cfc5b0" stroke-width="1"/>`}
+V.innerHTML=`<rect width="520" height="300" rx="14" fill="${air?'#efe7d6':'#d3d88f'}" style="transition:fill .8s"/><circle cx="260" cy="150" r="${r+w}" fill="${bl}" style="transition:fill 1.1s"/>${!air&&coats>1?`<circle cx="260" cy="150" r="${r+w-6.5}" fill="${B[coats-2]}"/>`:""}<circle cx="260" cy="150" r="${r-1}" fill="#f3ecdb"/>${f}${spots.slice(0,worn*2).map(([x,y])=>{const d=Math.hypot(x-260,y-150),k=(r+w*.75)/d;return`<circle cx="${(260+(x-260)*k).toFixed(1)}" cy="${(150+(y-150)*k).toFixed(1)}" r="${w*.7+5}" fill="${air?'#efe7d6':'#d3d88f'}"/>`}).join('')}<text x="18" y="34" style="font-weight:600">${air?'In the air':'In the vat, no air'}</text><text x="18" y="282">${coats===1?'Dipped once':'Dipped '+coats+' times'}</text>`;
+const was=document.activeElement;A.disabled=!!air;D.disabled=!air||coats>=4;R.disabled=!air||worn>=4;if(was&&was.disabled&&[A,D,R].includes(was))[A,D,R,N].find(b=>!b.disabled).focus({preventScroll:true})};
+const say=t=>S.textContent=t;
+A.onclick=()=>{air=1;draw();say(coats>=4?'That is as dark as our drawing goes. Now rub it.':'Green to blue. It won’t wash out in plain water now. Most of it is on the outside, and the middle is still white.')};N.onclick=()=>{coats=1;air=worn=0;draw();say('The liquid is yellowish green, and so is the thread.')};
+D.onclick=()=>{coats++;air=0;worn=0;draw();say('Back in the vat. A new green coat goes over the blue. Dyers dip many times to get a dark blue. Now lift it out.')};
+R.onclick=()=>{worn++;draw();say(worn<4?'A little blue has gone on to your hand, or your sofa.':'The white inside is showing. This is what a pale knee on old jeans is.')};draw();say('The liquid is yellowish green, and so is the thread.')}
+/* a hundred dots of light, and how many the wall sends back. GRIHA manual volume 3, Table 4 */
+{const V=$('#sec svg'),say=$('#secsay'),F=$('#sec .mg-sw'),W=[['White lime wash',70,80,'#fbf9f2'],['Cream',60,70,'#f3e5c0'],['Light pink',60,70,'#f3cfcb'],['Light green',50,60,'#bcd6b4'],['Light blue',40,50,'#aecbe0'],['Dark red',30,40,'#8e2b25']];
+W.forEach((w,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="radio" name="wl" value="${i}"${i?'':' checked'}><i style="background:${w[3]}"></i>${w[0]}`;F.append(l)});
+const draw=()=>{const[n,a,b,c]=W[+$('input[name=wl]:checked').value];let d='';for(let i=0;i<100;i++){const x=20+i%10*20.5,y=20+(i/10|0)*18.4;d+=`<circle cx="${x+18}" cy="${y}" r="6" fill="${i<a?'#ffd45e':i<b?'#ffd45e':'none'}" fill-opacity="${i<a?1:.4}" stroke="${n==='Dark red'?'#e9c9b9':'#24211d'}" stroke-opacity="${i<b?.55:.35}" stroke-width=".9"/>`}
+V.innerHTML=`<rect x="4" y="2" width="254" height="202" rx="4" fill="${c}" stroke="#24211d" stroke-width=".9" style="transition:fill .5s"/>${d}`;say.innerHTML=`<b>${a} to ${b} of every 100 come back.</b> ${n==='Dark red'?'The rest stays in the wall. The lamp goes on sooner.':n==='White lime wash'?'Nothing in the table gives back more.':n==='Light blue'?'It looks cool and bright, and it still keeps half the light.':'The rest stays in the wall.'}`};
+F.addEventListener('input',draw);draw()}
+})();

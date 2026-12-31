@@ -560,6 +560,47 @@ def explore_main(P):
 
 # ---- Journal: short, sourced notes for Zeroing and Boot. Bodies live in src/journal/<slug>.html ----
 JOURNAL = [
+    {"slug": "check-your-gold", "title": "Check your gold in one minute",
+     "seo": "How to check hallmarked gold: HUID, purity and the app",
+     "desc": "Three marks on the metal, one free app, and what the jeweller owes you if the gold is less than he said. For anybody buying for a wedding.",
+     "dek": "Three marks on the metal, one free app, and what the jeweller owes you if the gold is less than he said.",
+     "date": "2026-12-31", "kicker": "Before you buy", "image": ("closer-gold.webp", "A drawing of a gold bangle under a magnifying glass. The metal is stamped 22K916 with a code of six letters and numbers below it"),
+     "sources": [("Bureau of Indian Standards: questions about hallmarking", "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en"),
+                 ("Bureau of Indian Standards: questions from shoppers", "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/common-consumer-faq/?lang=en"),
+                 ("Bureau of Indian Standards: guidelines for jewellers", "https://www.bis.gov.in/wp-content/uploads/2026/07/Guidelines-for-Jewellers.pdf"),
+                 ("Press Information Bureau: silver hallmarking with a code (4 December 2025)", "https://pib.gov.in/PressReleasePage.aspx?PRID=2198764"),
+                 ("Bureau of Indian Standards: for jewellers, with what is left out", "https://bis.gov.in/hallmarking-jewellers?lang=en"),
+                 ("SCC Online: the list of districts (November 2026)", "https://scconline.com/blog/post/2026/11/14/gold-hallmarking-district-list-fourth-amendment-order-2026"),
+                 ("SCC Online: the new hallmarking fees (September 2026)", "https://www.scconline.com/blog/post/2026/09/18/bis-revises-hallmarking-fees-for-gold-and-silver-articles/"),
+                 ("IANS in Lokmat Times: 9 carat (July 2025)", "https://www.lokmattimes.com/business/bis-makes-hallmarking-of-9-karat-gold-mandatory-1/amp")]},
+    {"slug": "is-it-really-khadi", "title": "Is it really khadi?",
+     "seo": "Is it really khadi? The tag, the law, three questions",
+     "desc": "In India khadi is a word with a law behind it. What the tag means, how it differs from handloom, and three questions to ask in the shop.",
+     "dek": "It is a word with a law behind it, not a look. What the tag means, how it differs from handloom, and three questions to ask in the shop.",
+     "date": "2026-12-31", "kicker": "Before you buy", "image": ("closer-bill.webp", "A drawing of a shop bill that says khadi cotton, on a pile of folded cloth"),
+     "sources": [("Khadi and Village Industries Commission Act, 1956, section 2(d)", "https://indiankanoon.org/doc/1196195/"),
+                 ("Khadi Mark Regulations, 2013", "https://www.latestlaws.com/mobile/app/bare-acts/67040"),
+                 ("Press Information Bureau: notices to people using the word (March 2022)", "https://pib.gov.in/PressReleasePage.aspx?PRID=1807594"),
+                 ("Press Information Bureau: Handloom Mark and India Handloom Brand (August 2026)", "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc202686945201.pdf"),
+                 ("Silk Mark Organisation of India", "https://silkmarkindia.com/")]},
+    {"slug": "before-you-throw-it-out", "title": "Before you throw it out",
+     "seo": "Repair or replace? Your right to repair in India",
+     "desc": "A government site where companies share repair details, four questions for the repair shop, and the one thing never to repair yourself.",
+     "dek": "A government site where companies share repair details, four questions for the repair shop, and the one thing never to repair yourself.",
+     "date": "2026-12-31", "kicker": "At home", "image": ("closer-mixer.webp", "A drawing of a kitchen mixer, unplugged, with a screwdriver beside it"),
+     "sources": [("Right to Repair Portal, Department of Consumer Affairs", "https://righttorepairindia.gov.in/"),
+                 ("Press Information Bureau: a repair score for phones and appliances (3 May 2025)", "https://pib.gov.in/PressReleasePage.aspx?PRID=2126409"),
+                 ("Press Information Bureau: the e-waste rules", "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2155124"),
+                 ("University of Reading: what to do with a swollen battery", "https://www.reading.ac.uk/health-safety-services/fire-safety/lithium-battery-information/i-have-a-swollen-lithium-ion-battery-what-should-i-do")]},
+    {"slug": "what-to-ask-at-a-craft-fair", "title": "What to ask at a craft fair",
+     "seo": "Craft fairs in early 2027, and five questions to ask",
+     "desc": "The fairs from January to March 2027 whose dates we could check, and five questions that turn a crowded lane into a good afternoon.",
+     "dek": "The fairs early in 2027 whose dates we could check, and five questions that turn a crowded lane into a good afternoon.",
+     "date": "2026-12-31", "kicker": "Going out", "image": ("closer-fair.webp", "Rows of bright cloth puppets and small camels hung on a sandstone wall"),
+     "sources": [("All India Radio News: the SARAS Aajeevika Mela calendar", "https://newsonair.gov.in/ministry-of-rural-development-finalises-calendar-of-saras-aajeevika-melas-for-fy-2026-27/"),
+                 ("Time Out Mumbai: Kala Ghoda Arts Festival 2027", "https://www.timeout.com/mumbai/news/kala-ghoda-arts-festivals-2027-dates-and-theme-are-out-what-to-know-072126"),
+                 ("Haryana Tourism: Surajkund mela", "https://haryanatourism.gov.in/fair-and-festivals/surajkund-international-craft-mela/"),
+                 ("Press Information Bureau: handlooms and handicrafts with a GI tag (August 2026)", "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc202686945201.pdf")]},
     {"slug": "what-product-pages-leave-out", "title": "What product pages leave out",
      "seo": "Who made this? What Indian product pages leave out",
      "desc": "We read {PAGES} product pages from {PAGES_BY} Indian makers. {C_contact}% say how to reach the brand. {C_credit}% name someone who made the thing. The full count, and what to ask.",
@@ -726,11 +767,39 @@ def journal_index(P="../"):
 {cards}
     </ul>
   </section>
+{magazine_links()}"""
+
+
+LAB_PAGES = [("straw", "Punjab's falling groundwater, explained"), ("medicine", "Jan Aushadhi and branded medicine: what is in the price"), ("roads", "Road deaths in India: 485 a day, explained"),
+             ("gold", "Gold in Indian homes, in numbers"), ("data-centres", "Data centres in India, and where they are"), ("ethanol", "E20 petrol: cleaner fuel, at a cost"), ("papers", "Papers, read for you")]
+
+
+def _re_404(doc):   # a lost page is not something to find in a search
+    return doc.replace("</title>", '</title>\n<meta name="robots" content="noindex">', 1)
+
+
+def magazine_links():
+    """Plain links from the Journal to every issue and study on The Other Details, so readers and search engines can both find them."""
+    T = "https://theotherdetails.com/"
+    a = "\n".join(f'      <li><a href="{T}{i["slug"]}">{E(i["title"])}</a></li>' for i in sorted(ISSUES, key=lambda i: -i["n"]))
+    b = "\n".join(f'      <li><a href="{T}lab/{u}">{E(t)}</a></li>' for u, t in LAB_PAGES)
+    return f"""  <section class="field f-chuna auto" id="magazine"><div class="jmore">
+    <div><h2>From our magazine, The Other Details</h2>
+    <ul>
+{a}
+    </ul></div>
+    <div><h2>From its research lab</h2>
+    <ul>
+{b}
+    </ul></div>
+  </div></section>
 """
 
 
 # ---- The Other Details, the magazine. Issues live in src/magazine/<slug>.html; how to make one: zeroing-boot/docs/MAGAZINE.md ----
 ISSUES = [
+    {"slug": "issue-8", "n": 8, "title": "Where does the colour go?", "date": "2027-02-12", "month": "February 2027", "cover": "img/colour-cover.webp", "wide": "img/colour-cover-wide.webp", "eyes": [(.27, .32, "A red that stops you", "Dark red sends back 30 to 40 of every 100 bits of light. The rest stays in the wall.", "How much light does your wall give back?", "room"), (.49, .66, "Red flowers on yellow", "Some dyes soak into the thread. Indigo only sits on it.", "Why blue comes off on your hand", "thing"), (.44, .46, "Her hand on the wall", "If paint is flaking off something you touch every day, don't sand it.", "If old paint is flaking", "lead")], "alt": "A woman in a yellow printed sari stands at a bright red wall in a lane in Varanasi", "dek": "Why blue rubs off, the families who moved for their water, how much light your wall gives back, and what to do on Holi if colour gets in an eye."},
+    {"slug": "issue-7", "n": 7, "title": "What is it written on?", "date": "2027-01-29", "month": "January 2027", "cover": "img/sign-cover.webp", "wide": "img/sign-cover-wide.webp", "eyes": [(.48, .238, "32, and 13 x 7", "Somebody's note in the corner. We think it is the number of the wall, and its size in feet.", "Five minutes for one letter", "read"), (.64, .44, "Letters with waves in them", "No machine made these. A person did, with a brush.", "Paint one letter yourself", "paint"), (.33, .67, "Cut fruit, kept on the cart", "On a leaf or a steel plate, please. Not on yesterday's news.", "Never this: food on a newspaper", "food")], "alt": "A red cart piled with cucumbers and cut watermelon in front of a white wall by the Ganga, with big blue and black letters painted on it by hand", "dek": "Why the newspaper turns yellow, a man who paints shop signs without a pencil, a school bench that was too high, and the papers your family can't lose."},
     {"slug": "issue-6", "n": 6, "title": "What is it cooked in?", "date": "2027-01-15", "month": "January 2027", "cover": "img/stove-cover.webp", "wide": "img/stove-cover-wide.webp", "eyes": [(.37, .53, "His stove is loose bricks", "If the fire sits too low, he can add one. Most kitchens can't do that.", "Who was your counter built for?", "room"), (.44, .43, "The pan on the fire", "Copper would spread this heat about 28 times better than steel.", "One flame, six metals", "thing"), (.12, .64, "A plate for a lid", "Something sweet and orange is keeping warm. What can stay in which pot?", "What goes in which pot", "keep")], "alt": "A man in a blue checked lungi stands frying at a stove built of loose bricks, against a bright blue wall in Varanasi", "dek": "The pot, the thin layer of tin inside it, and the counter you stand at. Measure your own kitchen, wipe a pot silver, and meet the man the biryani kitchens still call."},
     {"slug": "issue-3", "n": 3, "title": "What changes on 1 January", "date": "2026-12-25", "month": "December 2026", "cover": "img/rules-shop.webp", "eyes": [(.415, .405, "At a counter, you can just ask the price", "Online, from 1 January, an old price has to be a true one.", "What \"was ₹1,999\" will have to mean", "was"), (.6, .38, "He has sat down to talk it over", "From January, an online shop has to give you a copy of your complaint.", "How to complain so it works", "say"), (.35, .096, "The name over the door", "A stranger online has no door. If money goes, call 1930 in the first hour.", "If you lose money online", "fraud")], "alt": "Two men at the counter of a small blue electrical repair shop in Varanasi", "dek": "New rules for online shops, money lost to fraud, train and flight refunds, in plain words. With a page to keep and the numbers to call."},
     {"slug": "issue-2", "n": 2, "title": "The year in six numbers", "date": "2026-12-25", "month": "December 2026", "cover": "img/six-cover.webp", "alt": "A traffic jam of autos, cars and scooters", "dek": "Roads, medicine, petrol, gold, water and the phone in your hand. Six numbers from 2026, drawn to true size, and what helps."},
@@ -1011,7 +1080,7 @@ def build():
   </section>
 """
     head, body = page("Page not found · Zeroing", "This page has moved. Start from the Zeroing home page.", main404, P="/", H="/")
-    write("404.html", full_doc(head, body))
+    write("404.html", _re_404(full_doc(head, body)))
     print("built", 9 + len(BRANDS), "pages")
     from research import build_research
     build_research()
@@ -1297,7 +1366,7 @@ def share_tags():
             tags += '\n<meta name="robots" content="noindex">'
         html = html.replace("</title>", "</title>" + tags, 1)
         open(full, "w", encoding="utf-8").write(html)
-    urls = []
+    urls, days = [], {}
     for full in sorted(glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(full, OUT).replace(os.sep, "/")
         if rel.startswith(("media/", "lab/", "app/in/", "app/t/", "android/", "ios/")) or rel in ("404.html", "boot/desk.html"):
@@ -1307,10 +1376,15 @@ def share_tags():
             continue
         own = _re.search(r'rel="canonical" href="([^"]+)"', txt)   # the address the page itself gives, so search engines see one address for one page
         u = own.group(1) if own else SITE + _clean_path(rel)
+        if not u.startswith(SITE):   # an issue belongs to theotherdetails.com, which has its own list
+            continue
+        when = _re.search(r'"date(?:Modified|Published)":\s*"(\d{4}-\d\d-\d\d)', txt)   # only a date the page itself states
+        if when:
+            days[u] = when[1]
         if u not in urls:
             urls.append(u)
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{days[u]}</lastmod>" if u in days else "") + "</url>\n" for u in urls) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "".join(f"Sitemap: {SITE}{m}\n" for m in ("sitemap.xml", "boot/guides/sitemap.xml", "boot/brands/sitemap.xml", "boot/search/sitemap.xml", "boot/india/sitemap.xml")))
     lines = ["# Zeroing", "",
