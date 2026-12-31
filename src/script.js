@@ -226,7 +226,7 @@
 
   // every form on the site is emailed to the Zeroing inbox through FormSubmit
   var DONE = {
-    join: 'Thank you. Your application is in. We will write back within 14 days.',
+    join: 'Thank you. Your application is in. A person reads all of it, and we write back within 14 days.',
     guest: 'Thank you. We will look into their work and reach out ourselves.',
     contact: 'Thank you. Your message is in and we will reply by email.',
     details: 'Thank you. Your answer is saved, and it may become a lead for our research.',
@@ -260,6 +260,14 @@
     var button = form.querySelector('button[type="submit"]');
     var started = false;
     form.addEventListener('focusin', function () { if (!started) { started = true; track('form_started', form); } });
+    if (form.dataset.form === 'join') { // a longer form: what they write is kept on this device until it is sent
+      var KEY = 'zeroing:apply', note = document.getElementById('j-kept'), fields = Array.prototype.filter.call(form.elements, function (el) { return el.name && el.name !== 'company_website' && el.name !== 'consent'; });
+      form.kept = function (v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); if (note) note.hidden = !v; } catch (err) { /* nothing is kept */ } };
+      var fill = function (v) { fields.forEach(function (el) { if (v && typeof v[el.name] === 'string' && v[el.name] && !el.value) { el.value = v[el.name]; var on = document.getElementById('j-on-' + el.name); if (on) on.checked = true; el.dispatchEvent(new Event('input')); var d = el.closest('details'); if (d) d.open = true; } }); };
+      try { var was = JSON.parse(localStorage.getItem(KEY) || 'null'); if (was) { fill(was); if (note) note.hidden = false; } var mine = JSON.parse(sessionStorage.getItem('zeroing:mine') || 'null'); if (mine) { sessionStorage.removeItem('zeroing:mine'); fill(mine); } } catch (err) { /* an empty form */ }
+      form.addEventListener('input', function () { var v = {}; fields.forEach(function (el) { if (el.value) v[el.name] = el.value; }); form.kept(Object.keys(v).length ? v : null); });
+      form.querySelectorAll('.pick > .choice input').forEach(function (c) { c.addEventListener('change', function () { var t = c.closest('.pick').querySelector('textarea'); if (c.checked) t.focus(); else if (t.value) { t.value = ''; t.dispatchEvent(new Event('input', { bubbles: true })); } }); });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
@@ -267,6 +275,7 @@
         status.textContent = 'Add your Instagram or your website, so we can look.'; form.elements.instagram.focus(); track('form_blocked', form, { field: 'instagram_or_website' }); return;
       }
       if (bad) {
+        var shut = bad.closest('details:not([open])'); if (shut) shut.open = true;
         status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
           'Fill in ' + ((form.querySelector('label[for="' + bad.id + '"]') || {}).textContent || 'every required field').trim().toLowerCase() + '.';
@@ -297,10 +306,19 @@
         return fetch('https://zeroing-boot.zeroingindia.workers.dev/api/letter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: data.email, agree: data.consent }) })
           .then(function (r) { return r.json(); }).then(function (j) { if (j.asked) return { ok: true, say: j.say }; if (j.error && !j.off) return { ok: false, error: j.error }; return byHand(); }, byHand);
       };
+      // a brand's application goes to the desk, where a person reads it, and to the inbox as well. One of the two is enough
+      var viaDesk = function () {
+        var b = { own: true, agree: data.consent, brand: data.brand, url: data.website || '', social: data.instagram || '' };
+        ['email', 'phone', 'makes', 'pages', 'usp', 'hands', 'people', 'culture', 'earth', 'design', 'proof', 'next', 'founder', 'city', 'year', 'why', 'door'].forEach(function (k) { b[k] = data[k] || ''; });
+        var desk = fetch('https://zeroing-boot.zeroingindia.workers.dev/api/suggest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) })
+          .then(function (r) { return r.json(); }).then(function (j) { return { ok: !!j.saved, error: j.error }; }, function () { return { ok: false }; });
+        var mail = viaMail().then(null, function () { return { ok: false }; });
+        return Promise.all([desk, mail]).then(function (r) { return r[0].ok || r[1].ok ? { ok: true } : r[0]; });
+      };
       // GitHub Pages has no form server, so entries go straight to the inbox by email
-      (data.form === 'newsletter' ? viaEngine() : viaMail())
+      (data.form === 'newsletter' ? viaEngine() : data.form === 'join' ? viaDesk() : viaMail())
         .then(function (res) {
-          if (res.ok) { form.reset(); status.textContent = res.say || DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
+          if (res.ok) { form.reset(); if (form.kept) form.kept(null); status.textContent = res.say || DONE[form.dataset.form] || 'Thank you. It is in.'; track('form_submitted', form); }
           else { status.textContent = res.error || 'That did not go through. Try again, or email contact@zeroingnow.com.'; track('form_failed', form, { reason: 'rejected' }); }
         })
         .catch(function () { track('form_failed', form, { reason: 'network' }); status.textContent = 'That did not go through. Check your connection and try again, or email contact@zeroingnow.com.'; })
