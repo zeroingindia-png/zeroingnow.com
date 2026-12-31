@@ -95,3 +95,11 @@ Each desk is a separate helper with its own brief. The one who writes never chec
 
 ## The monthly check (first Wednesday)
 Count for each issue: people who opened it, how far they got, taps to a thing, to Boot and to the app, letters received. Then answer in five lines: what they read, what they skipped, one thing to stop, one to repeat, and whether every second week is still right. Recheck every price, every dead link and one old number in past issues. Correct mistakes on the page, with the date.
+
+## Pictures for the next issues
+From ZI's own photographs. The codes are in the photo index (0_Zeroing/_library/photo-index).
+- Issue 9, Wool: ZI-005 (old timber houses, Malana) for The Room; ZI-006 (stone slope).
+- Issue 10, Water: ZI-001 (a boat pulled ashore, Mangalore) for the cover; ZI-016 (hanging fishing net); ZI-026 (cormorant).
+- Issue 11, Keeping cool: ZI-015 (courtyard with benches round trees) for The Room; ZI-030 (light through a bottle).
+- Issue 12, Salt: ZI-004 (foam line, Auroville) for the cover; ZI-003 (two boats, Pondicherry).
+Portfolio copies are small (600 to 1,400 px): ask ZI for the originals before using one large. Never publish the pictures of children.

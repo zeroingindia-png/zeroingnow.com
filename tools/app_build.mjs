@@ -8,6 +8,12 @@ const read = (f) => readFileSync(join(PUBLIC, f), "utf8"), json = (f) => JSON.pa
 
 // 1. one light page for each thing, so a link sent on WhatsApp shows its picture and name. A person is taken straight into the app.
 const items = core.assignIds(json("boot/catalog.json").items), by = Object.fromEntries(json("boot/brands/brands.json").brands.map((b) => [b.name, b])), own = json("app/own.json"), key = (u) => u.replace(/^https?:\/\/(www\.)?/, "").split("?")[0].replace(/\/$/, "");
+// A brand that gave us its own product pictures is shown with those everywhere: the shop row, the app and every Boot page. Never a shop banner with claims written on it.
+{ const swap = items.filter((i) => /^Indso$/i.test(i.brand) && i.image && own.items[key(i.url)]?.img).map((i) => [i.image.split("?")[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), SITE + "app/" + own.items[key(i.url)].img]);
+  const fix = (f) => { const t = readFileSync(f, "utf8"); let u = t; for (const [a, b] of swap) u = u.replace(new RegExp(a + "(\\?[^\"'\\s,)]*)?", "g"), b); if (u !== t) writeFileSync(f, u); };
+  if (swap.length) { for (const f of ["things.json", "catalog.json"]) fix(join(PUBLIC, "boot", f)); for (const d of ["guides", "brands"]) for (const f of readdirSync(join(PUBLIC, "boot", d))) if (/^indso|^index|^brands\.json/.test(f)) fix(join(PUBLIC, "boot", d, f)); }
+  { const f = join(PUBLIC, "boot/things.json"); writeFileSync(f, readFileSync(f, "utf8").replaceAll(SITE + "app/own/", "/app/own/")); }
+  for (const i of items) if (/^Indso$/i.test(i.brand) && own.items[key(i.url)]?.img) i.image = SITE + "app/" + own.items[key(i.url)].img; }
 rmSync(join(APP, "t"), { recursive: true, force: true }); mkdirSync(join(APP, "t"), { recursive: true }); let n = 0;
 for (const i of items) {
   if (i.gone) continue; const o = own.items[key(i.url)], name = i.name.replace(/\s*\|\s*/g, " · "), who = by[i.brand] || {}, cost = i.price ? `${i.from ? "from " : ""}₹${i.price.toLocaleString("en-IN")}` : "", img = o?.img ? SITE + "app/" + o.img : core.small(i.image, 1200) || SITE + "app/og.jpg";

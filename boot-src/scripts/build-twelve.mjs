@@ -30,7 +30,7 @@ writeFileSync(new URL("twelve.html", app), `<!doctype html>
 <link rel="stylesheet" href="shell.css">
 <style>
 main{max-width:none;margin:0;padding:0 0 72px}h1,.tm{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-wrap:balance}
-.op{position:relative;min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 34px;overflow:hidden;isolation:isolate}.op img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.op::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,17,14,.1) 25%,rgba(21,17,14,.82) 72%,#15110e)}
+.op{padding:0 22px 34px}.op img{display:block;width:calc(100% + 44px);max-width:none;margin:0 -22px 30px;height:min(46vh,440px);object-fit:cover}
 h1{font-size:clamp(3rem,13vw,6.4rem);line-height:.94;letter-spacing:-.015em;margin:0;max-width:16ch}.op p{margin:16px 0 0;font-size:1.15rem;line-height:1.5;max-width:36ch}
 .ix{list-style:none;margin:0 auto;padding:26px 22px 8px;max-width:760px}.ix a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:13px 0;min-height:48px;border-top:1px solid var(--line);text-decoration:none}.ix li:last-child a{border-bottom:1px solid var(--line)}.ix i{font:italic 400 1.3rem/1.2 "Instrument Serif",Georgia,serif}.ix a>span{color:var(--sub);text-align:right}
 .pc{max-width:1180px;margin:0 auto;padding:64px 0 0;scroll-margin-top:40px}.ph{overflow:hidden;background:var(--card)}.ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.tx{padding:24px 22px 0;max-width:560px}

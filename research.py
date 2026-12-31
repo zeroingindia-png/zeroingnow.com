@@ -356,6 +356,7 @@ def build_research():
     pages.update({f"{s['slug']}.html": lab.study(s) for s in studies})
     pages.update({f"{b['slug']}.html": lab.brief(b) for b in BRIEFS})
     pages["papers.html"] = lab.papers(json.load(open(os.path.join(SRC, "papers.json"), encoding="utf-8")))
+    import basera_page; pages["rain-basera.html"] = basera_page.page()
     for name, text in pages.items():
         open(os.path.join(OUT, name), "w", encoding="utf-8").write(text)
     shutil.copytree(os.path.join(SRC, "media"), os.path.join(OUT, "media"), dirs_exist_ok=True)
