@@ -73,15 +73,18 @@
           <div class="f"><label for="j-earth">What do you use less of, or use again?</label><textarea id="j-earth" name="earth" maxlength="600" rows="3" placeholder="Offcuts become bags. Parcels go out with no plastic."></textarea><small>Say only what you can show. Skip words like eco-friendly.</small></div></div>
           <div class="pick"><label class="choice" for="j-on-design"><input type="checkbox" id="j-on-design"> <span>A design idea</span></label>
           <div class="f"><label for="j-design">What did you design differently, and for whom?</label><textarea id="j-design" name="design" maxlength="600" rows="3" placeholder="One kurta that fits before, during and after pregnancy."></textarea><small>The problem you saw, and how you solved it.</small></div></div>
+          <div class="pick"><label class="choice" for="j-on-other"><input type="checkbox" id="j-on-other"> <span>Something else, in your own words</span></label>
+          <div class="f"><label for="j-other">What changes?</label><textarea id="j-other" name="other" maxlength="600" rows="3" placeholder="Every month we teach ten schoolchildren to mend their own clothes."></textarea><small>Anything your work changes that isn't in the list above.</small></div></div>
         </fieldset>
         <div class="f wide"><label for="j-proof">Where can we see it? <span class="opt">optional</span></label><input id="j-proof" name="proof" maxlength="400" placeholder="A link to a post, a video, a certificate or an article"></div>
         <div class="f wide"><label for="j-next">What are you still working on? <span class="opt">optional</span></label><textarea id="j-next" name="next" maxlength="400" rows="2" placeholder="Our buttons are still plastic. We are trying coconut shell."></textarea><small>Nobody has it all sorted. An honest answer helps us more than a perfect one.</small></div>
 
-        <details class="wide more-f"><summary>About you, if you like</summary><div class="zform in">
-        <div class="f"><label for="j-founder">Founder name <span class="opt">optional</span></label><input id="j-founder" name="founder" maxlength="120" autocomplete="name"></div>
-        <div class="f"><label for="j-city">The city you work from <span class="opt">optional</span></label><input id="j-city" name="city" maxlength="80" autocomplete="address-level2"></div>
-        <div class="f"><label for="j-year">The year you started <span class="opt">optional</span></label><input id="j-year" name="year" inputmode="numeric" maxlength="20" placeholder="2023"></div>
-        <div class="f"><label for="j-phone">Phone or WhatsApp <span class="opt">optional</span></label><input id="j-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <h3 class="wide fpart">About you</h3>
+        <div class="f"><label for="j-founder">Founder name</label><input id="j-founder" name="founder" required maxlength="120" autocomplete="name"></div>
+        <div class="f"><label for="j-city">The city you work from</label><input id="j-city" name="city" required maxlength="80" autocomplete="address-level2"></div>
+        <div class="f"><label for="j-year">The year you started</label><input id="j-year" name="year" required inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" placeholder="2023"></div>
+        <div class="f"><label for="j-phone">Phone or WhatsApp</label><input id="j-phone" name="phone" type="tel" required maxlength="20" pattern="[+0-9][0-9 \-]{8,18}" autocomplete="tel" placeholder="98765 43210"><small>Only our team sees it, to call you about this application.</small></div>
+        <details class="wide more-f"><summary>Anything else, if you like</summary><div class="zform in">
         <div class="f wide"><label for="j-why">Why you want to join Zeroing <span class="opt">optional</span></label><textarea id="j-why" name="why" maxlength="900" rows="4"></textarea></div>
         <div class="f wide"><label for="j-door">One door you could open for another brand <span class="opt">optional</span></label><textarea id="j-door" name="door" maxlength="600" rows="3"></textarea><small>A supplier, a stall, a skill, a shared customer. About 60 words.</small></div>
         </div></details>

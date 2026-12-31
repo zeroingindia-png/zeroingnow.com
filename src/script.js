@@ -259,6 +259,7 @@
     var status = form.querySelector('.status');
     var button = form.querySelector('button[type="submit"]');
     var started = false;
+    form.addEventListener('input', function () { if (!button.disabled) status.textContent = ''; }); // the note goes once they start to fix it
     form.addEventListener('focusin', function () { if (!started) { started = true; track('form_started', form); } });
     if (form.dataset.form === 'join') { // a longer form: what they write is kept on this device until it is sent
       var KEY = 'zeroing:apply', note = document.getElementById('j-kept'), fields = Array.prototype.filter.call(form.elements, function (el) { return el.name && el.name !== 'company_website' && el.name !== 'consent'; });
@@ -278,6 +279,8 @@
         var shut = bad.closest('details:not([open])'); if (shut) shut.open = true;
         status.textContent = bad.type === 'radio' ? 'Pick one of the questions.' : bad.type === 'checkbox' ? (bad.name === 'declaration' ? 'Tick the box to confirm your details are true.' : 'Tick the consent box so we can store your details.') :
           bad.type === 'email' ? 'Enter an email address like name@example.com.' :
+          bad.type === 'tel' && bad.value ? 'Check your phone number. Indian numbers have 10 digits.' :
+          bad.name === 'year' && bad.value ? 'Write the year in four numbers, like 2023.' :
           'Fill in ' + ((form.querySelector('label[for="' + bad.id + '"]') || {}).textContent || 'every required field').trim().toLowerCase() + '.';
         bad.focus();
         track('form_blocked', form, { field: bad.name || bad.type });
@@ -309,7 +312,7 @@
       // a brand's application goes to the desk, where a person reads it, and to the inbox as well. One of the two is enough
       var viaDesk = function () {
         var b = { own: true, agree: data.consent, brand: data.brand, url: data.website || '', social: data.instagram || '' };
-        ['email', 'phone', 'makes', 'pages', 'usp', 'hands', 'people', 'culture', 'earth', 'design', 'proof', 'next', 'founder', 'city', 'year', 'why', 'door'].forEach(function (k) { b[k] = data[k] || ''; });
+        ['email', 'phone', 'makes', 'pages', 'usp', 'hands', 'people', 'culture', 'earth', 'design', 'other', 'proof', 'next', 'founder', 'city', 'year', 'why', 'door'].forEach(function (k) { b[k] = data[k] || ''; });
         var desk = fetch('https://zeroing-boot.zeroingindia.workers.dev/api/suggest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) })
           .then(function (r) { return r.json(); }).then(function (j) { return { ok: !!j.saved, error: j.error }; }, function () { return { ok: false }; });
         var mail = viaMail().then(null, function () { return { ok: false }; });

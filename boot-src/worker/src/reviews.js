@@ -201,7 +201,7 @@ export async function topRated(env, cat) {
 
 // Open Food Facts-style: anyone can suggest an honest Indian brand for Boot to add. Reviewed by a person before it appears.
 // What a brand tells us about itself on the application. Kept as they wrote it, for a person at Zeroing to read. Never shown on a page by itself.
-export const STORY = { makes: 160, social: 80, pages: 240, usp: 600, hands: 500, people: 600, culture: 600, earth: 600, design: 600, proof: 400, next: 400, founder: 120, city: 80, year: 20, why: 900, door: 600 };
+export const STORY = { makes: 160, social: 80, pages: 240, usp: 600, hands: 500, people: 600, culture: 600, earth: 600, design: 600, other: 600, proof: 400, next: 400, founder: 120, city: 80, year: 20, why: 900, door: 600 };
 let cols = null; export const suggestReady = (env) => { if (cols?.db !== env.DB) { const go = (async () => { for (const c of ["more", "email", "phone"]) try { await env.DB.prepare(`ALTER TABLE suggestions ADD COLUMN ${c} TEXT`).run(); } catch (e) { if (!/duplicate column|no such table/i.test(String(e?.message))) throw e; } })(); cols = { db: env.DB, go }; go.catch(() => { cols = null; }); } return cols.go; };
 export async function suggestAdd(env, b, req) {
   if (!env.DB) return { saved: false, note: "No database is connected." };
@@ -213,6 +213,7 @@ export async function suggestAdd(env, b, req) {
   if (brand.length < 2) return { saved: false, error: "Name the brand." };
   if (url && !/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) return { saved: false, error: "That link doesn't look right." };
   if (own && b.agree !== true) return { saved: false, error: "Tick the consent box so we can store your details." }; if (own && !/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { saved: false, error: "Enter an email address like name@example.com." }; if (own && !url) return { saved: false, error: "Add your Instagram or your website, so we can look." };
+  if (own) { if (!more.founder || !more.city) return { saved: false, error: "Add the founder's name and the city you work from." }; if (!/^(19|20)\d{2}$/.test(more.year || "")) return { saved: false, error: "Write the year in four numbers, like 2023." }; if (phone.replace(/\D/g, "").length < 9) return { saved: false, error: "Check your phone number. Indian numbers have 10 digits." }; }
   await suggestReady(env); const lock = (v) => (v && env.PII_KEY ? seal(env, v) : null); // no key, no contact kept
   const ip = await hashIp(req, env);
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM suggestions WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
