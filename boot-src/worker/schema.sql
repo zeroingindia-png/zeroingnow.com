@@ -31,7 +31,7 @@ CREATE INDEX IF NOT EXISTS reviews_item ON reviews(item, status);
 -- Anonymous first-visit answers, kept as monthly totals
 CREATE TABLE IF NOT EXISTS intake (id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT NOT NULL, who TEXT, wants TEXT, cats TEXT, budget TEXT, lang TEXT, city_tier TEXT, created TEXT NOT NULL);
 -- Brands shoppers suggest, read by a person before anything is added
-CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, brand TEXT, url TEXT, why TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', created TEXT);
+CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, brand TEXT, url TEXT, why TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', created TEXT, more TEXT, email TEXT, phone TEXT); -- more: a brand's own answers; email and phone are sealed
 -- Brand appeals. contact is optional and deleted when the appeal is closed ("Done" on the desk).
 CREATE TABLE IF NOT EXISTS appeals (id INTEGER PRIMARY KEY AUTOINCREMENT, url TEXT, what TEXT, contact TEXT, ip_hash TEXT, status TEXT DEFAULT 'new', outcome TEXT, created TEXT);
 -- Daily per-connection limit for brand-pages lookups (scrambled, changes daily)

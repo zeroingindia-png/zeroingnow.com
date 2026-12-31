@@ -5,10 +5,10 @@ import { canMail, send } from "./mail.js";
 import { desk as helpDesk } from "./help.js";
 import { review as waiting, sweep } from "./listings.js";
 import { ready as talkReady } from "./talk.js";
-import { tidy } from "./creators.js";
+import { tidy } from "./creators.js"; import { suggestReady } from "./reviews.js";
 
 const TABLES = ["CREATE TABLE IF NOT EXISTS logbook (id INTEGER PRIMARY KEY AUTOINCREMENT, who TEXT NOT NULL, did TEXT NOT NULL, item TEXT NOT NULL, note TEXT, created TEXT NOT NULL)", "CREATE INDEX IF NOT EXISTS logbook_item ON logbook(item, did)", "CREATE TABLE IF NOT EXISTS deskstate (k TEXT PRIMARY KEY, v TEXT NOT NULL)"];
-let made = null; const ready = async (env) => { if (made === env.DB) return; await talkReady(env); for (const q of TABLES) await env.DB.prepare(q).run(); made = env.DB; };
+let made = null; const ready = async (env) => { if (made === env.DB) return; await talkReady(env); await suggestReady(env); for (const q of TABLES) await env.DB.prepare(q).run(); made = env.DB; };
 const now = () => new Date().toISOString(), ago = (ms) => new Date(Date.now() - ms).toISOString(), HOUR = 36e5, DAY = 864e5, NO = { error: "Not found" };
 const rows = async (env, q, ...x) => { try { return (await env.DB.prepare(q).bind(...x).all()).results || []; } catch (e) { if (/no such table/i.test(String(e?.message))) return []; throw e; } }; // some tables arrive with their first row
 const staff = async (env, b) => { const a = await who(env, b.token); if (!a?.staff) return null; await ready(env); return a; };
@@ -25,17 +25,17 @@ export async function all(env, b) {
   return { help: h.open, held: h.held, listings: l.waiting, shown: l.shown.map(({ id, name, brand, maker, url, out, stamp }) => ({ id, name, brand, maker, url, out, stamp })),
     tells: (await rows(env, "SELECT id, kind, body, page, country, created, email FROM tells WHERE done=0 ORDER BY id LIMIT 100")).map(({ email, ...x }) => ({ ...x, contact: !!email })),
     appeals: (await rows(env, "SELECT id, url, what, created, contact FROM appeals WHERE status='new' ORDER BY id LIMIT 100")).map(({ contact, ...x }) => ({ ...x, contact: !!contact })),
-    suggestions: await rows(env, "SELECT id, brand, url, why, created FROM suggestions WHERE status='new' ORDER BY id LIMIT 100"),
+    suggestions: (await rows(env, "SELECT id, brand, url, why, created, more, email, phone FROM suggestions WHERE status='new' ORDER BY id LIMIT 100")).map(({ email, phone, more, ...x }) => { let m = null; try { m = JSON.parse(more || "null"); } catch { /* shown without */ } return { ...x, more: m, contact: !!(email || phone) }; }),
     reviews: await said("reviews", "id, item, kind, stars, body, name, status, created", "review"), comments: await said("talk", "id, review, body, name, status, created", "comment"),
     creators: await n("SELECT COUNT(*) n FROM creators WHERE status='pending'"), workshops: await n("SELECT COUNT(*) n FROM workshops WHERE status='pending'") };
 }
 // Read and dealt with. An appeal's contact goes with it.
-const DONE = { tells: "UPDATE tells SET done=1 WHERE id=? AND done=0", appeals: "UPDATE appeals SET status='closed', contact=NULL WHERE id=? AND status='new'", suggestions: "UPDATE suggestions SET status='done' WHERE id=? AND status='new'", help: "UPDATE tickets SET status='closed' WHERE code=? AND status='open'" };
+const DONE = { tells: "UPDATE tells SET done=1 WHERE id=? AND done=0", appeals: "UPDATE appeals SET status='closed', contact=NULL WHERE id=? AND status='new'", suggestions: "UPDATE suggestions SET status='done', email=NULL, phone=NULL WHERE id=? AND status='new'", help: "UPDATE tickets SET status='closed' WHERE code=? AND status='open'" };
 export async function done(env, b) {
   const a = await staff(env, b); if (!a) return NO; if (!Object.hasOwn(DONE, b.on)) return { error: "Say which one." };
   const r = await env.DB.prepare(DONE[b.on]).bind(String(b.id || "")).run(); if (r.meta.changes) await note(env, a.id, "done", `${b.on} ${b.id}`); return { done: true };
 }
-const OPEN = { listings: "SELECT a.name, a.email, a.phone FROM listings l JOIN accounts a ON a.id = l.account WHERE l.id=?", tells: "SELECT email FROM tells WHERE id=?", appeals: "SELECT contact email FROM appeals WHERE id=?" };
+const OPEN = { listings: "SELECT a.name, a.email, a.phone FROM listings l JOIN accounts a ON a.id = l.account WHERE l.id=?", tells: "SELECT email FROM tells WHERE id=?", appeals: "SELECT contact email FROM appeals WHERE id=?", suggestions: "SELECT email, phone FROM suggestions WHERE id=?" };
 export async function contact(env, b) {
   const a = await staff(env, b); if (!a) return NO; if (!Object.hasOwn(OPEN, b.on)) return { error: "Say which one." };
   const r = (await rows(env, OPEN[b.on], String(b.id || "")))[0], email = r && await unseal(env, r.email), phone = r && await unseal(env, r.phone); if (!email && !phone) return { error: "There is no contact we can open here." };
@@ -67,7 +67,7 @@ export async function chores(env) {
   if (!env.DB) return; await ready(env);
   if ((await env.DB.prepare("DELETE FROM deskstate WHERE k='owed' RETURNING k").first())) await nudge(env).catch(() => {});
   if (!(await turn(env, "cleaned", ago(DAY - HOUR / 2)))) return; const day = (n) => ago(n * DAY).slice(0, 10), t = Date.now();
-  for (const [q, x] of [["DELETE FROM otps WHERE created < ?", t - HOUR], ["DELETE FROM sessions WHERE expires < ?", t], ["DELETE FROM ratelimit WHERE day < ?", day(2)], ["DELETE FROM freeuse WHERE day < ?", day(180)], ["DELETE FROM tells WHERE created < ?", ago(365 * DAY)]]) try { await env.DB.prepare(q).bind(x).run(); } catch (e) { console.error("clean:", String(e?.message).slice(0, 80)); }
+  for (const [q, x] of [["DELETE FROM otps WHERE created < ?", t - HOUR], ["DELETE FROM sessions WHERE expires < ?", t], ["DELETE FROM ratelimit WHERE day < ?", day(2)], ["DELETE FROM freeuse WHERE day < ?", day(180)], ["DELETE FROM tells WHERE created < ?", ago(365 * DAY)], ["UPDATE suggestions SET email=NULL, phone=NULL WHERE created < ?", ago(365 * DAY)]]) try { await env.DB.prepare(q).bind(x).run(); } catch (e) { console.error("clean:", String(e?.message).slice(0, 80)); }
   await sweep(env);
 }
 
@@ -75,6 +75,7 @@ export async function chores(env) {
 export async function forget(env, a) {
   await ready(env); const mail = String(a.email || "").toLowerCase(), run = (q, ...x) => env.DB.prepare(q).bind(...x).run().catch((e) => { if (!/no such table/i.test(String(e?.message))) throw e; });
   if (mail) { await run("DELETE FROM tells WHERE lower(email)=?", mail); for (const r of await rows(env, "SELECT id, contact FROM appeals WHERE instr(lower(contact), ?) > 0", mail)) if (r.contact.toLowerCase().split(/[^a-z0-9@._%+-]+/).some((w) => w.replace(/\.+$/, "") === mail)) await run("DELETE FROM appeals WHERE id=?", r.id); }
+  if (mail) for (const r of await rows(env, "SELECT id, email FROM suggestions WHERE email IS NOT NULL")) if ((await unseal(env, r.email).catch(() => "")) === mail) await run("DELETE FROM suggestions WHERE id=?", r.id); // an application goes with the account
   if (a.site && !(await rows(env, "SELECT id FROM accounts WHERE site=? AND id<>? LIMIT 1", a.site, a.id)).length) await run("DELETE FROM verify WHERE host=?", a.site);
   if (!a.staff) await run("DELETE FROM logbook WHERE who=?", a.id);
 }

@@ -4,7 +4,7 @@
       <p class="lede">Zeroing is for homegrown brands, made in India and working towards sustainability, whose founders would rather open a door than guard one. Tell us about yours.</p>
       <div class="actions"><a class="pill solid" href="#apply">Start the application</a><a class="pill line" href="{P}sell.html">See how selling works</a></div>
     </div>
-    <div class="corners narrow"><span>Apply to join Zeroing</span><span>About a minute to fill in</span></div>
+    <div class="corners narrow"><span>Apply to join Zeroing</span><span>About five minutes to fill in</span></div>
   </section>
 
   <section class="field f-chuna" id="next">
@@ -54,16 +54,38 @@
         <div class="f"><label for="j-brand">Your brand's name</label><input id="j-brand" name="brand" required maxlength="120" autocomplete="organization"></div>
         <div class="f"><label for="j-email">Email</label><input id="j-email" name="email" type="email" required autocomplete="email"></div>
         <div class="f wide"><label for="j-makes">What you make, in one line</label><input id="j-makes" name="makes" required maxlength="120"></div>
-        <div class="f"><label for="j-insta">Instagram</label><input id="j-insta" name="instagram" maxlength="60" placeholder="@yourbrand"></div>
-        <div class="f"><label for="j-site">Website</label><input id="j-site" name="website" type="url" placeholder="https://"><small>Either one is enough.</small></div>
-        <details class="wide more-f"><summary>Tell us a little more, if you like</summary><div class="zform in">
+        <div class="f"><label for="j-insta">Instagram</label><input id="j-insta" name="instagram" maxlength="80" placeholder="@yourbrand" autocapitalize="none" spellcheck="false"></div>
+        <div class="f"><label for="j-site">Website</label><input id="j-site" name="website" type="url" placeholder="https://"><small>Instagram or website, either one is enough.</small></div>
+        <div class="f wide"><label for="j-pages">Your other pages <span class="opt">optional</span></label><input id="j-pages" name="pages" maxlength="240" placeholder="YouTube, Facebook, LinkedIn or a news story"></div>
+
+        <h3 class="wide fpart">What makes it yours</h3>
+        <div class="f wide"><label for="j-usp">What can people get from you that they can't get elsewhere?</label><textarea id="j-usp" name="usp" required maxlength="600" rows="3" placeholder="Every shirt carries a line of Tamil poetry, drawn by hand by one letterer in Madurai."></textarea><small>Your one thing. Two or three sentences.</small></div>
+        <div class="f wide"><label for="j-hands">Who makes it, and where?</label><textarea id="j-hands" name="hands" required maxlength="500" rows="3" placeholder="Six stitchers in Tiruppur, in a unit we share with two other brands."></textarea><small>The people, the town, and whether the workshop is yours. If you buy it ready-made, say so.</small></div>
+
+        <fieldset class="choices wide picks">
+          <legend class="fpart">What changes because of your work?</legend>
+          <p class="note-f">Pick any that are true for you. One is plenty.</p>
+          <div class="pick"><label class="choice" for="j-on-people"><input type="checkbox" id="j-on-people"> <span>For people</span></label>
+          <div class="f"><label for="j-people">What changes for the people who make it, or their town?</label><textarea id="j-people" name="people" maxlength="600" rows="3" placeholder="Four women earn from home. Two had never been paid for their stitching before."></textarea><small>Work, wages, skills, safety. Numbers if you have them.</small></div></div>
+          <div class="pick"><label class="choice" for="j-on-culture"><input type="checkbox" id="j-on-culture"> <span>For culture and craft</span></label>
+          <div class="f"><label for="j-culture">What do you keep alive?</label><textarea id="j-culture" name="culture" maxlength="600" rows="3" placeholder="A block-printing pattern only one family still cuts."></textarea><small>A craft, a language, a recipe, a festival, a story.</small></div></div>
+          <div class="pick"><label class="choice" for="j-on-earth"><input type="checkbox" id="j-on-earth"> <span>For the environment</span></label>
+          <div class="f"><label for="j-earth">What do you use less of, or use again?</label><textarea id="j-earth" name="earth" maxlength="600" rows="3" placeholder="Offcuts become bags. Parcels go out with no plastic."></textarea><small>Say only what you can show. Skip words like eco-friendly.</small></div></div>
+          <div class="pick"><label class="choice" for="j-on-design"><input type="checkbox" id="j-on-design"> <span>A design idea</span></label>
+          <div class="f"><label for="j-design">What did you design differently, and for whom?</label><textarea id="j-design" name="design" maxlength="600" rows="3" placeholder="One kurta that fits before, during and after pregnancy."></textarea><small>The problem you saw, and how you solved it.</small></div></div>
+        </fieldset>
+        <div class="f wide"><label for="j-proof">Where can we see it? <span class="opt">optional</span></label><input id="j-proof" name="proof" maxlength="400" placeholder="A link to a post, a video, a certificate or an article"></div>
+        <div class="f wide"><label for="j-next">What are you still working on? <span class="opt">optional</span></label><textarea id="j-next" name="next" maxlength="400" rows="2" placeholder="Our buttons are still plastic. We are trying coconut shell."></textarea><small>Nobody has it all sorted. An honest answer helps us more than a perfect one.</small></div>
+
+        <details class="wide more-f"><summary>About you, if you like</summary><div class="zform in">
         <div class="f"><label for="j-founder">Founder name <span class="opt">optional</span></label><input id="j-founder" name="founder" maxlength="120" autocomplete="name"></div>
         <div class="f"><label for="j-city">The city you work from <span class="opt">optional</span></label><input id="j-city" name="city" maxlength="80" autocomplete="address-level2"></div>
         <div class="f"><label for="j-year">The year you started <span class="opt">optional</span></label><input id="j-year" name="year" inputmode="numeric" maxlength="20" placeholder="2023"></div>
         <div class="f"><label for="j-phone">Phone or WhatsApp <span class="opt">optional</span></label><input id="j-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="f wide"><label for="j-why">Why you want to join Zeroing <span class="opt">optional</span></label><textarea id="j-why" name="why" maxlength="900" rows="4"></textarea><small>What made you write to us. About 100 words.</small></div>
+        <div class="f wide"><label for="j-why">Why you want to join Zeroing <span class="opt">optional</span></label><textarea id="j-why" name="why" maxlength="900" rows="4"></textarea></div>
         <div class="f wide"><label for="j-door">One door you could open for another brand <span class="opt">optional</span></label><textarea id="j-door" name="door" maxlength="600" rows="3"></textarea><small>A supplier, a stall, a skill, a shared customer. About 60 words.</small></div>
         </div></details>
+        <p class="wide note-f" id="j-kept" hidden>Your answers stay on this device until you send them, so you can come back and finish.</p>
         <label class="consent wide" for="j-consent"><input type="checkbox" id="j-consent" name="consent" required> <span>I agree that Zeroing can keep these details to read my application and write to me about it, as set out in the <a href="{P}legal.html#privacy">privacy notice</a>.</span></label>
         <p class="wide note-f">Please write only what is true. We may ask you to show it.</p>
         <div class="wide submit-row"><button class="pill solid" type="submit">Send the application</button><p class="status" role="status"></p></div>

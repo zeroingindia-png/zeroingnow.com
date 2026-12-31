@@ -526,12 +526,13 @@ $("pcall").addEventListener("click", async () => {
   if (navigator.share) { try { await navigator.share({ text, url: r.url }); return; } catch { return; } }
   window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(r.url), "_blank", "noopener");
 });
+$("smine").addEventListener("click", () => { try { sessionStorage.setItem("zeroing:mine", JSON.stringify({ brand: $("sbrand").value.trim(), website: $("surl").value.trim(), instagram: $("sinst").value.trim() })); } catch { /* the form opens empty */ } }); // what they typed goes with them, on this device only
 $("sugg").addEventListener("submit", async (e) => {
   e.preventDefault(); const m = $("smsg");
   if ($("sbrand").value.trim().length < 2) { m.textContent = "Name the brand."; return; }
   m.textContent = "Sending…";
   try {
-    const r = await (await fetch((window.BOOT_ENGINE || "") + "/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ brand: $("sbrand").value, url: $("surl").value, why: $("swhy").value, website: $("sweb").value }) })).json();
+    const r = await (await fetch((window.BOOT_ENGINE || "") + "/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ brand: $("sbrand").value, url: $("surl").value, why: $("swhy").value, social: $("sinst").value, website: $("sweb").value }) })).json();
     m.textContent = r.error || r.note || "Thank you."; if (r.saved) { $("sugg").reset(); track("brand_suggested", {}); }
   } catch { m.textContent = "Couldn't send right now. Try again in a minute."; }
 });
