@@ -551,7 +551,7 @@ const FIX = {
   design: ["Say who designed it", "Credit the designer or studio, and say if it's an original design."],
   culture: ["Credit the tradition", "Name the craft and region it comes from, and the community behind it."],
   sustainability: ["Show the practice, not the word", "Replace \"eco-friendly\" with the specific thing: plastic-free pack, natural dye, take-back scheme."],
-  price: ["Make the price honest", "Show the MRP only if it really sold at that price. From 1 January 2027, show the lowest price of the last 30 days beside any discount."],
+  price: ["Make the price honest", "Show the printed MRP as plain words, not crossed out. Beside any discount, show the lowest price of the last 30 days."],
 };
 const T = (s) => (window.BootI18n ? window.BootI18n.t(s) : s);
 $("fxform").addEventListener("submit", async (e) => {

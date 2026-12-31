@@ -4,7 +4,7 @@ set -euo pipefail
 B="$(cd "$(dirname "$0")/.." && pwd)"; S="$B/../zeroingnow.com"; R=zeroingindia-png/zeroingnow.com; M="${1:?say what changed}"
 cd "$B" && node scripts/build-twelve.mjs >/dev/null && node scripts/stamp.mjs && git add -A && (git diff --cached --quiet || git commit -qm "$M") && git pull -q --no-rebase
 cd "$S"; BR="pub-$(date +%m%d%H%M%S)"; git stash -q -u 2>/dev/null || true; git checkout -q main; git pull -q; git checkout -qb "$BR"; git stash pop -q 2>/dev/null || true
-mv public/boot/downloads /tmp/bdl.$$; rm -rf public/boot; cp -r "$B/app" public/boot; mv /tmp/bdl.$$ public/boot/downloads
+python3 "$B/scripts/pack-skills.py" "$S/public/boot/downloads"; mv public/boot/downloads /tmp/bdl.$$; rm -rf public/boot; cp -r "$B/app" public/boot; mv /tmp/bdl.$$ public/boot/downloads
 for d in app docs tests scripts research; do rm -rf "boot-src/$d"; cp -r "$B/$d" "boot-src/$d"; done; rm -rf boot-src/tests/__pycache__; cp -r "$B/worker/src" boot-src/worker/; cp "$B/worker/schema.sql" boot-src/worker/
 git add -A; git commit -qm "$M"; git push -q -u origin "$BR"
 N=$(gh api "repos/$R/pulls" -f title="$M" -f head="$BR" -f base=main --jq .number); gh api -X PUT "repos/$R/pulls/$N/merge" -f merge_method=squash --jq '"merged: "+(.merged|tostring)'

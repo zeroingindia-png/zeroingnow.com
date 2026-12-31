@@ -246,7 +246,7 @@
     "Say who designed it": "बताएँ कि इसे किसने डिज़ाइन किया", "Credit the designer or studio, and say if it's an original design.": "डिज़ाइनर या स्टूडियो को श्रेय दें, और बताएँ कि क्या यह मौलिक डिज़ाइन है।",
     "Credit the tradition": "परंपरा को श्रेय दें", "Name the craft and region it comes from, and the community behind it.": "शिल्प और उसके क्षेत्र का नाम लिखें, और उसके पीछे के समुदाय का भी।",
     "Show the practice, not the word": "शब्द नहीं, काम दिखाएँ", "Replace \"eco-friendly\" with the specific thing: plastic-free pack, natural dye, take-back scheme.": "\"इको-फ़्रेंडली\" की जगह ठोस बात लिखें: प्लास्टिक-मुक्त पैक, प्राकृतिक रंग, वापसी योजना।",
-    "Make the price honest": "कीमत ईमानदार रखें", "Show the MRP only if it really sold at that price. From 1 January 2027, show the lowest price of the last 30 days beside any discount.": "MRP तभी दिखाएँ जब सच में उस कीमत पर बिका हो। 1 जनवरी 2027 से किसी भी छूट के साथ पिछले 30 दिनों की सबसे कम कीमत दिखाएँ।",
+    "Make the price honest": "कीमत ईमानदार रखें", "Show the printed MRP as plain words, not crossed out. Beside any discount, show the lowest price of the last 30 days.": "छपी हुई MRP सादे शब्दों में दिखाएँ, काटकर नहीं। किसी भी छूट के साथ पिछले 30 दिनों की सबसे कम क़ीमत दिखाएँ।",
     "Put a Boot badge on your page": "अपने पेज पर Boot बैज लगाएँ", "Download all picks as a spreadsheet (open data)": "सभी चीज़ें स्प्रेडशीट में डाउनलोड करें (ओपन डेटा)", "How Boot works and earns": "Boot कैसे काम करता है और कैसे कमाता है",
     "Copied": "कॉपी हो गया",
     "Shows a lot": "काफ़ी कुछ बताता है", "Shows some": "कुछ बताता है", "Leaves a lot out": "बहुत कुछ छोड़ देता है", "Shows very little": "बहुत कम बताता है",
