@@ -55,7 +55,7 @@
   });
 
   // a page left open over midnight on 31 December shows the opened door when someone comes back to it
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && document.querySelector('template[data-day]') && Date.now() >= Date.UTC(2026, 11, 31, 18, 30)) location.reload(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && document.querySelector('template[data-day]') && Date.now() >= Date.UTC(2026, 11, 31, 16, 0)) location.reload(); });
 
   // phone menu
   var overlay = document.getElementById('overlay');

@@ -6,7 +6,7 @@
   if (!Object.hasOwn) Object.hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k); // older phones
   if (!Array.prototype.at) Object.defineProperty(Array.prototype, "at", { value(i) { return this[i < 0 ? this.length + i : i]; } });
   const B = window.BootCore, Z = window.Shelves, BOOT = "../boot/", HOME = "https://zeroingnow.com/", ENGINE = (location.hostname === "127.0.0.1" && window.ZENGINE) || "https://zeroing-boot.zeroingindia.workers.dev";
-  const OPENS = Date.UTC(2026, 11, 31, 18, 30); // 1 January 2027, midnight in India
+  const OPENS = Date.UTC(2026, 11, 31, 16, 0); // 1 January 2027, midnight in India
   const $ = (id) => document.getElementById(id), view = $("view"), args = new URLSearchParams(location.search);
   const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const disk = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
