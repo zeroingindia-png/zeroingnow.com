@@ -231,3 +231,8 @@ A check in Boot ends with "What to do next": the same kind of thing whose page t
 - `open_data.py` in the site makes `feed.xml`, `magazine/counts` with `crafts.csv` and `crafts.json`, the question lines in `llms.txt`, and `llms-full.txt`. All of it is made from the magazine, the journal and the app's own craft list, on every publish. Nothing to update by hand.
 - Each Wednesday: add the week's craft, publish, then check that the feed and the counts page show it.
 - Reddit: we write the post, a person posts it from their own account and says they run Zeroing. No automatic posting, no second accounts, no asking for votes.
+
+## Type: one family per line
+- Our serif has no ₹ and our sans has no arrows, so phones used to borrow another font for them. We drew our own: `fonts/rupee-*.woff2`, `fonts/signs.woff2`, `fonts/signs-bold.woff2`. A new page that names its own fonts must load these beside them.
+- A new sign (an arrow, a tick, a currency) must be looked at in the browser's "rendered fonts" before it goes out. If it isn't ours, draw it or use words.
+- Anything to tap is at least 44 px high.

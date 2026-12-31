@@ -1,7 +1,8 @@
 // Charts for The Other Details research pages. Each block draws into a #f-* element if present.
 const F=id=>document.getElementById(id)||{set innerHTML(v){}};
 const P='#24211d',RED='#a92c22',TEAL='#2f7f78',GOLD='#c08a2b',OFF='rgba(36,33,29,.14)',GRID='rgba(36,33,29,.14)';
-const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${b}</svg>`;
+// the words and numbers in the drawing are also its label, so a screen reader reads out the same facts
+const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Chart. ${[...b.replace(/<\/?tspan[^>]*>/g," ").matchAll(/<text[^>]*>([^<]*)/g)].map(m=>m[1].trim()).filter(Boolean).join(", ").replace(/"/g,"&quot;")}">${b}</svg>`;
 const T=(x,y,t,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
 const C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
 const L=(x1,y1,x2,y2,s,w=1,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;

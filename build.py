@@ -328,7 +328,7 @@ def craft_reel(items, title, line, P):
       <h2 class="display">{E(title)}</h2>
       <p>{line}</p>
     </div>
-    <div class="craft-track">
+    <div class="craft-track" tabindex="0" role="region" aria-label="{E(title)}">
 {chr(10).join(figs)}
     </div>
   </section>
@@ -347,7 +347,7 @@ def films_block(items, title, line, P):
       <h2 class="display">{E(title)}</h2>
       <p>{E(line)}</p>
     </div>
-    <div class="films-track">
+    <div class="films-track" tabindex="0" role="region" aria-label="{E(title)}, films">
 {chr(10).join(figs)}
     </div>
   </section>
@@ -992,10 +992,10 @@ def build():
          .replace("{AREA_CHIPS}", "" if sum(1 for b in BRANDS if b["practices"]) < 3 else "\n".join(f'      <button type="button" class="chip" aria-pressed="false" data-area="{a}">{a}</button>' for a in AREAS)), "shop"),
         ("standards.html", "The Zeroing standard", "Eight questions Zeroing asks every brand, on origin, honesty, craft, design, culture, sustainability, price and community.", read("pages", "standards.html"), "community"),
         ("brands-we-admire.html", "Homegrown brands worth knowing", "Seven homegrown Indian brands we admire but don't partner with, what makes each one different, and why it matters.", read("pages", "brands-we-admire.html"), "community"),
-        ("get-boot.html", "Get Boot", "Use Boot, the free open-source core team for small Indian brands: in your browser, on your phone, on your own computer, or inside Claude and ChatGPT.", read("pages", "get-boot.html"), "community"),
-        ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), "community"),
-        ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from Indso's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), "community"),
-        ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), "community"),
+        ("get-boot.html", "Get Boot", "Use Boot, the free open-source core team for small Indian brands: in your browser, on your phone, on your own computer, or inside Claude and ChatGPT.", read("pages", "get-boot.html"), ""),
+        ("take-part.html", "Take part in Zeroing", "Vote on what The Other Details researches next, nominate an Independent Society guest, or help translate our films.", take_part_html(), ""),
+        ("playbooks.html", "Open notebook: what running a small brand taught us", "Lessons from Indso's own store and ads, for small Indian brands.", read("pages", "playbooks.html"), ""),
+        ("funding-guide.html", "Startup money: real paths and traps", "Where startup money really comes from in India, how common scams are set up, and where to check or complain.", read("pages", "funding-guide.html"), ""),
         ("deeper.html", "One sari, seven layers down", "Everything one product page should tell you, one layer at a time.", read("pages", "deeper.html"), ""),
         ("sell.html", "Sell on Zeroing", "How selling works, a free listing maker, and eight short lessons for small makers.", read("pages", "sell.html"), "join"),
         ("contact.html", "Contact Zeroing", "Write to Zeroing.", read("pages", "contact.html"), ""),

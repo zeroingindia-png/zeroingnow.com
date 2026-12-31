@@ -20,9 +20,9 @@
 <meta property="og:image" content="https://zeroingnow.com/boot/art/og-boot.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}@font-face{font-family:"Anek Latin";src:url(fonts/rupee-anek.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+20B9}@font-face{font-family:Hind;src:url(fonts/hind-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}@font-face{font-family:Hind;src:url(fonts/hind-600.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}@font-face{font-family:"Anek Latin";src:url(fonts/signs.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+2190-2193,U+2197,U+2248,U+2713}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:"Bricolage Grotesque";src:url(fonts/rupee-bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+20B9}@font-face{font-family:"Bricolage Grotesque";src:url(fonts/signs-bold.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+2190-2193,U+2197,U+2248,U+2713}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}@font-face{font-family:"Instrument Serif";src:url(fonts/rupee-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+20B9}@font-face{font-family:"Instrument Serif";src:url(fonts/signs.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+2190-2193,U+2197,U+2248,U+2713}
 @font-face{font-family:Satoshi;src:url(fonts/satoshi-900.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"General Sans";src:url(fonts/general-sans-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"General Sans";src:url(fonts/general-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
@@ -64,7 +64,7 @@ h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
 .note{font-size:.8125rem;color:var(--sub);margin-top:10px}
 /* segmented control (iOS) */
 .segc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;margin-top:18px}
-.segc button{border:0;background:none;border-radius:8px;min-height:36px;font-size:.9rem;font-weight:500;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.segc button{border:0;background:none;border-radius:8px;min-height:40px;font-size:.9rem;font-weight:500;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .segc button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
 /* one-line chip row that scrolls sideways */
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 18px 4px;margin:0 -18px;scrollbar-width:none}
@@ -92,7 +92,7 @@ h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
 .group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:16px}
 .field{display:flex;flex-direction:column;padding:10px 16px;border-top:1px solid var(--line)}.field:first-child{border-top:0}
 .field label{font-size:.8125rem;color:var(--sub)}
-.field input,.field select{border:0;background:none;padding:6px 0;min-height:36px;font-size:1.0625rem;width:100%;appearance:none;-webkit-appearance:none}
+.field input,.field select{border:0;background:none;padding:6px 0;min-height:44px;font-size:1.0625rem;width:100%;appearance:none;-webkit-appearance:none}
 .field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") right center no-repeat;padding-right:20px}
 .field input:focus,.field select:focus{outline:none}
 .consent{display:flex;gap:12px;align-items:flex-start;margin:16px 2px;font-size:.875rem;color:var(--sub)}
@@ -259,7 +259,7 @@ main,.views{padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 24px)
 @media (min-width:960px){.tabs{box-shadow:none}.tabs button[aria-selected=true]::before{display:none}}
 
 /* ===== quiet (Dec 2026): Zeroing type, calm colour, one accent used sparingly ===== */
-:root{--sans:"Anek Latin","Anek Devanagari",Hind,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Bricolage Grotesque","Anek Latin",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+:root{--sans:"Anek Latin","Anek Devanagari",Hind,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Bricolage Grotesque","Anek Latin",Hind,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
   --bg:#f6f2ea;--card:#fffdf9;--line:#e6dfd2;--fill:#eee8dd;--sub:#625c53;--ink:#24211d;--tint:#efe9df;--tint-ink:#24211d;--bar:rgba(246,242,234,.985)}
 @media (prefers-color-scheme:dark){:root{--bg:#191816;--card:#211f1c;--line:#36322d;--fill:#2a2724;--sub:#b3ac9f;--ink:#ece7dd;--tint:#2a2724;--tint-ink:#ece7dd;--bar:rgba(25,24,22,.985)}}
 body{font-size:1.0625rem;line-height:1.6}

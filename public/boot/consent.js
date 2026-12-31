@@ -23,7 +23,7 @@
       d.remove();
     });
     const s = document.createElement("style");
-    s.textContent = `#zconsent{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:60;max-width:440px;margin:0 auto;background:#faf7f1;color:#24211d;border:1px solid rgba(36,33,29,.12);border-radius:18px;padding:16px 18px;box-shadow:0 14px 40px rgba(36,33,29,.14);font:400 15px/1.5 "Anek Latin",system-ui,"Anek Devanagari",Hind,sans-serif}
+    s.textContent = `#zconsent{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:60;max-width:440px;margin:0 auto;background:#faf7f1;color:#24211d;border:1px solid rgba(36,33,29,.12);border-radius:18px;padding:16px 18px;box-shadow:0 14px 40px rgba(36,33,29,.14);font:400 15px/1.5 "Anek Latin",Hind,system-ui,"Anek Devanagari",Hind,sans-serif}
 #zconsent b{display:block;font-size:1rem;font-weight:600;margin-bottom:4px}#zconsent p{margin:0 0 12px;color:#5c564e;font-size:.9rem}#zconsent a{color:#24211d}
 #zconsent div{display:flex;gap:8px;justify-content:flex-end}#zconsent button{font:inherit;font-weight:600;border-radius:999px;padding:10px 16px;cursor:pointer;border:1px solid rgba(36,33,29,.2);background:none;color:#24211d}
 #zconsent button[data-v=yes]{background:#24211d;color:#faf7f1;border-color:#24211d}@media (min-width:900px){#zconsent{bottom:24px;left:auto;right:24px;margin:0}}`;

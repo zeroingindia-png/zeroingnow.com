@@ -243,7 +243,7 @@
     "This conversation in numbers": "यह बातचीत, आँकड़ों में",
     "Episode 1, Akanksha Sood Singh": "एपिसोड 1, Akanksha Sood Singh",
     "Episode 2, Akanksha Sood Singh, part two": "एपिसोड 2, Akanksha Sood Singh, दूसरा भाग",
-    "Vijay Kumar Shukla, coming soon": "Vijay Kumar Shukla, जल्द आ रहा है",
+    "VKS 4: Vijay Kumar Shukla, coming soon": "VKS 4: Vijay Kumar Shukla, जल्द आ रहा है",
     "For example, a schoolteacher in Meerut for forty years": "जैसे, मेरठ में चालीस साल से एक स्कूल टीचर",
     "Anshul Kumar, host of Independent Society, hands wildlife filmmaker Akanksha Sood Singh a gift of Indso skincare gels at her home": "Independent Society के होस्ट Anshul Kumar, वाइल्डलाइफ़ फ़िल्ममेकर Akanksha Sood Singh को उनके घर पर Indso स्किनकेयर जेल का तोहफ़ा देते हुए",
     "Things made in India, and the people who make them. Tap one and see whose hands it came from.": "भारत में बनी चीज़ें, और उन्हें बनाने वाले। एक पर टैप कीजिए और देखिए, वह किन हाथों से आई है।", "Tap one. Meet its maker.": "एक चुनिए। बनाने वाले से मिलिए।", "A new row every day.": "हर दिन नई चीज़ें।", "Tap one. Turn its tag.": "एक चुनिए। टैग पलटिए।", "Tap a product to see who made it, then put it in your bag. You pay the brand, in its own shop. Zeroing takes no payment.": "किसी चीज़ पर टैप करके देखिए कि किसने बनाई, फिर अपने थैले में रखिए। पैसे आप ब्रांड को, उसकी अपनी दुकान में देते हैं। Zeroing कोई भुगतान नहीं लेता।", "Open the shop": "दुकान खोलें", "Open the form": "फ़ॉर्म खोलें",

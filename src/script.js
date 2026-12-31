@@ -33,7 +33,7 @@
     var bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
     var up = document.createElement('a'); up.className = 'to-top'; up.href = '#top'; up.setAttribute('aria-label', 'Back to top'); up.innerHTML = '<span aria-hidden="true">\u2191</span>';
     up.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); var f = document.querySelector('.mark'); if (f) f.focus({ preventScroll: true }); });
-    document.body.appendChild(bar); document.body.appendChild(up);
+    document.body.appendChild(bar); (document.querySelector('footer') || document.body).appendChild(up);
     var ticking = false, lastY = 0;
     var paint = function () {
       ticking = false;

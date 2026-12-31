@@ -119,7 +119,8 @@
   }
   function start() {
     document.querySelectorAll("[data-console]").forEach((b) => mount(b, b.dataset.console));
-    if (!document.querySelector("[data-console]") && !document.querySelector("#foot")) { const main = document.querySelector("main"); if (!main) return; const b = el("section"); b.dataset.console = "boot"; main.insertBefore(b, main.querySelector(":scope>.sfg")); mount(b, "boot"); }
+    if (!document.querySelector("[data-console]") && !document.querySelector("#foot") && !/\/desk(\.html)?$/.test(location.pathname)) {   // the team's desk needs no shopper help
+      const main = document.querySelector("main"); if (!main) return; const b = el("section"); b.dataset.console = "boot"; main.insertBefore(b, main.querySelector(":scope>.sfg")); mount(b, "boot"); }
     // on a phone, the site's long lists fold away until someone opens one
     document.querySelectorAll("footer.foot>div").forEach((d) => { const t = d.querySelector("h3"); if (!t || t.querySelector("button") || !matchMedia("(max-width:640px)").matches) return; const b = el("button"); b.type = "button"; b.append(...t.childNodes); b.setAttribute("aria-expanded", "false"); b.onclick = () => b.setAttribute("aria-expanded", String(d.classList.toggle("on"))); t.append(b); d.classList.add("zfold"); });
   }
