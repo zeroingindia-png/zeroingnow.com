@@ -1,7 +1,7 @@
 """The test checkout and the things sold on asking: phone and computer, English and Hindi. Nothing may leave the page, and the bag must be as it was."""
 import sys
 from playwright.sync_api import sync_playwright
-bad = []; ok = lambda c, m: bad.append(m) if not c else None; B = "http://127.0.0.1:8830/app/"
+bad = []; ok = lambda c, m: bad.append(m) if not c else None; B = "http://127.0.0.1:8830/app/?test"
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, H, hi in [(390, 844, 0), (320, 568, 0), (390, 844, 1), (1280, 800, 0)]:
@@ -31,5 +31,5 @@ with sync_playwright() as p:
     # after opening day only testers see it
     c = b.new_context(service_workers="block"); g = c.new_page(); c.clock.install(time="2027-01-02T10:00:00+05:30"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
     for q, want in [("", 0), ("?test", 1)]:
-        g.goto(B + q + "#/store"); c.clock.run_for(2000); g.wait_for_selector(".grid .pc"); g.evaluate("localStorage.setItem('zeroing:bag',JSON.stringify([{g:'indso-calm-skin-duo-white-tea-gel-ashwagandha-gel',n:1}]))"); g.goto(B + q + "#/bag"); g.reload(); c.clock.run_for(2000); g.wait_for_selector("[data-pay]"); ok(g.locator(".trialb").count() == want, f"after opening {q or 'plain'}")
+        g.goto(B.replace("?test", "") + q + "#/store"); c.clock.run_for(2000); g.wait_for_selector(".grid .pc"); g.evaluate("localStorage.setItem('zeroing:bag',JSON.stringify([{g:'indso-calm-skin-duo-white-tea-gel-ashwagandha-gel',n:1}]))"); g.goto(B.replace("?test", "") + q + "#/bag"); g.reload(); c.clock.run_for(2000); g.wait_for_selector("[data-pay]"); ok(g.locator(".trialb").count() == want, f"after opening {q or 'plain'}")
 print("\n".join(dict.fromkeys(bad)) or "trial: ok"); sys.exit(bool(bad))

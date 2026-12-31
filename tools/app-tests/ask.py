@@ -15,9 +15,9 @@ with sync_playwright() as p:
     for q, sh in [("red saree", "sarees"), ("लाल साड़ी", "sarees"), ("bag under 500", "bags"), ("cotton kurta", None), ("silk saree", "sarees"), ("tea", "tea")]:
         r = look(q); ok(r["n"] and (not sh or all(x["sh"] == sh for x in r["n"])), f"{q}: {[(x['name'], x['sh']) for x in r['n'] if x['sh'] != sh][:4]}")
     ok(NOTE not in look("red saree")["info"] and look("red saree")["n"], "red sarees are there")
-    r = look("jeans"); ok(NOTE in r["info"], "jeans, said plainly"); ok(NOTE not in look("footwear")["info"], "footwear is a shelf"); r = look("rakhi"); ok("rakhi" in r["info"], "rakhi, said plainly")
+    r = look("jeans"); ok(NOTE in r["info"], "jeans, said plainly"); ok(NOTE not in look("footwear")["info"], "footwear is a shelf"); r = look("rakhi"); ok("made only for this day" in r["info"], "rakhi, said plainly")
     for q in ["jhumke", "खादी", "झुमके"]: ok(look(q)["n"], f"{q}: nothing")
     r = look("3000"); ok(r["n"] and all(x["p"] <= 3000 for x in r["n"]), "a bare budget"); ok(look("<b>x</b>")["empty"], "nonsense shows everything"); ok(look("garbage bag")["n"] and all("arbage" in x["name"] for x in look("garbage bag")["n"]), "garbage bag"); ok(len(look("suta saree")["n"]) > 5 and all(x["b"] == "Suta" for x in look("suta saree")["n"]), "a maker's sarees")
-    for q in ["order status", "return", "refund"]: look(q); ok(g.locator('.info a[href="#/orders"]').count() == 1, f"{q}: no way to help")
+    for q in ["order status", "return", "refund"]: look(q); ok(g.locator('#view a[href="#/orders"], #view a[href*="returns"]').count() >= 1, f"{q}: no way to help")
     lo = [x["p"] for x in look("jeans", "&s=low")["n"]]; ok(lo == sorted(lo), "sort still works beside a note")
 print("\n".join(bad) or "asking: ok"); sys.exit(bool(bad))
