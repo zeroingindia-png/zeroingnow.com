@@ -1298,3 +1298,7 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
 }
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.hf-who[open] .hf-tag{animation:hf-tag .42s cubic-bezier(.2,.8,.2,1)}@keyframes hf-tag{from{transform:translateY(26px);opacity:0}}}
 .tbl{width:100%;max-width:36rem;border-collapse:collapse;margin:1.4em 0;font-variant-numeric:tabular-nums}.tbl th,.tbl td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}.tbl thead th{font-weight:600;border-top:0}
+
+/* A picture, then words on plain paper. No words on a photograph and no dark shade over one. */
+.hero-clear{background:var(--paper);color:var(--ink)}.hero-clear .hf-bg{position:static;display:block;width:100%;height:min(56vh,560px);object-fit:cover;object-position:50% 34%;filter:none}.hero-clear .hf-inner{width:auto;max-width:none;box-sizing:border-box;margin:0;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(36px,6vw,72px)}.hero-clear .kicker{color:var(--ink-2,#645d52);margin:0 0 14px}.hero-clear .lane-title{color:var(--ink);font-size:clamp(2.5rem,1.6rem + 4.4vw,5.2rem);max-width:15ch;margin:0}.hero-clear .lane-title .b2{color:var(--sindoor)}.hero-clear .lede{color:var(--ink);max-width:46ch;margin-top:20px}.hero-clear .actions{margin-top:26px}@media (max-width:760px){.hero-clear .hf-bg{height:42vh}}
+.js .hero-clear .lane-title .b2{opacity:1;transform:none;animation:none}

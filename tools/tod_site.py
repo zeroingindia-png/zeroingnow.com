@@ -57,7 +57,7 @@ for k, m in tod_front.PICS.items(): m.save(f"{O}/{k}", quality=80)
 for r, _, F in os.walk(P + "/the-other-details"):
     for f in F:
         a = os.path.join(r, f); b = O + "/lab/" + os.path.relpath(a, P + "/the-other-details")
-        if f.endswith(".html"): wr(b, page(rd(a), 1)); urls.append(T + "lab/" + ("" if f == "index.html" else f[:-5])); n += 1
+        if f.endswith(".html"): wr(b, page(rd(a), 1)); n += 1; urls += [] if 'content="noindex"' in rd(a) else [T + "lab/" + ("" if f == "index.html" else f[:-5])]
         else: os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copy(a, b)
 fd = rd(P + "/feed.xml").replace(Z + "magazine/", T).replace(Z + "the-other-details/", T + "lab/").replace(Z + "feed.xml", T + "feed.xml"); wr(O + "/feed.xml", fd)
 for f in os.listdir(R + "/src/tod-icons"): shutil.copy(f"{R}/src/tod-icons/{f}", O)   # its own icon: the d and the full stop from its logo
