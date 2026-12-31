@@ -393,7 +393,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   <a class="dirlink" href="workshops.html"><b>Get something made</b><span>Straight from the workshop ›</span></a>
   <a class="dirlink" href="help.html"><b>Help and support</b><span>Helplines, reports and people who've been there ›</span></a>
   <details class="sg"><summary>Know an Indian brand that belongs here?</summary><form class="card sugg" id="sugg" novalidate><p class="note">Suggest it. A person checks every suggestion against the Zeroing standard before it's added.</p>
-    <div class="field"><label for="sbrand">Brand name</label><input id="sbrand" maxlength="80" autocomplete="off"></div>
+    <div class="field"><label for="sbrand">Brand name</label><input id="sbrand" maxlength="80" autocomplete="off" required></div>
     <div class="field"><label for="surl">Their website (optional)</label><input id="surl" type="url" inputmode="url" maxlength="300" placeholder="https://" autocomplete="off"></div>
     <div class="field"><label for="sinst">Their Instagram (optional)</label><input id="sinst" maxlength="80" placeholder="@theirbrand" autocapitalize="none" spellcheck="false" autocomplete="off"></div>
     <div class="field"><label for="swhy">Why they're good (optional)</label><input id="swhy" maxlength="500" autocomplete="off"></div>
@@ -428,7 +428,7 @@ h2,.sr-h h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
       <button class="btn" type="submit" id="fxgo">Check my page</button><p class="loading hidden" id="fxload" role="status"><i aria-hidden="true"></i><span>Reading the page…</span></p><p class="err hidden" id="fxerr" role="alert"></p></form>
     <div id="fxout" class="hidden"></div>
     <details class="appeal"><summary>Think Boot read your page wrongly?</summary>
-      <form id="apform" novalidate><div class="field"><label for="apwhat">What Boot got wrong, and where it is on the page</label><textarea id="apwhat" rows="3" maxlength="1500"></textarea></div>
+      <form id="apform" novalidate><div class="field"><label for="apwhat">What Boot got wrong, and where it is on the page</label><textarea id="apwhat" rows="3" maxlength="1500" required></textarea></div>
       <div class="field"><label for="apcontact">Email or phone for our reply (optional)</label><input id="apcontact" maxlength="120" autocomplete="email"></div>
       <input id="apweb" tabindex="-1" autocomplete="off" class="rv-hp" aria-hidden="true">
       <button class="btn line" type="submit">Send an appeal</button><p class="note" id="apmsg" role="status"></p></form></details>
