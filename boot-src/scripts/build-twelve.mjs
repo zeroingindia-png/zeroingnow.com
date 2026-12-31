@@ -21,8 +21,8 @@ writeFileSync(new URL("twelve.html", app), `<!doctype html>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#15110e">
 <style>
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-wght.woff2) format("woff2");font-weight:100 800;font-display:swap}@font-face{font-family:"Anek Latin";src:url(fonts/rupee-anek.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+20B9}@font-face{font-family:Hind;src:url(fonts/hind-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}@font-face{font-family:Hind;src:url(fonts/hind-600.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}@font-face{font-family:"Anek Latin";src:url(fonts/signs.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+2190-2193,U+2197,U+2248,U+2713}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-wght.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:"Bricolage Grotesque";src:url(fonts/rupee-bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+20B9}@font-face{font-family:"Bricolage Grotesque";src:url(fonts/signs-bold.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+2190-2193,U+2197,U+2248,U+2713}
 :root{--bg:#15110e;--card:#1e1915;--fill:#2a231d;--ink:#f4ede1;--sub:#c3b8a7;--line:#3a322a;--red:#e46a73;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Anek Latin",Hind,system-ui,sans-serif}a{color:var(--ink);text-underline-offset:3px}
 .hn,html.hi .en{display:none}html.hi .hn{display:inline}

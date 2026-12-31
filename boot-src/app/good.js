@@ -3,7 +3,7 @@
 // Every line below was read on the group's own page or a government page (docs/SPACE-FOR-GOOD.md). We don't count who taps a helpline.
 (() => {
   const up = (document.currentScript?.getAttribute("src") || "").replace(/good\.js.*$/, "");
-  if (/\/help(\.html)?$/.test(location.pathname)) return; // that page is all of this, in full
+  if (/\/(help|desk)(\.html)?$/.test(location.pathname)) return; // that page is all of this, in full
   const GOOD = [
     ["Goonj", "Your old curtains aren't done yet.", "Goonj puts used things to work in India's villages. It takes sarees, bedsheets, woollens, school things and more.", "See how to give", "https://goonj.org/"],
     ["Dastkar", "Buy it from the person who made it.", "A society for crafts and craftspeople since 1981. It trains craft groups and runs the Nature Bazaar in Delhi.", "Visit Dastkar", "https://dastkar.org/"],
@@ -27,7 +27,7 @@
 .sfg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
 .sfg li{margin:0;padding:0;border-top:1px solid var(--line)}
 .sfg li a{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:5px 0;color:var(--sub);font-size:.88rem;line-height:1.2;text-decoration:none;font-weight:400}
-.sfg li b{order:-1;color:var(--ink);font:600 1.12rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.sfg li b{order:-1;color:var(--ink);font:600 1.12rem/1.1 "Bricolage Grotesque",Hind,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .sfg .gf{font-size:.9rem;max-width:none;margin-top:12px}.sfg .gf a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:760px){.sfg{grid-template-columns:1.15fr 1fr;gap:48px}}@media print{.sfg{display:none}}`;
   const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
