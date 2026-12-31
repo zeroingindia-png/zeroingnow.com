@@ -85,8 +85,8 @@ ${g.map(([b, l]) => { const ok = l.filter((x) => !sold(x.it)); return `<section 
   });
 
   // ---------- a rehearsal of the whole order: address, payment, parcels ----------
-  // Shown until 1 January 2027, and later to anyone who opens the app with ?test. No money moves, nothing is sent, and nothing typed here is kept: it lives in this variable until the page closes.
-  const rehearse = () => Date.now() < Date.UTC(2026, 11, 31, 18, 30) || new URLSearchParams(location.search).has("test");
+  // Only on our own machines, with ?test. On the public app people pay on each brand's own website, and nothing else is offered. No money moves, nothing is sent, and nothing typed here is kept: it lives in this variable until the page closes.
+  const rehearse = () => /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).has("test");
   const WHO0 = { name: "Test Person", phone: "9000000000", street: "1 Practice Lane", city: "New Delhi", pin: "110001" }, STEPS = ["Order seen", "Packed", "On its way", "Arrived"]; let R = null;
   const fresh = () => ({ at: 1, to: { ...WHO0 }, how: "UPI", end: "ok", bad: {}, no: "", l: [], sent: {} });
   // Razorpay's own test page, once its test keys are in the engine. Nothing of Razorpay's is loaded until someone presses Pay in the test.
