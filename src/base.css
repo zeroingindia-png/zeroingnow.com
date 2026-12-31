@@ -1085,6 +1085,11 @@ img[src*="logo-syzygy-living"]{--s:1.000;--k:0.755}
 
 .jlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px); max-width: var(--wrap); }
 .jcard { display: grid; gap: 10px; text-decoration: none; }
+.jmore { max-width: var(--wrap); width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px clamp(20px, 3vw, 40px); }
+.jmore h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin: 0 0 14px; }
+.jmore ul { list-style: none; margin: 0; padding: 0; }
+.jmore li a { display: block; padding: 12px 0; border-top: 1px solid var(--line, #d9d3c6); text-decoration: none; }
+.jmore li a:hover { text-decoration: underline; }
 .jfig { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
 .jfig img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
 .jfig-boot { display: grid; place-items: center; align-content: center; gap: 18px; background: var(--ink); }
@@ -1292,3 +1297,4 @@ html{-webkit-tap-highlight-color:rgba(36,33,29,.07)}
 #things{padding-top:26px}
 }
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.hf-who[open] .hf-tag{animation:hf-tag .42s cubic-bezier(.2,.8,.2,1)}@keyframes hf-tag{from{transform:translateY(26px);opacity:0}}}
+.tbl{width:100%;max-width:36rem;border-collapse:collapse;margin:1.4em 0;font-variant-numeric:tabular-nums}.tbl th,.tbl td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}.tbl thead th{font-weight:600;border-top:0}

@@ -21,10 +21,12 @@ Published by Zeroing, run by Zero India. Every second Friday. Free. English for 
 | 4 | 25 December 2026 | Turn the packet over |
 | 5 | 25 December 2026 | Before you go |
 | 6 | Friday 15 January | **Rebuilt on 27 December, the first with the six pages.** What is it cooked in? It shows itself that morning (an issue in `ISSUES` stays hidden until its date; `ALL_ISSUES=1 python3 build.py` shows it early on your machine). Still to do on Wednesday 13 January: add readers' packets if any came, recheck the six prices, then the doors: front page, Boot, app, menu, `img/door-<issue>.webp` |
-| 7 | Friday 29 January | Paper: khadi paper, block letters, the last sign painters |
-| 8 | Friday 12 February | Colour: indigo, madder, what "natural dye" can and can't mean |
+| 7 | Friday 29 January | **Written and checked on 31 December.** What is it written on? Yellow newspaper, a sign painter in Ahmedabad, the school bench, family papers. Opens by itself. On Wednesday 27 January: readers' photographs of painted signs, recheck six prices |
+| 8 | Friday 12 February | **Written and checked on 31 December.** Where does the colour go? Indigo, Ajrakhpur's water, wall colours and light, lead in paint, Holi first aid. Opens by itself. On Wednesday 10 February: ask Khamir or a printer whether the shared water plant has improved, look for a newer lead-in-paint test, recheck six prices |
 | 9 | Friday 26 February | Wool: shepherds, the scarf from raw fleece to shoulder |
 | 10 | Friday 12 March | Water: wells, stepwells, the lab's groundwater study |
+| 11 | Friday 26 March | Keeping cool: clay pots, khus, white roofs. On /next once issue 6 is out |
+| 12 | Friday 9 April | Salt: the pan workers of the Little Rann. Research started (PARI, May 2026). Still needed: an official figure for Gujarat's share, iodised salt in homes, and a photograph of our own or free to use |
 
 The Wednesday before each date, the Wednesday run makes it. If the facts aren't ready, it comes out a week late. A thin issue is worse than a late one.
 
@@ -77,6 +79,11 @@ Each desk is a separate helper with its own brief. The one who writes never chec
 - If a rule has a deadline, the deadline is the headline of that line.
 - Don't promise a link between things that have none. Say what the six things are for.
 - Before an advert for our own brand makes a claim, run Boot on its page.
+- Before choosing a cover, look at every cover already out. On 31 December the first choice for issue 7 was the same photograph as issue 3.
+- "They moved the village" and "a part of the village moved" are different stories. Read the second source before writing the headline.
+- A label that says "lead free" is a claim, not a test. Never tell readers to trust one.
+- A reported age belongs to the day of the reporting. Write "was 71 then".
+- If a tip is ours, say "our own advice".
 
 ## Rules
 - Every number has a source and a year on the page. If counts differ, say so. No number, no guess: write "nobody has a firm count".

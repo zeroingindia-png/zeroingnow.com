@@ -77,11 +77,38 @@ def day():
     return svg(520, y - 22, b, "59 red dots for women, 6 green dots for men") + cap("One dot is four minutes of housework, on an average day.")
 
 
-V = {f.__name__: f for f in (heat, day, salt, roads, medicine, petrol, gold, water, cloud, was, shawl)}
+def a4():
+    W, H = 316, 297 * 316 / 210; w, h = W / 4, H / 4                                    # A0 is one square metre: 16 sheets of A4, drawn to true proportion
+    b = "".join(f'<rect x="{2 + i % 4 * w:.1f}" y="{2 + i // 4 * h:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{"#a92c22" if i == 5 else "#fffdf8"}" stroke="#24211d" stroke-opacity=".45" stroke-width="1.4"/>' for i in range(16))
+    return svg(520, H + 4, b + f'<text x="{2 + w * 1.5:.1f}" y="{2 + h * 1.5 + 12:.1f}" text-anchor="middle" class="big" style="fill:#fff;font-size:26px">5 g</text><text x="334" y="40" class="lb" style="font-weight:600">One square metre</text><text x="334" y="68" class="lb">80 grams</text><text x="334" y="{h * 1.5 - 4:.0f}" class="lb" style="font-weight:600;fill:#a92c22">One A4 sheet</text><text x="334" y="{h * 1.5 + 24:.0f}" class="lb">a sixteenth of it</text>', "One square metre of paper cut into sixteen A4 sheets. One sheet is red and weighs 5 grams") + cap("80 GSM means 80 grams in a square metre. So one sheet of A4 weighs 5 grams.")
+
+
+def paper():
+    b = ""; y = 0
+    for n, t, c in ((16, "India: about 16 kilos each", "#a92c22"), (57, "The world: about 57 kilos each", "#2f7f78")):
+        b += f'<text x="0" y="{y + 20}" class="lb" style="font-weight:600;fill:{c}">{t}</text>'
+        for i in range(n): b += f'<rect x="{i % 19 * 27 + 2}" y="{y + 40 + i // 19 * 34}" width="20" height="28" rx="1.5" fill="{c}"/>'
+        y += 40 + ((n - 1) // 19 + 1) * 34 + 34
+    return svg(520, y - 22, b, "16 red sheets for India, 57 green sheets for the world") + cap("One sheet is one kilo of paper, for one person, for one year. All paper: boxes, newspapers, tissue and exercise books.")
+
+
+def cake():
+    b = "".join(f'<circle cx="{i % 40 * 13 + 6.5}" cy="{i // 40 * 13 + 6.5}" r="{5.4 if i < 13 else 4}" fill="{"#24409a" if i < 13 else "#8fae7c"}" opacity="{1 if i < 13 else .55}"/>' for i in range(1000))
+    return svg(520, 325, b, "A thousand dots, 13 of them blue") + cap("One dot is one kilo of green plant. The blue ones are the dye it became: 1,500 kilos gave about 20 kilos, so 13 in every 1,000.")
+
+
+def cans():
+    can = lambda x, y, on: f'<g transform="translate({x} {y})"><path d="M2 7v27q0 4 13 4t13-4V7z" fill="{"#a92c22" if on else "#2f7f78"}"/><ellipse cx="15" cy="7" rx="13" ry="4.4" fill="{"#d98a80" if on else "#8fc0b6"}"/><path d="M3 9q12 20 24 0" fill="none" stroke="#24211d" stroke-opacity=".55" stroke-width="1.3"/></g>'
+    return svg(520, 184, "".join(can(i % 13 * 40, i // 13 * 46, i < 46) for i in range(51)), "51 cans of paint. 46 are red, 5 are green") + cap("Each can is a real one that was tested. Red ones had more lead than India allows.")
+
+
+V = {f.__name__: f for f in (a4, paper, cake, cans, heat, day, salt, roads, medicine, petrol, gold, water, cloud, was, shawl)}
 PICK = {
     "issue-2": [("Smartivity", "Build a telescope, 8x"), ("Upside Down Labs", "Muscle BioAmp BisCute"), ("Millet Amma", "Five millet flours"), ("Torchit", "Telescopic white cane"), ("Daily Dump", "Metal hand rake"), ("Royal Chess Mall", "Travel chess")],
     "issue-3": [("Rare Planet", "Qutub Minar postcard"), ("Yali Dream Creations", "Rakshak: Crackdown"), ("Phool", "KVT Sandalwood"), ("Magic Needles", "Beginner's knitting kit"), ("Farm Didi", "Avakaya"), ("Magic Needles", "Metallic yarn, light gold")],
     "issue-4": [("Himalayan Haat", "Himalayan rosemary"), ("Two Brothers Organic Farms", "Sugarcane Jaggery"), ("Anveshan", "Desi cow ghee"), ("Anveshan", "Cold-pressed black sesame"), ("Pure & Sure", "Organic toor dal"), ("Conscious Food", "Sprouted ragi flour")],
+    "issue-7": [("Bluecat Paper", "Elephant Print Banana Paper Notebook"), ("Kumbhi Kagaz", "Water Hyacinth Field Journal"), ("Purkal Stree Shakti", "Aam Jam Handmade Journal"), ("Dastkari Haat Samiti", "Patachitra Papier-Mache Birds"), ("Oorjaa", "Dusk Table Lamp"), ("Anand Prakash", "Kantha Journals")],
+    "issue-8": [("21 Fools", "HOLD Naturally Dyed Indigo Card Keeper"), ("Khamir", "Indigo Batik Kaftan"), ("Malkha", "Indigo cotton fabric"), ("Okhai", "Sindhu Cotton Ajrakh"), ("Livbio", "Naturally dyed T-shirt, yellow"), ("Moralfibre", "Handblock Printed Indigo Top")],
     "issue-6": [("Ellementry", "Marble Chakla Belan"), ("MittiCool", "Clay Cooker, 3"), ("Cumin Co", "Enamel cast iron roti tawa"), ("Ellementry", "Erebus Marble Mortar"), ("Studio Coppre", "Beaten Steel Salad Servers"), ("Himalayan Haat", "Himalayan Tejpatta")],
     "issue-5": [("Trawoc", "Stealth 40 L"), ("Tripole", "Soft flask, 500"), ("Runway Nagaland", "Naga Traditional Men's Stole"), ("The Burlap People", "Shaak Shobji"), ("The Postbox", "Auray phone sling"), ("Tripole", "Packing organisers")]}
 rupee = lambda n: "₹" + re.sub(r"(?<=\d)(?=(\d\d)*\d{3}$)", ",", str(int(n))) if n >= 1000 else f"₹{int(n)}"
