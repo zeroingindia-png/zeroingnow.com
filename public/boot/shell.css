@@ -21,3 +21,7 @@ body>main{padding-top:0}main .hero:first-child{margin-top:4px}
 
 .lv{display:inline-flex;align-items:flex-end;gap:2px;flex:none}.lv b{display:block;width:4px;border-radius:2px;background:currentColor;opacity:.22}.lv b:nth-child(1){height:6px}.lv b:nth-child(2){height:9px}.lv b:nth-child(3){height:12px}.lv1 b:nth-child(-n+1),.lv2 b:nth-child(-n+2),.lv3 b{opacity:1}
 .gk{list-style:none;padding:0;margin:14px 0}.gk li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line);margin:0}.gk b{font-weight:600}.gk span b{display:block}
+/* a star on every question that needs an answer, read from the field itself, so the star and the rule can't drift apart */
+label:has(+:required)::after,label:has(+.pw :required)::after,label.req::after,label.ck:has(:required) span::after{content:" *";content:" *"/"";color:var(--red,#b3202c);font-weight:700}
+form:has(label.l+:required)::before,form:has(.field :required)::before{content:"* needs an answer";display:block;font-size:.82rem;color:var(--sub);margin:0 0 4px}
+html[lang=hi] form:has(label.l+:required)::before,html[lang=hi] form:has(.field :required)::before{content:"* वाले सवाल का जवाब ज़रूरी है"}

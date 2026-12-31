@@ -206,3 +206,6 @@ details.more{border:0;padding:0}details.more summary{padding:0;font-size:1rem}de
 /* what was tapped on the website, shown while the list loads (peek.js) */
 .pkbox{display:grid;gap:10px;max-width:560px}.pkim{aspect-ratio:1/1.04;border-radius:18px;overflow:hidden;background:var(--fill)}.pkim img{width:100%;height:100%;object-fit:cover;display:block}.peek h1{margin:0}
 #undos{gap:18px}.lnk[disabled]{opacity:.4;cursor:default}section:has(>.trio){scroll-margin-top:130px}
+/* a star on every question that needs an answer */
+.join label:has(+:required)::after,.rvf label:has(+:required)::after,.tick:has(:required) span::after{content:" *";content:" *"/"";color:var(--red,#b3202c);font-weight:700}
+@media(prefers-color-scheme:dark){.join label:has(+:required)::after,.rvf label:has(+:required)::after,.tick:has(:required) span::after{color:#e46a73}}

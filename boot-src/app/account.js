@@ -35,9 +35,9 @@
   const signedIn = (r) => { set("boot:session", r.token); state = { ...state, account: r.account }; draw(); };
   const busy = (b, on) => { b.disabled = on; };
 
-  const brandFields = (a) => `<label class="f" for="ac-n">Brand name</label><input id="ac-n" type="text" maxlength="60" autocomplete="organization" value="${esc(a?.name || "")}"><label class="f" for="ac-s">Website, or Instagram</label><input id="ac-s" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourbrand.in or @yourbrand" autocomplete="url" value="${esc(a?.site || "")}">`;
-  const mailField = (v) => `<label class="f" for="ac-e">Email</label><input id="ac-e" type="email" inputmode="email" maxlength="200" autocomplete="email" placeholder="name@example.com" value="${esc(v || "")}">`;
-  const phoneField = (v) => `<label class="f" for="ac-t2">Phone</label><input id="ac-t2" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="98765 43210" value="${esc(v || "")}">`;
+  const brandFields = (a) => `<label class="f" for="ac-n">Brand name</label><input id="ac-n" type="text" required maxlength="60" autocomplete="organization" value="${esc(a?.name || "")}"><label class="f" for="ac-s">Website, or Instagram</label><input id="ac-s" type="text" required inputmode="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourbrand.in or @yourbrand" autocomplete="url" value="${esc(a?.site || "")}">`;
+  const mailField = (v) => `<label class="f" for="ac-e">Email</label><input id="ac-e" type="email" required inputmode="email" maxlength="200" autocomplete="email" placeholder="name@example.com" value="${esc(v || "")}">`;
+  const phoneField = (v, need) => `<label class="f" for="ac-t2">Phone</label><input id="ac-t2" type="tel"${need ? " required" : ""} inputmode="tel" maxlength="20" autocomplete="tel" placeholder="98765 43210" value="${esc(v || "")}">`;
   const passField = (id, label, now, hint) => `<label class="f" for="${id}">${label}</label><div class="pw ph-no-capture"><input id="${id}" type="password" maxlength="200" autocomplete="${now ? "current" : "new"}-password" autocapitalize="none" spellcheck="false"><button type="button" data-eye="${id}" aria-pressed="false" aria-label="Show the password">Show</button></div>${hint ? `<p class="hint">${hint}</p>` : ""}`;
   const raw = (id) => dlg.querySelector(id)?.value || "";
   const val = (id) => dlg.querySelector(id)?.value.trim() || "";
@@ -95,7 +95,7 @@
     const brand = kind === "brand";
     sheet(`<h2 id="ac-t">${brand ? "Your brand" : "About you"}</h2><p>${esc(proof ? "One last step." : why || intro(kind))}</p>
 ${brand ? brandFields() : '<label class="f" for="ac-n">What should we call you? (optional)</label><input id="ac-n" type="text" maxlength="40" autocomplete="nickname">'}
-${proof ? "" : mailField(email)}${phoneField()}${proof ? passField("ac-k", "Password (optional)", false, "To sign in without a code. At least 8 letters or numbers.") : ""}<p class="hint">Only to reach you about your account. We never show or sell your email or phone.</p>${proof ? "" : '<p class="hint">Emailed codes aren\'t switched on yet, so this account works only on this phone.</p>'}
+${proof ? "" : mailField(email)}${phoneField("", true)}${proof ? passField("ac-k", "Password (optional)", false, "To sign in without a code. At least 8 letters or numbers.") : ""}<p class="hint">Only to reach you about your account. We never show or sell your email or phone.</p>${proof ? "" : '<p class="hint">Emailed codes aren\'t switched on yet, so this account works only on this phone.</p>'}
 <label class="ck"><input type="checkbox" id="ac-w"><span>Send me news from Zeroing now and then. (optional)</span></label>
 <label class="ck"><input type="checkbox" id="ac-a"><span>I'm 18 or older, and I've read <a href="#privacy" id="ac-p">what Boot keeps</a>.</span></label>
 <button class="btn" type="button" id="ac-go">Create my account</button>${brand || proof ? "" : '<button class="alt" type="button" id="ac-br">I run a brand</button>'}`);

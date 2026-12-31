@@ -58,12 +58,12 @@ details.st{background:var(--card);border:1px solid var(--line);border-radius:18p
 <div class="tiles2"><a href="brands/?want=bulk"><b>Takes bulk orders</b><span>Brands on Boot that say so on their own site</span></a><a href="brands/?want=custom"><b>Makes to order</b><span>Brands on Boot that take custom work</span></a></div>
 <details class="st" id="post"><summary><i>+</i><span>Say what you need made<small>Workshops answer with their terms</small></span></summary>
 <div class="card"><p>Anyone can read this, so leave out anything secret. Send your full drawings later, to the workshop you choose.</p><form id="jf" novalidate>
-<label class="l" for="j-c">Craft</label><select id="j-c"></select>
-<label class="l" for="j-t">Title</label><input id="j-t" maxlength="90" placeholder="Block-printed cotton for a summer range">
-<label class="l" for="j-n">What you need</label><textarea id="j-n" rows="5" maxlength="1200" placeholder="Material, size, colours, finish, and what it will be used for."></textarea>
-<div class="two"><div><label class="l" for="j-q">How many</label><input id="j-q" maxlength="80" placeholder="200 metres"></div><div><label class="l" for="j-b">Budget per piece or metre (₹, optional)</label><input id="j-b" type="number" inputmode="numeric" min="1"></div><div><label class="l" for="j-by">Needed by (optional)</label><input id="j-by" type="date"></div><div><label class="l" for="j-u">Last date to answer</label><input id="j-u" type="date"></div></div>
-<label class="l" for="j-m">Will you name the maker?</label><select id="j-m"><option value="">Choose one</option><option value="yes">Yes, on the product page</option><option value="no">No</option></select>
-<label class="ck"><input type="checkbox" id="j-ok"><span>I'll pay for samples I ask for.</span></label>
+<label class="l" for="j-c">Craft</label><select id="j-c" required></select>
+<label class="l" for="j-t">Title</label><input id="j-t" maxlength="90" placeholder="Block-printed cotton for a summer range" required>
+<label class="l" for="j-n">What you need</label><textarea id="j-n" rows="5" maxlength="1200" placeholder="Material, size, colours, finish, and what it will be used for." required></textarea>
+<div class="two"><div><label class="l" for="j-q">How many</label><input id="j-q" maxlength="80" placeholder="200 metres" required></div><div><label class="l" for="j-b">Budget per piece or metre (₹, optional)</label><input id="j-b" type="number" inputmode="numeric" min="1"></div><div><label class="l" for="j-by">Needed by (optional)</label><input id="j-by" type="date"></div><div><label class="l" for="j-u">Last date to answer</label><input id="j-u" type="date" required></div></div>
+<label class="l" for="j-m">Will you name the maker?</label><select id="j-m" required><option value="">Choose one</option><option value="yes">Yes, on the product page</option><option value="no">No</option></select>
+<label class="ck"><input type="checkbox" id="j-ok" required><span>I'll pay for samples I ask for.</span></label>
 <button class="btn" type="submit">Post this</button><p class="msg" id="jmsg" role="alert"></p></form><div id="vfj" hidden></div></div></details>
 <div id="myj"></div>
 <h2>Before you order</h2>
@@ -77,13 +77,13 @@ details.st{background:var(--card);border:1px solid var(--line);border-radius:18p
 <h2>What brands need made</h2><div class="card" id="jbs"><p class="mut">Loading…</p></div>
 <h2>Add your workshop</h2>
 <div class="card"><p>It's free. Brands see what you fill in here and your website or Instagram. They never see your email or phone.</p><form id="wf" novalidate>
-<label class="l" for="w-n">Workshop's name</label><input id="w-n" maxlength="80">
-<label class="l">What you make</label><div class="chips" id="w-cr"></div>
-<div class="two"><div><label class="l" for="w-k">Where can brands see your work?</label><select id="w-k"><option value="instagram">Instagram</option><option value="site">My own website</option></select></div><div><label class="l" for="w-l" id="w-ll">Your handle</label><input id="w-l" maxlength="120" placeholder="@yourworkshop" autocapitalize="none" spellcheck="false"></div>
-<div><label class="l" for="w-ci">Town or city</label><input id="w-ci" maxlength="60" placeholder="Bagru, Rajasthan"></div><div><label class="l" for="w-m">Smallest order</label><input id="w-m" maxlength="80" placeholder="50 metres"></div><div><label class="l" for="w-d">Days for that order</label><input id="w-d" type="number" inputmode="numeric" min="1" max="365"></div><div><label class="l" for="w-s">Price of a sample (₹)</label><input id="w-s" type="number" inputmode="numeric" min="0"></div></div>
-<div id="w-lb" hidden><label class="l" for="w-li">Cosmetics licence number</label><input id="w-li" maxlength="80" autocapitalize="characters"><p class="mut">On your Form COS-8 licence. Brands will see it.</p></div>
+<label class="l" for="w-n">Workshop's name</label><input id="w-n" maxlength="80" required>
+<label class="l req">What you make</label><div class="chips" id="w-cr"></div>
+<div class="two"><div><label class="l" for="w-k">Where can brands see your work?</label><select id="w-k"><option value="instagram">Instagram</option><option value="site">My own website</option></select></div><div><label class="l" for="w-l" id="w-ll">Your handle</label><input id="w-l" maxlength="120" placeholder="@yourworkshop" autocapitalize="none" spellcheck="false" required></div>
+<div><label class="l" for="w-ci">Town or city</label><input id="w-ci" maxlength="60" placeholder="Bagru, Rajasthan" required></div><div><label class="l" for="w-m">Smallest order</label><input id="w-m" maxlength="80" placeholder="50 metres" required></div><div><label class="l" for="w-d">Days for that order</label><input id="w-d" type="number" inputmode="numeric" min="1" max="365" required></div><div><label class="l" for="w-s">Price of a sample (₹)</label><input id="w-s" type="number" inputmode="numeric" min="0" required></div></div>
+<div id="w-lb" hidden><label class="l" for="w-li">Cosmetics licence number</label><input id="w-li" maxlength="80" autocapitalize="characters" required><p class="mut">On your Form COS-8 licence. Brands will see it.</p></div>
 <label class="l" for="w-a">About your work (optional)</label><textarea id="w-a" rows="3" maxlength="400" placeholder="How long you've worked, how many people, what you're known for."></textarea>
-<label class="ck"><input type="checkbox" id="w-ok"><span>This is my workshop, and brands may see this.</span></label>
+<label class="ck"><input type="checkbox" id="w-ok" required><span>This is my workshop, and brands may see this.</span></label>
 <button class="btn" type="submit">Add my workshop</button><p class="msg" id="wmsg" role="alert"></p></form><div id="vfw" hidden></div><div id="wst"></div></div>
 <h2>Before you say yes</h2><ul><li>Ask for the sample fee before you make the sample.</li><li>Get the price, the advance and the payment date in writing.</li><li>Keep one approved sample yourself.</li><li>Ask to be named. Your name is part of the work.</li><li>Never pay a brand to get an order, and never share a one-time code.</li></ul>
 </section>
