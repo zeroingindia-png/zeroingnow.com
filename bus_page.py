@@ -2,7 +2,7 @@
 from html import escape as E
 import math, json
 from basera_page import CSS as CSS0
-LISTED = False   # True puts it in the list of studies, the sitemap and search. Waits for ZI
+LISTED = True   # ZI said publish, 1 January 2027. False hides it again
 
 
 def sun(h):   # Delhi, 21 May, clock time: how high the sun is, in degrees

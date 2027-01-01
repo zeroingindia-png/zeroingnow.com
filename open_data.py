@@ -68,6 +68,8 @@ def write_all(root, out, site, journal, issues, episodes, page, full_doc, css):
     json.dump({"title": "Indian crafts, counted", "by": "The Other Details, Zeroing", "updated": today.isoformat(), "crafts": rows}, open(os.path.join(m, "crafts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     es = [{"title": p["title"], "url": site + "journal/" + p["slug"], "date": p["date"], "dek": p["dek"], "kind": "Article"} for p in journal]
     es += [{"title": f'Issue {i["n"]}: {i["title"]}', "url": site + "magazine/" + i["slug"], "date": i["date"], "dek": i["dek"], "kind": "Magazine"} for i in issues]
+    es += [{"title": "Why doesn’t this wall fall?", "url": "https://theotherdetails.com/lab/wood-stone-wood", "date": "2027-01-01", "dek": "Old houses in Himachal stack wood and stone with no cement. Shake two rooms yourself and see which one stays up.", "kind": "Study"},
+           {"title": "How long can you stand at a bus stop?", "url": "https://theotherdetails.com/lab/bus-stop", "date": "2027-01-01", "dek": "At half of Delhi’s bus stops the average wait is over 15 minutes. By five the shade has moved away. A bus stop, drawn again.", "kind": "Study"}]
     es += [{"title": "Why would anyone choose the pavement? Night shelters in Delhi", "url": "https://theotherdetails.com/lab/rain-basera", "date": "2027-01-01", "dek": "In three winters, 58 of every 100 people found sleeping outside in Delhi said no to a shelter. What the reports say, and a night shelter drawn again.", "kind": "Study"}]
     open(os.path.join(out, "feed.xml"), "w", encoding="utf-8").write(feed(es, site))
 
