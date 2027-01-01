@@ -39,6 +39,13 @@ def page(s, lab):
     return s
 n = 0; urls = []
 sys.path.insert(0, os.path.join(R, "tools")); sys.path.insert(0, R); os.chdir(R); import build, tod_front, tod_next
+def more(slug):   # the end of every study: one more question, and a way to pass this one on
+    import lab_pages; k = [x[0] for x in lab_pages.INDEX]
+    if slug not in k: return ""
+    u, im, q, a = lab_pages.INDEX[(k.index(slug) + 1) % len(k)]
+    return f'''<section class="tm"><style>.tm{{background:#1b1511;color:#efe7d9;display:grid;font:400 1.12rem/1.5 "Anek Latin",TA,system-ui,sans-serif}}.tm *{{box-sizing:border-box}}.tm .im{{display:block;overflow:hidden;position:relative}}.tm img{{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}}.tm .im:hover img{{transform:scale(1.03)}}.tm>div{{padding:clamp(34px,5vw,80px) clamp(20px,4.4vw,72px);align-self:center}}.tm h2{{font:400 clamp(2rem,3.6vw,3.5rem)/1.06 TS,"General Sans",system-ui,sans-serif;letter-spacing:-.025em;margin:6px 0 0;text-wrap:balance;color:inherit}}.tm p{{margin:0;color:#c9beac}}.tm h2+p{{margin-top:16px;max-width:36ch}}.tm .ac{{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:28px}}.tm .go{{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#efe7d9;color:#1b1511!important;text-decoration:none;font-weight:600}}.tm .go:hover{{background:#ee8573}}.tm button{{background:none;border:0;color:inherit;font-family:inherit;font-size:1.06rem;font-weight:500;text-decoration:underline;text-underline-offset:5px;min-height:48px;padding:0;cursor:pointer}}.tm :focus-visible{{outline:3px solid #ee8573;outline-offset:4px}}@media(min-width:900px){{.tm{{grid-template-columns:1fr 1fr;min-height:480px}}.tm img{{position:absolute;inset:0;aspect-ratio:auto}}}}</style><a class="im" href="/lab/{u}" tabindex="-1" aria-hidden="true"><img src="/lab/media/{im}.jpg" alt="" width="1200" height="800" loading="lazy"></a><div><p>One more question</p><h2>{html.escape(q)}</h2><p>{html.escape(a)}</p><div class="ac"><a class="go" href="/lab/{u}">Read this one</a><button type="button">Send this page to someone</button></div></div><script>document.querySelector(".tm button").onclick=async function(){{const u=location.href.split(/[?#]/)[0],t=document.title.split(" · ")[0];try{{if(navigator.share)await navigator.share({{title:t,url:u}});else{{await navigator.clipboard.writeText(t+" "+u);this.textContent="Link copied"}}}}catch(e){{}}}}</script></section>'''
+def ending(s, slug):
+    b = more(slug); return s if not b else s.replace("</main>", b + "</main>", 1) if "</main>" in s else s.replace("<footer", b + "<footer", 1)
 def onward(slug):
     k = [x["slug"] for x in build.ISSUES].index(slug); x = build.ISSUES[(k + 1) % len(build.ISSUES)]
     return f'<a class="tnext" href="/{x["slug"]}"><img src="/{x["cover"]}" alt="" loading="lazy" width="1200" height="1560"><span><small>Read next, issue {x["n"]}</small><b>{html.escape(x["title"])}</b><em>{html.escape(x["dek"])}</em></span></a>'
@@ -57,7 +64,7 @@ for k, m in tod_front.PICS.items(): m.save(f"{O}/{k}", quality=80)
 for r, _, F in os.walk(P + "/the-other-details"):
     for f in F:
         a = os.path.join(r, f); b = O + "/lab/" + os.path.relpath(a, P + "/the-other-details")
-        if f.endswith(".html"): wr(b, page(rd(a), 1)); n += 1; urls += [] if 'content="noindex"' in rd(a) else [T + "lab/" + ("" if f == "index.html" else f[:-5])]
+        if f.endswith(".html"): wr(b, ending(page(rd(a), 1), f[:-5])); n += 1; urls += [] if 'content="noindex"' in rd(a) else [T + "lab/" + ("" if f == "index.html" else f[:-5])]
         else: os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copy(a, b)
 fd = rd(P + "/feed.xml").replace(Z + "magazine/", T).replace(Z + "the-other-details/", T + "lab/").replace(Z + "feed.xml", T + "feed.xml"); wr(O + "/feed.xml", fd)
 for f in os.listdir(R + "/src/tod-icons"): shutil.copy(f"{R}/src/tod-icons/{f}", O)   # its own icon: the d and the full stop from its logo
