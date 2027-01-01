@@ -2,7 +2,7 @@
 The simulation is docs/wood-stone-wood/sim.mjs: same stones, same shaking, Rapier physics. Numbers on the page come from media/ws.json."""
 import json, os
 from basera_page import CSS as CSS0
-LISTED = False   # True puts it in the list of studies, the sitemap and search. Waits for ZI
+LISTED = True   # ZI said publish, 1 January 2027. False hides it again
 H = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src/research/media/ws.json")))
 LED = [("Wood beams and dry stone in layers, with no cement. Wooden pins join the layers", "see the drawing", "TU Delft, thesis on kath-kuni buildings, 2018", "Current"),
        ("Malana’s houses have bands of stone and timber, two or three floors and stone roofs", "no number", "Indira Gandhi National Centre for the Arts, study of Malana, undated", "Older"),
