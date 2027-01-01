@@ -42,6 +42,6 @@ put('fx',tap(92,.5,1.3),K['room']+2.45,.8,0,.4); arp(K['room'],K['sari'],pat,.32
 for x in np.arange(K['ours'],K['sari']-.3,1.2): put('mus',tap(88,.22),x,.18); put('mus',tap(320,.07),x+.6,.06,.2,.2)
 # the sari, the sky inside it, the name
 put('fx',cloth(1.6,1.1),K['sari']+.1,1.3,-.2,.25); put('fx',cloth(1.1,.8),K['sari']+1.8,1.0,.2,.25); arp(K['sari']+.1,D0-3.6,[S(0),S(4),S(7),S(9),S(8),S(4),S(7),S(11)],.34); put('fx',slide(1.0,.5),K['piece']+.1,.45,0,.3); put('fx',brass(f0(S(4)+12),4,.6),K['piece']+1.9,.2,0,1.1)
-tune(K['end0']+4.0,[(4,.45),(5,.45),(7,.9),(9,.6),(7,1.4)],.2)
+tune(K['end0']+2.7,[(4,.45),(5,.45),(7,.9),(9,.6),(7,1.4)],.2)
 for m,g in((G,1),(G+7,.7),(G+12,.6),(G+16,.5)): put('mus',string(m,4.5),D0-3.4+.04*(m-G)/4,.42*g,0,.5)
 b=open('/home/claude/bus/film/snd.py').read(); exec(b[b.index("E=np.zeros(n+SR*6)"):].replace('/tmp/mxb.wav','/tmp/mxl.wav'))
