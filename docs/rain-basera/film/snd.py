@@ -4,6 +4,9 @@ TL=json.load(open('/home/claude/basera/web/timeline.json')); D0=TL['dur']
 exec(head.replace("DUR=81.0+GAP","DUR=%f"%D0).replace("TC=68.55","TC=1e9"))
 import re as _r
 for _m in _r.findall(r'^def (?:arp|tune)\(.*?(?=^\S)',src,_r.S|_r.M): exec(_m)
+MAP=0; _put=put
+def MM(t): return t+20.9 if t<59.2 else t+31.1
+def put(b,x,t,*a,**k): _put(b,x,MM(t) if MAP else t,*a,**k)
 os.chdir('/home/claude/basera/film'); VT=TL['vo']
 fade=lambda x,a,b:x*np.clip(np.arange(len(x))/SR/a,0,1)*np.clip((len(x)/SR-np.arange(len(x))/SR)/b,0,1)
 # night road and an auto engine, made here (his clip may have had a radio on, so its own sound is not used)
@@ -18,18 +21,28 @@ for k in range(42): x=13.45+r.uniform(0,1)**.8*1.1; put('fx',tap(r.uniform(900,1
 put('fx',lp(tap(62,.9),180),13.42,.9); put('mus',drone(G-12,4.6),11.5,.55)
 put('fx',brass(f0(S(4)+12)/2,3.4,.5),16.15,.15,0,1.4)     # why: one far ring, then nothing
 # papers and proof
-put('mus',drone(G-12,25.3),18.5,.55); put('mus',drone(G-5,25),18.7,.3)
+put('mus',drone(G-12,15.6),18.5,.55); put('mus',drone(G-5,15),18.7,.3)
 put('fx',cloth(.5,.9),18.55,1.1,-.1,.1); put('fx',slide(1.1,.5),19.1,.55,.1)
 put('fx',tap(180,.14),22.25,.5,.1,.3); put('fx',tap(1500,.04),22.42,.2,.1,.3); put('fx',tap(1900,.03),22.55,.12,.1,.3)
 d=4.2;t=T(d); put('fx',fade(bp(nz(d),120,900)*(.55+.45*np.sin(2*np.pi*3.3*t))*.5+np.sin(2*np.pi*98*t)*.03,.25,.4),25.35,.34)
 put('fx',slide(.5,.7),30.5,.8); put('fx',tap(420,.06),30.95,.4); put('fx',slide(.7,.7),31.7,.8); put('fx',tap(300,.08),32.3,.4)
-put('fx',cloth(.5,.9),33.75,1.1,.1,.1); put('fx',slide(.7,.5),34.7,.6); put('fx',slide(.4,.5),35.3,.6)
-for k,(x,m) in enumerate(((18.9,0),(21.0,3),(23.5,2),(26.3,0),(29.6,-1),(31.8,2),(33.9,4),(36.3,3),(38.9,4),(40.1,5),(41.3,7),(42.5,8))): put('mus',string((S(m) if m>=0 else G-1)-(12 if x<33 else 0),3.6),x,.30,(-1)**k*.25,.45)
+for k,(x,m) in enumerate(((18.9,0),(21.0,3),(23.5,2),(26.3,0),(29.6,-1),(31.8,2))): put('mus',string((S(m) if m>=0 else G-1)-(12 if x<33 else 0),3.6),x,.30,(-1)**k*.25,.45)
+# the night: one stays awake
+put('mus',drone(G-14,9.8),33.5,.8); put('mus',drone(G-7,9.4),33.8,.25)
+for x in (33.7+.95,33.7+5.55): d=2.6;t=T(d); put('fx',fade((bp(nz(d),110,800)*.7+bp(nz(d),900,2600)*.3)*np.exp(-((t-1.3)/.55)**2),.1,.1),x-.9,.34,0)
+d=9.2;t=T(d); put('fx',fade((np.sin(2*np.pi*4300*t)*np.clip(np.sin(2*np.pi*29*t),0,1)*np.clip(np.sin(2*np.pi*1.1*t),0,1)**2),.8,.8),33.9,.011,.3,.3); put('fx',cloth(1.1,.7),40.3,.9); put('mus',string(S(0)-12,4.5),34.0,.32,0,.6); put('mus',string(S(2)-12,4.5),38.4,.30,0,.6)
+# the order, the doors, the reports
+put('fx',cloth(.5,.9),49.0,1.1,.1,.1); put('fx',slide(1.5,.5),51.7,.55,.1); put('mus',drone(G-12,12.6),43.3,.55); put('mus',string(S(0)-12,4),43.5,.3,0,.5); put('mus',string(S(3)-12,4),49.3,.28,0,.5)
+for i in range(7): put('fx',tap(150 if i in(1,4,6) else 210,.16),43.6+i*.22,.28 if i in(1,4,6) else .5,(i-3)*.18,.25)
+put('fx',lp(tap(60,.9),180),46.75,.8); put('mus',string(S(1)-12,4),46.7,.28,0,.5)
+for i in range(6): put('fx',cloth(.28,.8),55.9+i*.36,.9,-.3+.12*i,.1); put('fx',tap(300+30*i,.05),56.15+i*.36,.3,-.3+.12*i,.2); put('mus',string(S((0,2,4,5,7,8)[i]),3),56.15+i*.36,.24,0,.45)
+put('mus',string(S(9),4),60.1,.3,.1,.5); put('mus',string(S(7),4),62.0,.28,-.1,.5); put('mus',drone(G-12,9),59.5,.5)
+MAP=1
 # it is built: bricks, quicker and quicker, and the tune begins
 bt=43.95; gap=.30
 while bt<48.3: put('fx',clay(r.uniform(.5,.9)),bt,.34,r.uniform(-.5,.5),.18); put('fx',tap(r.uniform(150,230),.08),bt+.02,.20,r.uniform(-.5,.5)); gap=max(.07,gap*.95); bt+=gap*r.uniform(.8,1.2)
 put('fx',tap(92,.5,1.3),48.35,.9,0,.4)
-for m,g,a,b in((G-12,.85,43.6,86.5),(G-5,.6,44,86.5),(G,.45,48,86.5)): put('mus',drone(m,b-a),a,g*.72)
+for m,g,a,b in((G-12,.85,43.6,86.5),(G-5,.6,44,86.5),(G,.45,48,86.5)): put('mus',drone(m,b-a+10.2),a,g*.72)
 arp(48.6,65.0,[S(0),S(4),S(7),S(9),S(8),S(4),S(6),S(4)],.30); arp(65.4,72.3,[S(5)-12,None,S(2),S(4),S(7),None,S(4),None],.28); arp(72.6,86.2,[S(0),S(4),S(7),S(9),S(8),S(4),S(7),S(11)],.32); arp(86.4,92.4,[S(0),None,S(4),None,S(7),None,S(9),None],.34)
 tune(47.6,[(4,.45),(5,.45),(7,1.3)],.18); tune(52.6,[(7,.6),(5,.3),(4,.9)],.15); tune(58.0,[(4,.6),(2,.6),(0,1.2)],.15); tune(63.7,[(4,.45),(5,.45),(7,.9)],.16); tune(70.9,[(5,.6),(4,.6),(2,1.0)],.15); tune(75.3,[(7,.6),(8,.3),(9,.9)],.18); tune(84.6,[(4,.5),(5,.5),(7,.9),(8,.5),(9,.5),(11,1.5)],.22); tune(89.3,[(9,.6),(7,.6),(4,.6),(5,.6),(4,2.2)],.20)
 for x in np.arange(50,86,1.2): put('mus',tap(88,.22),x,.20); put('mus',tap(320,.07),x+.6,.07,.2,.2)
@@ -43,6 +56,12 @@ put('fx',slide(2.2,.8),65.3,.7); put('fx',air(2.4,1.0),67.6,.9,.4,.2); put('fx',
 for k in range(16): put('fx',brass(f0([S(4),S(7),S(9),S(11)][k%4]+12),2.2,.5),72.9+k*.16+r.uniform(0,.05),.075,r.uniform(-.7,.7),.7)
 d=14;t=T(d); cr=(np.sin(2*np.pi*4150*t)*np.clip(np.sin(2*np.pi*31*t),0,1)*np.clip(np.sin(2*np.pi*1.05*t),0,1)**2); put('fx',fade(cr,2,2),76,.010,.3,.3)
 for m,g in((G,1),(G+7,.7),(G+12,.6),(G+16,.5)): put('mus',string(m,4.5),92.0+.04*(m-G)/4,.40*g,0,.5)
+MAP=0
+# the desk, the stair, the door that shuts
+arp(80.1,90.2,[S(0),S(4),S(7),S(9),S(8),S(4),S(6),S(4)],.30)
+for x in np.arange(80.3,90.2,1.2): put('mus',tap(88,.22),x,.20); put('mus',tap(320,.07),x+.6,.07,.2,.2)
+put('fx',slide(1.5,.55),80.2,.6); put('fx',air(.9,1.0),81.6,.8,.2,.3); put('fx',air(.9,1.0),82.5,.8,-.2,.3); put('fx',brass(f0(S(7)+12),2.2,.5),81.7,.08,.2,.6); put('fx',brass(f0(S(9)+12),2.2,.5),82.6,.08,-.2,.6)
+put('fx',slide(1.9,.35),84.8,.5,-.1); put('fx',slide(1.2,.5),86.7,.5); put('fx',slide(1.4,.35),87.4,.5,-.1); put('fx',slide(.9,.55),88.8,.55,-.2,.2); put('fx',tap(135,.28,1.3),89.7,.85,-.1,.35); put('fx',tap(1150,.05,1.2),89.95,.45,-.1,.3)
 # the voice
 E=np.zeros(n+SR*6)
 for k,s in VT.items(): z,sr=sf.read(f'v/{k}.wav'); z=librosa.resample(z,orig_sr=sr,target_sr=SR); i=int(s*SR); E[i:i+len(z)]+=z
