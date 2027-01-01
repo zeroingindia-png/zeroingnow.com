@@ -49,7 +49,7 @@ for q in range(26): i=int(r.uniform(0,1.5)*SR); z=T(.09); f=r.uniform(700,1700);
 put('fx',fade(dr*.3+bp(nz(d),900,3800)*.16,.2,.4),K['water']+.25,.42,.1,.2); put('fx',tap(1500,.05,1),K['water']+2.0,.3,.3,.3); put('fx',tap(1900,.05,1),K['water']+2.14,.24,.3,.3)
 for k in range(12): put('fx',brass(f0([S(4),S(7),S(9),S(11)][k%4]+12),2.2,.5),K['dark']+.5+k*.13+r.uniform(0,.05),.07,r.uniform(-.7,.7),.7)
 d=5.5; t=T(d); put('fx',fade((np.sin(2*np.pi*4150*t)*np.clip(np.sin(2*np.pi*31*t),0,1)*np.clip(np.sin(2*np.pi*1.05*t),0,1)**2),1,1),K['dark']+.3,.011,.3,.3)
-cicada(K['cmp'],5.8,.05); put('fx',tap(160,.2,1),K['cmp']+.02,.5,0,.3); put('fx',tap(200,.2,1),K['cmp']+.35,.4,0,.3); put('mus',string(S(0)-12,4.5),K['cmp']+.1,.36,0,.5); put('mus',string(S(4)-12,4.5),K['cmp']+3.9,.3,0,.5)
+cicada(K['cmp'],9.2,.05); put('fx',tap(160,.2,1),K['cmp']+.02,.5,0,.3); put('fx',tap(200,.2,1),K['cmp']+.35,.4,0,.3); put('mus',string(S(0)-12,4.5),K['cmp']+.1,.36,0,.5); put('mus',string(S(4)-12,4.5),K['cmp']+3.9,.3,0,.5)
 d=5.2; t=T(d); e=1-np.exp(-((t-2.2)/1.6)**2*0)*np.clip((t-3.2)/1.2,0,1); ph=2*np.pi*np.cumsum(30+22*np.exp(-t/1.5))/SR; put('fx',fade((sum(np.sin(k*ph+k)/k for k in range(1,10))*.10+bp(nz(d),80,700)*.45)*np.clip(t/1.5,0,1)*np.exp(-np.clip(t-3.2,0,9)*1.1),.3,.5),K['end0']-.3,.42,-.3,.15); put('fx',bp(nz(.9),1400,6000)*np.exp(-T(.9)*5)*.3,K['end0']+3.7,.5,-.1,.3); put('fx',tap(130,.25,1),K['end0']+4.3,.5,0,.3)
 for m,g in((G,1),(G+7,.7),(G+12,.6),(G+16,.5)): put('mus',string(m,4.5),D0-3.3+.04*(m-G)/4,.40*g,0,.5)
 E=np.zeros(n+SR*6)
