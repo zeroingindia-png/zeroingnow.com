@@ -770,7 +770,7 @@ def journal_index(P="../"):
 {magazine_links()}"""
 
 
-LAB_PAGES = [("straw", "Punjab's falling groundwater, explained"), ("medicine", "Jan Aushadhi and branded medicine: what is in the price"), ("roads", "Road deaths in India: 485 a day, explained"),
+LAB_PAGES = [("rain-basera", "Night shelters in Delhi: why 58 in 100 said no"), ("straw", "Punjab's falling groundwater, explained"), ("medicine", "Jan Aushadhi and branded medicine: what is in the price"), ("roads", "Road deaths in India: 485 a day, explained"),
              ("gold", "Gold in Indian homes, in numbers"), ("data-centres", "Data centres in India, and where they are"), ("ethanol", "E20 petrol: cleaner fuel, at a cost"), ("papers", "Papers, read for you")]
 
 
@@ -899,7 +899,7 @@ def magazine_issue(i, P="../"):
 def magazine_index(P="../"):
     i = ISSUES[0]
     past = "".join(f'<li><a class="mg-past" href="{x["slug"]}"><img src="{x["cover"]}" alt="{E(x["alt"])}" loading="lazy" width="1200" height="1560"><b>{E(x["title"])}</b><span>Issue {x["n"]} · {E(x["month"])}</span></a></li>' for x in ISSUES[1:])
-    lab = [("data-centres", "Where does the internet live, and what does it drink?"), ("gold", "Why do Indian families keep their gold?"), ("straw", "Why does Punjab keep digging for water?"), ("roads", "Who dies on India's roads, at what hour, and why?"), ("medicine", "Why does the same medicine cost so much more?"), ("ethanol", "What is in your petrol now, and who pays for it?")]
+    lab = [("rain-basera", "Why would anyone choose the pavement?"), ("data-centres", "Where does the internet live, and what does it drink?"), ("gold", "Why do Indian families keep their gold?"), ("straw", "Why does Punjab keep digging for water?"), ("roads", "Who dies on India's roads, at what hour, and why?"), ("medicine", "Why does the same medicine cost so much more?"), ("ethanol", "What is in your petrol now, and who pays for it?")]
     cards = "\n".join(f'      <li><a class="jcard" href="{P}journal/{p["slug"]}">{journal_figure(p, P)}<span class="jk narrow">{E(p["kicker"])}</span><span class="jt">{E(p["title"])}</span><span class="jd">{E(p["dek"])}</span></a></li>' for p in JOURNAL)
     return f"""  <section class="mg-rack" id="top"><a class="mg-front" href="{i["slug"]}"><img src="{i["cover"]}" alt="{E(i["alt"])}" width="1200" height="1560" fetchpriority="high"><span class="mg-mast"><img class="tod-lg" src="img/tod-white.webp" alt="" width="1200" height="185"><small>Issue {i["n"]}</small></span></a>
     <div><h1><img class="tod-lg" src="img/tod-ink.webp" alt="The Other Details" width="1200" height="185"></h1><p class="lede">A magazine about the things around us, who makes them, and what the page doesn't say. Every second Friday. Free to read.</p><h2>{E(i["title"])}</h2><p>{E(i["dek"])}</p><p class="mg-row"><a class="pill solid" href="{i["slug"]}">Read issue {i["n"]}</a><a class="pill line" href="{i["slug"]}#write">Write for us</a></p><p><a href="counts" style="text-decoration:underline;text-underline-offset:4px">How many people still make it? The full list, free to download</a></p></div></section>
@@ -1155,6 +1155,7 @@ def _clean_path(rel):
 
 
 STUDY_TITLES = {
+    "the-other-details/rain-basera.html": "Night shelters in Delhi: why 58 in 100 said no · The Other Details",
     "the-other-details/roads.html": "Road deaths in India: 485 a day, explained · The Other Details",
     "the-other-details/medicine.html": "Jan Aushadhi medicine price vs branded · The Other Details",
     "the-other-details/ethanol.html": "E20 petrol mileage loss in India · The Other Details",
@@ -1166,6 +1167,7 @@ STUDY_TITLES = {
 
 # Search snippets show about 155 characters; these keep each study's summary whole.
 STUDY_DESCS = {
+    "the-other-details/rain-basera.html": "In three winters 27,627 people were found asleep outside in Delhi. 16,089 refused a shelter. What the reports say, and a rain basera drawn again.",
     "the-other-details/ethanol.html": "20 in 100 litres of petrol in India is now ethanol. What E20 costs in mileage, the water behind each litre, and what the sources say.",
     "the-other-details/medicine.html": "₹229 against ₹18.70 for the same strip. Why branded medicine costs more in India, what Jan Aushadhi offers, and what families pay themselves.",
     "the-other-details/straw.html": "Punjab pumps 152% of its safe yearly groundwater draw, against about 61% for India. Why farms need a longer straw every generation.",
@@ -1316,6 +1318,8 @@ def share_tags():
         lab_img = _re.search(r'<img src="(media/[^"]+\.jpg)"', html)
         if rel.startswith("the-other-details/") and lab_img:
             image = SITE + "the-other-details/" + lab_img.group(1)
+        if rel == "the-other-details/rain-basera.html":
+            image = SITE + "the-other-details/media/rb-share.jpg"
         if rel == "magazine/index.html" or rel.startswith("magazine/issue-"):   # a shared issue shows its own cover
             pic = f'share-{ISSUES[0]["slug"] if rel.endswith("index.html") else rel[9:-5]}.jpg'; image = f"{SITE}magazine/img/{pic}?v={sha('img', pic)}"
         if rel == "independent-society.html":
@@ -1403,8 +1407,8 @@ def share_tags():
               f"- [Akanksha Sood Singh episode]({SITE}episodes/akanksha-sood-singh): wildlife filmmaker, two parts",
               f"- Episode 01 (19 June 2026) and Episode 02 (23 October 2026): Akanksha Sood Singh with Anshul Kumar, on Spotify and YouTube (youtube.com/watch?v=YZ1K7wolPtA, youtube.com/watch?v=Uqa-n-kpuPQ)",
               f"- Coming next on Independent Society: Inderjeet Singh, shot putter; then [Vijay Kumar Shukla]({SITE}episodes/vijay-kumar-shukla), retired CBI investigator",
-              f"- Studies: [Roads]({SITE}the-other-details/roads), [Medicine]({SITE}the-other-details/medicine), [Ethanol]({SITE}the-other-details/ethanol), [Data centres]({SITE}the-other-details/data-centres), [Gold]({SITE}the-other-details/gold), [Groundwater: the 10-metre straw]({SITE}the-other-details/straw), [How we check data]({SITE}the-other-details/method)",
-              f"- [The Other Details]({SITE}the-other-details/): research lab studies on data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow",
+              f"- Studies: [Night shelters in Delhi, and a rain basera drawn again]({SITE}the-other-details/rain-basera), [Roads]({SITE}the-other-details/roads), [Medicine]({SITE}the-other-details/medicine), [Ethanol]({SITE}the-other-details/ethanol), [Data centres]({SITE}the-other-details/data-centres), [Gold]({SITE}the-other-details/gold), [Groundwater: the 10-metre straw]({SITE}the-other-details/straw), [How we check data]({SITE}the-other-details/method)",
+              f"- [The Other Details]({SITE}the-other-details/): research lab studies on night shelters, data centres, gold, roads, medicine and ethanol, with reels on YouTube @zeroingnow",
               f"- [Take part]({SITE}take-part): vote on the next research topic, nominate a podcast guest, volunteer to translate",
               f"- [Open notebook]({SITE}playbooks): lessons for small brands from Indso's own store and ads",
               f"- [Startup money guide]({SITE}funding-guide): government and angel funding routes in India, common scams, and official places to check or complain",

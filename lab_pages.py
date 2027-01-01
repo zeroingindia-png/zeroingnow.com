@@ -54,7 +54,8 @@ def shell(title, desc, here, main):
 """
 
 
-INDEX = [("data-centres", "dc-servers", "Where does the internet live, and what does it drink?", "One large data centre can use as much water in a day as 15,000 people."),
+INDEX = [("rain-basera", "rb-night", "Why would anyone choose the pavement?", "58 of every 100 people found sleeping outside in Delhi said no to a shelter. We drew a different one."),
+         ("data-centres", "dc-servers", "Where does the internet live, and what does it drink?", "One large data centre can use as much water in a day as 15,000 people."),
          ("straw", "st-fields", "Why does Punjab keep digging for water?", "It pumps 152 litres for every 100 it can safely take."),
          ("gold", "gd-bazaar", "Why do Indian families keep their gold?", "In 2025 they bought 11 percent less of it, and paid 30 percent more."),
          ("roads", "tod-road", "Who dies on India's roads, and when?", "485 people a day. The deadliest hours are six to nine in the evening."),
@@ -69,7 +70,7 @@ def home(archive):
     items = "".join(f'<li><a href="{s}.html"><img src="media/{i}.jpg" alt="" width="1200" height="800"{"" if n == 0 else " loading=lazy"}><div><h2>{E(q)}</h2><p>{E(a)}</p></div></a></li>' for n, (s, i, q, a) in enumerate(INDEX))
     known = {f"{s}.html" for s, *_ in INDEX}; rest = [(t, d, u) for t, d, u in archive if u not in known]
     more = "".join(f'<li><a href="{u}"><b>{t}</b><small>{d}</small></a></li>' if u else f'<li><span class="n"><b>{t}</b><small>{d} Coming.</small></span></li>' for t, d, u in rest)
-    return shell("Studies · The Other Details", "Six questions about India, answered from the original reports: data centres, groundwater, gold, roads, medicine and petrol. Every number has its source.", "home", f"""<div class="w1"><section class="open"><h1>Studies</h1><p class="dek">One question at a time. We open the report behind the headline, check how old the number is, and draw it so you can see it.</p></section>
+    return shell("Studies · The Other Details", "Seven questions about India, answered from the original reports: night shelters, data centres, groundwater, gold, roads, medicine and petrol. Every number has its source.", "home", f"""<div class="w1"><section class="open"><h1>Studies</h1><p class="dek">One question at a time. We open the report behind the headline, check how old the number is, and draw it so you can see it.</p></section>
 <ul class="list">{items}</ul></div>
 <section class="sand" id="archive"><div class="w1"><h2>Shorter notes</h2><p class="dek">Each began as a question somebody asked us.</p><ul class="ar">{more}</ul><p class="bs"><a class="b o" href="{YT}" rel="noopener">Watch them as films</a></p></div></section>
 <section class="pad" id="about"><div class="w1 two"><div><h2>Every story about India gets edited.</h2></div><div><p>The unpaid invoice. The permission letter that sat on a desk for three months. The savings that paid the rent while the work got done. That is the part we keep.</p><p>We do two jobs. We trace every number we print to the page it first appeared on. And we read the proof that brands on Zeroing share about how they make things.</p><p><a href="method.html">How we check a number</a></p></div></div></section>

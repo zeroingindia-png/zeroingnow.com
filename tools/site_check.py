@@ -84,8 +84,21 @@ def main():
                 links.add(full)
                 where.setdefault(full, u)
         todo = sorted(links - set(visit))
-        for u, (code, _) in zip(todo, ex.map(get, todo)):
-            if code != 200:
+        got = dict(zip(todo, ex.map(get, todo)))
+        busy = [u for u in todo if got[u][0] == 429]   # the host asked us to slow down: that is about our speed, not about the page
+        for n in range(4):
+            if not busy:
+                break
+            time.sleep(60)
+            for u in busy:
+                got[u] = get(u, 1)
+                time.sleep(.3)
+            busy = [u for u in busy if got[u][0] == 429]
+        if busy:
+            print(f"{len(busy)} links could not be checked, the host asked us to slow down. Not counted as broken.")
+        for u in todo:
+            code = got[u][0]
+            if code not in (200, 429):
                 problems.append(f"dead link {u} ({code}), on {where[u]}")
 
     # 3. facts that must agree everywhere
