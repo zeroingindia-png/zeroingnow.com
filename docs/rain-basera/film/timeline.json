@@ -1,0 +1,203 @@
+{
+"dur": 94.6,
+"vo": {
+"a": 0.6,
+"b": 3.1,
+"c": 8.8,
+"d": 11.9,
+"e": 16.2,
+"f": 18.7,
+"g": 22.2,
+"h": 25.5,
+"i": 29.8,
+"j": 33.9,
+"k": 38.9,
+"l": 44.0,
+"m": 49.8,
+"n": 54.1,
+"o": 59.5,
+"p": 65.4,
+"q": 72.6,
+"r": 76.5,
+"s": 81.6
+},
+"text": [
+[
+-1,
+2.9,
+"Delhi.<br>A winter night."
+],
+[
+3.0,
+8.6,
+"Three winters. 27,627 people<br>found asleep in the open."
+],
+[
+8.7,
+11.3,
+"Each was asked<br>to come inside."
+],
+[
+11.5,
+15.9,
+"58 of every 100<br>said <i>no.</i>"
+],
+[
+16.2,
+18.5,
+"<i>Why?</i>"
+],
+[
+18.6,
+22.1,
+"Auditors went to see<br>49 shelters."
+],
+[
+22.2,
+25.3,
+"23 of them<br>had no lockers."
+],
+[
+25.4,
+29.55,
+"In summer, one man said,<br>the fan blows warm air."
+],
+[
+29.65,
+33.6,
+"And the space? About<br><i>one mattress</i> each."
+],
+[
+33.8,
+38.7,
+"In college, four of us met<br>people who sleep outside."
+],
+[
+38.8,
+43.6,
+"We learned: don’t count beds.<br>Ask what a person needs."
+],
+[
+43.8,
+49.3,
+"So we drew a rain basera.<br>Only on paper, for now."
+],
+[
+49.7,
+53.8,
+"The cart comes in first.<br>It earns the living."
+],
+[
+54.0,
+59.1,
+"Your own bed.<br>Under it, a box that locks."
+],
+[
+59.4,
+64.8,
+"A family gets a room,<br>and a door that shuts."
+],
+[
+65.2,
+72.0,
+"Air crosses from the street<br>and leaves by the court."
+],
+[
+72.4,
+76.1,
+"50 people. Two floors.<br>One tree."
+],
+[
+76.4,
+81.4,
+"When someone says no, don’t<br>ask what’s wrong with them."
+],
+[
+81.5,
+86.0,
+"Ask what’s wrong<br>with the shelter."
+]
+],
+"foot": [
+[
+3.0,
+8.6,
+"Winters 2021-22 to 2023-24. Audit report, 2026"
+],
+[
+11.5,
+15.9,
+"Each figure is one person in every hundred"
+],
+[
+25.4,
+29.55,
+"He lives in a shelter. Heat study, 2023"
+],
+[
+29.65,
+33.6,
+"Average in Delhi’s shelters, 2020. To scale"
+],
+[
+43.8,
+49.3,
+"Our design, as a computer model"
+],
+[
+72.4,
+76.1,
+"A design on paper. Not yet priced, or checked by an engineer"
+]
+],
+"clips": [
+[
+0,
+3.0,
+"delhi-fog-flyover-35196607",
+0.3
+],
+[
+3.0,
+8.65,
+"auto-2016",
+0.4
+],
+[
+8.65,
+11.4,
+"night-road-30275280",
+3.0
+],
+[
+22.15,
+25.35,
+"old-door-38758140",
+1.0
+],
+[
+25.35,
+29.6,
+"fan-34317355",
+0.8
+],
+[
+38.75,
+43.7,
+"delhi-roofs-fog-30358172",
+4.0
+]
+],
+"docs": [
+[
+18.55,
+22.15,
+"audit"
+],
+[
+33.7,
+38.75,
+"paper"
+]
+]
+}
